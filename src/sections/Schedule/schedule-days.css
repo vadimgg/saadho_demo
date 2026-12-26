@@ -108,8 +108,9 @@
     grid-template-rows: subgrid;
     justify-items: center;
     align-content: start;
-    /* The room between items either side of the rule, so a session names itself on one line */
-    padding: var(--section-item-gap);
+    /* The room between items either side of the rule, so a session names itself on one line;
+       above, every one is a first row, and the toggle's gap is its room */
+    padding: 0 var(--section-item-gap) var(--section-item-gap);
   }
 
   .schedule-days__day { grid-row: 1; }
