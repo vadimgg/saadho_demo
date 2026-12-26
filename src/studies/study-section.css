@@ -13,14 +13,14 @@
   position: absolute;
   inset: 0;
   /* Over whatever a design lifts, under the header and its sheets */
-  z-index: var(--z-sectionnav);
+  z-index: var(--z-studies);
   padding: var(--inset) var(--gutter);
   pointer-events: none;
 }
 
 /* An open list lies over the next section's menu */
 .study-section:has([aria-expanded='true']) {
-  z-index: calc(var(--z-sectionnav) + 1);
+  z-index: calc(var(--z-studies) + 1);
 }
 
 .study-section__menu {

@@ -227,6 +227,7 @@
   --photo-unlit: brightness(0.5) saturate(0.55);
 
   /* Layers: everything that floats, in one order */
+  --z-studies: 40;  /* the studies' menus, over whatever a design lifts (src/studies) */
   --z-menu: 45;     /* phone menu (its ripple's rim sits just below) */
   --z-header: 50;
   --z-tabbar: 60;
