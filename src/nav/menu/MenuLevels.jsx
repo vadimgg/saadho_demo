@@ -54,11 +54,11 @@ export function SectionLevel({ section, current, shown, open, word, clay, headRe
       <LinkGroups groups={section.groups} from={1} labelClassName="menu__group-label menu__rise">
         {(items, from) => <MenuLinks items={items} from={from} current={current} onNavigate={onNavigate} />}
       </LinkGroups>
-      {section.footer && (
+      {section.more && (
         <MoreLink
-          hint={section.footer.hint}
-          label={section.footer.label}
-          href={section.footer.href}
+          hint={section.more.hint}
+          label={section.more.label}
+          href={section.more.href}
           onClick={onNavigate}
           className="menu__more menu__rise"
           style={{ '--i': section.items.length + 1 }}

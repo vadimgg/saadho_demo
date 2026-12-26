@@ -10,5 +10,5 @@ const Study = Astro.locals.study;
 
 <div class="page-part">
   {Study ? <Study kind={hero} design={design} content={content} /> : <ProgramHero client:load {...props} />}
-  <script is:inline set:html={opening} />
+  {!Study && <script is:inline set:html={opening} />}
 </div>

@@ -36,8 +36,8 @@ import './navbar.css';
  * out. The card unfolds like the sheet; signing in or out, it folds away first, then your
  * circle (or "Sign in") eases into place while the items beside it drift over to make room.
  *
- * What it shows comes from the navigation content (useNavContent: navData.js now, the
- * CMS later); the same content drives the phone menu and bottom bar.
+ * What it shows comes from the navigation content (useNavContent); the same content drives
+ * the phone menu and bottom bar.
  * active: the current page's section key; activeHref: the current page's own address, whose
  * link the panels mark (as the phone menu and the bar's cards do).
  * The parts: NavSections, DonateMenu, AccountMenu / SignInMenu, MenuButton; their state
@@ -45,8 +45,9 @@ import './navbar.css';
  * useAccountSwap (signing in and out).
  *
  * surface: what lies beneath the header right now ('dark' | 'light').
- * glassTone: 'auto' (adapts as above) | 'light' (always milky once scrolled).
- * burgerRef: attached to the ☰ button, so the app can drain the menu's ripple back into it.
+ * user: { name?, contact?, photo? }, or null for nobody; undefined until the browser can say
+ *   (useAccountSwap).
+ * burgerRef: attached to the ☰ button, so the menu's ripple can drain back into it.
  * rowRef: attached to the row, so the app can tell whether the full header fits (useNavLayout).
  * compact: the logo · Sign in · ☰ layout is showing (its CSS follows <html data-nav-layout>).
  * menuInBar: the bottom bar's Menu is the way into the phone menu, so the row is logo · Sign in,
@@ -61,7 +62,6 @@ export function Navbar({
   onSignIn,
   onSignOut,
   surface = 'light',
-  glassTone = 'auto',
   scrolled,
   menuOpen,
   menuDelay,
@@ -90,7 +90,7 @@ export function Navbar({
     rootRef: header,
     sectionKey: openSection?.key ?? null,
     menuOpen,
-    rippleKey: nav.donate?.key,
+    rippleKey: nav.donate.key,
   });
 
   // Donate's ripple spreads from the pill's centre (navbar.css, --donate-x), measured
@@ -102,7 +102,7 @@ export function Navbar({
     const pill = donatePill.current.getBoundingClientRect();
     setDonateX(pill.left + pill.width / 2 - header.current.getBoundingClientRect().left);
   }, [sheet.ripple]);
-  const swap = useAccountSwap(Boolean(user), close);
+  const swap = useAccountSwap(user === undefined ? undefined : user !== null, close);
   const logo = useRef(null);
   const echoes = usePulseMarks(pulse, { logo, burger: burgerRef });
 
@@ -113,22 +113,23 @@ export function Navbar({
   const reach = () => !compact && !reached && setReached(true);
 
   // The open sheet is cream, so the header turns to ink with it.
-  const overDark = surface === 'dark' && !panelOpen && !menuOpen && !(glassTone === 'light' && scrolled);
+  const overDark = surface === 'dark' && !panelOpen && !menuOpen;
   // The glass stays (in its own tone) while a panel's sheet covers it, so the page under
   // the bar is blurred at every moment of the sheet fading in or out. The phone menu's
   // ripple is its own paper, spreading under the bar: there the glass clears once the
   // ripple has passed beneath it (navbar.css, .nav--menu)
   const glass = scrolled && !menuOpen;
-  const glassDark = surface === 'dark' && glassTone !== 'light';
 
   return (
     <header
       ref={header}
+      // firstPaint.js may have turned it light before React arrives
+      suppressHydrationWarning
       className={cx(
         'nav',
         overDark && 'nav--light',
         glass && 'nav--glass',
-        glass && glassDark && 'nav--glass-dark',
+        glass && surface === 'dark' && 'nav--glass-dark',
         panelOpen && 'nav--panel',
         scrolled && 'nav--scrolled',
         menuOpen && 'nav--menu',
@@ -139,7 +140,7 @@ export function Navbar({
       style={{
         ...(sheet.height ? { '--panel-h': `${sheet.height}px` } : null),
         ...(donateX != null ? { '--donate-x': `${donateX}px` } : null),
-        // When the phone menu's ripple has spread under the bar (App.jsx, ripple.js)
+        // When the phone menu's ripple has spread under the bar (SiteChrome, ripple.js)
         ...(menuDelay != null ? { '--menu-delay': `${menuDelay}ms` } : null),
       }}
       onPointerEnter={reach}
@@ -150,7 +151,7 @@ export function Navbar({
       <div className="nav__fold" aria-hidden="true" />
       <div className="nav__ripple" aria-hidden="true" />
       <div ref={rowRef} className="container nav__inner">
-        <a ref={logo} className="nav__logo" href="#/" aria-label="Saadho home">
+        <a ref={logo} className="nav__logo" href="/" aria-label="Saadho home">
           <Logo />
           {echoes?.logo && (
             <PulseEcho style={echoes.logo}>
@@ -159,15 +160,7 @@ export function Navbar({
           )}
         </a>
         <NavSections active={active} activeHref={activeHref} menus={menus} loadPhotos={reached} onPanelHeight={sheet.onPanelHeight} />
-        {nav.donate && (
-          <DonateMenu
-            donate={nav.donate}
-            menus={menus}
-            pillRef={donatePill}
-            loadPhoto={reached}
-            onPanelHeight={sheet.onPanelHeight}
-          />
-        )}
+        <DonateMenu donate={nav.donate} menus={menus} pillRef={donatePill} loadPhoto={reached} onPanelHeight={sheet.onPanelHeight} />
         {user ? (
           <AccountMenu user={user} menus={menus} swap={swap} onSignOut={onSignOut} away={menuOpen} />
         ) : (

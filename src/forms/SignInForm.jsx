@@ -2,7 +2,9 @@ import { Fragment, useEffect, useRef, useState } from 'react';
 import { ArrowLeft, ArrowRight } from 'lucide-react';
 import { Button } from '#components/Button.jsx';
 import { ArrowIcon } from '#components/icons/BrushIcons.jsx';
+import { useHydrated } from '#lib/hooks.js';
 import { afterTransitions } from '#lib/motion.js';
+import { ANY_CODE } from '#lib/preview.js';
 import { useNavContent } from '#nav/navContent.js';
 import './form.css';
 import './signin.css';
@@ -51,7 +53,7 @@ const prettyMobile = (raw) => {
  * on email elsewhere (by time zone), with the other a tap away under the field ("Use email
  * instead"). The mobile field is a +91 box beside the number's own; if what's typed can't
  * be an Indian mobile, the help line says so and the link under it is the way forward.
- * Under the button, the words naming the terms come from the content (signIn.agree, links).
+ * Its words are the content's (signIn: content/site/sign-in.yaml).
  *
  * Moving between steps, the current one fades where it is, then the next settles in
  * line by line (never on first mount: the card or menu brings that in). Once the code
@@ -65,8 +67,12 @@ const prettyMobile = (raw) => {
  */
 export function SignInForm({ idPrefix = 'si', onSignedIn, onStepChange }) {
   const { signIn } = useNavContent();
+  const words = signIn.form;
   const [step, setStep] = useState('start');
-  const [via, setVia] = useState(() => (inIndia() ? 'mobile' : 'email'));
+  // The way they chose, or else the one for where they are, known once in the browser
+  const [picked, setPicked] = useState(null);
+  const away = useHydrated() && !inIndia();
+  const via = picked ?? (away ? 'email' : 'mobile');
   const [mobile, setMobile] = useState('');
   const [email, setEmail] = useState('');
   // Animate only what the person did: moves between steps, switches between mobile and email
@@ -124,7 +130,7 @@ export function SignInForm({ idPrefix = 'si', onSignedIn, onStepChange }) {
     if (next === via) return;
     focusContact.current = focus;
     setSwitched(true);
-    setVia(next);
+    setPicked(next);
   };
   useEffect(() => {
     if (!focusContact.current) return;
@@ -188,7 +194,7 @@ export function SignInForm({ idPrefix = 'si', onSignedIn, onStepChange }) {
           <circle cx="24" cy="24" r="22.5" pathLength="1" />
           <path d="M15.5 24.5l6 6 11-12" pathLength="1" />
         </svg>
-        <p className="signin__done-text t-statement-s">You’re signed in.</p>
+        <p className="signin__done-text t-statement-s">{words.done}</p>
       </div>
     );
   }
@@ -206,7 +212,7 @@ export function SignInForm({ idPrefix = 'si', onSignedIn, onStepChange }) {
       >
         <div className="field">
           <label className="t-meta t-strong" htmlFor={`${idPrefix}-otp-0`}>
-            Enter the 6-digit code sent to <span className="signin__to">{sentTo}</span>
+            {words.codeSent} <span className="signin__to">{sentTo}</span>
           </label>
           <div className="field__otp">
             {otp.map((d, i) => (
@@ -225,19 +231,19 @@ export function SignInForm({ idPrefix = 'si', onSignedIn, onStepChange }) {
             ))}
           </div>
           <p className="field__help t-meta">
-            {via === 'email' && 'Not in your inbox? Look in spam, or resend. '}
-            Prototype: any 6 digits will do.
+            {via === 'email' && `${words.emailCodeHelp} `}
+            {ANY_CODE}
           </p>
         </div>
         <Button type="submit" className="signin__submit" disabled={!otpOk} iconAfter={<ArrowIcon />}>
-          Sign in
+          {words.submit}
         </Button>
         <div className="signin__links">
           <button type="button" className="signin__link t-meta t-strong" onClick={() => goStep('start')}>
-            <ArrowLeft aria-hidden="true" /> {via === 'mobile' ? 'Change number' : 'Change email'}
+            <ArrowLeft aria-hidden="true" /> {via === 'mobile' ? words.changeMobile : words.changeEmail}
           </button>
           <button type="button" className="signin__link t-meta t-strong">
-            Resend code
+            {words.resend}
           </button>
         </div>
       </form>
@@ -258,7 +264,7 @@ export function SignInForm({ idPrefix = 'si', onSignedIn, onStepChange }) {
         {via === 'mobile' ? (
           <>
             <label className="t-meta t-strong" htmlFor={`${idPrefix}-mobile`}>
-              Mobile number
+              {words.mobile}
             </label>
             <div className="signin__tel">
               <span className="signin__prefix" aria-hidden="true">
@@ -270,20 +276,20 @@ export function SignInForm({ idPrefix = 'si', onSignedIn, onStepChange }) {
                 type="tel"
                 inputMode="tel"
                 autoComplete="tel-national"
-                placeholder="98765 43210"
+                placeholder={words.mobileExample}
                 aria-describedby={`${idPrefix}-help`}
                 value={mobile}
                 onChange={(e) => setMobile(e.target.value)}
               />
             </div>
             <p key={foreign ? 'foreign' : 'ok'} id={`${idPrefix}-help`} className={`field__help t-meta ${foreign ? 'signin__hint' : ''}`} aria-live="polite">
-              {foreign ? 'We can text Indian numbers only.' : 'We’ll text you a one-time code.'}
+              {foreign ? words.mobileForeign : words.mobileHelp}
             </p>
           </>
         ) : (
           <>
             <label className="t-meta t-strong" htmlFor={`${idPrefix}-email`}>
-              Email
+              {words.email}
             </label>
             <input
               ref={contactRef}
@@ -291,13 +297,13 @@ export function SignInForm({ idPrefix = 'si', onSignedIn, onStepChange }) {
               type="email"
               inputMode="email"
               autoComplete="email"
-              placeholder="you@example.com"
+              placeholder={words.emailExample}
               aria-describedby={`${idPrefix}-help`}
               value={email}
               onChange={(e) => setEmail(e.target.value)}
             />
             <p id={`${idPrefix}-help`} className="field__help t-meta">
-              We’ll email you a one-time code.
+              {words.emailHelp}
             </p>
           </>
         )}
@@ -307,12 +313,12 @@ export function SignInForm({ idPrefix = 'si', onSignedIn, onStepChange }) {
           className="signin__link signin__switch t-meta t-strong"
           onClick={() => choose(via === 'mobile' ? 'email' : 'mobile', { focus: true })}
         >
-          {via === 'mobile' ? 'Use email instead' : 'Use mobile instead'} <ArrowRight aria-hidden="true" />
+          {via === 'mobile' ? words.useEmail : words.useMobile} <ArrowRight aria-hidden="true" />
         </button>
       </div>
 
       <Button type="submit" className="signin__submit" disabled={!contactOk} iconAfter={<ArrowIcon />}>
-        Send code
+        {words.sendCode}
       </Button>
       {signIn.links.length > 0 && (
         <p className="signin__legal t-meta">

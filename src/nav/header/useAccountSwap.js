@@ -23,7 +23,8 @@ function sizeOf(el) {
  *                  is read on other renders)
  * Both wait for the motion itself (lib/motion.js), so they follow the CSS.
  *
- * signedIn: whether someone is signed in; closeCard: folds the open card away.
+ * signedIn: whether someone is signed in, or undefined until the browser can say: whoever is
+ * then already there hasn't arrived, so nothing plays. closeCard: folds the open card away.
  */
 export function useAccountSwap(signedIn, closeCard) {
   const itemRef = useRef(null);
@@ -57,7 +58,7 @@ export function useAccountSwap(signedIn, closeCard) {
   const [arriving, setArriving] = useState(false);
   if (signedIn !== wasSignedIn) {
     setWasSignedIn(signedIn);
-    setArriving(true);
+    setArriving(wasSignedIn !== undefined);
   }
   useEffect(() => {
     if (!arriving) return;

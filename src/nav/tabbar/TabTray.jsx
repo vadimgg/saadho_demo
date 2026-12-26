@@ -6,8 +6,8 @@ import { useTrayPlace } from './useTrayPlace.js';
 import './tab-tray.css';
 
 /** The card's paper, its section's name, and its lines (the section's name, the groups' titles,
- *  the pages, the helpful line), for a design whose hook measures or moves them (trays/useTrayFan,
- *  trays/useTrayMala) */
+ *  the pages, the helpful line), for a design whose hook measures or moves them (the
+ *  studied fan and mala) */
 export const TRAY_PAPER = '.tab-tray__paper';
 export const TRAY_HEAD = '.tab-tray__head';
 export const TRAY_LINES = '.tab-tray__head, .tab-tray__label, .tab-tray__links li, .tab-tray__more';
@@ -18,9 +18,9 @@ export const TRAY_LINES = '.tab-tray__head, .tab-tray__label, .tab-tray__links l
  * Over them, the section's name leads to its own page; under them, its helpful line, if it
  * has one. The same NavSection the header's panel and the menu's level show.
  *
- * This is what every design of the card shares (trays/trays.js): its content and its place
+ * This is what every design of the card shares (trayDesign.js): its content and its place
  * over its tab, within the screen (useTrayPlace). How it appears, moves and leaves is the
- * design's own (trays/, by the tab-tray--<design> class), which may add layers of its own.
+ * design's own (its tab-tray--<design> class), which may add layers of its own.
  *
  * design:  the design drawing it (its class: tab-tray--<design>)
  * section: a NavSection with pages; open: the card on show (useTabTray), out of reach otherwise.
@@ -38,7 +38,7 @@ export const TRAY_LINES = '.tab-tray__head, .tab-tray__label, .tab-tray__links l
  */
 export function TabTray({ ref, id, design, section, current, open, tabRef, icon, aside, layers, list, onNavigate }) {
   useTrayPlace(ref, tabRef);
-  const { label, href, items, groups, footer } = section;
+  const { label, href, items, groups, more } = section;
   return (
     <div
       ref={ref}
@@ -73,11 +73,11 @@ export function TabTray({ ref, id, design, section, current, open, tabRef, icon,
             onNavigate={onNavigate}
           />
         )}
-        {footer && (
+        {more && (
           <MoreLink
-            hint={footer.hint}
-            label={footer.label}
-            href={footer.href}
+            hint={more.hint}
+            label={more.label}
+            href={more.href}
             onClick={onNavigate}
             className="tab-tray__more"
             style={{ '--i': items.length, '--g': groups.length }}

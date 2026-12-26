@@ -4,10 +4,11 @@ import opening from '#sections/Hero/opening.js?raw';
 import SatsangHero from './SatsangHero.jsx';
 import { satsangHero } from './satsang-hero.js';
 
-const { props } = await readSection(Astro, satsangHero);
+const { design, content, props } = await readSection(Astro, satsangHero);
+const Study = Astro.locals.study;
 ---
 
 <div class="page-part">
-  <SatsangHero client:load {...props} />
-  <script is:inline data-completed set:html={opening} />
+  {Study ? <Study kind={satsangHero} design={design} content={content} /> : <SatsangHero client:load {...props} />}
+  {!Study && <script is:inline data-completed set:html={opening} />}
 </div>

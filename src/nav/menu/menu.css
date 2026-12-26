@@ -360,51 +360,7 @@
   color: var(--clay-600);
 }
 
-/* ---------- The next Satsang, above the foot (preview: ?menu=next) ----------
-   One quiet doorway, the way brand menus feature a single campaign: a small label,
-   the day in the light serif (.t-statement-m), its time and language (.t-meta), and the
-   way in. */
-
-.menu__next {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 6px;
-  width: min(100%, 320px);
-  padding-top: 26px;
-  border-top: 1px solid var(--line);
-}
-
-.menu__next-label {
-  color: var(--clay-600);
-}
-
-.menu__next-day {
-  margin-top: 6px;
-  color: var(--ink);
-}
-
-.menu__next-meta {
-  color: var(--ink-3);
-}
-
-.menu__next-cta {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  margin-top: 10px;
-  color: var(--clay-600);
-}
-
-/* Its brush arrow leans on as you press (or hover), as on the buttons (brush-icons.css) */
-.menu__next:active {
-  --lean: 1;
-}
-
 @media (hover: hover) {
-  .menu__next:hover {
-    --lean: 1;
-  }
   .menu__section:hover {
     opacity: 1;
   }
@@ -667,7 +623,7 @@
 }
 
 /* The menu belongs to the compact layout: with the full header it never shows, even for
-   the moment before App.jsx closes it (useNavLayout sets data-nav-layout on <html>) */
+   the moment before SiteChrome closes it (useNavLayout sets data-nav-layout on <html>) */
 :root:not([data-nav-layout='compact']) .menu,
 :root:not([data-nav-layout='compact']) .menu-rim {
   display: none;

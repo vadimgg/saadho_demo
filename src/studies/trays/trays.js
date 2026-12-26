@@ -1,4 +1,5 @@
 import { TrayInk } from '#nav/tabbar/TrayInk.jsx';
+import { showTrayDesign } from '#nav/tabbar/trayDesign.js';
 import { TrayFan } from './TrayFan.jsx';
 import { TrayGrow } from './TrayGrow.jsx';
 import { TrayMala } from './TrayMala.jsx';
@@ -6,27 +7,16 @@ import { TrayRipple } from './TrayRipple.jsx';
 import { TrayRise } from './TrayRise.jsx';
 import { TraySwell } from './TraySwell.jsx';
 import { TrayTide } from './TrayTide.jsx';
+import './bar-answers.css';
 
 /*
-  The designs of a shortcut's card of pages (the bar's Programs, Teachings: a section with
-  pages), by name. The site's is ink (src/nav/tabbar), put on <html data-tray>; the study pages try
-  the others (?tray=, the switcher's "Bar card").
+  The designs of a shortcut's card of pages (the bar's Programs, Teachings: a section with pages) on
+  the study pages, by name (?tray=, "Bar card" in the page's menu). The site's is ink; it and what every
+  design is given are in src/nav/tabbar/trayDesign.js. Each is one unit (Name.jsx, its CSS, its own
+  hooks), and how the bar answers it is in bar-answers.css.
 
-  Each is one unit (Name.jsx, its CSS, its own hooks), drawing the shared content (TabTray) in
-  its own way. TabBar renders the chosen one right after each section's tab, so Tab moves from
-  the tab into its pages, and gives each the same props:
-    ref, id, section, current, open, tabRef, onNavigate   as TabTray takes them
-    drawing   the tab's own drawing (TabIcon), for a design that heads the card with it
-    onClose   closes the card (useTabTray), for a design with its own way to close it
-    from      while switching straight from another tab's card: that card (a ref), for a
-              design that reshapes one card into the next; otherwise null
-    to        on the card just replaced by another tab's (it is closing): the one now open (a ref);
-              otherwise null
-    here      its tab is the section you're in (the tab on the coin)
-  A design that makes the bar itself its paper while open declares it (TrayX.joinsBar = true):
-  the bar then keeps its light tone, as paper, over a dark section too.
-  What lies behind the card while it is open (the bar's veil) and how the bar itself answers
-  follow <html data-tray> in the bar's own CSS (tabbar.css).
+  To pick one: move its files to src/nav/tabbar, with its part of bar-answers.css, and name it in
+  trayDesign.js.
 
     ripple  the menu's ripple, in miniature: a circle of paper out of the tab, a clay rim at its
             edge, lines rising from the foot
@@ -46,7 +36,7 @@ import { TrayTide } from './TrayTide.jsx';
     mala    the coin becomes the meru bead: a brush thread rises from it, each page a bead with
             its name, each group a larger marker bead; the other tabs settle into a band
 */
-export const TRAY_DESIGNS = {
+const TRAY_DESIGNS = {
   ripple: TrayRipple,
   rise: TrayRise,
   grow: TrayGrow,
@@ -58,3 +48,6 @@ export const TRAY_DESIGNS = {
 };
 
 export const TRAYS = Object.keys(TRAY_DESIGNS);
+
+/** Shows one of them in the bar, from now on. */
+export const showTray = (name) => showTrayDesign({ name, Tray: TRAY_DESIGNS[name] });

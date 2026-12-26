@@ -4,16 +4,17 @@ import react from '@astrojs/react';
 import { satteri } from '@astrojs/markdown-satteri';
 
 /**
- * The study pages (/study/…), where other designs are tried over a page's own: there while you
- * work (make dev, make study), and left out of the generated site (make html), so no study's
- * code or images go with it.
+ * The study pages (/study/…), where other designs are tried over a page's own, and the button on
+ * each page that leads to its own: there while you work (make dev, make study), and left out of
+ * the generated site (make html), so no study's code or images go with it.
  */
 const studies = () => ({
   name: 'saadho-studies',
   hooks: {
-    'astro:config:setup': ({ command, injectRoute }) => {
+    'astro:config:setup': ({ command, injectRoute, injectScript }) => {
       if (command !== 'dev') return;
       injectRoute({ pattern: '/study/[...slug]', entrypoint: './src/studies/StudyPage.astro' });
+      injectScript('page', "import '/src/studies/finishedPage.js';");
     },
   },
 });

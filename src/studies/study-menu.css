@@ -1,0 +1,188 @@
+/* The studies' menu (StudyMenu.jsx): a tool, not part of the page, so it looks the same wherever
+   it stands: smoky glass, cream words. The Studies button beside it is the same glass (study-bar.css) */
+.study-menu {
+  --step: 34px;
+  --tallest: 60dvh;
+  /* What the list keeps clear of: the header, and at the foot the Studies button and the bottom bar */
+  --clear-top: calc(var(--nav-h) + 8px);
+  --clear-bottom: calc(var(--gutter) + var(--tabbar-room, 0px) + var(--step) + 8px);
+  position: relative;
+  min-width: 0;
+  max-width: 100%;
+  color: var(--on-dark);
+}
+
+/* A finger's targets; and a phone's list leaves some of the section to see */
+@media (pointer: coarse) {
+  .study-menu {
+    --step: 44px;
+    --tallest: 46dvh;
+  }
+}
+
+.study-menu :focus-visible {
+  outline-color: var(--ochre);
+  outline-offset: -2px;
+  border-radius: var(--r-pill);
+}
+
+.study-menu__pill,
+.study-menu__list {
+  background: color-mix(in srgb, var(--glass-smoky) 80%, transparent);
+  backdrop-filter: var(--glass-smoky-filter);
+  border: 1px solid var(--line-dark);
+}
+
+.study-menu__pill {
+  display: flex;
+  align-items: stretch;
+  width: fit-content;
+  max-width: 100%;
+  border-radius: var(--r-pill);
+  white-space: nowrap;
+}
+
+.study-menu__step {
+  width: var(--step);
+  height: var(--step);
+}
+
+.study-menu__open {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  min-height: var(--step);
+}
+
+/* Without steps beside it, the name keeps the pill's room itself, and an arrow says it opens */
+.study-menu__open:only-child {
+  padding-inline: 16px;
+}
+
+.study-menu__down {
+  margin-left: 4px;
+  rotate: 90deg;
+}
+
+@media (hover: hover) {
+  .study-menu__open:hover .study-menu__of {
+    color: inherit;
+  }
+}
+
+.study-menu__of,
+.study-menu__dot,
+.study-menu__none,
+.study-menu__note,
+.study-menu__label {
+  color: var(--on-dark-2);
+}
+
+.study-menu__name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Nothing else to choose yet: fainter, and only words */
+.study-menu__pill--only {
+  align-items: center;
+  gap: 6px;
+  min-height: var(--step);
+  padding-inline: 16px;
+  background: color-mix(in srgb, var(--glass-smoky) 72%, transparent);
+  border-color: transparent;
+}
+
+.study-menu__none {
+  margin-left: 6px;
+}
+
+.study-menu__list {
+  position: absolute;
+  top: calc(100% + 6px);
+  right: 0;
+  display: flex;
+  flex-direction: column;
+  width: min(16rem, 100vw - 2 * var(--gutter));
+  max-height: min(var(--room) - 6px, var(--tallest));
+  scroll-margin-block: var(--clear-top) var(--clear-bottom);
+  border-radius: var(--r-md);
+  transition: opacity var(--dur-quick) var(--ease-tone);
+}
+
+.study-menu__list[data-up] {
+  top: auto;
+  bottom: calc(100% + 6px + var(--lift));
+}
+
+@starting-style {
+  .study-menu__list {
+    opacity: 0;
+  }
+}
+
+/* A long list scrolls inside itself, and never passes its scroll on to the page */
+.study-menu__groups {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-height: 0;
+  padding: 12px 8px 8px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.study-menu__label {
+  padding: 4px 10px 8px;
+}
+
+.study-menu__choice {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: var(--step);
+  padding-inline: 10px;
+  border-radius: var(--r-sm);
+  cursor: pointer;
+}
+
+.study-menu__radio {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+@media (hover: hover) {
+  .study-menu__choice:hover {
+    background: color-mix(in srgb, var(--on-dark) 10%, transparent);
+  }
+}
+
+/* The one on show */
+.study-menu__choice:has(:checked) {
+  background: var(--on-dark);
+  color: var(--bark);
+}
+
+.study-menu__choice:has(:checked) .study-menu__note {
+  color: inherit;
+}
+
+.study-menu__choice:has(:focus-visible) {
+  outline: 2px solid var(--ochre);
+  outline-offset: 1px;
+}
+
+.study-menu__foot {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  padding: 8px;
+  border-top: 1px solid var(--line-dark);
+}

@@ -145,7 +145,6 @@
   border-color: var(--frost-edge);
   background-color: var(--frost-fill);
   backdrop-filter: var(--frost-filter);
-  -webkit-backdrop-filter: var(--frost-filter);
   color: var(--on-dark);
 }
 

@@ -1,0 +1,66 @@
+/* One of the bar's drawings (TabIcon.jsx), painted through the client's own brush shapes, masks
+   traced from their icons (assets/icons/tabbar): the shape's opacity is the paint's strength, its
+   streaks and dry gaps the brush's own. They share one artboard, 340 x 266, so each keeps its
+   painted size and line. Whoever sets one gives it its size and its paint:
+     --brush-w, --brush-h   how large
+     --brush-paint      its colour; --brush-fill over it, where it is lit
+     --brush-sheen-lit, --brush-sheen-deep   light across the paint, at its top and its foot
+                        (registered in styles/motion.css, so they ease with the bar's tone) */
+.tab-icon {
+  flex: none;
+  display: block;
+  width: var(--brush-w);
+  height: var(--brush-h);
+  background-color: var(--brush-fill, var(--brush-paint));
+  background-image: linear-gradient(170deg, var(--brush-sheen-lit), transparent 45%, var(--brush-sheen-deep));
+  mask-position: center;
+  mask-size: contain;
+  mask-repeat: no-repeat;
+  transition:
+    transform 250ms var(--ease),
+    translate var(--dur-slow) var(--ease-icon),
+    scale var(--dur-slow) var(--ease-icon),
+    background-color var(--dur-quick) var(--ease-tone),
+    --brush-sheen-lit var(--dur-quick) var(--ease-tone),
+    --brush-sheen-deep var(--dur-quick) var(--ease-tone);
+}
+
+.tab-icon[data-icon='home'] {
+  mask-image: url('../../../assets/icons/tabbar/home.svg');
+}
+
+/* The sun over the water */
+.tab-icon[data-icon='satsang'] {
+  mask-image: url('../../../assets/icons/tabbar/sun.svg');
+}
+
+/* The lotus */
+.tab-icon[data-icon='sadhana'] {
+  mask-image: url('../../../assets/icons/tabbar/lotus.svg');
+}
+
+/* The joined palms */
+.tab-icon[data-icon='namo'] {
+  mask-image: url('../../../assets/icons/tabbar/palms.svg');
+}
+
+/* Menu's: the logo's two waves, two strokes of the same brush; once it is open, the x they cross
+   into, as the header's x is (header/menu-button.css) */
+.tab-icon[data-icon='menu'] {
+  mask-image: url('../../../assets/icons/tabbar/menu-logo-waves.svg');
+}
+
+[aria-expanded='true'] > .tab-icon[data-icon='menu'] {
+  mask-image: url('../../../assets/icons/tabbar/menu-logo-waves-close.svg');
+}
+
+/* Reduced motion: it is simply in its place, and only its paint changes */
+@media (prefers-reduced-motion: reduce) {
+  .tab-icon {
+    transition:
+      transform 250ms var(--ease),
+      background-color var(--dur-quick) var(--ease-tone),
+      --brush-sheen-lit var(--dur-quick) var(--ease-tone),
+      --brush-sheen-deep var(--dur-quick) var(--ease-tone);
+  }
+}

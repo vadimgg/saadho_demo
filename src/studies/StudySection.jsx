@@ -1,12 +1,19 @@
-import { useEffect } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { MarkSetContext } from '#components/icons/markSets.js';
-import { ViewerZoneContext, isZone } from '#lib/viewerZone.js';
+import { ViewerZoneContext } from '#lib/viewerZone.js';
+import { OWN_ZONE, pageGroups, sectionGroups } from './choiceGroups.js';
+import { DesignGuard } from './DesignGuard.jsx';
 import { designsOf, drawing } from './designs.js';
-import { DAYBREAKS, SHRINES, repainted } from './paintings.js';
-import { MARK_SET_NAMES, THEMES, chosen, join, useChoices } from './study.js';
+import { useMenusShown } from './menusShown.js';
+import { repainted } from './paintings.js';
+import { choose, join, useChoices, useSections } from './study.js';
+import { StudyMenu } from './StudyMenu.jsx';
+import { useStayInSection } from './useStayInSection.js';
+import './study-section.css';
 
 /**
- * One section of a study page, in the design the address asks for, or the page's own.
+ * One section of a study page, in the design the address asks for, or the page's own, with its
+ * menu of designs at its top right.
  * kind, at:         the section's kind, and its place on the page
  * picked, design:   the kind's designs a page may name, each the props that make it, and this one's
  * content:          its content, the same for every design
@@ -14,29 +21,45 @@ import { MARK_SET_NAMES, THEMES, chosen, join, useChoices } from './study.js';
  */
 export default function StudySection({ kind, at, picked, design, content, page }) {
   const choices = useChoices();
-  const designs = designsOf(kind, picked);
-  const name = chosen(choices, kind, designs, design);
+  const sections = useSections();
+  const shown = useMenusShown();
+  const rail = useRef(null);
+  // The section stays as it was built; only its design changes
+  const [section] = useState(() => ({ kind, at, id: content.id, design, designs: designsOf(kind, picked), content }));
+  useEffect(() => join(section), [section]);
+
+  const looks = pageGroups(choices, page);
+  const groups = sectionGroups(choices, section, looks, sections);
+  const name = groups[0].current;
   const [Design, look] = drawing(kind, name, picked);
-  const zone = choices.get('tz');
+  const stay = useStayInSection(rail, name);
 
-  useEffect(
-    () => join({ kind, at, id: content.id, design, designs, content }),
-    // The section stays as it was built; only its design changes
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-    [],
-  );
-
-  const shown = repainted(kind, content, {
-    theme: chosen(choices, 'theme', THEMES, page.theme),
-    shrine: chosen(choices, 'shrine', SHRINES, SHRINES[0]),
-    daybreak: chosen(choices, 'daybreak', DAYBREAKS, DAYBREAKS[0]),
-  });
+  const { theme, marks, shrine, daybreak, tz } = looks;
+  const drawn = repainted(kind, content, { theme: theme.current, shrine: shrine.current, daybreak: daybreak.current });
   return (
-    <MarkSetContext.Provider value={chosen(choices, 'marks', MARK_SET_NAMES, page.marks)}>
-      <ViewerZoneContext.Provider value={isZone(zone) ? zone : null}>
-        {/* Drawn anew with each design, as the page would draw it */}
-        <Design key={name} {...shown} {...look} />
-      </ViewerZoneContext.Provider>
-    </MarkSetContext.Provider>
+    <>
+      {shown && (
+        <div className="study-section" ref={rail}>
+          <div className="study-section__menu">
+            <StudyMenu
+              name={kind}
+              groups={groups}
+              onChoose={(group, option) => {
+                stay();
+                choose(group, option);
+              }}
+            />
+          </div>
+        </div>
+      )}
+      <MarkSetContext.Provider value={marks.current}>
+        <ViewerZoneContext.Provider value={tz.current === OWN_ZONE ? null : tz.current}>
+          {/* Drawn anew with each design, as the page would draw it */}
+          <DesignGuard key={name} name={name}>
+            <Design {...drawn} {...look} />
+          </DesignGuard>
+        </ViewerZoneContext.Provider>
+      </MarkSetContext.Provider>
+    </>
   );
 }

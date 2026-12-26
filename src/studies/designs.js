@@ -8,6 +8,7 @@ import { MantraMandala } from '#sections/Mantra/MantraMandala.jsx';
 import { ProcessLine } from '#sections/Process/ProcessLine.jsx';
 import { ProseShrine } from '#sections/Prose/ProseShrine.jsx';
 import { RelatedSheet } from '#sections/Related/RelatedSheet.jsx';
+import { SatsangHero } from '#sections/SatsangHero/SatsangHero.jsx';
 import { ScheduleDays } from '#sections/Schedule/ScheduleDays.jsx';
 import { StepsVerses } from '#sections/Steps/StepsVerses.jsx';
 import { VerseChant } from '#sections/Verse/VerseChant.jsx';
@@ -51,7 +52,7 @@ import { VersePrayer } from './verse/VersePrayer.jsx';
 /*
   The designs under study, tried over a page's own on its study page (/study/…). To try a new one,
   put it in its kind's folder here (Name.jsx, name.css and its hooks, all with its own prefix) and
-  add its line to STUDIES: it shows in the switcher, and at /study/programs/…?<kind>=<name>.
+  add its line to STUDIES: it shows in the section's menu, and at /study/programs/…?<kind>=<name>.
 
   To pick one: move it to its kind's folder in src/sections, give it a default export (island) as
   the others there have, add its name to the kind's `designs` and draw it in the kind's .astro;
@@ -81,6 +82,7 @@ export const PICKED = {
   voices: VoicesCarousel,
   schedule: ScheduleDays,
   closing: ProgramClosing,
+  satsanghero: SatsangHero,
 };
 
 /** The designs under study, by kind and name: [what draws it, the props that make its look]. */
