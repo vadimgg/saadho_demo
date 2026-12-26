@@ -1,0 +1,13 @@
+---
+import { readSection } from '#lib/readSection.js';
+import opening from '#sections/Hero/opening.js?raw';
+import SatsangHero from './SatsangHero.jsx';
+import { satsangHero } from './satsang-hero.js';
+
+const { props } = await readSection(Astro, satsangHero);
+---
+
+<div class="page-part">
+  <SatsangHero client:load {...props} />
+  <script is:inline data-completed set:html={opening} />
+</div>

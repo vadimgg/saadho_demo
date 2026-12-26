@@ -9,10 +9,11 @@ import Mantra from './Mantra/Mantra.astro';
 import Process from './Process/Process.astro';
 import Prose from './Prose/Prose.astro';
 import Related from './Related/Related.astro';
+import SatsangHero from './SatsangHero/SatsangHero.astro';
 import Schedule from './Schedule/Schedule.astro';
 import Steps from './Steps/Steps.astro';
 import Verse from './Verse/Verse.astro';
 import Voices from './Voices/Voices.astro';
 
 /** The tags a page's MDX may use, without importing them: its sections, and the small tags inside them. */
-export const TAGS = { Hero, Prose, Flow, Verse, Related, Process, Gallery, Faq, Mantra, List, Steps, Voices, Schedule, Closing, ...PART_TAGS };
+export const TAGS = { Hero, Prose, Flow, Verse, Related, Process, Gallery, Faq, Mantra, List, Steps, Voices, Schedule, Closing, SatsangHero, ...PART_TAGS };

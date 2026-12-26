@@ -1,5 +1,6 @@
 /*
-  Sunday Satsang schedule, computed from the system clock.
+  Sunday Satsang schedule, worked out from the moment it is asked for. Only for the browser: the page is
+  built once, so what it said then would be wrong the next week.
 
   - Every Sunday, 8:00 to 9:00 AM IST (UTC+5:30, no daylight saving).
   - Language by Sunday of the month: 1st & 3rd Hindi, 2nd & 4th English.
@@ -17,8 +18,6 @@ export const SCHEDULE = {
   // Week-of-month → language. 5th Sundays are not documented yet (see notes).
   languageByWeek: { 1: 'Hindi', 2: 'English', 3: 'Hindi', 4: 'English', 5: null },
 };
-
-const ord = (n) => ['', '1st', '2nd', '3rd', '4th', '5th'][n];
 
 /** IST calendar parts for a Date. */
 function ist(date) {
@@ -42,13 +41,12 @@ function makeSession(y, m, d) {
     opens: istDate(y, m, d, SCHEDULE.opens.h, SCHEDULE.opens.m),
     closes: istDate(y, m, d, SCHEDULE.closes.h, SCHEDULE.closes.m),
     week,
-    weekLabel: ord(week),
     language: SCHEDULE.languageByWeek[week],
   };
 }
 
 /** The next `count` Satsangs whose end time is still ahead of `now`. */
-export function upcomingSatsangs(now = new Date(), count = 4) {
+export function upcomingSatsangs(now, count) {
   const p = ist(now);
   const toSunday = (7 - p.dow) % 7;
   const list = [];
@@ -65,7 +63,7 @@ export function upcomingSatsangs(now = new Date(), count = 4) {
  * 'open'     → 7:30–8:00, doors open
  * 'live'     → 8:00–9:00
  */
-export function sessionStatus(session, now = new Date()) {
+export function sessionStatus(session, now) {
   if (now >= session.start && now < session.end) return 'live';
   if (now >= session.opens && now < session.start) return 'open';
   return 'upcoming';
@@ -77,14 +75,9 @@ const fmt = (opts, zone = IST_ZONE) => new Intl.DateTimeFormat('en-GB', { timeZo
 
 export const formatDay = (date) => fmt({ weekday: 'long', day: 'numeric', month: 'long' }).format(date);
 export const formatShortDay = (date) => fmt({ day: 'numeric', month: 'short' }).format(date);
-export const formatWeekday = (date) => fmt({ weekday: 'short' }).format(date);
-export const formatFullDate = (date) => fmt({ day: 'numeric', month: 'long', year: 'numeric' }).format(date);
 
-/** The viewer's own time zone, or null when it is already IST. */
-export function viewerZone() {
-  const zone = Intl.DateTimeFormat().resolvedOptions().timeZone;
-  return zone === 'Asia/Kolkata' || zone === 'Asia/Calcutta' ? null : zone;
-}
+/** Whether a time zone is India's own, whichever of its two names the device gives it. */
+export const isIndia = (zone) => zone === IST_ZONE || zone === 'Asia/Calcutta';
 
 /** "Sat 9:30 PM GMT-5" in the viewer's own zone. */
 export function formatLocalStart(date, zone) {
