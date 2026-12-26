@@ -18,7 +18,12 @@ describe('a title', () => {
     ['Gurudev Sri Anish at Stanford: The Intelligence AI Can’t Reach | Full Talk', { title: 'Gurudev Sri Anish at Stanford: The Intelligence AI Can’t Reach', subtitle: 'Full Talk' }],
     ['🕉️ चातुर्मास का लाभ कैसे उठाएं? | Chaturmas Spiritual Significance', { title: 'चातुर्मास का लाभ कैसे उठाएं?', subtitle: 'Chaturmas Spiritual Significance' }],
     ['Who Am I? Gurudev Sri Anish Answers', { title: 'Who Am I?' }],
-    ['What is Death? Talks with Gurudev Sri Anish', { title: 'What is Death? Talks with Gurudev Sri Anish' }],
+    ['What is Death? Talks with Gurudev Sri Anish', { title: 'What is Death?' }],
+    ['Mental Health Hacks by Gurudev Sri Anish | On World Mental Health Day', { title: 'Mental Health Hacks', subtitle: 'On World Mental Health Day' }],
+    ['Janmashtami Satsang with Gurudev Sri Anish', { title: 'Janmashtami Satsang' }],
+    ['मैं कौन हूँ ? Mustard Seeds', { title: 'मैं कौन हूँ ?', subtitle: 'Mustard Seeds' }],
+    ['Dr. Karan Singh in Conversation with Gurudev Sri Anish', { title: 'Dr. Karan Singh in Conversation with Gurudev Sri Anish' }],
+    ['What are the laws of life 🙏🏻', { title: 'What are the laws of life' }],
   ])('%s', (raw, expected) => {
     expect(splitTitle(raw)).toEqual(expected);
   });
@@ -48,12 +53,13 @@ describe('Hindi in Latin letters', () => {
 });
 
 describe('a slug', () => {
-  test('is a few words of the title', () => {
-    expect(slugOf('How to Be Firm With People You Care About')).toBe('how-to-firm-people-care-about');
-    expect(slugOf('क्रोध को कैसे पकड़ें? गुरुदेव के 3 सूत्र')).toBe('krodh-kaise-pakren-gurudev-3-sutra');
+  test('keeps the little words and ends where the title has a natural end', () => {
+    expect(slugOf('What is Death? Why do we fear Death?')).toBe('what-is-death-why-do-we-fear-death');
+    expect(slugOf('How to Step Out of the Drama While It’s Still Playing')).toBe('how-to-step-out-of-the-drama');
+    expect(slugOf('क्रोध को कैसे पकड़ें? गुरुदेव के 3 सूत्र')).toBe('krodh-ko-kaise-pakden-gurudev-ke-3-sutra');
   });
   test('keeps a part number', () => {
-    expect(slugOf('How to tame the monkey mind', 'Part 2')).toBe('how-to-tame-monkey-mind-part-2');
+    expect(slugOf('How to tame the monkey mind', 'Part 2')).toBe('how-to-tame-the-monkey-mind-part-2');
   });
   test('is never over 60 letters', () => {
     expect(slugOf('Extraordinarily '.repeat(8)).length).toBeLessThanOrEqual(60);
