@@ -1,7 +1,7 @@
 /*
-  Prototype: the colour theme still under study (?theme=valley, or the Theme row of ?study=1),
+  Prototype: the colour theme still under study (?theme=valley, or Theme in a study page's menu),
   a set of palette values over the base palette in styles/theme.css. A program page puts the
-  chosen theme's name on <html> as data-theme (lib/pageTheme.js), so the header, the page and
+  chosen theme's name on <html> as data-theme (SiteLayout.astro; on a study page, Study.jsx), so the header, the page and
   the footer all wear it; the roles in theme.css are built from the palette, so they follow.
   Dusk and Nightfall, the themes pages wear, are in theme.css (Page themes); this one is still
   under study, over the base. Once decided, its values go into theme.css, or, if set aside,
