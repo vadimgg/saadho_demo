@@ -2,12 +2,12 @@
    of the paper. The space below is its own, and short: the painted footer's sky begins on bare
    paper, so the page runs on into the painting with no edge.
 
-   It is the page's last section, and reads as one: its line in the title's voice and its note
-   in the lede's, at a section head's gap; the call at the room a section keeps above its call
-   (SectionCta), and the quiet line under it as close as a section's note is to its call */
+   It is the page's last section, and the slowest: its line in the title's voice and its note
+   in the lede's, with more room between them than a section's head has, and the call further
+   off again; the quiet line under it as close as a section's note is to its call */
 
 .closing-call {
-  padding-block: var(--section-y) calc(var(--section-y) * 0.35);
+  padding-block: var(--section-y) calc(var(--section-y) * 0.5);
   text-align: center;
   color: var(--ink);
 }
@@ -27,7 +27,7 @@
 }
 
 .closing-call__note {
-  margin-top: var(--section-title-gap);
+  margin-top: var(--section-item-gap);
   max-width: var(--measure);
   color: var(--ink-2);
   /* A vow said to oneself: upright, in the page's serif, a size above the paragraph's highlight */
@@ -50,7 +50,7 @@
 
 .closing-call__cta {
   display: flex;
-  margin-top: var(--cta-gap-above);
+  margin-top: var(--section-head-gap);
 }
 
 /* The line under the call: smaller and quieter than the note above it */

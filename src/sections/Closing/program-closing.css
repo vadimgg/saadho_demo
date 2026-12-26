@@ -23,13 +23,12 @@
   place-items: center;
   /* As wide as the column, so the light has the room it reaches for */
   align-self: stretch;
-  /* The painting's paper above and below its subject is the air round it */
-  margin-bottom: 0;
   /* The painting's width: a small thing at the end, never wider than the column (geometry) */
   --closing-w: min(40rem, 100vw - 2 * var(--gutter));
   /* From the section's edge to the ring: the room in which the light fades out */
-  --icon-gap-above: 3rem;
-  --icon-gap-below: 0rem;
+  --icon-gap-above: calc(var(--section-y) * 0.75);
+  /* And from the sand to the line under it: less than the words keep from their call */
+  --icon-gap-below: calc(var(--section-head-gap) * 0.75);
   --lamp-heart: var(--paper-painted);
   --lamp-tone: var(--paper-painted);
   --lamp-reach: 34rem;
