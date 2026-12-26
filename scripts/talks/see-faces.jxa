@@ -1,0 +1,33 @@
+// What is in each small still: its faces and how much of it is lettering, by macOS's own Vision.
+// osascript -l JavaScript see-faces.jxa <folder with <id>-<n>.jpg> <id> <id> …  → JSON on the screen
+ObjC.import('Vision');
+ObjC.import('AppKit');
+
+function run(argv) {
+  const dir = argv[0];
+  const out = {};
+  for (const id of argv.slice(1)) {
+    out[id] = [];
+    for (const n of [1, 2, 3]) {
+      const url = $.NSURL.fileURLWithPath(`${dir}/${id}-${n}.jpg`);
+      const faces = $.VNDetectFaceRectanglesRequest.alloc.init;
+      const text = $.VNDetectTextRectanglesRequest.alloc.init;
+      const handler = $.VNImageRequestHandler.alloc.initWithURLOptions(url, $.NSDictionary.dictionary);
+      if (!handler.performRequestsError($([faces, text]), null)) continue;
+      const boxes = (request) => {
+        const found = [];
+        const results = request.results;
+        if (!results || results.isNil()) return found;
+        for (let i = 0; i < results.count; i++) {
+          const b = results.objectAtIndex(i).boundingBox;
+          found.push([b.origin.x, 1 - b.origin.y - b.size.height, b.size.width, b.size.height].map((x) => Math.round(x * 1000) / 1000));
+        }
+        return found;
+      };
+      const seen = boxes(faces).sort((a, b) => b[2] * b[3] - a[2] * a[3]);
+      const lettering = boxes(text).reduce((sum, b) => sum + b[2] * b[3], 0);
+      out[id].push({ n, faces: seen.length, face: seen[0] || null, text: Math.round(lettering * 1e4) / 1e4 });
+    }
+  }
+  return JSON.stringify(out);
+}
