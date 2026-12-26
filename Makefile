@@ -21,7 +21,7 @@ BUILT := http://localhost:$(PREVIEW_PORT)
 PAGES := $(sort $(patsubst content/pages/%.mdx,%,$(shell find content/pages -name '*.mdx')))
 
 .DEFAULT_GOAL := help
-.PHONY: help dev open mahashivratri naad satsang study html check test looks looks-save logs stop archive-app archive-studies
+.PHONY: help dev open mahashivratri naad satsang study html check test looks looks-save logs stop archive-app archive-studies talks-import talks-stills talks-transcripts
 
 help:
 	@echo "Saadho: make <name>"
@@ -33,6 +33,9 @@ help:
 	@printf '  %-16s %s\n' study 'Try other designs on a page: make study P=programs/panchakshari'
 	@echo
 	@printf '  %-16s %s\n' html 'Write the finished pages into html/, list them and open them'
+	@printf '  %-16s %s\n' talks-import 'Make talk files from the spreadsheet: make talks-import SHEET=path/to.xlsx'
+	@printf '  %-16s %s\n' talks-stills 'Make the talks pictures from YouTube frames'
+	@printf '  %-16s %s\n' talks-transcripts 'Make the talks transcripts from their captions'
 	@printf '  %-16s %s\n' check 'Check everything: the content, the build, and how every page looks'
 	@printf '  %-16s %s\n' looks-save 'Remember how every page looks now, for make check to compare with'
 	@printf '  %-16s %s\n' logs 'What the running site says, errors included'
@@ -95,6 +98,20 @@ looks: server
 
 looks-save: server
 	@node checks/looks/check.mjs --base $(SITE) --save
+
+# ---------- The talks (what they do: scripts/talks/README.md) ----------
+
+SHEET ?= archive/docs/Video posts import.xlsx
+ARGS  ?=
+
+talks-import: node_modules/.installed
+	@node scripts/talks/import.js "$(SHEET)" $(ARGS)
+
+talks-stills: node_modules/.installed
+	@node scripts/talks/stills.js $(ARGS)
+
+talks-transcripts: node_modules/.installed
+	@node scripts/talks/transcripts.js $(ARGS)
 
 # ---------- Servers ----------
 
