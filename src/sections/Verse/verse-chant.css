@@ -48,14 +48,10 @@
   color: var(--section-accent);
 }
 
-/* The name between the brush's two strokes, heavy beside it, drawn out from it once read */
+/* The name between the brush's two strokes (StrokesAround), drawn out from it once read */
 .verse-chant__name {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 14px;
+  --strokes-gap: 14px;
   margin-top: var(--quote-name-gap);
-  color: var(--section-accent);
   text-align: center;
 }
 
@@ -64,10 +60,6 @@
   min-width: 0;
   max-width: 32em;
   text-wrap: balance;
-}
-
-.verse-chant__rule {
-  color: color-mix(in srgb, var(--section-ink-2) 60%, transparent);
 }
 
 /* ---------- Inking the lines ----------

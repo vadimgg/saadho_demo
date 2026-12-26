@@ -36,21 +36,12 @@
 
 /* Stroke, dab, stroke: drawn out from the dab as the verse under it is reached */
 .steps-verses__divider {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 10px;
+  --strokes-delay: calc(var(--wait) + var(--dur-quick));
   margin-bottom: var(--verse-gap);
-  color: var(--section-accent);
 }
 
 .steps-verses__dot {
   --delay: var(--wait);
-}
-
-.steps-verses__rule {
-  --delay: calc(var(--wait) + var(--dur-quick));
-  color: color-mix(in srgb, var(--section-ink-2) 60%, transparent);
 }
 
 .steps-verses__lamp {
@@ -257,9 +248,6 @@
     left: calc(var(--verse-col-gap) / -2);
     translate: -50% -50%;
     margin: 0;
-  }
-
-  .steps-verses__rule {
-    display: none;
+    --strokes-display: none;
   }
 }

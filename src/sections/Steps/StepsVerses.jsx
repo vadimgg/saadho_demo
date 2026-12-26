@@ -1,6 +1,7 @@
 import { useRef } from 'react';
 import { island } from '#lib/island.jsx';
 import { cx } from '#lib/cx.js';
+import { StrokesAround } from '#components/StrokesAround.jsx';
 import { Ornament } from '#components/icons/Ornament.jsx';
 import { Section } from '#sections/parts/Section.jsx';
 import { SectionHead, headingId } from '#sections/parts/SectionHead.jsx';
@@ -14,7 +15,7 @@ import './steps-verses.css';
  * Steps as verses, led by when each happens rather than by a number: its label ("Day 1") in clay
  * capitals, as a section's label leads its title, coming up as the reader comes to it, then its
  * title in the serif's heading and its words in the body's sans; between two verses, the brush's
- * divider (rule-left · dot · rule-right) is drawn out from its dab.
+ * divider (StrokesAround, a dab between them) is drawn out from its dab.
  *
  * The last step is the night the others lead to, on a band of night from edge to edge
  * (`data-nav="dark"`, so the header turns smoky over it). Its painting (`backdrop`) is that night, its
@@ -54,11 +55,9 @@ export function StepsVerses({ id, eyebrow, title, titleEm, intro, steps, cta, no
                 style={{ '--i': i }}
               >
                 {i > 0 && !night && (
-                  <span className="steps-verses__divider" aria-hidden="true">
-                    <Ornament className="steps-verses__rule" name="rule-left" drawn={read} />
+                  <StrokesAround className="steps-verses__divider" drawn={read} aria-hidden="true">
                     <Ornament className="steps-verses__dot" name="dot" drawn={read} />
-                    <Ornament className="steps-verses__rule" name="rule-right" drawn={read} />
-                  </span>
+                  </StrokesAround>
                 )}
                 {night && painting ? (
                   <NightPainting className="steps-verses__lamp steps-verses__lamp--painted" backdrop={painting} lit={read}>
