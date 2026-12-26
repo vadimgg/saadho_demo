@@ -38,13 +38,9 @@ first: [fear-depression, anger, loneliness, love, attachment, grief, restlessnes
 titleOn: Talks on {subject}
 descriptionOn: Gurudev Sri Anish on {subject}. {n} talks to watch, in Hindi and English.
 
-# The title is a sentence that says what is on show: "Talks on grief in Hindi, under 10 minutes"
+# What is on show, said in a sentence: "Talks on grief in Hindi, under 10 minutes"
 sentence:
   talksOn: Talks on
-  everything: everything
-  # With the reader's own list on show
-  talksYou: Talks you
-  saved: saved
   hi: in Hindi
   en: in English
   short: under 10 minutes
@@ -235,24 +231,11 @@ places:
     hint: Shiva, freedom
     subjects: [shiva-shakti, awakening-liberation]
 
-# The head `lands`: a painting for each of the places, in their order (src/studies/assets/images.yaml)
-lands:
-  paintings: [land-valley, land-mountains, land-daybreak, land-linga, land-union]
-
 # The head `daybreak`: its one painting (assets/images.yaml), and the dark at the painting's top, from
 # which the night over it goes on
 daybreak:
   painting: valley-at-dusk
   night: '#270f22'
-
-# The head `marks`: a gold-leaf sign for each of the places, in their order (src/studies/assets/images.yaml)
-marks:
-  signs: [sign-stones, sign-moon, sign-ring, sign-seated, sign-flame]
-
-# The head `hours`: one painting in five hours of its day, one for each of the places, in their order.
-# The first is the one at rest
-hours:
-  paintings: [hours-morning, hours-mist, hours-dusk, hours-night, hours-daybreak]
 
 # The head `poem`: what people come with, a few to a line, and a line for one's own words.
 # Each word as it is said, then the subject it leads to, a key of taxonomy.yaml

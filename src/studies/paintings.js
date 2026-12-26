@@ -18,8 +18,6 @@ const named = (list, folder) =>
       }),
   );
 const PAINTINGS = { ...named(own, '/assets'), ...named(studied, '/src/studies/assets') };
-/** A painting by its name, for a design that is given names. */
-export const paintingOf = (name) => PAINTINGS[name];
 const same = (painting, name) => painting?.src === PAINTINGS[name].src;
 
 /** What the passage over Ardhanarishvara may be set over instead. */

@@ -50,13 +50,9 @@ import { CardsOpens } from './talks/CardsOpens.jsx';
 import { CardsWords } from './talks/CardsWords.jsx';
 import { FiltersLeaf } from './talks/FiltersLeaf.jsx';
 import { FindCorner } from './talks/FindCorner.jsx';
-import { FindHours } from './talks/FindHours.jsx';
-import { FindLands } from './talks/FindLands.jsx';
 import { FindLeaf } from './talks/FindLeaf.jsx';
 import { FindLine } from './talks/FindLine.jsx';
-import { FindMarks } from './talks/FindMarks.jsx';
 import { FindPoem } from './talks/FindPoem.jsx';
-import { FindSentence } from './talks/FindSentence.jsx';
 import { MoreMala } from './talks/MoreMala.jsx';
 import { MoreThread } from './talks/MoreThread.jsx';
 import { MoreYears } from './talks/MoreYears.jsx';
@@ -103,12 +99,6 @@ export const STUDIES = {
   talks: {
     // How a talk is found: { Find }, given what src/sections/Talks/find/README.md says
     find: {
-      // The title is a sentence, "Talks on anger", and the way to change what it says
-      sentence: { Find: FindSentence },
-      // Five painted places, from the valley's day to the night, the subjects standing in them
-      lands: { Find: FindLands },
-      // Five signs in gold leaf in one row, the subjects of the chosen one under it
-      marks: { Find: FindMarks },
       // A title, a word and the search in one row over the films; the word opens every subject on a wide sheet
       leaf: { Find: FindLeaf },
       // No head over the films: a title, a word and the search in a cell beside the newest, which unfolds
@@ -116,8 +106,6 @@ export const STUDIES = {
       corner: { Find: FindCorner },
       // What people come with, in a few lines, and one for one's own words; no picture
       poem: { Find: FindPoem },
-      // One valley, whole; the five places are five hours of its day, along a brushed line
-      hours: { Find: FindHours },
       // One small line of words over the films; every subject unfolds under it, in the page
       line: { Find: FindLine },
     },

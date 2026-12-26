@@ -35,4 +35,4 @@ A time is "2021" or "2021-03"; `timeInWords` (`src/lib/talks/tell.js`) says it.
 **Shared:** `MoreFoot`, the button and the count under the list. In `src/studies/talks/`: `NewerTalks`, what stands over a
 list that begins further on; `piecesOf(talks, began, byYear)`; `useReading(list, count)`, which talk is being looked at.
 The bar that stays under the header has room before its search: `createPortal(…, bar)`, `bar` from `useTalksContext()`;
-it is `null` where the head has no such bar (`sentence` on a laptop).
+it is `null` where the head has no such bar.

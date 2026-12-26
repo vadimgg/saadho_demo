@@ -63,10 +63,6 @@ something. `src/components/talks/talk-list.css` names them; `FindCorner` uses th
 
 In `src/studies/talks/`, for heads being tried:
 
-- `DayLine`, `HoursPainting`: the places along a brushed line with the sun at the one that is on, and one painting in as
-  many hours, which turns from one to the next (`hours`). `useGlide(head, view)`: what a press moves goes softly.
-- For a head whose words stay where they are: `useFocusKept(head, view)`, which moves the keyboard only when what had
-  it is gone, and `useMadeRoom(ref, view)`, for the list that makes room under them.
 - `WordLine`: a few plain words in one line, as many as fit; what is on show and isn't one of them takes the last place.
   `SubjectIndex`: every subject on the bare paper, in columns, the language and the length at its foot.
   `useUnfoldInPage(place, over)`: something unfolds in the page, and what stands under it glides down.
