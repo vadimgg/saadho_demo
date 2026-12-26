@@ -1,5 +1,6 @@
 import { z } from 'astro/zod';
 import { EMBLEMS } from '#components/icons/emblems.js';
+import { PAINTED_ICONS } from '#components/icons/paintedIcons.js';
 import { paintingNamed } from '#lib/images.js';
 import { texts } from '#lib/readSection.js';
 
@@ -12,8 +13,9 @@ export const prose = {
   },
   attrs: {
     painting: z.string().optional(),
-    // The brush emblem over the quote (src/components/icons/emblems.js)
-    emblem: z.enum(Object.keys(EMBLEMS)).optional(),
+    // What stands over the quote: a brush emblem or a small painting (emblems.js and paintedIcons.js
+    // in src/components/icons)
+    emblem: z.enum([...Object.keys(EMBLEMS), ...Object.keys(PAINTED_ICONS)]).optional(),
     // 'highlight' sets the quote as a paragraph's highlight, for a long one
     quoteSize: z.enum(['s', 'm', 'l', 'highlight']).optional(),
     // 'small' for a title that is a long line on a laptop
