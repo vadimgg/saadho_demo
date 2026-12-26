@@ -40,7 +40,8 @@ const STEP = 12;
  * so a link shows it and Back undoes it. The page is built with its first talks (`built`); the rest
  * are fetched as it wakes, and from then on everything is worked out here.
  *
- * Cards: the list's design, which may say how many are enough at a time and that it needs the texts
+ * Cards: the list's design, which may say how many are enough at a time (phoneStep), that it needs the
+ *        texts (needsTexts), and that the newest stands as the others do (allAlike)
  * Returns { head, list, found, context }: what the head is given (find/README.md), what the list is,
  * what the search is given (found/Found.jsx; null while nothing is searched for), and
  * what their pieces share (TalksContext).
@@ -93,7 +94,7 @@ export function useTalksPage({ base, title, subject: builtOn, topics, tags, firs
   const oneColumn = useMediaQuery('(max-width: 699px)');
   const step = (oneColumn && Cards.phoneStep) || STEP;
   // One more where the newest takes a line of two, so the rows under it are whole
-  const shown = step + (narrowed || oneColumn ? 0 : 1) + more;
+  const shown = step + (narrowed || oneColumn || Cards.allAlike ? 0 : 1) + more;
   const listed = (on ?? built.talks).slice(0, shown);
   const texts = useTexts(built.talks, Cards.needsTexts && listed);
 

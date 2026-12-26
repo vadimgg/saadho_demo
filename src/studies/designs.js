@@ -100,7 +100,7 @@ export const STUDIES = {
     },
     // How a talk stands in the list: { Cards }
     card: {
-      // Rows, one of which opens where it stands: its film and all that is told of it
+      // Rows that open where they stand, as many as one likes: the film and all that is told of it
       opens: { Cards: CardsOpens },
       // What it is about leads; its film stands whole beside it, growing out of the paper
       words: { Cards: CardsWords },
