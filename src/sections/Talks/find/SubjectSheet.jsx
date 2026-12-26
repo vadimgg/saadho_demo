@@ -44,7 +44,9 @@ export function SubjectSheet({ controllerRef, words, everything, saved, topics, 
         </div>
       }
     >
-      <SubjectList everything={closing(everything)} saved={saved && closing(saved)} topics={topics.map(closing)} tagNames />
+      <div data-stay>
+        <SubjectList everything={closing(everything)} saved={saved && closing(saved)} topics={topics.map(closing)} tagNames />
+      </div>
     </UnfoldSheet>
   );
 }

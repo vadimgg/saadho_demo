@@ -50,7 +50,7 @@ export function FindDaybreak({ list, tools, ...given }) {
   );
 
   return (
-    <div className={cx('find-daybreak', within && 'is-within', finding && 'is-finding')}>
+    <div className={cx('find-daybreak', within && 'is-within', finding && 'is-finding')} style={{ '--night': words.daybreak.night }}>
       <div className="find-daybreak__head" data-part="find" ref={head}>
         {tools}
         <div className="find-daybreak__sky" aria-hidden="true">

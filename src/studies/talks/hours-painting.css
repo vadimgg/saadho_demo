@@ -1,0 +1,64 @@
+/* One painting in several hours of its day (HoursPainting.jsx). It is always whole from top to foot; where
+   the screen is narrower, its house stands in the middle. Its edges are its own brush strokes, so nothing
+   here cuts or fades it */
+.hours-painting {
+  /* How wide it is, and which part of its width stands in the middle */
+  --whole: 720px;
+  --middle: 65.5%;
+  /* The room it takes: a little less than its height, as its first and last strokes are few and faint */
+  --room: 194px;
+  position: relative;
+  z-index: -1;
+  height: var(--room);
+  pointer-events: none;
+}
+
+.hours-painting__whole {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: var(--whole);
+  aspect-ratio: 2000 / 583;
+  translate: calc(-1 * var(--middle)) -50%;
+}
+
+.hours-painting__hour {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  max-width: none;
+  height: 100%;
+}
+
+/* Light alone, and slowly */
+.hours-painting__hour:not(:first-child) {
+  opacity: 0;
+  /* One that goes stays until the next has begun to come, or the morning under both would flash between */
+  transition: opacity var(--dur-settle) var(--ease-tone) var(--dur-release);
+}
+
+.hours-painting__hour.is-lit:not(:first-child) {
+  opacity: 1;
+}
+
+.hours-painting__hour.is-lit:not(:first-child),
+.hours-painting__hour.is-lit:first-child ~ :not(:first-child) {
+  transition-delay: 0s;
+}
+
+@media (min-width: 600px) {
+  .hours-painting {
+    --whole: 860px;
+    --middle: 58%;
+    --room: 226px;
+  }
+}
+
+/* Wide enough to show both its ends: in the middle of the page */
+@media (min-width: 712px) {
+  .hours-painting {
+    --whole: min(97vw, 1060px);
+    --middle: 50%;
+    --room: min(var(--whole) * 0.262, 250px);
+  }
+}

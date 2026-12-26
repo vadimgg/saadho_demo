@@ -1,4 +1,4 @@
-/* The head of the talks as one sky from night to morning (FindDaybreak.jsx) */
+/* The head of the talks as one sky from night to morning (FindDaybreak.jsx, which sets --night) */
 .find-daybreak {
   /* From the header to the title, the title to the search, and the open sky under it */
   --lead: 8px;
@@ -15,8 +15,6 @@
   /* How far the sky goes on under the count's line, fading into the page */
   --under: 40px;
 
-  /* The painting's own dark, where it is nearly black */
-  --night: #1c0e1e;
   --field-h: 52px;
   --words: calc(var(--nav-h) + var(--lead) + var(--type-display-size) * var(--type-display-lh) + var(--gap) + var(--field-h) + var(--open));
   --sun: calc(var(--words) - var(--rise));
