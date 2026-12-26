@@ -1,16 +1,13 @@
 import { cx } from '#lib/cx.js';
-import { formatDay } from '#lib/satsang.js';
 import { Avatar } from '#components/Avatar.jsx';
 import { Button } from '#components/Button.jsx';
-import { ArrowIcon } from '#components/icons/BrushIcons.jsx';
 import { useNavContent } from '#nav/navContent.js';
 import './menu.css';
 
 /**
  * The menu's first level: the sections in the light serif (.t-title), with air between them,
- * resting in the middle of the page (the current one in clay); the next Satsang above
- * the foot when featured; Donate and the account at the foot, the same pair as at the
- * header's right end (the tint pill, and your circle, which answers as it does there).
+ * resting in the middle of the page (the current one in clay); Donate and the account at the
+ * foot, the same pair as at the header's right end (the tint pill, and your circle, which answers as it does there).
  * Tapping Donate fills the pill with clay, which spills out over the menu as a ripple,
  * followed by a ripple of the paper (menu.css), and then opens Donate's level, or, without
  * pages of its own, its page.
@@ -22,11 +19,11 @@ import './menu.css';
  * menu as a link is followed; word(key, 'root'): a section name's travel props
  * (useMenuSteps); openerRef('open:' + key): a ref for what opens each level, so focus
  * can come back to it; exitLink(href): props for a link that leaves with the pulse
- * (usePulseExit). live / feature: see MenuOverlay.
+ * (usePulseExit). live: see MenuOverlay.
  */
-export function MenuRoot({ view, active, live, feature, user, go, word, openerRef, exitLink, onNavigate }) {
+export function MenuRoot({ view, active, live, user, go, word, openerRef, exitLink, onNavigate }) {
   const nav = useNavContent();
-  const liveKey = live ? nav.live?.section : null;
+  const liveKey = live ? nav.live.section : null;
   const { donate, account, signIn } = nav;
 
   return (
@@ -58,29 +55,26 @@ export function MenuRoot({ view, active, live, feature, user, go, word, openerRe
         })}
       </ul>
 
-      {feature && nav.live && <NextSatsang feature={feature} onNavigate={onNavigate} />}
-
       <div className="menu__foot menu__rise" style={{ '--i': nav.sections.length + 1 }}>
-        {donate &&
-          (donate.items.length > 0 ? (
-            <Button
-              ref={openerRef(`open:${donate.key}`)}
-              variant="tint"
-              size="sm"
-              pour
-              poured={view === donate.key}
-              className="menu__donate"
-              aria-controls={`menu-${donate.key}`}
-              aria-expanded={view === donate.key}
-              onClick={() => go(donate.key)}
-            >
-              {donate.label}
-            </Button>
-          ) : (
-            <Button variant="tint" size="sm" className="menu__donate" {...exitLink(donate.href)}>
-              {donate.label}
-            </Button>
-          ))}
+        {donate.items.length > 0 ? (
+          <Button
+            ref={openerRef(`open:${donate.key}`)}
+            variant="tint"
+            size="sm"
+            pour
+            poured={view === donate.key}
+            className="menu__donate"
+            aria-controls={`menu-${donate.key}`}
+            aria-expanded={view === donate.key}
+            onClick={() => go(donate.key)}
+          >
+            {donate.label}
+          </Button>
+        ) : (
+          <Button variant="tint" size="sm" className="menu__donate" {...exitLink(donate.href)}>
+            {donate.label}
+          </Button>
+        )}
         {user ? (
           <button
             ref={openerRef('open:account')}
@@ -106,34 +100,5 @@ export function MenuRoot({ view, active, live, feature, user, go, word, openerRe
         )}
       </div>
     </div>
-  );
-}
-
-/**
- * The next Satsang as one quiet doorway (preview: ?menu=next): a small label, the day,
- * its time and language, and the way in (the live section's page, or the Live page
- * once its doors are open).
- */
-function NextSatsang({ feature, onNavigate }) {
-  const nav = useNavContent();
-  const { session, status } = feature;
-  const section = nav.sections.find((s) => s.key === nav.live.section);
-  const label = status === 'live' ? 'Live now' : status === 'open' ? 'The doors are open' : 'Next Satsang';
-  return (
-    <a
-      className="menu__next menu__rise"
-      href={status === 'upcoming' ? section.href : nav.live.href}
-      onClick={onNavigate}
-      style={{ '--i': nav.sections.length }}
-    >
-      <span className="menu__next-label t-label">{label}</span>
-      <span className="menu__next-day t-statement-m">{formatDay(session.start)}</span>
-      <span className="menu__next-meta t-meta">
-        8:00 – 9:00 AM IST{session.language ? ` · ${session.language}` : ''}
-      </span>
-      <span className="menu__next-cta t-label">
-        {status === 'upcoming' ? 'Join on Sunday' : 'Join now'} <ArrowIcon className="icon-arrow--sm" />
-      </span>
-    </a>
   );
 }

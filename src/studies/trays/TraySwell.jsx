@@ -11,7 +11,7 @@ import './tray-swell.css';
  * The shape is a layer of its own (the paper's pieces, cut from one sheet, under one shadow),
  * which says whether it is reshaping from another tab's swell (data-switch: from) or giving way
  * to one (to). Switching straight from another tab's card (from), it starts as that card's
- * swell, measured before paint (useTraySwellFrom). The props are TabTray's (trays/trays.js).
+ * swell, measured before paint (useTraySwellFrom). The props: nav/tabbar/trayDesign.js.
  */
 export function TraySwell({ from, to, ...props }) {
   useTraySwellFrom(props.ref, from);

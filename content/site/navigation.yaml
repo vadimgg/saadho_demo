@@ -1,0 +1,99 @@
+# The navigation of every page: the header, the phone menu and the bar along a phone's foot.
+# The footer lists the same sections (its own words are in footer.yaml). Change a name, a page or
+# a photo here and every place follows.
+#
+# A link is a label and its address, href: a page of this site starts with /, like /programs.
+# An address may be written before its page exists; it shows "this page isn't ready yet" until then.
+
+# The sections, in the header's order. Each has a key of its own (small letters and dashes), which
+# the rest of the site calls it by: don't change it.
+#   items   its pages. They open a panel under the header, a level in the phone menu and a card over
+#           the bottom bar. Without them the section is a plain link. An item is a page, or a small
+#           title (label) over pages of its own (items)
+#   note    a word about a page, set quietly after its name
+#   more    a helpful link under the pages, if there is one: { hint, label, href }
+#   photo   beside the pages: a photo's name in assets/images.yaml
+sections:
+  - key: gurudev
+    label: Gurudev
+    href: /gurudev
+
+  # Ask Gurudev is reached from the Satsang page
+  - key: satsang
+    label: Satsang
+    href: /satsang
+
+  - key: programs
+    label: Programs
+    href: /programs
+    photo: nav-programs
+    items:
+      - label: Path of Sadhanas
+        items:
+          - { label: Namo Abhyas, note: Foundational, href: /programs/namo-abhyas }
+          # The team calls it "PNS"
+          - { label: Panchakshari Naad Sadhana, href: /programs/panchakshari }
+          - { label: Navratri Naad Sadhana, href: /programs/navratri }
+          - { label: Swasthyam, href: /programs/swasthyam }
+          - { label: Yoga Nidra, href: /programs/yoga-nidra }
+      - label: Meditations
+        items:
+          - { label: Om Naad, href: /programs/om-naad }
+          - { label: Humming, href: /programs/humming }
+      - label: Retreat with Gurudev
+        items:
+          - { label: Svabodh, href: /programs/svabodh }
+          - { label: Mahashivratri, href: /programs/mahashivratri }
+
+  - key: teachings
+    label: Teachings
+    href: /teachings
+    photo: nav-teachings
+    items:
+      - { label: Talks, href: /talks }
+      - { label: Books, href: /books }
+      - { label: Articles, href: /articles }
+      - { label: Podcasts, href: /podcasts }
+
+  # Gurudev's travels, city by city
+  - key: meet-gurudev
+    label: Meet Gurudev
+    href: /meet-gurudev
+
+  # Kirtans and chants
+  - key: saadho-naad
+    label: Saadho Naad
+    href: /naad
+
+  # Volunteering: every position is shared, and applied for, on this page
+  - key: seva
+    label: Seva
+    href: /seva
+
+# The coloured pill. Campaigns (Winter Seva and others) are reached from the Donate page
+donate:
+  label: Donate
+  href: /donate
+
+# On Sunday morning, from 7:30 India time until Satsang ends, this section says "Live" on phones, and
+# the bottom bar leads to the live page
+live:
+  section: satsang
+  label: Live
+  href: /satsang/live
+
+# The bar along the foot of a phone: up to four places, and then Menu, which is always there.
+# A place is a section, by its key, or a page: { key, label, href }.
+# icon: home, satsang (the sun), sadhana (the lotus) or namo (the joined palms)
+tabBar:
+  - { key: home, label: Home, href: /, icon: home }
+  - { section: satsang, icon: satsang }
+  - { section: programs, icon: sadhana }
+  - { section: teachings, icon: namo }
+
+# The phone menu's name in the bar, and on its way back; and what its button says to people who
+# can't see it
+menu:
+  label: Menu
+  open: Open menu
+  close: Close menu

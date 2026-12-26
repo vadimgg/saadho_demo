@@ -1,6 +1,9 @@
+import { useContext } from 'react';
+import { MarkSetContext } from '#components/icons/markSets.js';
 import { Ornament } from '#components/icons/Ornament.jsx';
 import { LinkName } from '#components/LinkName.jsx';
 import { TabTray } from '#nav/tabbar/TabTray.jsx';
+import { MARK_SET_NAMES, chosen, useChoices } from '../study.js';
 import { useTrayMala } from './useTrayMala.js';
 import './tray-mala.css';
 
@@ -70,11 +73,13 @@ function Beads({ groups, current, open, onNavigate }) {
  * The thread rises at the tab's centre; the names take the side with more room, and the card
  * stands on the meru, as tall as its beads need, scrolling under the header if there are many
  * (useTrayMala measures; tray-mala.css lays out and paints). Closing, the names and beads fade
- * fast, the thread with them. The props are TabTray's (trays/trays.js).
+ * fast, the thread with them. The props: nav/tabbar/trayDesign.js.
  */
 export function TrayMala({ here, ...props }) {
   const { ref, tabRef, section, open } = props;
   useTrayMala(ref, tabRef, section);
+  // The bar is given its page's marks; a study may ask for others (?marks=)
+  const marks = chosen(useChoices(), 'marks', MARK_SET_NAMES, useContext(MarkSetContext));
   const layers = (
     <>
       <span className="tray-mala__thread">
@@ -87,5 +92,9 @@ export function TrayMala({ here, ...props }) {
       )}
     </>
   );
-  return <TabTray {...props} design="mala" layers={layers} list={(p) => <Beads {...p} open={open} />} />;
+  return (
+    <MarkSetContext.Provider value={marks}>
+      <TabTray {...props} design="mala" layers={layers} list={(p) => <Beads {...p} open={open} />} />
+    </MarkSetContext.Provider>
+  );
 }

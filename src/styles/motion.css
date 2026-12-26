@@ -28,7 +28,7 @@
 }
 
 /* How far a brush wash has painted its way across a surface (the bar's ink card,
-   components/nav/tabbar/trays/tray-ink.css): registered so the wash travels smoothly */
+   nav/tabbar/tray-ink.css): registered so the wash travels smoothly */
 @property --wash {
   syntax: '<percentage>';
   inherits: false;
@@ -43,7 +43,7 @@
   initial-value: 0px;
 }
 
-/* The bottom bar's painted look (tabbar-brush.css): colours that change with the
+/* The bottom bar (nav/tabbar/tabbar.css): colours that change with the
    bar's tone inside a gradient, where only a registered colour can ease from one to the other.
    The glass's milkier foot in the light tone; the light across the icons' paint, at their top
    and their foot. Inherited: set on the bar, eased on the pane or icon that draws them */

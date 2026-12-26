@@ -1,0 +1,47 @@
+---
+import { getEntry } from 'astro:content';
+import { Button } from '#components/Button.jsx';
+import { ArrowIcon } from '#components/icons/BrushIcons.jsx';
+import SiteLayout from '#layouts/SiteLayout.astro';
+
+/** An address with no page, or none yet: many links in the navigation lead here until theirs is
+    written. Its words are in content/site/not-ready.yaml. */
+const { title, text, link } = (await getEntry('notReady', 'not-ready')).data;
+---
+
+<SiteLayout page={{ title, draft: true }}>
+  <main id="main">
+    <div class="not-ready container">
+      <h1 class="t-title">{title}</h1>
+      <p class="not-ready__text t-lede">{text}</p>
+      <Button href={link.href}>
+        {link.label}
+        <ArrowIcon slot="iconAfter" />
+      </Button>
+    </div>
+  </main>
+</SiteLayout>
+
+<style>
+  .not-ready {
+    display: grid;
+    justify-items: center;
+    align-content: center;
+    gap: 24px;
+    /* The first screen, with the footer's valley coming into view at its foot */
+    min-height: 78svh;
+    padding-block: calc(var(--nav-h) + 40px) 40px;
+    text-align: center;
+  }
+
+  h1,
+  p {
+    text-wrap: balance;
+  }
+
+  .not-ready__text {
+    max-width: 30em;
+    margin-bottom: 8px;
+    color: var(--ink-2);
+  }
+</style>
