@@ -1,24 +1,26 @@
+import { Ornament } from '#components/icons/Ornament.jsx';
 import './process-figure.css';
 
 /**
- * A step's figure (an amount, as the contribution's), closing the step after its text: the amount
- * in the serif, in the accent, with what it is for (/sadhak) small beside it, and under them one
- * quiet line where the content says, as the hero's facts are set. Type alone, no box: nothing in
- * it is pressed. In the content: <Figure value="₹13000/sadhak" label="…" />, which process.js
- * takes apart.
+ * A step's figure (an amount, as the contribution's), an entry of its own after the step's text, as
+ * a sum stands under its line in a ledger: a short stroke of the brush sets it off, its name in the
+ * label's capitals says what it is, and under that the amount, with whom it is for beside it in the
+ * text's voice. The name and whom it is for are each only there when the content says them; the
+ * stroke always is. Type alone, no box: nothing in it is pressed.
+ * figure: { amount, unit, label } (process.js)
  */
 export function ProcessFigure({ figure }) {
   return (
-    <p className="process-figure">
-      <span className="process-figure__amount t-heading">{figure.amount}</span>
-      {figure.per && (
-        <>
-          {/* Where a narrow column breaks it, never inside either part */}
-          <wbr />
-          <span className="process-figure__per t-meta">{figure.per}</span>
-        </>
-      )}
-      {figure.label && <span className="process-figure__label t-meta">{figure.label}</span>}
-    </p>
+    <div className="process-figure">
+      <span className="process-figure__rule">
+        <Ornament name="rule-s" />
+      </span>
+      {/* In the amount's type, so the space after the amount is its own */}
+      <p className="process-figure__words t-statement-m">
+        {figure.label && <><span className="process-figure__label t-label">{figure.label}</span> </>}
+        <span className="process-figure__amount">{figure.amount}</span>
+        {figure.unit && <> <span className="process-figure__unit t-body">{figure.unit}</span></>}
+      </p>
+    </div>
   );
 }

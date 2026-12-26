@@ -52,6 +52,9 @@ const STOPS = {
   // Names of things
   'a misspelt image': [gallery('<Photo name="recieving" />'), 'there is no image named "recieving" in assets/images.yaml'],
   'a misspelt attribute of a small tag': [gallery('<Photo nmae="receiving" />'), 'has a <Photo> that needs name="…"; it doesn\'t know nmae="…"'],
+  'a figure without its amount': [process('### One\n\n<Figure label="Contribution" />'), 'has a <Figure> that needs value="…"'],
+  'a figure with an empty label': [process('### One\n\n<Figure label="" value="₹13,000" />'), 'has label="": it is empty'],
+  'a figure with whom it is for in its amount': [process('### One\n\n<Figure value="₹13,000/sadhak" />'), 'has value="₹13,000/sadhak": it is the amount alone, like "₹13,000"; whom it is for goes in unit="per sadhak"'],
   'a misspelt emblem': ['<Prose id="p" emblem="ist">\n\n## T\n\nWords.\n\n</Prose>', 'has emblem="ist", which is one of'],
   'a misspelt mark': ['<Hero photo="receiving" mark="moon">\n\nWords.\n\n</Hero>', 'has mark="moon", which is one of'],
   'a form that is not there': ['<Closing>\n\n## Come.\n\n<Cta form="aks" label="Ask" />\n\n</Closing>', 'there is no form named "aks"'],
@@ -88,6 +91,11 @@ describe('works', () => {
 
   test('a | without spaces', async () => {
     expect((await one(process('### Step 1|Submit\n\nWords.'))).steps[0]).toMatchObject({ label: 'Step 1', title: 'Submit' });
+  });
+  test('a figure, its amount alone or with what it is and whom it is for', async () => {
+    const { steps } = await one(process('### One\n\n<Figure value="₹13,000/-" />\n\n### Two\n\n<Figure label="Contribution" value="₹13,000" unit="per sadhak" />'));
+    expect(steps[0].figure).toEqual({ amount: '₹13,000/-' });
+    expect(steps[1].figure).toEqual({ label: 'Contribution', amount: '₹13,000', unit: 'per sadhak' });
   });
   test('curly quotes in the words', async () => {
     expect((await one(faq('## “Q”\n\n### Who’s it for?\n\n“Anyone”.'))).items[0]).toEqual({ q: 'Who’s it for?', a: '“Anyone”.' });
