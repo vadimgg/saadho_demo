@@ -63,7 +63,7 @@
   margin-top: var(--session-gap);
 }
 
-/* An eyebrow over its days, in the span's colour, at the gap a section's label keeps */
+/* An eyebrow over its days, in the span's colour, at the gap a session's parts keep */
 .schedule-days__day {
   margin-bottom: var(--session-gap);
   color: var(--schedule-mark);
