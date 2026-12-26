@@ -328,10 +328,3 @@
     display: none;
   }
 }
-
-/* On a study page: under the head's menu, not beneath it */
-@media (max-width: 1023px) {
-  .is-finding .find-marks__head:has(> .study-section) {
-    padding-top: calc(var(--nav-h) + 56px);
-  }
-}

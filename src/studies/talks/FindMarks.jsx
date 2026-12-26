@@ -61,7 +61,8 @@ export function FindMarks({ list, tools, ...given }) {
 
   return (
     <div className={cx('find-marks', finding && 'is-finding')}>
-      <div className="find-marks__head container" data-part="find" ref={head}>
+      {/* Where a phone's head is only the field, a study's menu has a line over it */}
+      <div className="find-marks__head container" data-part="find" data-part-in={compact && finding ? 'line' : undefined} ref={head}>
         {tools}
         <h1 className={cx('find-marks__title', saved?.on ? 't-title' : 't-display')} tabIndex={-1}>
           <span>
