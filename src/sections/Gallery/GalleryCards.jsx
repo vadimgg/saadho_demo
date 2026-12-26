@@ -27,6 +27,7 @@ import './gallery-cards.css';
  * With a `backdrop` the section stands on the dawn's paper and the painting lies along its foot
  * (Section's `foot`); without, on the night, or on another surface alone when `surface` says
  * so (the page's paper, the cream the painted footer's valley is painted on).
+ * The bottom bar turns dark over the photographs (data-nav="picture", lib/marksUnder.js).
  * Sizes (gallery-cards.css): on an upright screen a card is about three fifths of the screen's
  * width, a sliver of each neighbour at the edges; on a wide one about a quarter, one neighbour
  * whole each side. Photos are set in one upright frame (5:6), cropped by their own `position`.
@@ -46,6 +47,7 @@ export function GalleryCards({ id, eyebrow, title, intro, photos, backdrop, surf
         <ol
           ref={row}
           className="gallery-cards__row"
+          data-nav="picture"
           tabIndex={alone ? undefined : 0}
           onKeyDown={alone ? undefined : onKeyDown}
           aria-labelledby={headingId(id)}

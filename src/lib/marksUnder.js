@@ -7,8 +7,9 @@
  * A ground is marked by what it is:
  *   data-nav="dark"     a dark section, or a dark opening: the header and the bottom bar both turn
  *                       dark over it, and the focus rings in it gold (base.css)
- *   data-nav="picture"  a picture among the words, dark or bright, as a talk's film is: the bottom
- *                       bar alone turns dark, where one fills half the ground beneath it or more
+ *   data-nav="picture"  a picture among the words, dark or bright, as a talk's film or a gallery's
+ *                       row is: the bottom bar alone turns dark, where one fills half the ground
+ *                       beneath it or more
  *
  * kinds:  the marks to watch for, ['dark', 'picture']
  * places: () => [{ x, y, width }, …], each 1px high, in px of the screen; read as it starts and

@@ -16,20 +16,20 @@ const LET_GO_MS = 600;
 
 /**
  * What the bar stands over, from what lies under its drawings and under its words.
- * drawings, words: the kinds of mark (lib/marksUnder.js) at each of ENDS. A line of them is over a
- *   ground that fills a half of it or more: a film with its words beside it, but not the small still
- *   of a talk in a row
+ * drawings, words: the kinds of mark (lib/marksUnder.js) at each of ENDS
  * now: what it was over
  *
- * A picture under either turns it, as the dark glass over pictures reads on the paper too, and the
- * light one doesn't read on a picture. A dark section must lie under both, and be gone from both, so
- * an edge resting on the bar can't turn it to and fro.
+ * A picture counts where it fills half the bar or more: a film with its words beside it, but not the
+ * small still of a talk in a row. Under either the drawings or the words it turns the bar, as the dark
+ * glass over pictures reads on the paper too, and the light one doesn't read on a picture. A dark
+ * section, whose mark may be narrower than its colour, counts wherever it is, but must lie under both,
+ * and be gone from both, so an edge resting on the bar can't turn it to and fro.
  */
 export function groundUnder(drawings, words, now) {
   const [over, under] = [drawings, words].map((line) => {
-    const filled = [line.slice(0, 2), line.slice(2)].filter((ends) => ends.every((kinds) => kinds.size)).flat();
-    if (!filled.length) return 'light';
-    return filled.some((kinds) => kinds.has('picture')) ? 'picture' : 'dark';
+    const holds = (kind) => (kinds) => kinds.has(kind);
+    if ([line.slice(0, 2), line.slice(2)].some((ends) => ends.every(holds('picture')))) return 'picture';
+    return line.some(holds('dark')) ? 'dark' : 'light';
   });
   if (over === 'picture' || under === 'picture') return 'picture';
   if (over === under) return over;
