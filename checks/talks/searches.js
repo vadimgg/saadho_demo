@@ -1,0 +1,48 @@
+/* Forty searches people who come to these talks would make, and what they should be given.
+   `first`: talks that must be among the first three. `never`: talks that must not come at all.
+   `leads`: a tag that must be offered. A talk is named by a piece of its title. */
+export const SEARCHES = [
+  // English
+  { q: 'how to control anger', first: ['Why doesn’t my anger settle', 'How to Forgive Someone'], leads: 'anger', never: ['What is Spirituality?', 'Hanuman Tattva'] },
+  { q: 'overthinking', first: ['Overthinking कैसे रोकें', 'Stuck in Overthinking'], leads: 'thoughts' },
+  { q: 'fear of death', first: ['What is Death?', 'How to move beyond fear', 'How can we achieve Immortality'], leads: 'death' },
+  { q: 'who am i', first: ['Who Am I?', 'What is Happiness from Maharishi'], leads: 'identity' },
+  { q: 'loneliness', first: ['Why Is the West So Lonely', 'Why Do I Still Feel Lonely'], leads: 'loneliness' },
+  { q: 'depressed', first: ['हम बिना किसी कारण के उदास'], leads: 'fear-depression' },
+  { q: 'why can’t i meditate', first: ['Why Can\'t I Meditate'], leads: 'meditation' },
+  { q: 'purpose of life', first: ['Life is Agile', 'What is a Spiritual Retreat'], leads: 'purpose' },
+  { q: 'how to find a guru', first: ['How to find the True Guru', 'सही गुरु को कैसे ढूँढे'], leads: 'discipleship' },
+  { q: 'karmic debt', first: ['Why You Cannot Clear Karmic Debts'] },
+  { q: 'destiny', first: ['Can You Change Your Destiny', 'Willpower vs Destiny', 'Destiny: Is everything'], never: ['Why You Cannot Clear Karmic Debts'] },
+  { q: 'attachment', first: ['Attachment से कैसे छूटें', 'Sacred Love vs Attachment'], leads: 'attachment' },
+  { q: 'forgive', first: ['How to Forgive Someone'], leads: 'compassion' },
+  { q: 'money', first: ['Can Money and Devotion', 'Myths about Renouncing Money'], leads: 'money' },
+  { q: 'stress at work', first: ['Why Work Pressure', 'Mental Health Hacks'], leads: 'stress' },
+  { q: 'ai', first: ['The Intelligence AI Can’t Reach', 'AI vs शिक्षक'], never: ['How to Step Out of the Drama', 'What is Mind?', 'Destiny: Is everything'] },
+  { q: 'anxeity', first: ['Anxiety and Meditation'], leads: 'fear-depression' },
+  { q: 'god', first: ['Is It God’s Curse', 'Most Fascinating definition of GOD'], leads: 'divine', never: ['The Sacred Union', 'Mystery Of Devi'] },
+  // Hindi
+  { q: 'क्रोध', first: ['क्रोध को कैसे पकड़ें', 'क्रोध पर काबू'], leads: 'anger' },
+  { q: 'ग़ुस्सा', first: ['आप ग़ुस्सा क्यों'], leads: 'anger' },
+  { q: 'जीवन का उद्देश्य', first: ['जीवन का उद्देश्य क्या है', 'जीवन का उद्देश्य कैसे जानें'], leads: 'purpose' },
+  { q: 'मैं कौन हूँ', first: ['मैं कौन हूँ ?', 'हर साधक की खोज'], never: ['गुरु कौन है?'] },
+  { q: 'मृत्यु के बाद', first: ['मृत्यु के बाद प्रियजन'], leads: 'death' },
+  { q: 'गुरु की कृपा', first: ['‘गुरु की कृपा से’'], leads: 'grace' },
+  { q: 'ध्यान कैसे करें', first: ['गृहस्त जीवन में ध्यान कैसे करें'], leads: 'meditation' },
+  { q: 'रिश्ते', first: ['कैसे बनाएँ अपने रिश्तों', 'क्या माता-पिता से रिश्ता'], leads: 'relationships' },
+  { q: 'काली मां', first: ['क्या घर में काली माँ'], leads: 'shakti' },
+  { q: 'सेवा', first: ['परिवार में सेवा', 'सेवा भाव से', 'How Seva Transforms'], leads: 'seva', never: ['शिव ढूंढ रहे हैं'] },
+  { q: 'दुख क्यों', first: ['दुःख क्यों बढ़ रहा है', 'अगर भगवान है'], leads: 'suffering' },
+  // Hindi in English letters
+  { q: 'gussa', first: ['आप ग़ुस्सा क्यों'], leads: 'anger' },
+  { q: 'dhyan', first: ['ध्यान का असली रहस्य', 'ध्यान के लिए कितना प्रयास'], leads: 'meditation' },
+  { q: 'man ko shant kaise kare', first: ['मन की पुरानी आदतों'], leads: 'thoughts', never: ['मैं कौन हूँ ?', 'क्या घर में काली माँ'] },
+  { q: 'main kaun hoon', first: ['मैं कौन हूँ ?', 'हर साधक की खोज'], never: ['गुरु कौन है?'] },
+  { q: 'guru kaun hai', first: ['गुरु कौन है?'], leads: 'discipleship' },
+  { q: 'shiv', first: ['During Shiv Sadhna', 'I’m Drawn to Shiv Bhakti'], leads: 'shiva', never: ['परिवार में सेवा', 'How Seva Transforms', 'सेवा भाव से'] },
+  { q: 'pati patni', first: ['पति-पत्नी, परिवार'], leads: 'relationships' },
+  { q: 'naukri', first: ['क्या नौकरी करना'], leads: 'career' },
+  { q: 'maut ka dar', first: ['How can we achieve Immortality', 'How to move beyond fear'], leads: 'death' },
+  { q: 'navratri', first: ['नवरात्रि में शक्ति दर्शन', 'The Story behind Navratri'], leads: 'festivals-pilgrimage' },
+  { q: 'bacche', first: ['माता पिता अपनी बात बच्चों', 'Why Your Child Is Addicted'], leads: 'parenting', never: ['अहम् से कैसे बचें'] },
+];
