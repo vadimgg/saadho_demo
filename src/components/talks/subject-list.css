@@ -49,7 +49,7 @@
 }
 
 @media (hover: hover) {
-  .subject-list__row:hover .subject-list__name,
+  .subject-list__row[href]:hover .subject-list__name,
   .subject-list__tag:hover {
     color: var(--clay-600);
   }
@@ -74,6 +74,11 @@
   gap: 14px;
   min-height: 34px;
   color: var(--ink-2);
+}
+
+/* Without a talk just now */
+.subject-list [aria-disabled] {
+  opacity: 0.4;
 }
 
 /* What a topic holds, each to choose: read as one line of words, and each with room round it */
@@ -116,20 +121,30 @@
 }
 
 @media (hover: hover) {
-  .subject-list__word:hover {
+  .subject-list__word[href]:hover {
     color: var(--clay-600);
   }
 }
 
-/* A finger's */
+/* A finger's: each reaches a little into the room of the line over it and under it */
 @media (pointer: coarse) {
   .subject-list__words {
-    --word: 44px;
-    padding-bottom: 4px;
+    --word: 36px;
+    column-gap: 0.45em;
+    padding-bottom: 8px;
+  }
+
+  .subject-list__word {
+    position: relative;
+  }
+
+  .subject-list__word::after {
+    content: '';
+    position: absolute;
+    inset: -4px -3px;
   }
 
   .subject-list__row.has-words {
-    padding-top: 12px;
     min-height: 44px;
   }
 }

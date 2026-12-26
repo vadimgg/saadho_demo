@@ -1,0 +1,100 @@
+/* Every subject to choose from (SubjectSheet.jsx) */
+.subject-sheet__foot {
+  display: grid;
+  gap: 8px;
+}
+
+/* ---------- Across the page: every name in one look ---------- */
+
+/* Everything, and the reader's own list, at its head */
+.subject-sheet__all {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 28px;
+}
+
+.subject-sheet__every {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 44px;
+}
+
+.subject-sheet__count {
+  color: var(--ink-3);
+}
+
+.subject-sheet__every[aria-current],
+.subject-sheet__every[aria-current] .subject-sheet__count {
+  color: var(--clay-600);
+}
+
+/* The one on show, as in the list */
+.subject-sheet__every[aria-current]::before {
+  content: '';
+  position: absolute;
+  top: calc(50% - 3px);
+  left: -14px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--clay-600);
+}
+
+@media (hover: hover) {
+  .subject-sheet__every:hover {
+    color: var(--clay-600);
+  }
+}
+
+.subject-sheet__foot--row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 26px;
+}
+
+.subject-sheet__show {
+  align-items: center;
+  min-height: 44px;
+  margin-left: auto;
+}
+
+/* Where the sheet doesn't stand at the screen's foot (lib/breakpoints.js, STACKED): columns, which
+   only room parts */
+@media (min-width: 861px) {
+  .subject-sheet__columns {
+    --subject-rule: 0px;
+    columns: 2;
+    column-gap: 40px;
+  }
+
+  .subject-sheet__columns .subject-list__row {
+    padding-top: 8px;
+  }
+
+  .subject-sheet__columns .subject-list__words {
+    padding-right: 0;
+  }
+}
+
+/* A mouse needs less than a finger, and all of it is to be seen on a low screen */
+@media (min-width: 861px) and (pointer: fine) {
+  .subject-sheet__columns .subject-list__words {
+    --word: 26px;
+    padding-bottom: 8px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .subject-sheet__columns {
+    columns: 3;
+  }
+}
+
+@media (min-width: 1160px) {
+  .subject-sheet__columns {
+    column-gap: 52px;
+  }
+}
