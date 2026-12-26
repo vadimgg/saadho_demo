@@ -241,8 +241,9 @@
      meet at twice this). Each section is a pause, so the page reads as a few calm rooms rather
      than one long column of text */
   --section-y: clamp(5.5rem, 5.5rem + 32 * var(--type-grow), 7.5rem);
-  /* The room either side of the hairline between the hero and the page's first section, two
-     thirds of a section's: 80px on a laptop, 60px on a small phone */
+  /* The room under the hairline between the hero and the page's first section when that is a
+     night one (the hero's own foot is the facts' room, fact-strip.css): two thirds of a
+     section's, 80px on a laptop, 60px on a small phone */
   --seam-room: calc(var(--section-y) * 2 / 3);
   /* Inside a page section (src/sections): the same few gaps everywhere, so a variant
      of a section keeps the rhythm of the others. Close inside a thing, wide between things,

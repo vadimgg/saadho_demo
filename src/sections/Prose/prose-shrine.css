@@ -26,8 +26,8 @@
 
 /* Straight after the hero (the page's dark opening, not a section), whose foot is this same
    night: nothing changes colour where they meet, so a fine hairline marks the pause (section.css)
-   and stands midway: the section keeps the seam's room under it, as the hero's facts keep it
-   over it (page-hero.css; where the bottom bar shows, its room is the least either side has) */
+   and the section keeps the seam's room under it (where the bottom bar shows, the bar's room is
+   the least it keeps) */
 :where(.page-part):has([data-nav='dark']:not(.program-section)) + :where(.page-part) .prose-shrine {
   padding-top: max(var(--seam-room), var(--tabbar-room-top, 0px));
 }
