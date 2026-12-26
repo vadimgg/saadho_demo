@@ -105,8 +105,7 @@ export function ProcessLine({ id, eyebrow, title, titleEm, intro, steps, cta, no
           );
         })}
       </ol>
-      {cta && <SectionCta cta={cta} />}
-      {note && <p className="process-line__note t-body-s">{note}</p>}
+      <SectionCta cta={cta} note={note} />
     </Section>
   );
 }

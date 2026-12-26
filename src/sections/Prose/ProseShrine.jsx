@@ -3,6 +3,7 @@ import { island } from '#lib/island.jsx';
 import { cx } from '#lib/cx.js';
 import { useArrival } from '#lib/hooks.js';
 import { Ornament } from '#components/icons/Ornament.jsx';
+import { focusVars } from '#sections/parts/focusVars.js';
 import { Invocation } from './Invocation.jsx';
 import { LampVoice } from './LampVoice.jsx';
 import { ProseLetter } from './ProseLetter.jsx';
@@ -26,7 +27,7 @@ export function ProseShrine({ quote, emblem, invocation, backdrop, ...letter }) 
       className={cx('prose-shrine__painting', lit.arrived && 'is-lit')}
       aria-hidden="true"
       data-arrived={lit.still ? 'still' : undefined}
-      style={backdrop.focus && { '--focus-x': backdrop.focus.x, '--focus-y': backdrop.focus.y }}
+      style={focusVars(backdrop)}
     >
       <img className="prose-shrine__image" src={backdrop.src} alt="" decoding="async" />
     </div>

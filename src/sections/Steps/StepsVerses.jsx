@@ -6,6 +6,7 @@ import { Section } from '#sections/parts/Section.jsx';
 import { SectionHead, headingId } from '#sections/parts/SectionHead.jsx';
 import { SectionCta } from '#sections/parts/SectionCta.jsx';
 import { Lamplight } from '#sections/parts/Lamplight.jsx';
+import { focusVars } from '#sections/parts/focusVars.js';
 import { whenOf } from './stepDays.js';
 import { useWalk } from './useWalk.js';
 import './steps-verses.css';
@@ -71,7 +72,7 @@ export function StepsVerses({ id, eyebrow, title, titleEm, intro, span, steps, c
                   <div
                     className="steps-verses__lamp steps-verses__lamp--painted"
                     aria-hidden="true"
-                    style={painting.focus && { '--focus-x': painting.focus.x, '--focus-y': painting.focus.y }}
+                    style={focusVars(painting)}
                   >
                     <img className={cx('steps-verses__painting', read && 'is-lit')} src={painting.src} alt="" decoding="async" />
                     <Lamplight lit={read} blend="add" />
@@ -97,8 +98,7 @@ export function StepsVerses({ id, eyebrow, title, titleEm, intro, span, steps, c
           })}
         </ol>
       </div>
-      {cta && <SectionCta cta={cta} />}
-      {note && <p className="steps-verses__note t-body-s">{note}</p>}
+      <SectionCta cta={cta} note={note} />
     </Section>
   );
 }

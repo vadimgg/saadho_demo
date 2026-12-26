@@ -5,8 +5,8 @@ import { useViewerZone } from '#lib/viewerZone.js';
 import { Tabs } from '#components/Tabs.jsx';
 import { Ornament } from '#components/icons/Ornament.jsx';
 import { Section } from '#sections/parts/Section.jsx';
+import { SectionCta } from '#sections/parts/SectionCta.jsx';
 import { SectionHead } from '#sections/parts/SectionHead.jsx';
-import { ScheduleCall } from './ScheduleCall.jsx';
 import { ScheduleNotes } from './ScheduleNotes.jsx';
 import { ScheduleTime } from './ScheduleTime.jsx';
 import { datesOf, leadOf, showsLocal } from './scheduleFormat.js';
@@ -67,7 +67,7 @@ export function ScheduleDays({ id, eyebrow, title, summary, zone, batches, batch
         </ol>
       </Tabs>
       <ScheduleNotes localTime={batch.localTime ?? localTime} notes={notes} localShown={showsLocal(batches, zone.offset, viewer)} />
-      <ScheduleCall cta={cta} note={note} />
+      <SectionCta cta={cta} note={note} />
     </Section>
   );
 }

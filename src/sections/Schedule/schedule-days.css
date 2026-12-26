@@ -49,11 +49,6 @@
   padding-top: 0;
 }
 
-/* The toggle sits closer to the first session than a section's head gap would hold it */
-.schedule-days .tabs {
-  --tabs-gap: calc(var(--section-item-gap) * 1.25);
-}
-
 /* The rule: a long thin lens, a little under half as fine at each end as in its middle */
 .schedule-days__row + .schedule-days__row::before {
   content: '';
@@ -92,7 +87,6 @@
   text-wrap: balance;
 }
 
-/* What the session is: the heading's serif, as its days are, in the quieter ink */
 /* A session's name (The Initiation, Collective Sadhana, The Culmination) in the sans, a little
    smaller and heavier than the serif heading it replaces, which sits larger at the same size */
 .schedule-days__name {
@@ -151,6 +145,8 @@
    call's own clay, with its light words and its soft sheen from above, so it is the same
    colour as the button under it. */
 .schedule-days .tabs {
+  /* Closer to the first session than a section's head gap would hold it */
+  --tabs-gap: calc(var(--section-item-gap) * 1.25);
   --tabs-line: color-mix(in srgb, var(--schedule-mark) 45%, transparent);
   --tabs-ink: var(--section-ink);
   --tabs-ink-hover: var(--schedule-mark);

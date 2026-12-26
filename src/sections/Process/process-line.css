@@ -152,19 +152,6 @@
   color: var(--stroke-ink);
 }
 
-.process-line__note {
-  max-width: var(--measure);
-  margin: var(--section-item-gap) auto 0;
-  color: var(--section-ink-2);
-  text-align: center;
-  text-wrap: balance;
-}
- 
-/* As close under the call as a call's line keeps (as the contribution's note is) */
-.section-cta + .process-line__note {
-  margin-top: var(--section-title-gap);
-}
-
 /* ---------- Side by side: the line over the columns ----------
    Also while useRowFits lays it out to see whether it fits (data-measuring). Each step is a
    centred column: its label (Day 1, Every day) above the line, its mark on the line at the
@@ -267,7 +254,6 @@
 }
 
 .process-line--centred .process-line__steps[data-layout='column']:not([data-measuring]) .process-line__leg,
-.process-line--centred .process-line__steps[data-layout='column']:not([data-measuring]) .process-line__mark,
 .process-line--centred .process-line__steps[data-layout='column']:not([data-measuring]) .process-line__mark {
   display: none;
 }

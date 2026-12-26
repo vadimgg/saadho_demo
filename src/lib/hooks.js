@@ -227,6 +227,12 @@ export function useArrival(ref, amount = 0.3) {
 // Where an item of a list counts as reached: low on the screen, as it comes up to be read
 const REACH_LINE = 0.85;
 
+/** How many of a list's items have been reached: have come up past a line low on the screen (useFocusCount). */
+export function useReachCount(itemsRef) {
+  const line = useCallback(() => window.innerHeight * REACH_LINE, []);
+  return useFocusCount(itemsRef, line);
+}
+
 /**
  * How far the reader has come down a list, as useWalk counts it (an item is reached as it
  * comes up past a line low on the screen, and stays reached), and how each item came:
@@ -239,8 +245,7 @@ const REACH_LINE = 0.85;
  * Returns { reached, from, still }.
  */
 export function useArrivals(itemsRef) {
-  const line = useCallback(() => window.innerHeight * REACH_LINE, []);
-  const count = useFocusCount(itemsRef, line);
+  const count = useReachCount(itemsRef);
   const [state, setState] = useState({ reached: 0, from: 0, still: [] });
   useEffect(watchLeaps, []);
   // Before paint, so an item reached unseen is never drawn for a frame on its way in

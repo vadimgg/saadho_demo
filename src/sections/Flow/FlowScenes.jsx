@@ -6,6 +6,7 @@ import { Ornament } from '#components/icons/Ornament.jsx';
 import { BarIcon } from '#components/icons/BarIcon.jsx';
 import { Section } from '#sections/parts/Section.jsx';
 import { SectionHead } from '#sections/parts/SectionHead.jsx';
+import { focusVars } from '#sections/parts/focusVars.js';
 import emberMark from '#assets/marks/ember.svg?url';
 import threadMark from '#assets/marks/thread.svg?url';
 import { useMarkAt } from './useMarkAt.js';
@@ -154,7 +155,7 @@ function Dawn({ backdrop, sunrise }) {
       aria-hidden="true"
       data-arrived={sun.still ? 'still' : undefined}
       style={{
-        ...(backdrop.focus && { '--focus-x': backdrop.focus.x, '--focus-y': backdrop.focus.y }),
+        ...focusVars(backdrop),
         ...(backdrop.width && { '--dawn-shape': backdrop.height / backdrop.width }),
       }}
     >
@@ -212,7 +213,7 @@ function Scene({ backdrop }) {
       className={cx('flow-scenes__scene', lit.arrived && 'is-lit')}
       aria-hidden="true"
       data-arrived={lit.still ? 'still' : undefined}
-      style={backdrop.focus && { '--focus-x': backdrop.focus.x, '--focus-y': backdrop.focus.y }}
+      style={focusVars(backdrop)}
     >
       {/* Fetched with the page, after what matters first: small, and never late, however fast
           the reader comes back up to it */}

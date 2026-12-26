@@ -86,14 +86,6 @@
   text-wrap: pretty;
 }
 
-.steps-verses__note {
-  max-width: var(--measure);
-  margin: var(--section-item-gap) auto 0;
-  color: var(--section-ink-2);
-  text-align: center;
-  text-wrap: balance;
-}
-
 /* ---------- The last verse: the Great Night ----------
    Night from edge to edge (a layer behind it, as wide as any screen, which the section clips
    at its sides), its parts in the night's colours; its lamp in gold, lit. */
