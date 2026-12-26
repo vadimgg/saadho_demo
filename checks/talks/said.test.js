@@ -19,11 +19,12 @@ const { said } = saying({
   child: ['0:00 माँ और सेवा', '0:20 यह एनर्जी है, लव है'],
   hidden: { state: 'off', lines: ['0:00 ग़ुस्सा'] },
 });
-const ids = async (query, more) => (await said(query, more)).map(({ id }) => id);
+const ids = async (query, more) => (await said(query, more)).talks.map(({ id }) => id);
 
 describe('what is said', () => {
   it('gives a talk once, with its best line, its time and how many more', async () => {
-    const [found, ...others] = await said('gussa');
+    const { count, talks: [found, ...others] } = await said('gussa');
+    expect(count).toBe(1 + others.length);
     expect(others).toEqual([]);
     expect(found).toMatchObject({ id: 'anger', at: 15, text: 'ग़ुस्सा आता है तो ग़ुस्सा देखो', more: 1 });
     expect(found.marks.map(([from, to]) => found.text.slice(from, to))).toEqual(['ग़ुस्सा', 'ग़ुस्सा']);
@@ -41,21 +42,21 @@ describe('what is said', () => {
   });
 
   it('wants every word, close together', async () => {
-    expect(await said('monkey mind')).toMatchObject([{ id: 'mind', at: 14, text: 'the mind is like a monkey' }]);
-    expect(await said('monkey love')).toMatchObject([{ id: 'mind', at: 29, text: 'the monkey jumps and love is still' }]);
+    expect((await said('monkey mind')).talks).toMatchObject([{ id: 'mind', at: 14, text: 'the mind is like a monkey' }]);
+    expect((await said('monkey love')).talks).toMatchObject([{ id: 'mind', at: 29, text: 'the monkey jumps and love is still' }]);
     expect(await ids('mind love')).toEqual([]);
     expect(await ids('monkey anger')).toEqual([]);
   });
 
   it('knows the hours', async () => {
-    expect(await said('burns')).toMatchObject([{ at: 3732 }]);
+    expect((await said('burns')).talks).toMatchObject([{ at: 3732 }]);
     expect(readLine('1:02:12 what is said')).toEqual([3732, 'what is said']);
     expect(readLine('what is said')).toBeNull();
     expect(() => saidPieces([{ id: 'x', state: 'raw', lines: ['what is said'] }])).toThrow(/begins with its time/);
   });
 
   it('gives nothing for small words, or for nothing', async () => {
-    for (const query of ['', 'the', 'और', 'a']) expect(await said(query)).toEqual([]);
+    for (const query of ['', 'the', 'और', 'a']) expect(await said(query)).toEqual({ count: 0, talks: [] });
   });
 
   it('looks only among the talks it is given, and gives as many as it is asked for', async () => {
@@ -72,7 +73,8 @@ describe('the pieces', () => {
     const { said: search, fetched, pieces } = saying(many);
     expect([...pieces.keys()].filter((name) => name.includes('-w')).length).toBeGreaterThan(5);
     const found = await search('man', { count: 3 });
-    expect(found.map(({ more }) => more)).toEqual([99, 99, 99]);
+    expect(found.count, 'how many talks there are of it').toBe(60);
+    expect(found.talks.map(({ more }) => more)).toEqual([99, 99, 99]);
     expect(fetched.filter((name) => name.includes('-w')).length).toBe(1);
     expect(fetched.length).toBe(1 + 1 + 3);
     await search('मन', { count: 3 });
@@ -81,7 +83,7 @@ describe('the pieces', () => {
 
   it('finds every word that is said, whichever piece it is in', async () => {
     const { said: search } = saying({ one: long });
-    for (const i of [0, LINES_IN_PIECE - 1, LINES_IN_PIECE, 199]) expect(await search(`word${i}`)).toMatchObject([{ at: i * 60 }]);
+    for (const i of [0, LINES_IN_PIECE - 1, LINES_IN_PIECE, 199]) expect(await search(`word${i}`)).toMatchObject({ count: 1, talks: [{ at: i * 60 }] });
   });
 
   it('tries again after a piece could not be fetched', async () => {
@@ -90,7 +92,7 @@ describe('the pieces', () => {
     const search = makeSaid(async (name) => { if (broken) throw new Error('offline'); return pieces.get(name); });
     await expect(search('मन')).rejects.toThrow('offline');
     broken = false;
-    expect((await search('मन')).length).toBe(1);
+    expect((await search('मन')).count).toBe(1);
   });
 });
 

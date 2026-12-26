@@ -1,0 +1,62 @@
+/* What the search of the talks finds (Found.jsx) */
+.found + .found {
+  margin-top: 40px;
+}
+
+.found__name {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  min-height: 24px;
+  color: var(--clay-600);
+}
+
+.found__count,
+.found__note {
+  color: var(--ink-2);
+}
+
+.found__note {
+  margin-top: 8px;
+}
+
+.found__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 8px;
+  margin-top: 14px;
+}
+
+.found__all {
+  align-items: center;
+  min-height: 44px;
+  margin-top: 12px;
+}
+
+.found__beyond {
+  display: grid;
+  justify-items: center;
+  gap: 12px;
+  padding-top: 30px;
+  color: var(--ink-2);
+}
+
+.found__nothing > p {
+  margin: 12px 0 22px;
+  color: var(--ink-2);
+}
+
+.found__nothing > h3 {
+  margin-top: 26px;
+  color: var(--ink-2);
+}
+
+.found__ask {
+  margin-top: 30px;
+}
+
+@media (min-width: 1024px) {
+  .found .talk-list {
+    margin-top: 16px;
+  }
+}

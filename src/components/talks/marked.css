@@ -1,0 +1,8 @@
+/* A word that was searched for (Marked.jsx) */
+.marked {
+  --found-wash: color-mix(in srgb, var(--clay-600) 9%, transparent);
+  border-radius: 4px;
+  background: var(--found-wash);
+  box-shadow: 0 0 0 2px var(--found-wash);
+  color: var(--clay-600);
+}

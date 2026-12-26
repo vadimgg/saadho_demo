@@ -3,7 +3,7 @@
    The words of all the talks are far too many to send, so they lie in small pieces beside the site
    (saidPieces.js says how). A search fetches the one that holds the word, and then the lines that are
    shown, a small piece for each talk. A better search, on a server for example, would replace this file
-   alone: makeSaid(…) → said(query) → [{ id, at, text, marks, more }]. */
+   alone: makeSaid(…) → said(query) → { count, talks: [{ id, at, text, marks, more }] }. */
 
 import { FIT, fitting, known } from './match.js';
 import { slips } from './near.js';
@@ -12,9 +12,10 @@ import { isHindi, isSmall, wordsOf } from './words.js';
 
 /**
  * fetchPiece(name) → a promise of what the piece holds. said(query, { count, among }) → a promise of
- * [{ id, at, text, marks, more }]: `at` in seconds, `more` how many other times it is said there. It
- * gives the best `count` talks, of those in `among` (a Set of ids) if there is one. A word of the
- * query that nobody says finds nothing: every word must be said, close together.
+ * { count, talks: [{ id, at, text, marks, more }] }: in how many talks it is said, and the best
+ * `count` of them, of those in `among` (a Set of ids) if there is one. `at` is in seconds, `more` how
+ * many other times it is said there. A word of the query that nobody says finds nothing: every word
+ * must be said, close together.
  */
 export function makeSaid(fetchPiece) {
   const fetched = new Map(), vocabularies = new Map();
@@ -56,9 +57,9 @@ export function makeSaid(fetchPiece) {
 
   return async function said(query, { count = 5, among } = {}) {
     const asked = [...new Set(wordsOf(query).map(({ word }) => word))].filter((word) => !isSmall(word) && (word.length > 1 || isHindi(word)));
-    if (!asked.length) return [];
+    if (!asked.length) return NOWHERE;
     const index = await get('index');
-    if (!index.talks.length) return [];
+    if (!index.talks.length) return NOWHERE;
     const words = await Promise.all(asked.map((word) => whereSaid(word, index)));
 
     const found = [];
@@ -74,11 +75,12 @@ export function makeSaid(fetchPiece) {
     // The talks are newest first, and stay so among equals
     const first = found.sort((a, b) => b.score - a.score || a.talk - b.talk).slice(0, count);
     const taken = new Set(words.flatMap((word) => [...word.taken]));
-    return Promise.all(first.map(async ({ id, talk, best, more }) => {
+    const talks = await Promise.all(first.map(async ({ id, talk, best, more }) => {
       const lines = await Promise.all(best.lines.map(async (line) => (await get(`${index.version}-t${talk}-${Math.floor(line / LINES_IN_PIECE)}`))[line % LINES_IN_PIECE]));
       const text = lines.map(([, line]) => line).join(' ');
       return { id, at: lines[0][0], text, marks: wordsOf(text).filter(({ word }) => taken.has(word)).map(({ from, to }) => [from, to]), more };
     }));
+    return { count: found.length, talks };
   };
 }
 
@@ -100,6 +102,7 @@ function together([first, ...others]) {
   // Only for one word does the order say which is best
   return others.length ? moments.sort((a, b) => b.fit - a.fit) : moments;
 }
+const NOWHERE = { count: 0, talks: [] };
 /** Said in two lines is a little less than said in one. */
 const APART = FIT.whole / 10;
 const mean = (numbers) => numbers.reduce((a, b) => a + b) / numbers.length;

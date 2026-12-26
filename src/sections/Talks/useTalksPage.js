@@ -1,10 +1,11 @@
 import { useCallback, useEffect, useMemo, useState, useSyncExternalStore } from 'react';
+import { NAV_COMPACT } from '#lib/breakpoints.js';
 import { useMediaQuery } from '#lib/hooks.js';
 import { isPlainClick } from '#lib/links.js';
 import { NOTHING, addressOf, readAddress, subjectOf } from '#lib/talks/address.js';
 import { countChoices, passes } from '#lib/talks/filters.js';
 import { say } from '#lib/talks/tell.js';
-import { useAllTalks, useTexts } from './useTalksData.js';
+import { fetched, useAllTalks, useTexts } from './useTalksData.js';
 
 /* The page's address changes under it, by this hook or by the browser's Back */
 const listeners = new Set();
@@ -16,10 +17,18 @@ const follow = (tell) => {
     window.removeEventListener('popstate', tell);
   };
 };
-function write(address, push, topic) {
-  window.history[push ? 'pushState' : 'replaceState']({ ...window.history.state, topic }, '', address);
+/** push: a step of its own, which Back undoes;  state: { topic, searching }, kept with the step */
+function write(address, push, state) {
+  if (push) window.history.pushState(state, '', address);
+  else window.history.replaceState({ ...window.history.state, ...state }, '', address);
   listeners.forEach((tell) => tell());
 }
+
+/** How long the typing rests before its words are in the address, in ms: Safari lets it change only so often. */
+const REST = 400;
+
+/** What draws what is found, fetched as the search is first touched. */
+export const importFound = () => import('./found/Found.jsx');
 
 /** How many talks are shown at first, and how many "Show more talks" adds. */
 const STEP = 12;
@@ -30,7 +39,8 @@ const STEP = 12;
  * are fetched as it wakes, and from then on everything is worked out here.
  *
  * Cards: the list's design, which may say how many are enough at a time and that it needs the texts
- * Returns { head, list, context }: what the head is given (find/README.md), what the list is, and
+ * Returns { head, list, found, context }: what the head is given (find/README.md), what the list is,
+ * what the search is given (found/Found.jsx; null while nothing is searched for), and
  * what their pieces share (TalksContext).
  */
 export function useTalksPage({ base, title, subject: builtOn, topics, tags, first, words, built }, Cards) {
@@ -39,17 +49,34 @@ export function useTalksPage({ base, title, subject: builtOn, topics, tags, firs
     () => window.location.pathname + window.location.search,
     () => `${base}${builtOn ? `/on/${builtOn}` : ''}`,
   );
-  const choice = useMemo(() => {
+  const written = useMemo(() => {
     const [pathname, search = ''] = where.split('?');
     // A tag may be filed under two topics: the one it was met under is kept with the step
     const from = typeof window === 'undefined' ? null : window.history.state?.topic;
     return readAddress({ pathname, search }, { base, topics }, from);
   }, [where, base, topics]);
+  // Words typed and not yet in the address
+  const [typed, setTyped] = useState(null);
+  const choice = useMemo(() => (typed ? { ...written, ...typed } : written), [written, typed]);
+  useEffect(() => {
+    if (!typed) return;
+    const rest = setTimeout(() => {
+      write(addressOf({ ...written, ...typed }, base, window.location.search), false, { topic: written.topic });
+      setTyped(null);
+    }, REST);
+    return () => clearTimeout(rest);
+  }, [typed, written, base]);
+  useEffect(() => {
+    const back = () => setTyped(null);
+    window.addEventListener('popstate', back);
+    return () => window.removeEventListener('popstate', back);
+  }, []);
   const talks = useAllTalks();
   const names = useMemo(() => Object.fromEntries([...topics, ...tags].map(({ key, name }) => [key, name])), [topics, tags]);
 
   const { topic, tag, among, language, length, q } = choice;
   const chosen = tag ?? topic;
+  const within = useMemo(() => ({ topic, tag, among, language, length }), [topic, tag, among, language, length]);
   const counts = useMemo(() => (talks ? countChoices(talks, topics, tags, choice) : built.counts), [talks, topics, tags, choice, built]);
   const on = useMemo(() => talks?.filter((talk) => passes(talk, choice)), [talks, choice]);
   const everything = useMemo(() => (talks ? talks.filter((talk) => passes(talk, { language, length })).length : built.all), [talks, language, length, built]);
@@ -77,7 +104,8 @@ export function useTalksPage({ base, title, subject: builtOn, topics, tags, firs
     (change) => {
       const moves = ['topic', 'tag', 'among'].some((key) => key in change);
       const next = moves ? { ...NOTHING, language, length, ...change } : { ...choice, ...change };
-      write(addressOf(next, base, window.location.search), moves, next.topic);
+      setTyped(null);
+      write(addressOf(next, base, window.location.search), moves, { topic: next.topic });
       if (moves) window.scrollTo({ top: 0, behavior: 'instant' });
     },
     [choice, base, language, length],
@@ -121,6 +149,16 @@ export function useTalksPage({ base, title, subject: builtOn, topics, tags, firs
     };
   };
   const { hi = 0, en = 0 } = counts.languages;
+  const ways = [words.features.lang && way('language', { hi, en }, language), words.features.length && way('length', counts.lengths, length)].filter(Boolean);
+  const offered = first.map((key) => subject(key)).filter(({ count }) => count);
+  // What a search stays in, told: "Anger, English, Under 10"
+  const told = [
+    ...(chosen ? [chosen] : (among ?? [])).map((key) => names[key]),
+    ...ways.filter(({ value }) => value).map(({ value, options }) => options.find((option) => option.value === value).label),
+  ];
+  const type = (q) => (q || window.matchMedia(NAV_COMPACT).matches ? setTyped({ q }) : close());
+  // Opened as a step, it closes as Back would
+  const close = () => (window.history.state?.searching ? window.history.back() : choose({ q: null }));
   const total = on ? on.length : built.total;
 
   return {
@@ -133,11 +171,33 @@ export function useTalksPage({ base, title, subject: builtOn, topics, tags, firs
       topics: topics
         .filter((t) => counts.topics[t.key])
         .map((t) => ({ ...subject(t.key), open: t.key === topic, tags: t.tags.filter((key) => counts.tags[key]).map((key) => subject(key, t.key)) })),
-      first: first.map((key) => subject(key)).filter(({ count }) => count),
-      ways: [words.features.lang && way('language', { hi, en }, language), words.features.length && way('length', counts.lengths, length)].filter(Boolean),
+      first: offered,
+      ways,
       choose,
       count: total,
-      search: { q, type: (typed) => choose({ q: typed || null }), close: () => choose({ q: null }) },
+      search: {
+        q,
+        wake: () => {
+          importFound().catch(() => {});
+          ['/talks/subjects.json', '/talks/texts.json'].forEach((address) => fetched(address).catch(() => {}));
+        },
+        open: () => {
+          write(addressOf({ ...choice, q: '' }, base, window.location.search), true, { topic, searching: true });
+          window.scrollTo({ top: 0, behavior: 'instant' });
+        },
+        type,
+        close,
+      },
+    },
+    found: q === null ? null : {
+      q,
+      talks,
+      chosen: within,
+      within: told.join(', ') || null,
+      topics,
+      first: offered,
+      type,
+      everywhere: () => choose({ ...NOTHING, q }),
     },
     list: {
       talks: listed.map((talk) => texts.get(talk.id) ?? talk),
