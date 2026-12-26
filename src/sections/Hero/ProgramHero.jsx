@@ -14,7 +14,7 @@ export function ProgramHero({ content, align, call = true, cta, facts, factsLabe
       content={content}
       align={align}
       actions={call && cta ? [<Call key="cta" cta={cta} />] : []}
-      facts={facts.length > 0 && <FactStrip facts={facts} aria-label={factsLabel} arrive />}
+      facts={facts.length > 0 && <FactStrip facts={facts} align={align} aria-label={factsLabel} arrive />}
     />
   );
 }
