@@ -59,7 +59,7 @@ topics:
 tags:
   - key: addiction
     name: Addiction
-    also: [नशा, nasha, लत, lat, alcohol, smoking, porn]
+    also: [नशा, nasha, लत, lat, alcohol, smoking, porn, शराब, sharab]
   - key: anger
     name: Anger
     also: [क्रोध, krodh, गुस्सा, gussa, angry, rage, irritation]
@@ -143,7 +143,7 @@ tags:
     also: [कृपा, kripa, blessing, आशीर्वाद, ashirwad]
   - key: grief
     name: Grief
-    also: [शोक, shok, दुख, dukh, loss, mourning, died, lost]
+    also: [शोक, shok, दुख, dukh, loss, mourning, died, lost, losing]
   - key: growth
     name: Growth
     also: [विकास, progress]
@@ -164,7 +164,7 @@ tags:
     also: [विनम्रता, vinamrata, humble]
   - key: identity
     name: Identity
-    also: [पहचान, pehchan, who, मैं, self]
+    also: [पहचान, pehchan, who, मैं, self, who am i, मैं कौन हूँ, main kaun hoon]
   - key: impermanence
     name: Impermanence
     also: [अनित्य, anitya, change, बदलाव]
@@ -176,7 +176,7 @@ tags:
     also: [बुद्धि, buddhi, logic]
   - key: karma
     name: Karma
-    also: [कर्म, karm, fate, भाग्य, bhagya, past]
+    also: [कर्म, karm, fate, भाग्य, bhagya, past, किस्मत, kismat, destiny]
   - key: karmayoga
     name: Karmayoga
     also: [कर्मयोग, karmyog]
