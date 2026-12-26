@@ -1,5 +1,6 @@
 import { cx } from '#lib/cx.js';
 import { langOf, metaOf } from '#lib/talks/tell.js';
+import { placeIn, useKept } from './kept.js';
 import { TalkStill } from './TalkStill.jsx';
 import { useTalksContext } from './TalksContext.js';
 import './talk-row.css';
@@ -12,10 +13,11 @@ import './talk-row.css';
  * children: between the title and the small line (why the search found it)
  */
 export function TalkRow({ talk, large = false, soon = false, title, children }) {
-  const { words } = useTalksContext();
+  const { words, features } = useTalksContext();
+  const { done } = placeIn(useKept(), talk);
   return (
     <article className={cx('talk-row', 'arrive', large && 'talk-row--large')}>
-      <TalkStill talk={talk} square={!large} soon={soon} />
+      <TalkStill talk={talk} square={!large} done={features.resume ? done : undefined} soon={soon} />
       <div className="talk-row__text">
         <h2 className={large ? 't-heading' : 't-statement-s'}>
           <a className="talk-row__link" href={`/talks/${talk.id}`} lang={langOf(talk.title)}>{title ?? talk.title}</a>
