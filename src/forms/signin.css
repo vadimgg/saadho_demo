@@ -86,12 +86,6 @@
   text-wrap: balance;
 }
 
-.signin__legal a {
-  color: var(--clay-600);
-  text-decoration: underline;
-  text-underline-offset: 2px;
-}
-
 /* Something that can't be an Indian mobile: said kindly, with the way forward */
 .signin__hint {
   color: var(--ink-2);

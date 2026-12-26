@@ -1,5 +1,6 @@
-import { Fragment, useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Button } from '#components/Button.jsx';
+import { RichText } from '#components/RichText.jsx';
 import { ArrowIcon } from '#components/icons/BrushIcons.jsx';
 import { useHydrated } from '#lib/hooks.js';
 import { afterTransitions } from '#lib/motion.js';
@@ -322,12 +323,10 @@ export function SignInForm({ idPrefix = 'si', onSignedIn, onStepChange }) {
       {signIn.links.length > 0 && (
         <p className="signin__legal t-meta">
           {signIn.agree}{' '}
-          {signIn.links.map((l, i) => (
-            <Fragment key={l.href}>
-              {i > 0 && (i === signIn.links.length - 1 ? ' and ' : ', ')}
-              <a href={l.href}>{l.label}</a>
-            </Fragment>
-          ))}
+          <RichText value={signIn.links.flatMap((l, i) => [
+            i === 0 ? '' : i === signIn.links.length - 1 ? ' and ' : ', ',
+            { text: l.label, href: l.href },
+          ])} />
           .
         </p>
       )}
