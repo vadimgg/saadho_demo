@@ -1,10 +1,10 @@
-/* The subjects as rows (SubjectList.jsx) */
+/* The subjects as rows (SubjectList.jsx). --subject-rule: how thick the line between them is (0: only room) */
 .subject-list__item {
   break-inside: avoid;
 }
 
 .subject-list__item + .subject-list__item {
-  border-top: 1px solid var(--line);
+  border-top: var(--subject-rule, 1px) solid var(--line);
 }
 
 .subject-list__row {
@@ -74,4 +74,62 @@
   gap: 14px;
   min-height: 34px;
   color: var(--ink-2);
+}
+
+/* What a topic holds, each to choose: read as one line of words, and each with room round it */
+.subject-list__row.has-words {
+  padding-bottom: 0;
+}
+
+.subject-list__words {
+  --word: 30px;
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 0.3em;
+  padding: 0 34px 10px 0;
+  color: var(--ink-3);
+}
+
+.subject-list__words li {
+  display: flex;
+  align-items: center;
+}
+
+.subject-list__words li:not(:last-child)::after {
+  content: ',';
+}
+
+.subject-list__word {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--word);
+  transition: color var(--dur) var(--ease);
+}
+
+.subject-list__word[aria-current] {
+  color: var(--clay-600);
+}
+
+.subject-list__word[aria-current] span {
+  padding-bottom: 3px;
+  background: var(--clay-stroke) 0 100% / 100% 5px no-repeat;
+}
+
+@media (hover: hover) {
+  .subject-list__word:hover {
+    color: var(--clay-600);
+  }
+}
+
+/* A finger's */
+@media (pointer: coarse) {
+  .subject-list__words {
+    --word: 44px;
+    padding-bottom: 4px;
+  }
+
+  .subject-list__row.has-words {
+    padding-top: 12px;
+    min-height: 44px;
+  }
 }

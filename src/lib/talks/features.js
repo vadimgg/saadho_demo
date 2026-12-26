@@ -55,6 +55,7 @@ export const talksPage = strictObject('The talks page', {
     .array(strictObject('A place', { name: line, hint: line, subjects: z.array(z.string()).min(1, 'is empty: these are the subjects that stand in the place') }))
     .min(2, 'has too few places'),
   lands: strictObject('The lands', { paintings: z.array(line).min(2, 'has too few: each place has a painting') }),
+  daybreak: strictObject('The daybreak', { painting: line, night: line }),
   marks: strictObject('The marks', { signs: z.array(line).min(2, 'has too few: each place has a sign') }),
   hours: strictObject('The hours', { paintings: z.array(line).min(2, 'has too few: each place has its hour') }),
   poem: strictObject('The poem', {

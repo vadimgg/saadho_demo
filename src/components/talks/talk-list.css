@@ -1,4 +1,4 @@
-/* The grid talks stand in (TalkList.jsx) */
+/* The grid talks stand in (TalkList.jsx). --talk-columns: how many from a tablet on (talks-page.css) */
 .talk-list {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
@@ -9,7 +9,7 @@
 
 @media (min-width: 700px) {
   .talk-list {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: repeat(var(--talk-columns, 2), minmax(0, 1fr));
     column-gap: 32px;
   }
 }
@@ -17,5 +17,19 @@
 @media (min-width: 1024px) {
   .talk-list {
     row-gap: 36px;
+  }
+}
+
+/* What a head keeps among the talks: a row of its own, or on a laptop the last place of the first row */
+.talk-list__cell {
+  grid-column: 1 / -1;
+  align-self: start;
+  min-width: 0;
+}
+
+@media (min-width: 1024px) {
+  .talk-list__cell {
+    z-index: 1;
+    grid-area: 1 / -2 / auto / -1;
   }
 }

@@ -10,6 +10,7 @@ import './unfold-sheet.css';
  *
  * heading:  { id, text, variant?: 'label', hidden?, ref? }; when: a quiet line under it
  * footer:   what stands under the scrolling part (PanelAction)
+ * list:     it holds a long list, which keeps clear of the title as it scrolls
  * busy, error: the form is on its way, or couldn't be sent
  * controllerRef: given the sheet's controls (UnfoldMotion): open(anchor), close(), change(edit)…
  * The rest is its motion:
@@ -20,7 +21,7 @@ import './unfold-sheet.css';
  *                   given another width, before its height is measured
  */
 export function UnfoldSheet({
-  id, labelledBy, heading, when, closeLabel, formId, busy, error, onSubmit, footer, children, controllerRef, ...motion
+  id, labelledBy, heading, when, closeLabel, formId, list, busy, error, onSubmit, footer, children, controllerRef, ...motion
 }) {
   const parts = useMemo(() => Object.fromEntries(
     ['dialog', 'air', 'lift', 'shadow', 'window', 'card', 'head', 'closeButton', 'scroll', 'bodyContent', 'foot']
@@ -28,7 +29,7 @@ export function UnfoldSheet({
   ), []);
   useUnfoldSheet(parts, controllerRef, motion);
   return (
-    <dialog className="hp" id={id} ref={parts.dialog} aria-labelledby={labelledBy}>
+    <dialog className={cx('hp', list && 'hp--list')} id={id} ref={parts.dialog} aria-labelledby={labelledBy}>
       <div className="hp__air" ref={parts.air} aria-hidden="true" />
       <div className="hp__lift" ref={parts.lift}>
         <div className="hp__shadow" ref={parts.shadow} />

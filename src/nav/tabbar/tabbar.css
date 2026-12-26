@@ -66,7 +66,8 @@
    What dims it is the tint, not the filter: 30% black with 22% of the smoke over it, as one colour.
    Safari carries a colour the saturation has pushed past full on into the filter's next step, so a
    brightness(0.7) there left a sunrise burning red; the tint falls on what is shown, in every
-   browser. (The filter's brightness(1) is only for the light tone's to ease to) */
+   browser. (The filter's brightness(1) is only for the light tone's to ease to)
+     --brush-tint   how much the tint covers of what is beneath */
 .tabbar--dark {
   --brush-dark: 1;
   --brush-ink: color-mix(in srgb, var(--pigment-apricot) 50%, var(--pigment-ash));
@@ -74,8 +75,15 @@
   --brush-rim: color-mix(in srgb, var(--pigment-gold) 34%, transparent);
   --brush-live: var(--clay-300);
   --brush-glass-filter: blur(22px) saturate(2.8) brightness(1);
-  --brush-glass: color-mix(in srgb, color-mix(in srgb, var(--glass-smoky) 48.5%, black) 45.4%, transparent);
+  --brush-tint: 45.4%;
+  --brush-glass: color-mix(in srgb, color-mix(in srgb, var(--glass-smoky) 48.5%, black) var(--brush-tint), transparent);
   --brush-glass-foot: transparent;
+}
+
+/* Over a picture, which may be a night, a white wall or a film playing, the tint has more body: words
+   read at 4.5:1 or more and drawings at 3:1 on the brightest, and on the paper at its edge */
+.tabbar--deep {
+  --brush-tint: 72%;
 }
 
 /* ---------- The bar ---------- */

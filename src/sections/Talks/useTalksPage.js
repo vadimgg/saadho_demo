@@ -44,6 +44,8 @@ const SHORT_LIST = 24;
  * so a link shows it and Back undoes it. The page is built with its first talks (`built`); the rest
  * are fetched as it wakes, and from then on everything is worked out here.
  *
+ * Find:  the head's design, which may say that it has a place among the talks (keepsCell), and that the
+ *        list has the page's whole width (wide)
  * Cards: the list's design, which may say how many are enough at a time (phoneStep), that it needs the
  *        texts (needsTexts), and that the newest stands as the others do (allAlike)
  * More:  the design of the way through it, which may say that it goes to a time (more/README.md)
@@ -51,7 +53,7 @@ const SHORT_LIST = 24;
  * what the search is given (found/Found.jsx; null while nothing is searched for), and
  * what their pieces share (TalksContext).
  */
-export function useTalksPage({ base, title, subject: builtOn, topics, tags, first, words, built }, { Cards, More }) {
+export function useTalksPage({ base, title, subject: builtOn, topics, tags, first, words, built }, { Find, Cards, More }) {
   const where = useSyncExternalStore(
     follow,
     () => window.location.pathname + window.location.search,
@@ -103,8 +105,11 @@ export function useTalksPage({ base, title, subject: builtOn, topics, tags, firs
   const from = More.jumps ? choice.from : null;
   const at = on ? startAt(on, from) : 0;
   const total = on ? on.length : built.total;
-  // One more where the newest takes a line of two, so the rows under it are whole
-  const part = partOf(total, { at, step, lead: narrowed || oneColumn || Cards.allAlike ? 0 : 1, newer, older: more });
+  // One more where the newest takes a whole row, one fewer where the head has a place in it, so the rows
+  // are whole
+  const compact = useMediaQuery(NAV_COMPACT);
+  const large = !narrowed && !oneColumn && !Cards.allAlike;
+  const part = partOf(total, { at, step, lead: large ? 1 : Find.keepsCell && !compact ? -1 : 0, newer, older: more });
   const listed = (on ?? built.talks).slice(part.first, part.end);
   const times = useMemo(() => (More.jumps && on?.length > SHORT_LIST ? timesOf(on) : []), [More, on]);
   const texts = useTexts(built.talks, Cards.needsTexts && listed);
@@ -162,7 +167,8 @@ export function useTalksPage({ base, title, subject: builtOn, topics, tags, firs
   );
   // Where the staying bar has room for the way through the list (StayingBar)
   const [bar, setBar] = useState(null);
-  const context = useMemo(() => ({ words, features: words.features, subject, bar, setBar }), [words, subject, bar]);
+  const wide = Boolean(Find.wide);
+  const context = useMemo(() => ({ words, features: words.features, subject, wide, bar, setBar }), [words, subject, wide, bar]);
 
   const way = (key, options, now) => {
     const all = Object.values(options).reduce((a, b) => a + b, 0);
@@ -208,6 +214,7 @@ export function useTalksPage({ base, title, subject: builtOn, topics, tags, firs
       ways,
       choose,
       count: total,
+      goOn: left && { talk: left, from: placeIn(kept, left).from },
       search: {
         q,
         wake: () => {
@@ -249,7 +256,6 @@ export function useTalksPage({ base, title, subject: builtOn, topics, tags, firs
       began: at > 0 ? { at: at - part.first, time: from } : null,
       begin,
       addressAt: (time) => addressOf({ ...choice, from: time }, base, where.split('?')[1]),
-      goOn: left && { talk: left, from: placeIn(kept, left).from },
     },
   };
 }

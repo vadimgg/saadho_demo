@@ -7,8 +7,8 @@
   position: fixed;
   z-index: var(--z-tabbar);
   left: var(--gutter);
-  /* Low, in the corner, clear of a hero's facts */
-  bottom: 4px;
+  /* Low, in the corner, clear of a hero's facts, and above the bottom bar where there is one */
+  bottom: calc(4px + var(--tabbar-room, 0px));
   display: flex;
   align-items: center;
   gap: 8px;
