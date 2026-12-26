@@ -1,0 +1,36 @@
+/* A painting set into the night (NightPainting.jsx), by its subject, behind the words around
+   it. The parent sizes its box (the room the subject keeps) and sets:
+     --painting-w     how wide the painting is
+     --painting-x     where across the box its subject stands (its middle)
+     --painting-hold  how far out from its subject it is whole, before it dissolves
+     --painting-mask  how it dissolves, where that isn't round its subject
+     --painting-pace  how long it takes to light */
+
+.night-painting {
+  position: relative;
+}
+
+/* It is lit slowly: a change of light, so reduced motion keeps it */
+.night-painting__image {
+  position: absolute;
+  z-index: -1;
+  left: var(--painting-x, 50%);
+  top: 50%;
+  width: var(--painting-w);
+  max-width: none;
+  height: auto;
+  translate: calc(-1 * var(--focus-x, 50%)) calc(-1 * var(--focus-y, 50%));
+  --painting-round: radial-gradient(closest-side at var(--focus-x, 50%) var(--focus-y, 50%), #000 var(--painting-hold, 50%), transparent);
+  -webkit-mask-image: var(--painting-mask, var(--painting-round));
+  -webkit-mask-composite: source-in;
+  mask-image: var(--painting-mask, var(--painting-round));
+  mask-composite: intersect;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity var(--dur-slow) var(--ease-tone);
+}
+
+.night-painting.is-lit > .night-painting__image {
+  opacity: 1;
+  transition: opacity var(--painting-pace, var(--dur-settle)) var(--ease-bloom);
+}

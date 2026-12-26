@@ -6,7 +6,7 @@ import { Section } from '#sections/parts/Section.jsx';
 import { SectionHead, headingId } from '#sections/parts/SectionHead.jsx';
 import { SectionCta } from '#sections/parts/SectionCta.jsx';
 import { Lamplight } from '#sections/parts/Lamplight.jsx';
-import { focusVars } from '#sections/parts/focusVars.js';
+import { NightPainting } from '#sections/parts/NightPainting.jsx';
 import { useWalk } from './useWalk.js';
 import './steps-verses.css';
 
@@ -61,14 +61,9 @@ export function StepsVerses({ id, eyebrow, title, titleEm, intro, steps, cta, no
                   </span>
                 )}
                 {night && painting ? (
-                  <div
-                    className="steps-verses__lamp steps-verses__lamp--painted"
-                    aria-hidden="true"
-                    style={focusVars(painting)}
-                  >
-                    <img className={cx('steps-verses__painting', read && 'is-lit')} src={painting.src} alt="" decoding="async" />
+                  <NightPainting className="steps-verses__lamp steps-verses__lamp--painted" backdrop={painting} lit={read}>
                     <Lamplight lit={read} blend="add" />
-                  </div>
+                  </NightPainting>
                 ) : night ? (
                   <div className="steps-verses__lamp" aria-hidden="true">
                     <span className="steps-verses__glow">

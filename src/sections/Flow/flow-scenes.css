@@ -342,38 +342,18 @@
 }
 
 /* ---------- A scene ----------
-   It keeps a room under the words as tall as its subject, and lies on it by its subject (its
-   focus, or its centre), spilling past it on every side, its mist rising behind the words;
-   it dissolves into the night from a little past its subject to its nearest edges, so no
-   edge of the picture is ever seen, and the section cuts it at the screen's edges. It comes up
-   slowly as it comes into view, as a lamp is lit; a change of light, so reduced motion keeps
-   it */
+   A painting set into the night (NightPainting): it keeps a room under the words as tall as its
+   subject, its mist rising behind them, and the section cuts it at the screen's edges. It
+   dissolves from a little nearer its subject, and is lit more slowly, than the one painting of
+   a letter (ProseShrine): there are several, one after another */
 .flow-scenes__scene {
+  --painting-w: var(--scene-w);
+  --painting-x: var(--scene-at);
+  --painting-hold: 45%;
+  --painting-pace: calc(var(--dur-settle) * 1.5);
   grid-area: scene;
-  position: relative;
   height: calc(var(--scene-w) * var(--scene-shape) * var(--scene-subject));
   margin-top: var(--section-text-gap);
-}
-
-.flow-scenes__image {
-  position: absolute;
-  z-index: -1;
-  left: var(--scene-at);
-  top: 50%;
-  width: var(--scene-w);
-  max-width: none;
-  height: auto;
-  translate: calc(-1 * var(--focus-x, 50%)) calc(-1 * var(--focus-y, 50%));
-  -webkit-mask-image: radial-gradient(closest-side at var(--focus-x, 50%) var(--focus-y, 50%), #000 45%, transparent);
-  mask-image: radial-gradient(closest-side at var(--focus-x, 50%) var(--focus-y, 50%), #000 45%, transparent);
-  pointer-events: none;
-  opacity: 0;
-  transition: opacity var(--dur-slow) var(--ease-tone);
-}
-
-.flow-scenes__scene.is-lit .flow-scenes__image {
-  opacity: 1;
-  transition: opacity calc(var(--dur-settle) * 1.5) var(--ease-bloom);
 }
 
 /* ---------- The dawn ----------
