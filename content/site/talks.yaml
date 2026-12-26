@@ -144,3 +144,40 @@ talk:
   next: Close to this talk
   question: A question of your own?
   ask: Ask Gurudev
+
+# ---------- Heads being tried (src/studies/talks) ----------
+
+heads:
+  title: Talks
+  allTalks: All talks
+  # Read aloud, before the name of what a press leads back to
+  back: Back to
+  # The quiet line that opens them: "Language, length"
+  language: language
+  length: length
+
+# The head `lands`: the subjects in five places, each a painting (src/studies/assets/images.yaml).
+# subjects: keys of topics in taxonomy.yaml, in the order they are read. One that is in no place yet
+# stands in the first
+lands:
+  places:
+    - name: Everyday life
+      hint: Family, work, body
+      painting: land-valley
+      subjects: [family-relationships, work-daily-life, body-habits-wellbeing, conscious-leadership]
+    - name: Mind and heart
+      hint: Thoughts, feelings, sorrow
+      painting: land-mountains
+      subjects: [mind, emotions, suffering-loss]
+    - name: Life’s questions
+      hint: Who am I? Why am I here?
+      painting: land-daybreak
+      subjects: [self-identity, purpose-fulfilment, karma-dharma-death]
+    - name: The inner path
+      hint: Guru, meditation, devotion
+      painting: land-linga
+      subjects: [meditation-sadhana, guru-discipleship, surrender-devotion]
+    - name: Awakening
+      hint: Shiva, freedom
+      painting: land-union
+      subjects: [shiva-shakti, awakening-liberation]

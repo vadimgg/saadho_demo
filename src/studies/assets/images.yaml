@@ -23,3 +23,43 @@ night-flow-daybreak-sunrise:
 
 grace-of-shiva-dawn:
   file: paintings/grace-of-shiva-dawn.webp
+
+# The five places of the talks' head `lands`: small copies of the site's paintings, the mountains
+# deepened, since the painting itself is nearly white. Their framing, as a photo's:
+#   positionNarrow  the part seen in a strip across a phone
+#   position        the part seen in an upright window, side by side with the others
+#   focus           the part kept in sight once the place is open
+#   night           a dark painting's own dark, on which its words stand in cream
+land-valley:
+  file: paintings/land-valley.webp
+  positionNarrow: '82% 67%'
+  position: '72% 50%'
+  focus: '82% 50%'
+
+land-mountains:
+  file: paintings/land-mountains.webp
+  positionNarrow: '74% 33%'
+  position: '66% 50%'
+  focus: '74% 50%'
+
+land-daybreak:
+  file: paintings/land-daybreak.webp
+  positionNarrow: '64% 54%'
+  position: '66% 50%'
+  focus: '64% 50%'
+  night: '#35182b'
+
+land-linga:
+  file: paintings/land-linga.webp
+  positionNarrow: '28% 50%'
+  position: '50% 50%'
+  focus: '28% 50%'
+  night: '#1d1020'
+
+# As a strip, its clouds alone: the figures in it would stand under the stone above like shoulders
+land-union:
+  file: paintings/land-union.webp
+  positionNarrow: '60% 87%'
+  position: '50% 50%'
+  focus: '28% 50%'
+  night: '#1a242a'

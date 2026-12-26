@@ -1,0 +1,59 @@
+/* What stays at hand under the header (StayingBar.jsx) */
+.staying-bar {
+  position: fixed;
+  z-index: var(--z-page-bar);
+  top: var(--nav-h);
+  right: 0;
+  left: 0;
+  overflow: hidden;
+  background: color-mix(in srgb, var(--paper-sheet) 88%, transparent);
+  backdrop-filter: var(--glass-milky-filter);
+  border-bottom: 1px solid var(--edge-soft);
+  opacity: 0;
+  visibility: hidden;
+  translate: 0 calc(-8px * var(--motion));
+  transition:
+    opacity var(--dur) var(--ease-tone),
+    translate var(--dur) var(--ease),
+    visibility 0s linear var(--dur);
+}
+
+.staying-bar.is-on {
+  opacity: 1;
+  visibility: visible;
+  translate: none;
+  transition-delay: 0s;
+}
+
+.staying-bar__row {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: 52px;
+}
+
+.staying-bar__now {
+  --pen: 14px;
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  min-height: 52px;
+  text-align: start;
+}
+
+.staying-bar__now > span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.staying-bar__search {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin-right: -12px;
+}

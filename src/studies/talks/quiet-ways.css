@@ -1,0 +1,46 @@
+/* The language and the length behind one quiet line (QuietWays.jsx) */
+.quiet-ways__line {
+  --pen: 13px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 18px;
+  color: var(--ink-2);
+}
+
+.quiet-ways__line button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+}
+
+.quiet-ways__set {
+  color: var(--clay-600);
+}
+
+.quiet-ways__open {
+  margin-left: auto;
+}
+
+.quiet-ways__open .pen-icon {
+  transition: rotate var(--dur-release) var(--ease);
+}
+
+.quiet-ways__open[aria-expanded='true'] .pen-icon {
+  rotate: 180deg;
+}
+
+@media (hover: hover) {
+  .quiet-ways__line button:hover {
+    color: var(--clay-600);
+  }
+}
+
+.quiet-ways__rows {
+  display: grid;
+  gap: 8px;
+  max-width: 420px;
+  margin-left: auto;
+  padding-block: 6px 12px;
+}
