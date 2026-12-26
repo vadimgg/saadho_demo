@@ -8,25 +8,28 @@ import { useMenusShown } from './menusShown.js';
 import { repainted } from './paintings.js';
 import { choose, join, useChoices, useSections } from './study.js';
 import { StudyMenu } from './StudyMenu.jsx';
+import { useGoneUnderHeader } from './useGoneUnderHeader.js';
 import { useStayInSection } from './useStayInSection.js';
 import './study-section.css';
 
 /**
  * One section of a study page, in the design the address asks for, or the page's own, with its
  * menu of designs at its top right.
- * kind, at:         the section's kind, and its place on the page
+ * kind:            the section's kind
  * picked, design:   the kind's designs a page may name, each the props that make it, and this one's
  * content:          its content, the same for every design
  * page:             { theme, marks }: the page's own look
  */
-export default function StudySection({ kind, at, picked, design, content, page }) {
+export default function StudySection({ kind, picked, design, content, page }) {
   const choices = useChoices();
   const sections = useSections();
   const shown = useMenusShown();
   const rail = useRef(null);
-  const studied = STUDIES[kind] ?? {};
+  const [menu, setMenu] = useState(null);
+  const gone = useGoneUnderHeader(menu);
   // The section stays as it was built; only its design changes
-  const [section] = useState(() => ({ kind, at, id: content.id, design, designs: [...new Set([...Object.keys(picked), ...Object.keys(studied)])], content }));
+  const studied = STUDIES[kind] ?? {};
+  const [section] = useState(() => ({ kind, id: content.id, design, designs: [...new Set([...Object.keys(picked), ...Object.keys(studied)])], content }));
   useEffect(() => join(section), [section]);
 
   const looks = pageGroups(choices, page);
@@ -41,7 +44,7 @@ export default function StudySection({ kind, at, picked, design, content, page }
     <>
       {shown && groups.some((g) => g.options.length > 1) && (
         <div className="study-section" ref={rail}>
-          <div className="study-section__menu">
+          <div className="study-section__menu" ref={setMenu} inert={gone} data-gone={gone || undefined}>
             <StudyMenu
               name={kind}
               groups={groups}

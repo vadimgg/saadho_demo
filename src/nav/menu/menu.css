@@ -43,9 +43,11 @@
     visibility 0s linear 620ms;
 }
 
-/* Focus rests on the menu itself as it opens (MenuOverlay); no ring around the screen */
+/* Focus rests on the menu itself as it opens (MenuOverlay); no ring around the screen, nor the
+   ring's rounded corners (base.css), which let the page show at the screen's */
 .menu:focus {
   outline: none;
+  border-radius: 0;
 }
 
 .menu.is-open {

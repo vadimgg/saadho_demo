@@ -19,15 +19,15 @@ const numeralOf = (i) => String(i + 1).padStart(2, '0');
  * number inks in from a faint impression, so the ledger is ruled and numbered as it is read.
  * The last row, the outcome, is set in the accent, between rules of its colour. Three
  * columns on a laptop, the words under the title on a tablet, and on a phone each row stacks
- * its number over its words. Same props as the kind's typedef (pages/program/programContent.js).
+ * its number over its words. Same props as the kind's content (src/sections/Process/process.js, `read`).
  */
-export function ProcessLedger({ id, eyebrow, title, intro, steps, cta, note }) {
+export function ProcessLedger({ id, eyebrow, title, titleEm, intro, steps, cta, note }) {
   const rows = useRef([]);
   const { reached, from } = useWalk(rows);
   const last = steps.length - 1;
   return (
     <Section id={id} surface="sand" column={false} className="process-ledger">
-      <SectionHead id={id} eyebrow={eyebrow} title={title} intro={intro} align="center" className="process-ledger__head" />
+      <SectionHead id={id} eyebrow={eyebrow} title={title} titleEm={titleEm} intro={intro} align="center" className="process-ledger__head" />
       <div className="process-ledger__frame" style={{ '--from': from, '--n': steps.length }}>
         <ol className="process-ledger__rows">
           {steps.map((s, i) => {

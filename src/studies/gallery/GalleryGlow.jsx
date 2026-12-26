@@ -50,9 +50,9 @@ const placeOf = (i, at) => (i < at ? 'before' : i > at ? 'after' : 'centre');
  * Few photos: one stands alone with its caption, in its light, with nothing to move; two or
  * three move as many do. Many: the row runs on, the count keeps up, and the room holds only
  * the light it shows and the one it is leaving.
- * Takes the gallery kind's props (programContent.js).
+ * Takes the gallery kind's props (src/sections/Gallery/gallery.js, `read`).
  */
-export function GalleryGlow({ id, eyebrow, title, intro, photos }) {
+export function GalleryGlow({ id, eyebrow, title, titleEm, intro, photos }) {
   const row = useRef(null);
   const items = useRef([]);
   const many = photos.length > 1;
@@ -90,7 +90,7 @@ export function GalleryGlow({ id, eyebrow, title, intro, photos }) {
           data-arrived={arrived && still ? 'still' : undefined}
         />
       </div>
-      <SectionHead className="gallery-glow__head" align="center" id={id} eyebrow={eyebrow} title={title} intro={intro} />
+      <SectionHead className="gallery-glow__head" align="center" id={id} eyebrow={eyebrow} title={title} titleEm={titleEm} intro={intro} />
       <ol
         ref={row}
         className="gallery-glow__row"

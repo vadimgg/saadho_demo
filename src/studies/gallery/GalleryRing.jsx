@@ -26,15 +26,15 @@ const RING_MIN = 10;
  * radius is worked from the card's width and the count so neighbours almost touch.
  * A few photos are set round more than once to fill the ring (RING_MIN); the turn takes the
  * reader from the first photo to the last, the repeats only filling the sides.
- * Takes the gallery kind's props (programContent.js); a photo's `label` stands on its card.
+ * Takes the gallery kind's props (src/sections/Gallery/gallery.js, `read`); a photo's `label` stands on its card.
  */
-export function GalleryRing({ id, eyebrow, title, intro, photos }) {
+export function GalleryRing({ id, eyebrow, title, titleEm, intro, photos }) {
   const track = useRef(null);
   useRingTurn(track);
   const count = photos.length * Math.ceil(RING_MIN / photos.length);
   return (
     <Section id={id} surface="night" column={false} className="gallery-ring">
-      <SectionHead id={id} eyebrow={eyebrow} title={title} intro={intro} align="center" />
+      <SectionHead id={id} eyebrow={eyebrow} title={title} titleEm={titleEm} intro={intro} align="center" />
       <div ref={track} className="gallery-ring__track" style={{ '--n': count, '--steps': photos.length - 1 }}>
         <div className="gallery-ring__stage">
           <ul className="gallery-ring__ring">

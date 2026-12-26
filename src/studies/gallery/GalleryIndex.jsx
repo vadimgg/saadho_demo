@@ -85,9 +85,9 @@ function Glimpse({ photo, veiled, still }) {
  * the page's ends; then Tab to the count's arrows. The pages not on show are inert.
  * A polite live region says a page has turned and which photo is chosen on it ('Page 2 of 2:
  * Lost in the Kirtan'). The photos are not links and open nothing (no pointer).
- * Takes the gallery kind's props (programContent.js).
+ * Takes the gallery kind's props (src/sections/Gallery/gallery.js, `read`).
  */
-export function GalleryIndex({ id, eyebrow, title, intro, photos }) {
+export function GalleryIndex({ id, eyebrow, title, titleEm, intro, photos }) {
   // The photos arrive as the stage's top comes up the screen, however tall it is (useArrivals,
   // with the stage as its one item: useArrival would wait for a share of a tall one to show)
   const stage = useRef(null);
@@ -120,7 +120,7 @@ export function GalleryIndex({ id, eyebrow, title, intro, photos }) {
     <Section id={id} surface="night" column={false} className="gallery-index">
       <div className="gallery-index__frame" data-phase={phase}>
         <div className="gallery-index__spread">
-          <SectionHead className="gallery-index__head" id={id} eyebrow={eyebrow} title={title} intro={intro} />
+          <SectionHead className="gallery-index__head" id={id} eyebrow={eyebrow} title={title} titleEm={titleEm} intro={intro} />
           <div ref={staged} className="gallery-index__stage" style={{ '--close-h': tallest('close'), '--loose-h': tallest('loose') }} {...swipe}>
             {pages.map(({ from }, p) => (
               <div key={p} className={cx('gallery-index__cluster', p === page && 'is-current')} inert={p !== page}>

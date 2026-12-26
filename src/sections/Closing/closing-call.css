@@ -42,12 +42,6 @@
   font-style: normal;
 }
 
-/* The five lines read as one paragraph of the page's own line height, without the gap that sets
-   separate lines apart elsewhere */
-.closing-call__note .lines__line + .lines__line {
-  margin-top: 0;
-}
-
 .closing-call__cta {
   display: flex;
   margin-top: var(--section-head-gap);

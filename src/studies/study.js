@@ -45,12 +45,12 @@ export const takeBack = (groups) => rewrite((params) => groups.flatMap((g) => g.
 /** The one of `names` the address asks for, or `own` when it asks for none there is. */
 export const chosen = (choices, key, names, own) => (names.includes(choices.get(key)) ? choices.get(key) : own);
 
-/* The page's sections, in page order: { kind, at, id, designs, design, content } */
+/* The page's sections, as they arrive: { kind, id, designs, design, content } */
 let sections = [];
 
 /** Adds a section to the page's; returns how to take it out again. */
 export function join(section) {
-  sections = [...sections, section].sort((a, b) => a.at - b.at);
+  sections = [...sections, section];
   tell();
   return () => {
     sections = sections.filter((s) => s !== section);

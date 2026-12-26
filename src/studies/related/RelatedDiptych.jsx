@@ -25,15 +25,15 @@ import './related-diptych.css';
  * The leaves stay side by side from a phone up (a container query): the photograph a narrower
  * strip beside the words on a phone, the two halves alike with room. On the narrowest, the
  * photograph lies over the words. Without a photograph the card is its words; without the
- * line, the card opens on the page's name. Same props as the kind's typedef
- * (pages/program/programContent.js).
+ * line, the card opens on the page's name. Same props as the kind's content
+ * (src/sections/Related/related.js, `read`).
  */
-export function RelatedDiptych({ id, eyebrow, title, lede, body, note, page }) {
+export function RelatedDiptych({ id, eyebrow, title, titleEm, lede, body, note, page }) {
   const photo = page.photo && { ...page.photo, position: page.photo.positionNarrow ?? page.photo.position };
   return (
     <Section id={id} column={false} className="related-diptych">
       <div className="related-diptych__frame">
-        <SectionHead className="related-diptych__head" id={id} eyebrow={eyebrow} title={title} intro={lede} align="center" />
+        <SectionHead className="related-diptych__head" id={id} eyebrow={eyebrow} title={title} titleEm={titleEm} intro={lede} align="center" />
         <div className={cx('related-diptych__card', photo && 'related-diptych__card--photo')}>
           <div className="related-diptych__leaf">
             {note && (

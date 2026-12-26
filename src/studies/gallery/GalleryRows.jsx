@@ -28,14 +28,14 @@ import './gallery-rows.css';
  * only the light changes. A photo the reader did not see coming (gone by in a jump, above the
  * screen when the page opened) is simply lit (data-arrived="still"). Reduced motion keeps the
  * light, a row lighting as one, without the wave along it. The photos are not links:
- * no hover, no pointer. Same props as the kind's typedef (pages/program/programContent.js).
+ * no hover, no pointer. Same props as the kind's content (src/sections/Gallery/gallery.js, `read`).
  */
-export function GalleryRows({ id, eyebrow, title, intro, photos }) {
+export function GalleryRows({ id, eyebrow, title, titleEm, intro, photos }) {
   const lamps = useRef([]);
   const { reached, from, still } = useArrivals(lamps);
   return (
     <Section id={id} surface="night" column={false} className="gallery-rows">
-      <SectionHead className="gallery-rows__head" id={id} eyebrow={eyebrow} title={title} intro={intro} />
+      <SectionHead className="gallery-rows__head" id={id} eyebrow={eyebrow} title={title} titleEm={titleEm} intro={intro} />
       <ol className="gallery-rows__wall" style={{ '--from': from }}>
         {photos.map((photo, i) => (
           <li

@@ -20,6 +20,11 @@
   margin-top: 0.75em;
 }
 
+/* As one paragraph of the parent's line height */
+.lines__line--tight + .lines__line--tight {
+  margin-top: 0;
+}
+
 /* A strong line: the sans's strong weight (base.css), in the section's full ink */
 .lines__line strong {
   color: var(--section-ink);

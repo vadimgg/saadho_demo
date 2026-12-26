@@ -21,7 +21,7 @@ export function ClosingCall({ text, note, cta, after, quote, mark, className }) 
         <p className="closing-call__text t-title">{text}</p>
         {note && (
           <p className="closing-call__note t-highlight">
-            <Lines value={note} />
+            <Lines value={note} tight />
           </p>
         )}
         {cta && (

@@ -212,6 +212,14 @@
     opacity var(--dur) var(--ease-tone);
 }
 
+/* Its focus ring stands close: the places reach almost to the screen's edges, which would cut one
+   further out. It goes round the words, which hang a little under the place (nothing moves) */
+.tabbar__item:focus-visible {
+  outline-offset: 0;
+  height: calc(var(--tabbar-h) + 4px);
+  margin-bottom: -4px;
+}
+
 /* Letterspacing leaves air after the last letter; take it back so words sit centred. Words longer
    than their place end softly in "…" rather than running into their neighbours */
 .tabbar__name {

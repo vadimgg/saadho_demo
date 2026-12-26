@@ -39,7 +39,6 @@ export function VoicesCarousel({ id, eyebrow, title, titleEm, items }) {
       </ol>
       {(!ready || !(atStart && atEnd)) && (
         <CarouselControls
-          className="voices-carousel__controls"
           labels={items.map((v) => v.name)}
           isOn={(i) => shown[i]}
           onStep={step}

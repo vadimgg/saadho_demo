@@ -18,10 +18,10 @@ import './verse-pillar.css';
  * the browser can, so the light keeps pace with the reader; elsewhere line by line once the
  * poem is in view). A soft shaft of the same light lies behind the whole poem. A line that
  * wraps on a phone wraps evenly, and the light between lines tells one line from the next.
- * Same props as the kind's typedef (pages/program/programContent.js).
+ * Same props as the kind's content (src/sections/Verse/verse.js, `read`).
  * Reduced motion: the light fades in where it stands instead of being drawn down.
  */
-export function VersePillar({ id, eyebrow, title, lines, name }) {
+export function VersePillar({ id, eyebrow, title, titleEm, lines, name }) {
   const poemRef = useRef(null);
   // Where the scroll can't drive it, the light comes down line by line once the poem is in view
   const seen = useInView(poemRef, 0.3);
@@ -31,7 +31,7 @@ export function VersePillar({ id, eyebrow, title, lines, name }) {
       <span className="verse-pillar__crown" aria-hidden="true">
         {light()}
       </span>
-      <SectionHead id={id} eyebrow={eyebrow} title={title} align="center" />
+      <SectionHead id={id} eyebrow={eyebrow} title={title} titleEm={titleEm} align="center" />
       <figure ref={poemRef} className={cx('verse-pillar__poem', seen && 'is-seen')}>
         <span className="verse-pillar__shaft" aria-hidden="true" />
         <blockquote className="verse-pillar__lines">
