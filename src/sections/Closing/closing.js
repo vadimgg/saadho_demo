@@ -22,7 +22,7 @@ export const closing = {
       text: title,
       note: toLines(opening),
       quote,
-      cta: callIn(parts, page),
+      cta: await callIn(parts, page),
       painting: painting && (await paintingNamed(painting)),
       mark,
     };

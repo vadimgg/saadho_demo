@@ -23,7 +23,7 @@ export const schedule = {
     yours: z.string().default('your time'),
     batchesLabel: z.string().default('Batches'),
   },
-  read({ parts }, { offset, zone, yours, batchesLabel }, page) {
+  async read({ parts }, { offset, zone, yours, batchesLabel }, page) {
     const batches = parts.filter((p) => p.is === 'Batch');
     if (!batches.length) throw new Error('needs a <Batch>');
     return {
@@ -48,7 +48,7 @@ export const schedule = {
         }),
       })),
       batchesLabel,
-      cta: callIn(parts, page),
+      cta: await callIn(parts, page),
       note: noteIn(parts),
       // Longer notes, each with a line that opens it: <Note label="In a time zone where…?">
       notes: parts.filter((p) => p.is === 'Note' && p.attrs.label).map((n) => ({ label: n.attrs.label, text: n.opening[0]?.text })),
