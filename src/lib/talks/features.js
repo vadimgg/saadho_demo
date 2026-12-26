@@ -1,4 +1,5 @@
 import { z } from 'astro/zod';
+import { KINDS } from './places.js';
 import { strictObject } from './strictObject.js';
 
 /* content/site/talks.yaml: what the talks' pages are made of, and the page's own words. */
@@ -35,10 +36,18 @@ export const talksPage = strictObject('The talks page', {
   sentence: words('The sentence', 'talksOn everything talksYou saved hi en short medium long change takeOff'),
   subjects: words('The subjects', 'every everything saved language length any hi en short medium long show showOne close'),
   list: words('The list', 'count one none goOn everything more shown closeTo allOf inHindi seconds minutes hours'),
+  more: words('The way through the list', 'newer toNewest newest shown goTo years months talks talksFrom from here'),
   search: words(
     'The search',
-    'label placeholder within open stop leave begin subjects talks allTalks said saidNote allSaid saidAt moreMoments asked about everyTalk beyond nothing nothingIn tryOne elsewhere elsewhereOne meant orBegin failed',
+    'label placeholder within open stop leave begin subjects talks saidNote everyTalk beyond nothing nothingIn tryOne elsewhere elsewhereOne meant orBegin failed',
   ),
+  found: strictObject('Where a talk was found', {
+    only: line,
+    all: line,
+    kinds: words('The kinds of place', KINDS.join(' ')),
+    at: words('The places', KINDS.join(' ')),
+    also: words('The other places', `begin ${KINDS.join(' ')} and once times`),
+  }),
   card: words('The card', 'details film aboutTalk detailsOf backToFilm play open readQuestion readQuestions openWithQuestions asked closeFilm hi en'),
   talk: words("The talk's page", 'back asked save saved goOnFrom playFrom next question ask'),
   heads: words('The heads', 'title allTalks back language length'),

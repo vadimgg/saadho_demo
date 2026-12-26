@@ -1,0 +1,11 @@
+/* The foot of the list (MoreFoot.jsx) */
+.more-foot {
+  display: grid;
+  justify-items: center;
+  gap: 12px;
+  padding-top: 30px;
+}
+
+.more-foot__shown {
+  color: var(--ink-3);
+}

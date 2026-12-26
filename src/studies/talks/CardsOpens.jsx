@@ -1,4 +1,4 @@
-import { useId, useRef, useState } from 'react';
+import { useId, useRef } from 'react';
 import { PenIcon } from '#components/icons/PenIcon.jsx';
 import { Film } from '#components/talks/Film.jsx';
 import { TalkList } from '#components/talks/TalkList.jsx';
@@ -11,34 +11,34 @@ import { langOf, metaOf, say } from '#lib/talks/tell.js';
 // Where in each still the face is, in % of the way across
 import faces from './faces.json';
 import { settle } from './settle.js';
+import { useColumns } from './useColumns.js';
+import { useOpenTalks } from './useOpenTalks.js';
 import './cards-opens.css';
 
 /**
- * The talks as rows, one of which stands open: its film, and all that is told of it, with nothing cut.
- * A press on another opens that one where it stands, over both columns, and folds this one.
- * The newest is open at first.
- * talks, lead: as every list of cards takes them (TalksPage)
+ * The talks as rows, each of which opens where it stands: its film, and all that is told of it, with
+ * nothing cut. Any number are open at once, and each folds by its own press. Where there is width for two
+ * columns each flows on its own, so opening one moves only what is under it.
+ * talks: as every list of cards takes them (TalksPage); the newest is a row like the others
  */
-export function CardsOpens({ talks, lead }) {
-  // undefined: nothing has been pressed yet
-  const [pressed, setPressed] = useState();
-  const open = pressed === undefined && lead ? talks[0]?.id : pressed;
-
-  const turn = (card, id) => {
-    const other = card.parentElement.querySelector('.is-open');
-    settle(card, () => setPressed(id), other && other !== card ? [other] : []);
-  };
+export function CardsOpens({ talks }) {
+  const list = useRef(null);
+  const { open, turn } = useOpenTalks(talks);
+  useColumns(list);
   return (
-    <TalkList className="cards-opens">
-      {talks.map((talk, i) => (
-        <CardOpens key={talk.id} talk={talk} at={i} open={talk.id === open} soon={!i} onTurn={turn} />
-      ))}
-    </TalkList>
+    <div className="cards-opens">
+      <TalkList className="cards-opens__list" ref={list}>
+        {talks.map((talk, i) => (
+          <CardOpens key={talk.id} talk={talk} open={open.has(talk.id)} soon={i < 2} onTurn={turn} />
+        ))}
+      </TalkList>
+    </div>
   );
 }
 CardsOpens.needsTexts = true;
+CardsOpens.allAlike = true;
 
-function CardOpens({ talk, at, open, soon, onTurn }) {
+function CardOpens({ talk, open, soon, onTurn }) {
   const { words } = useTalksContext();
   const about = useId();
   const card = useRef(null);
@@ -50,17 +50,22 @@ function CardOpens({ talk, at, open, soon, onTurn }) {
   function turn() {
     // What had the keyboard's focus may be about to go
     if (open) button.current.focus({ preventScroll: true });
-    onTurn(card.current, open ? null : talk.id);
-    if (open) film.stop();
+    settle(
+      card.current,
+      () => {
+        onTurn(talk.id);
+        if (open) film.stop();
+      },
+      [],
+      { stays: true },
+    );
   }
 
   return (
     <article
       className={cx('card-opens', 'arrive', open && 'is-open')}
       ref={card}
-      // In two columns the open one takes a line of its own: before its left neighbour, so it opens on the
-      // line it stood on and leaves no hole
-      style={{ '--face': faces[talk.id] / 100, '--at': at * 2, '--at-wide': open ? (at - (at % 2)) * 2 - 1 : at * 2 }}
+      style={{ '--face': faces[talk.id] / 100 }}
       onKeyDown={(e) => {
         if (e.key !== 'Escape' || !open) return;
         e.stopPropagation();
@@ -72,7 +77,7 @@ function CardOpens({ talk, at, open, soon, onTurn }) {
       </div>
       <div className="card-opens__text" data-settle="words">
         <div className="card-opens__head">
-          <h2 className={open ? 't-heading' : 't-statement-s'}>
+          <h2 className={cx('card-opens__title', open ? 't-heading' : 't-statement-s')}>
             <a
               href={`/talks/${talk.id}`}
               lang={langOf(talk.title)}

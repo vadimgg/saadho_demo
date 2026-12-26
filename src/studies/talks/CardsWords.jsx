@@ -3,6 +3,7 @@ import { PenIcon } from '#components/icons/PenIcon.jsx';
 import { Film } from '#components/talks/Film.jsx';
 import { TalkList } from '#components/talks/TalkList.jsx';
 import { useTalksContext } from '#components/talks/TalksContext.js';
+import { TalkOnward } from '#components/talks/TalkWords.jsx';
 import { useTalkFilm } from '#components/talks/useTalkFilm.js';
 import { cx } from '#lib/cx.js';
 import { inHindiLetters, langOf, lengthInWords, monthOf, timeOf } from '#lib/talks/tell.js';
@@ -80,6 +81,9 @@ function CardWords({ talk, large, soon }) {
             {monthOf(talk.published)}
             {inHindi && ` · ${words.list.inHindi}`}
           </p>
+          <span className="card-words__open">
+            <TalkOnward talk={talk} label={words.card.open} second />
+          </span>
           {film.on && (
             <button type="button" className="card-words__shut" onClick={() => turn(film.stop)}>
               <PenIcon name="close" />

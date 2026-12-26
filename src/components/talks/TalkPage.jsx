@@ -1,4 +1,4 @@
-import { useMemo } from 'react';
+import { useEffect, useMemo } from 'react';
 import { useHydrated } from '#lib/hooks.js';
 import { Chip } from '#components/Chip.jsx';
 import { ArrowIcon } from '#components/icons/BrushIcons.jsx';
@@ -32,6 +32,15 @@ function Talk({ talk, tags, base, words }) {
   const at = hydrated ? parseInt(new URLSearchParams(window.location.search).get('t'), 10) : NaN;
   const isAt = at >= 0 && at < talk.seconds;
   const film = useTalkFilm(talk, isAt ? at : undefined);
+  // &play: from a press on that moment, which was the press to play. Once: not when the page is come back to
+  const { play } = film.film;
+  useEffect(() => {
+    const address = new URL(window.location);
+    if (!isAt || !address.searchParams.has('play')) return;
+    address.searchParams.delete('play');
+    window.history.replaceState(window.history.state, '', address);
+    play(at);
+  }, [isAt, at, play]);
   return (
     <article className="talk-page container">
       <a className="talk-page__back t-meta" href={base}>
