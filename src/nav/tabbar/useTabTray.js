@@ -8,7 +8,7 @@ import { afterTransitions } from '#lib/motion.js';
  *
  * It closes when one of its pages is chosen (close), on Esc (focus returning to its tab if
  * it was in the card), when focus moves on past it, on a tap beside it (the bar's veil), when
- * the page scrolls or the address changes, and at once whenever the bar steps away (shown
+ * the page scrolls, and at once whenever the bar steps away (shown
  * false: the menu opening, the full header).
  *
  * refsOf(key): { tab, tray }, refs for the shortcut's button and its card (TabBar passes them
@@ -73,12 +73,10 @@ export function useTabTray(shown) {
     window.addEventListener('keydown', onKey);
     document.addEventListener('focusin', onFocus);
     window.addEventListener('scroll', close, { passive: true });
-    window.addEventListener('hashchange', close);
     return () => {
       window.removeEventListener('keydown', onKey);
       document.removeEventListener('focusin', onFocus);
       window.removeEventListener('scroll', close);
-      window.removeEventListener('hashchange', close);
     };
   }, [openKey, refs, close]);
 

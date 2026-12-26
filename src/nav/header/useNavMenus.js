@@ -18,8 +18,8 @@ const HOVER_CLOSE_MS = 240;
  *   Compact layout: there is no hover there, and no panels (their links aren't shown),
  *   so only the cards open, each on a tap (or Enter) of its button, and close on a
  *   second tap.
- *   Everywhere: a click outside, or Esc, closes; Esc from inside a card puts focus back
- *   on its button. Whatever is open lets go when the layout changes.
+ *   Everywhere: a click outside, or Esc, closes; Esc from inside a panel or a card puts focus
+ *   back on its link or button. Whatever is open lets go when the layout changes.
  *
  * rootRef:   the header (clicks outside it close).
  * panelKeys: the keys whose panels share the sheet (moving between them is instant).
@@ -32,15 +32,13 @@ const HOVER_CLOSE_MS = 240;
  *              swapping inside it may drop focus for a moment, so only focus truly
  *              moving elsewhere closes it
  *   holdOpen   () => true while the item must not fold away on hover-out
- * triggerProps(key, { link }) goes on the button that opens a card: its ref (Esc comes
- *   back to it), aria-expanded, and a click that opens or closes the card. A link
- *   (link: true) does so only in the compact layout; elsewhere, and for a click meant
- *   for a new tab or window, it goes to its page.
+ * triggerProps(key, { link }) goes on the button that opens a card: aria-expanded, and a
+ *   click that opens or closes the card. A link (link: true) does so only in the compact
+ *   layout; elsewhere, and for a click meant for a new tab or window, it goes to its page.
  */
 export function useNavMenus(rootRef, { panelKeys, compact = false }) {
   const [shown, setShown] = useState(null);
   const timer = useRef(null);
-  const triggers = useRef(new Map());
 
   // Set during render, so nothing open is ever drawn in the other layout
   const [layout, setLayout] = useState(compact);
@@ -86,10 +84,10 @@ export function useNavMenus(rootRef, { panelKeys, compact = false }) {
     clearTimeout(timer.current);
     setShown((k) => (k === key ? null : key));
   };
-  // Esc from inside the open card (useDismiss closes it): back to its button, rather than
-  // focus being dropped as the card folds away out of reach
+  // Esc from inside the open panel or card (useDismiss closes it): back to its link or button,
+  // the first in its item, rather than focus being dropped as it folds away out of reach
   const escBack = (key) => (e) => {
-    if (e.key === 'Escape' && openKey === key) triggers.current.get(key)?.focus();
+    if (e.key === 'Escape' && openKey === key) e.currentTarget.querySelector('a, button').focus();
   };
 
   const itemProps = (key, { className, form = false, holdOpen } = {}) => ({
@@ -106,10 +104,6 @@ export function useNavMenus(rootRef, { panelKeys, compact = false }) {
   });
 
   const triggerProps = (key, { link = false } = {}) => ({
-    ref: (el) => {
-      if (el) triggers.current.set(key, el);
-      else triggers.current.delete(key);
-    },
     'aria-expanded': openKey === key,
     onClick: (e) => {
       if (link && !(compact && isPlainClick(e))) return;

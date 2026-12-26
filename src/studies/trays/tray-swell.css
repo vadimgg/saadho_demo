@@ -1,7 +1,7 @@
 /* =========================================================
    swell (TraySwell.jsx): the bar swells up above its tab into the card.
 
-   While its card is open the bar is paper (the bar's own CSS: tabbar-brush.css, joinsBar), and
+   While its card is open the bar is paper (bar-answers.css, joinsBar), and
    only above the pressed tab its top edge swells up: a neck about as wide as the tab's place,
    the current tab's coin seated in it, widening through soft inward-curving shoulders into the
    card of pages. The bar, the neck and the card read as one surface: the same paper and grain,

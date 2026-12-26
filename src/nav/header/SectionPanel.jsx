@@ -22,7 +22,7 @@ import './section-panel.css';
  * onHeight(px): told its height while it's open, measured before the paint (useNavSheet).
  */
 export function SectionPanel({ section, current, open, loadPhoto, onHeight, onNavigate }) {
-  const { groups, items, footer, photo } = section;
+  const { groups, items, more, photo } = section;
   const box = useRef(null);
   useLayoutEffect(() => {
     const el = box.current;
@@ -46,11 +46,11 @@ export function SectionPanel({ section, current, open, loadPhoto, onHeight, onNa
           labelClassName="nav__panel-label"
           onNavigate={onNavigate}
         />
-        {footer && (
+        {more && (
           <MoreLink
-            hint={footer.hint}
-            label={footer.label}
-            href={footer.href}
+            hint={more.hint}
+            label={more.label}
+            href={more.href}
             onClick={onNavigate}
             className="nav__panel-more"
             style={{ '--i': items.length }}

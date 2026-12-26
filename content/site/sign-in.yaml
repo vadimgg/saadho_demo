@@ -1,0 +1,47 @@
+# Signing in (the header's card and the phone menu), and what is there once someone has.
+
+signIn:
+  label: Sign in
+  # Over the form
+  title: Welcome to Saadho
+  lede: An evolutionary journey towards Truth, Awakening and Ananda.
+
+  # The form: first a mobile number, or an email outside India; then the code sent to it
+  form:
+    mobile: Mobile number
+    mobileExample: 98765 43210
+    mobileHelp: We’ll text you a one-time code.
+    # When what was typed can't be an Indian mobile
+    mobileForeign: We can text Indian numbers only.
+    useEmail: Use email instead
+    email: Email
+    emailExample: you@example.com
+    emailHelp: We’ll email you a one-time code.
+    useMobile: Use mobile instead
+    sendCode: Send code
+    # The number or email follows these words
+    codeSent: Enter the 6-digit code sent to
+    emailCodeHelp: Not in your inbox? Look in spam, or resend.
+    changeMobile: Change number
+    changeEmail: Change email
+    resend: Resend code
+    submit: Sign in
+    done: You’re signed in.
+
+  # Under the form: these words, then the pages they name
+  agree: By continuing, you agree to our
+  links:
+    - { label: Terms, href: /terms }
+    - { label: Privacy Policy, href: /privacy }
+
+# My Sadhana Space, for whoever is signed in: its name, its first page, its pages and the way out
+account:
+  label: My Sadhana Space
+  href: /mss
+  items:
+    - { label: Today, href: /mss }
+    - { label: My Satsangs, href: /mss/satsangs }
+    - { label: My Sutras, href: /mss/sutras }
+    - { label: My Questions, href: /mss/questions }
+    - { label: Profile, href: /mss/profile }
+  signOut: Sign out

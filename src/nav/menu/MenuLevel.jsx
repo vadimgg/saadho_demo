@@ -1,9 +1,7 @@
 import { cx } from '#lib/cx.js';
 import { ArrowIcon } from '#components/icons/BrushIcons.jsx';
+import { useNavContent } from '#nav/navContent.js';
 import './menu.css';
-
-// The way back to the sections, named as the bottom bar names the menu (TabBar.jsx)
-const BACK_LABEL = 'Menu';
 
 /**
  * One level of the phone menu below the sections (a section's pages, Sign in, or
@@ -24,11 +22,12 @@ const BACK_LABEL = 'Menu';
  * contents count on from 1.
  */
 export function MenuLevel({ id, title, shown, word, clay = false, plain = false, headRef, onBack, media, children }) {
+  const { menu } = useNavContent();
   return (
     <div id={id} className={cx('menu__level', 'menu__pages', plain && 'menu__pages--plain', shown && 'is-shown')} inert={!shown}>
       <button type="button" className="menu__return menu__rise t-label" style={{ '--i': 0 }} onClick={onBack}>
         <ArrowIcon className="menu__return-arrow" />
-        {BACK_LABEL}
+        {menu.label}
       </button>
       <div className="menu__group">
         <div

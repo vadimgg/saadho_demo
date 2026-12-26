@@ -70,6 +70,8 @@ Imports use `#sections/…`, `#components/…`, `#lib/…`, `#assets/…` (packa
   hex, no `rgba()` of a palette colour, no anonymous `cubic-bezier()`. For a one-off transparency,
   `color-mix(in srgb, var(--token) N%, transparent)`. Neutral highlights and shadows inside one
   recipe (the glass, a button's glaze) may stay literal.
+- Write `backdrop-filter` alone, never beside `-webkit-backdrop-filter`: the build adds the prefix, and
+  given both it keeps only the prefixed one, so Chrome loses the glass (never seen in `make dev`).
 - A value two components use, or that someone might change across the site, is a token. Choreography
   and geometry only one component needs are custom properties on its root.
 - A theme only sets palette values. Components never ask which theme is on.

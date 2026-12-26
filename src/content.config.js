@@ -3,6 +3,7 @@ import { file, glob } from 'astro/loaders';
 import { z } from 'astro/zod';
 import { MARK_SETS } from '#components/icons/markSets.js';
 import { formWords } from '#forms/words.js';
+import * as site from '#nav/navSchema.js';
 
 /* What content/ and assets/images.yaml may hold. A file that doesn't fit stops the build and is
    named, with what is wrong in it. What a page's sections may hold is with each section
@@ -54,4 +55,11 @@ const images = defineCollection({ loader: file('assets/images.yaml'), schema: im
 /** The forms' words: content/forms/ask.yaml is the form "ask"; shared.yaml, what they all say. */
 const forms = defineCollection({ loader: glob({ base: './content/forms', pattern: '*.yaml' }), schema: formWords });
 
-export const collections = { pages, images, forms };
+/** The words every page shares, a file each in content/site (src/nav/readNav.js reads them). */
+const siteFile = (name, schema) => defineCollection({ loader: glob({ base: './content/site', pattern: `${name}.yaml` }), schema });
+const navigation = siteFile('navigation', site.navigation);
+const footer = siteFile('footer', site.footer);
+const signIn = siteFile('sign-in', site.signIn);
+const notReady = siteFile('not-ready', site.notReady);
+
+export const collections = { pages, images, forms, navigation, footer, signIn, notReady };

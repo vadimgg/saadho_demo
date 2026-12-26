@@ -1,0 +1,119 @@
+/* =========================================================
+   How the bottom bar answers each studied card while it is open (the bar carries the design's name,
+   data-tray). The site's own card, ink, has its veil in the bar's CSS (nav/tabbar/tabbar.css).
+   ========================================================= */
+
+/* ---------- What lies behind the card ----------
+   A soft dim (ripple, fan, tide, swell); a deeper scrim under rise's sheet; a frost of the paper
+   over the page for grow (apple.com's curtain, Tunic's blurred world behind a crisp page); and
+   mala, which lays its names straight over the page, stills it further into paper than ink does,
+   enough for words in ink to read over the night or a photo */
+.tabbar:not([data-tray='ink'], [data-tray='mala']) .tabbar__veil {
+  background: color-mix(in srgb, var(--shade) 22%, transparent);
+  backdrop-filter: none;
+}
+
+.tabbar[data-tray='rise'] .tabbar__veil {
+  background: color-mix(in srgb, var(--shade) 32%, transparent);
+}
+
+.tabbar[data-tray='grow'] .tabbar__veil {
+  background: color-mix(in srgb, var(--paper) 30%, transparent);
+  backdrop-filter: blur(8px) saturate(0.85);
+}
+
+.tabbar[data-tray='mala'] .tabbar__veil {
+  background: var(--paper-grain), color-mix(in srgb, var(--paper) 88%, transparent);
+  backdrop-filter: grayscale(0.7) sepia(0.2) blur(3px);
+}
+
+/* ---------- The bar stepping back for it (rise, mala) ----------
+   Its glass and its places move at --away, the pace each way, on the state it is heading for: back
+   with the bar's own soft start and long settle, once the card has begun to go. Reduced motion: it
+   stays where it is, and only fades (--motion) */
+.tabbar:is([data-tray='rise'], [data-tray='mala']) {
+  --away: var(--dur-slow) var(--ease-unfold) 160ms;
+}
+
+.tabbar:is([data-tray='rise'], [data-tray='mala'])::before {
+  transition:
+    backdrop-filter var(--dur-quick) var(--ease-tone),
+    background-color var(--dur-quick) var(--ease-tone),
+    box-shadow var(--dur-quick) var(--ease-tone),
+    --brush-glass-foot var(--dur-quick) var(--ease-tone),
+    translate var(--away),
+    opacity var(--away);
+}
+
+.tabbar:is([data-tray='rise'], [data-tray='mala'])::after {
+  transition:
+    opacity var(--dur-quick) var(--ease-tone),
+    translate var(--away);
+}
+
+.tabbar:is([data-tray='rise'], [data-tray='mala']) .tabbar__item {
+  transition:
+    color var(--dur-quick) var(--ease-tone),
+    opacity var(--dur) var(--ease-tone),
+    translate var(--away);
+}
+
+/* rise: the bar sinks away below the screen's foot, its glass and its places together, as the sheet
+   rises from behind it. The places go all the way down, the coin with them (it stands
+   --tabbar-reach over the bar's edge), so none of it peeks over the sheet's foot as they return */
+.tabbar[data-tray='rise'].is-tray-open {
+  --away: var(--fold);
+}
+
+.tabbar[data-tray='rise'].is-tray-open::before,
+.tabbar[data-tray='rise'].is-tray-open::after {
+  translate: 0 calc(100% * var(--motion));
+}
+
+.tabbar[data-tray='rise'].is-tray-open .tabbar__item {
+  translate: 0 calc((100% + var(--tabbar-reach) + 16px + env(safe-area-inset-bottom)) * var(--motion));
+  opacity: 0;
+}
+
+/* The light glass fades as it goes; the dark stays lit, or the page would show through it as it
+   fades back in. Under reduced motion it can't sink, so it fades too */
+.tabbar[data-tray='rise'].is-tray-open::after,
+.tabbar[data-tray='rise'].is-tray-open:not(.tabbar--dark)::before {
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tabbar[data-tray='rise'].is-tray-open::before {
+    opacity: 0;
+  }
+}
+
+/* mala: the other places settle into a low, quiet band, and the glass with them, so the pressed one
+   (the meru the thread rises from) stands alone */
+.tabbar[data-tray='mala'].is-tray-open {
+  --away: var(--unfold);
+}
+
+.tabbar[data-tray='mala'].is-tray-open::before,
+.tabbar[data-tray='mala'].is-tray-open::after {
+  translate: 0 calc(30% * var(--motion));
+}
+
+.tabbar[data-tray='mala'].is-tray-open .tabbar__item:not([aria-expanded='true']) {
+  translate: 0 calc(16px * var(--motion));
+  opacity: 0.35;
+}
+
+/* ---------- The bar as the card's own paper (tide, swell: joinsBar) ----------
+   While the card is open and until it has gone, the bar is one surface with it, solid, with no rim
+   or shadow between them (as the client's panels sketch has it: "the bar and the panel are one
+   surface while open"). It keeps its light tone then */
+.tabbar.is-joined {
+  --brush-glass: var(--paper-sheet);
+  --brush-glass-foot: transparent;
+  --brush-glass-filter: none;
+}
+
+.tabbar.is-joined::before {
+  box-shadow: none;
+}

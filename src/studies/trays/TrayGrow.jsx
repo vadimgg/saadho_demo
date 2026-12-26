@@ -10,7 +10,7 @@ import './tray-grow.css';
  * Switching straight from another tab's card (from), it starts as that card, measured before
  * paint (useTrayGrowFrom), and reshapes into its own; the card it replaces (to) gives way at
  * once. The paper is its own layer (the sheet), which says which of the two it is doing
- * (data-switch), for the card and its lines to follow. The props are TabTray's (trays/trays.js).
+ * (data-switch), for the card and its lines to follow. The props: nav/tabbar/trayDesign.js.
  */
 export function TrayGrow({ from, to, ...props }) {
   useTrayGrowFrom(props.ref, from);
