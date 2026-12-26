@@ -99,7 +99,7 @@ export const STUDIES = {
     card: {
       // Rows, one of which opens where it stands: its film and all that is told of it
       opens: { Cards: CardsOpens },
-      // What it is about leads, and the picture melts into the paper
+      // What it is about leads; its film stands whole beside it, growing out of the paper
       words: { Cards: CardsWords },
     },
   },
