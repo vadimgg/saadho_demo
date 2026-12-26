@@ -42,6 +42,8 @@ its address, `aria-current`, and what a plain press does. So it opens in a new t
   over the list, as wide as the nearest positioned element.
 - `useSeek(search, field)`: begins a search in the same press as the focus. `useFocusAlong(head, view)`: the keyboard
   goes to the name of what was opened, and back to the word that opened it (`data-opens`).
+- For a head whose words stay where they are: `useFocusKept(head, view)`, which moves the keyboard only when what had
+  it is gone, and `useMadeRoom(ref, view)`, for the list that makes room under them.
 
 **The rules a head keeps**
 

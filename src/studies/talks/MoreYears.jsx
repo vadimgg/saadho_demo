@@ -1,4 +1,4 @@
-import { useCallback, useId, useRef, useState } from 'react';
+import { useCallback, useEffect, useId, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { Ornament } from '#components/icons/Ornament.jsx';
 import { PenIcon } from '#components/icons/PenIcon.jsx';
@@ -73,6 +73,10 @@ function Years({ words, times, link, read, className, said, children }) {
     setOpen(false);
   }, []);
   useDismiss(whole, open, close);
+  // Opened low on the screen, it comes wholly into sight
+  useEffect(() => {
+    if (open) whole.current.querySelector('.years-panel').scrollIntoView({ block: 'nearest' });
+  }, [open]);
   return (
     <span className="more-years__open" ref={whole}>
       <button type="button" className={className} ref={button} aria-expanded={open} aria-controls={id} onClick={() => setOpen(!open)}>
