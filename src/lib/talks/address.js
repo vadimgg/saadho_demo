@@ -6,6 +6,7 @@ import { LENGTHS } from './filters.js';
     /talks                     everything
     /talks/on/anger            a subject: a topic or a tag, by its key. A page of its own, built, so
                                that it can be shared, read without script and found by a search engine
+    ?among=mind,emotions       any of these topics
     ?language=hi &length=short how the list is narrowed
     ?saved                     the reader's own list
     ?q=anger                   what is searched for
@@ -18,7 +19,7 @@ const LANGUAGES = ['hi', 'en'];
 const one = (params, key, of) => (of.includes(params.get(key)) ? params.get(key) : null);
 
 /** Nothing chosen. */
-export const NOTHING = { topic: null, tag: null, language: null, length: null, saved: false, q: null };
+export const NOTHING = { topic: null, tag: null, among: null, language: null, length: null, saved: false, q: null };
 
 /** The topic a tag is met under: the one the reader came from, if it has the tag, else its first. */
 export function topicOfTag(topics, tag, from) {
@@ -41,8 +42,10 @@ export function readAddress({ pathname, search }, { base, topics }, from) {
   const params = new URLSearchParams(search);
   const [, key] = pathname.slice(base.length).match(/^\/on\/([a-z0-9-]+)/) ?? [];
   const known = topics.some((t) => t.key === key || t.tags.includes(key));
+  const among = topics.map((t) => t.key).filter((topic) => params.get('among')?.split(',').includes(topic));
   return {
     ...subjectOf(topics, known ? key : null, from),
+    among: !known && among.length ? among : null,
     language: one(params, 'language', LANGUAGES),
     length: one(params, 'length', Object.keys(LENGTHS)),
     saved: params.has('saved'),
@@ -51,14 +54,15 @@ export function readAddress({ pathname, search }, { base, topics }, from) {
 }
 
 /** The address of a choice, on the same page: `search` is the present one, whose other words are kept. */
-export function addressOf({ topic, tag, language, length, saved, q }, base, search = '') {
+export function addressOf({ topic, tag, among, language, length, saved, q }, base, search = '') {
   const params = new URLSearchParams(search);
   const put = (key, value) => (value === null || value === undefined || value === false ? params.delete(key) : params.set(key, value === true ? '' : value));
+  put('among', topic || tag ? null : among?.join(','));
   put('language', language);
   put('length', length);
   put('saved', saved);
   put('q', q);
-  const said = params.toString().replace(/=(?=&|$)/g, '');
+  const said = params.toString().replace(/=(?=&|$)/g, '').replaceAll('%2C', ',');
   const subject = tag ?? topic;
   return `${base}${subject ? `/on/${subject}` : ''}${said && `?${said}`}`;
 }

@@ -48,17 +48,17 @@ export function useTalksPage({ base, title, subject: builtOn, topics, tags, firs
   const talks = useAllTalks();
   const names = useMemo(() => Object.fromEntries([...topics, ...tags].map(({ key, name }) => [key, name])), [topics, tags]);
 
-  const { topic, tag, language, length, q } = choice;
+  const { topic, tag, among, language, length, q } = choice;
   const chosen = tag ?? topic;
   const counts = useMemo(() => (talks ? countChoices(talks, topics, tags, choice) : built.counts), [talks, topics, tags, choice, built]);
   const on = useMemo(() => talks?.filter((talk) => passes(talk, choice)), [talks, choice]);
   const everything = useMemo(() => (talks ? talks.filter((talk) => passes(talk, { language, length })).length : built.all), [talks, language, length, built]);
 
   // How many are shown of this choice; another begins again
-  const of = `${chosen}|${language}|${length}`;
+  const of = `${chosen}|${among}|${language}|${length}`;
   const [opened, setOpened] = useState({ of, more: 0 });
   const more = opened.of === of ? opened.more : 0;
-  const narrowed = Boolean(chosen || language || length);
+  const narrowed = Boolean(chosen || among || language || length);
   const oneColumn = useMediaQuery('(max-width: 699px)');
   const step = (oneColumn && Cards.phoneStep) || STEP;
   // One more where the newest takes a line of two, so the rows under it are whole
@@ -75,7 +75,7 @@ export function useTalksPage({ base, title, subject: builtOn, topics, tags, firs
   /** Makes a choice. Another subject is a step that Back undoes, and starts at the top. */
   const choose = useCallback(
     (change) => {
-      const moves = 'topic' in change || 'tag' in change;
+      const moves = ['topic', 'tag', 'among'].some((key) => key in change);
       const next = moves ? { ...NOTHING, language, length, ...change } : { ...choice, ...change };
       write(addressOf(next, base, window.location.search), moves, next.topic);
       if (moves) window.scrollTo({ top: 0, behavior: 'instant' });
@@ -128,7 +128,8 @@ export function useTalksPage({ base, title, subject: builtOn, topics, tags, firs
     head: {
       words,
       subject: chosen ? { ...subject(chosen), isTag: Boolean(tag) } : null,
-      everything: { name: words.subjects.everything, count: everything, on: !chosen, link: link({ topic: null, tag: null }, !chosen) },
+      everything: { name: words.subjects.everything, count: everything, on: !chosen && !among, link: link({ topic: null, tag: null }, !chosen && !among) },
+      among,
       topics: topics
         .filter((t) => counts.topics[t.key])
         .map((t) => ({ ...subject(t.key), open: t.key === topic, tags: t.tags.filter((key) => counts.tags[key]).map((key) => subject(key, t.key)) })),
