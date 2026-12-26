@@ -14,7 +14,7 @@ import { useNavLayout } from './useNavLayout.js';
 
 /**
  * Everything that stands round a page and moves together: the header, the phone menu and the bottom
- * bar, one island, so they share what is open, who is signed in and what lies beneath them.
+ * bar, one island, so they share what is open and who is signed in.
  *
  * SiteLayout provides two elements by their ids:
  *   page       what the menu covers, the page and its footer: out of reach (inert) while it is open
@@ -34,8 +34,7 @@ export function SiteChrome({ nav: content, section, address }) {
   const live = now !== null && sessionStatus(upcomingSatsangs(now, 1)[0], now) !== 'upcoming';
 
   const scrolled = useScrollState(80, 32);
-  const surface = useSurfaceUnder(40, 'top');
-  const surfaceBelow = useSurfaceUnder(36, 'bottom');
+  const surface = useSurfaceUnder(40);
 
   // The full header, or logo · Sign in with the phone menu and the bottom bar
   const navRow = useRef(null);
@@ -119,7 +118,6 @@ export function SiteChrome({ nav: content, section, address }) {
             <TabBar
               {...where}
               shown={(scrolled || menuInBar) && !menuOpen}
-              surface={surfaceBelow}
               live={live}
               menuOpen={menuOpen}
               onToggleMenu={toggleMenu}

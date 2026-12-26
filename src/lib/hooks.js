@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore } from 'react';
+import { watchMarks } from './marksUnder.js';
 
 const never = () => () => {};
 
@@ -292,54 +293,24 @@ export function useScrollLock(locked) {
 }
 
 /**
- * What a floating bar sits over: 'dark' when a section marked data-nav="dark"
- * (dark sections, the footer) is under the probe line, else 'light'.
- * The probe is `offset` px from the top edge, or from the bottom edge.
- *
- * Nothing is measured while scrolling: an IntersectionObserver watches a 1px line across the
- * screen at the probe (marks that move with the page's scroll-driven light included). Marked
- * sections that come or go later are picked up as they do.
+ * What the header sits over: 'dark' while anything marked data-nav="dark" (lib/marksUnder.js)
+ * crosses a line `offset` px from the top of the screen, else 'light'.
  */
-export function useSurfaceUnder(offset = 40, edge = 'top') {
+export function useSurfaceUnder(offset = 40) {
   const [surface, setSurface] = useState('light');
   useEffect(() => {
     if (!('IntersectionObserver' in window)) return;
-    const under = new Set();
-    let io = null;
-    let marked = [];
-    const watch = () => {
-      io?.disconnect();
-      under.clear();
-      const vh = window.innerHeight;
-      const y = edge === 'top' ? offset : vh - offset;
-      io = new IntersectionObserver(
-        (entries) => {
-          for (const e of entries) {
-            if (e.isIntersecting) under.add(e.target);
-            else under.delete(e.target);
-          }
-          setSurface(under.size ? 'dark' : 'light');
-        },
-        { rootMargin: `${-y}px 0px ${-(vh - y - 1)}px 0px` },
-      );
-      marked = [...document.querySelectorAll('[data-nav="dark"]')];
-      marked.forEach((el) => io.observe(el));
-      if (!marked.length) setSurface('light');
-    };
-    // Watch again only when the set of marked sections changes
-    const mo = new MutationObserver(() => {
-      const now = document.querySelectorAll('[data-nav="dark"]');
-      if (now.length !== marked.length || [...now].some((el, i) => el !== marked[i])) watch();
+    const marks = watchMarks({
+      kinds: ['dark'],
+      places: () => [{ x: 0, y: offset, width: document.documentElement.clientWidth }],
+      tell: ([under]) => setSurface(under.size ? 'dark' : 'light'),
     });
-    watch();
-    mo.observe(document.body, { subtree: true, childList: true, attributes: true, attributeFilter: ['data-nav'] });
-    window.addEventListener('resize', watch);
+    window.addEventListener('resize', marks.again);
     return () => {
-      window.removeEventListener('resize', watch);
-      mo.disconnect();
-      io.disconnect();
+      window.removeEventListener('resize', marks.again);
+      marks.stop();
     };
-  }, [offset, edge]);
+  }, [offset]);
   return surface;
 }
 

@@ -6,6 +6,7 @@ import { replay } from '#lib/replay.js';
 import { useNavContent } from '#nav/navContent.js';
 import { TabIcon } from './TabIcon.jsx';
 import { useTrayDesign } from './trayDesign.js';
+import { useGround } from './useGround.js';
 import { useTabTray } from './useTabTray.js';
 import './tabbar.css';
 import './tab-coin.css';
@@ -42,7 +43,8 @@ const release = (e) => replay(e.currentTarget, 'press');
  * are. The place whose key is `active`, the current page's section, is marked by its words and
  * its drawing, lit (tabbar.css, tab-icon.css); on a page of no section, none is.
  *
- * It is glass like the header, light over the cream page and dark over dark sections (surface).
+ * It is glass like the header, light over the cream page and dark over dark sections, and darker
+ * still over a picture, as a talk's film is (useGround).
  * While `shown` it is there; it steps away while the menu is open (the header's × closes the
  * menu). menuRef: attached to Menu, so focus can return to it as the menu closes. The coin swells
  * into place once, as the bar first shows on a page.
@@ -60,7 +62,6 @@ export function TabBar({
   active,
   activeHref,
   shown,
-  surface = 'light',
   live,
   menuOpen,
   onToggleMenu,
@@ -70,8 +71,10 @@ export function TabBar({
   const middle = middleOf(nav.tabBar);
   const { name: design, Tray } = useTrayDesign();
 
-  // The coin swells into place once, as the bar first shows on this page
   const bar = useRef(null);
+  const ground = useGround(bar);
+
+  // The coin swells into place once, as the bar first shows on this page
   const [greeting, setGreeting] = useState('waiting');
   if (shown && greeting === 'waiting') setGreeting('playing');
   useEffect(() => {
@@ -91,7 +94,8 @@ export function TabBar({
   const cls = cx(
     'tabbar',
     shown && 'is-shown',
-    surface === 'dark' && !joined && 'tabbar--dark',
+    ground !== 'light' && !joined && 'tabbar--dark',
+    ground === 'picture' && !joined && 'tabbar--deep',
     greeting === 'playing' && 'is-greeting',
     trays.openKey !== null && 'is-tray-open',
     joined && 'is-joined',
