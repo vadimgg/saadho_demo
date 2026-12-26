@@ -1,6 +1,5 @@
-import { useEffect, useRef, useState } from 'react';
+import { useRef } from 'react';
 import { createPortal } from 'react-dom';
-import { ArrowIcon } from '#components/icons/BrushIcons.jsx';
 import { PenIcon } from '#components/icons/PenIcon.jsx';
 import { cx } from '#lib/cx.js';
 import { useHydrated } from '#lib/hooks.js';
@@ -10,6 +9,9 @@ import { QuietWays } from './QuietWays.jsx';
 import { SearchField } from './SearchField.jsx';
 import { StayingBar } from './StayingBar.jsx';
 import { SubjectWords } from './SubjectWords.jsx';
+import { TopBar } from './TopBar.jsx';
+import { useFinding } from './useFinding.js';
+import { useFocusAlong } from './useFocusAlong.js';
 import { usePlace } from './usePlace.js';
 import './find-lands.css';
 
@@ -30,20 +32,8 @@ export function FindLands({ words, subject, everything, topics, ways, choose, co
   const head = useRef(null);
   const field = useRef(null);
   const sheet = useRef(null);
-  // Searching is the page's once there is a word; the field may be open before that
-  const [seeking, setSeeking] = useState(false);
-  const finding = seeking || search.q !== null;
+  const { finding, seek, stop } = useFinding(search, field);
   const shown = finding ? null : here;
-  const seek = () => {
-    setSeeking(true);
-    window.scrollTo({ top: 0, behavior: 'instant' });
-    requestAnimationFrame(() => field.current.focus({ preventScroll: true }));
-  };
-  const stop = () => {
-    setSeeking(false);
-    if (search.q !== null) search.close();
-  };
-
   useFocusAlong(head, shown ? `${shown.name}|${subject?.key ?? ''}` : '');
 
   const enter = (place) => (e) => {
@@ -75,7 +65,7 @@ export function FindLands({ words, subject, everything, topics, ways, choose, co
             {places.map((place) => (
               <li key={place.name} className="find-lands__window" style={framing(place.painting)} data-dark={place.painting.night ? '' : undefined}>
                 <Painting {...place} />
-                <button type="button" className="find-lands__enter" onClick={enter(place)} data-place={place.name}>
+                <button type="button" className="find-lands__enter" onClick={enter(place)} data-opens={place.name}>
                   <span className="t-heading-l">{place.name}</span>
                   <span className="find-lands__hint t-body-s">{place.hint}</span>
                 </button>
@@ -98,18 +88,15 @@ export function FindLands({ words, subject, everything, topics, ways, choose, co
             >
               <Painting {...place} />
               <div className="find-lands__in container">
-                <div className="find-lands__bar">
-                  {chosen?.isTag ? (
-                    <Back words={words} name={topic.name} {...topic.link} />
-                  ) : chosen ? (
-                    <Back words={words} name={place.name} onClick={() => leaveTo(place.name)} />
-                  ) : (
-                    <Back words={words} name={words.heads.allTalks} onClick={() => open(null)} />
-                  )}
-                  <button type="button" className="find-lands__seek" aria-label={words.search.open} onClick={seek}>
-                    <PenIcon name="search" />
-                  </button>
-                </div>
+                <TopBar
+                  words={words}
+                  onSearch={seek}
+                  {...(chosen?.isTag
+                    ? { to: topic.name, back: topic.link }
+                    : chosen
+                      ? { to: place.name, back: { onClick: () => leaveTo(place.name) } }
+                      : { to: words.heads.allTalks, back: { onClick: () => open(null) } })}
+                />
                 <div className="find-lands__words" key={chosen?.key ?? 'place'}>
                   <Title is={on} className={cx('find-lands__name', (chosen?.name ?? place.name).length > 16 ? 't-title' : 't-display')}>
                     {chosen?.name ?? place.name}
@@ -175,34 +162,3 @@ const Title = ({ is, children, ...rest }) => {
   const Tag = is ? 'h1' : 'h2';
   return <Tag {...rest} tabIndex={-1}>{children}</Tag>;
 };
-
-/** Where a press leads back to: a link when it is another address, else a button. */
-function Back({ words, name, ...rest }) {
-  const Tag = rest.href ? 'a' : 'button';
-  return (
-    <Tag {...(!rest.href && { type: 'button' })} {...rest} className="find-lands__back t-body-s">
-      <ArrowIcon />
-      <span>
-        <span className="visually-hidden">{words.heads.back} </span>
-        {name}
-      </span>
-    </Tag>
-  );
-}
-
-/**
- * Keeps the keyboard with what is on show: when what was pressed has gone from sight, the focus goes
- * to the name it led to, and from the whole view to the place one came back from.
- */
-function useFocusAlong(head, view) {
-  const before = useRef(view);
-  useEffect(() => {
-    if (before.current === view) return;
-    const from = before.current.split('|')[0];
-    before.current = view;
-    const active = document.activeElement;
-    if (active && active !== document.body && !active.closest('[inert]')) return;
-    const place = !view && [...head.current.querySelectorAll('[data-place]')].find((el) => el.dataset.place === from);
-    (place || head.current.querySelector('h1'))?.focus({ preventScroll: true });
-  }, [head, view]);
-}

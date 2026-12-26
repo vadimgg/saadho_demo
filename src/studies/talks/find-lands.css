@@ -3,7 +3,8 @@
   /* The five strips together; how softly one comes to the next */
   --view-h: 370px;
   --melt: 22px;
-  /* How far a place's painting goes on under the list */
+  /* How far a place's painting goes on under the list. The room for it is the head's own, and the
+     list comes up into it: a painting that hung out of its box, WebKit cut off at the edge */
   --under: 34px;
   padding-bottom: var(--section-y);
 }
@@ -59,9 +60,8 @@
 .find-lands__view:not([hidden]) {
   display: flex;
   flex-direction: column;
-  min-height: var(--view-h);
-  margin-bottom: 20px;
-  container-type: inline-size;
+  min-height: calc(var(--view-h) + var(--under));
+  padding-bottom: var(--under);
 }
 
 .find-lands__window {
@@ -78,6 +78,7 @@
   z-index: -1;
   inset: calc(var(--melt) * -1) 0 0;
   overflow: hidden;
+  pointer-events: none;
   /* Until the painting has come */
   background: var(--ground);
   --fade: linear-gradient(transparent, #000 var(--melt));
@@ -143,16 +144,24 @@
   }
 }
 
+.find-lands__list {
+  position: relative;
+  margin-top: -20px;
+}
+
+.is-finding .find-lands__list {
+  margin-top: 0;
+}
+
 /* ---------- An open place ---------- */
 .find-lands__place {
   display: grid;
-  min-height: calc(var(--view-h) + var(--nav-h) + 8px);
-  margin-bottom: 14px;
-  padding-top: var(--nav-h);
+  min-height: calc(var(--view-h) + var(--nav-h) + var(--under) + 8px);
+  padding-block: var(--nav-h) var(--under);
 }
 
 .find-lands__place > .find-lands__painting {
-  inset: 0 0 calc(var(--under) * -1);
+  inset: 0;
   --fade: linear-gradient(#000 calc(100% - 64px), transparent);
 }
 
@@ -186,38 +195,7 @@
   flex-direction: column;
   justify-content: space-between;
   gap: 24px;
-}
-
-.find-lands__bar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
   padding-top: 6px;
-}
-
-.find-lands__back {
-  display: inline-flex;
-  align-items: center;
-  gap: 12px;
-  min-height: 44px;
-}
-
-.find-lands__back .icon-arrow {
-  rotate: 180deg;
-}
-
-@media (hover: hover) {
-  .find-lands__back:hover {
-    --lean: 1;
-  }
-}
-
-.find-lands__seek {
-  display: grid;
-  place-items: center;
-  width: 44px;
-  height: 44px;
-  margin-right: -12px;
 }
 
 .find-lands__words {
@@ -231,6 +209,8 @@
 }
 
 .find-lands__name {
+  /* As wide as its words, so the keyboard's ring lies round them */
+  width: fit-content;
   margin-bottom: 8px;
   outline-offset: 6px;
 }
@@ -273,6 +253,10 @@
 
   .find-lands__view:not([hidden]) {
     flex-direction: row;
+    min-height: var(--view-h);
+    padding-bottom: 0;
+    margin-bottom: 40px;
+    container-type: inline-size;
   }
 
   .find-lands__window .find-lands__painting,
