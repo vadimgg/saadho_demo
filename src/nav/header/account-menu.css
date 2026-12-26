@@ -7,29 +7,8 @@
    The same brush figure for everyone (the bottom bar's You), so it reads at a glance as
    "your space"; your photo (or initial) waits inside the card. How it answers hover, a
    press and your card opening is the Avatar's own (avatar.css, pressable), the same as
-   in the phone menu. Here it adds the header's light: Donate's pace, and frosted glass
-   over a photo. (Donate pours; You soaks: the two open differently.) */
-
-/* The same pace as Donate (donate.css): the two read as a pair */
-.nav__avatar {
-  transition:
-    color var(--tone-t),
-    border-color var(--tone-t),
-    background-color var(--tone-t),
-    text-shadow var(--tone-t),
-    backdrop-filter var(--tone-t),
-    -webkit-backdrop-filter var(--tone-t),
-    transform var(--dur-release) var(--ease);
-}
-
-/* Over a photo: frosted glass, as on Donate, with the faint glow behind cream marks */
-.nav--light .nav__avatar {
-  color: var(--on-dark);
-  border-color: var(--frost-edge);
-  background-color: var(--frost-fill);
-  backdrop-filter: var(--frost-filter);
-  text-shadow: var(--glow-on-photo);
-}
+   in the phone menu. Here it adds the header's light: Donate's pace and its frosted glass
+   over a photo (pair-pill.css). (Donate pours; You soaks: the two open differently.) */
 
 .nav--light .nav__avatar .avatar-figure {
   filter: drop-shadow(0 1px 6px color-mix(in srgb, var(--shade) 40%, transparent));

@@ -4,6 +4,7 @@ import { ArrowList } from '#components/ArrowList.jsx';
 import { SignOutButton } from '#components/SignOutButton.jsx';
 import { useNavContent } from '#nav/navContent.js';
 import { DropCard } from './DropCard.jsx';
+import './pair-pill.css';
 import './account-menu.css';
 
 /**
@@ -34,7 +35,7 @@ export function AccountMenu({ user, menus, swap, onSignOut, away = false }) {
         as="a"
         pressable
         open={open}
-        className="nav__avatar"
+        className="nav__pair-pill nav__avatar"
         href={account.href}
         aria-label={account.label}
         aria-controls="drop-account"
