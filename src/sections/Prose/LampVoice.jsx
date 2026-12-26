@@ -14,14 +14,14 @@ import './lamp-voice.css';
  *
  * quote: { text, name, accent?, size? } (Quote)
  */
-export function LampVoice({ quote, emblem, className }) {
+export function LampVoice({ quote, emblem, className, Diya = Emblem }) {
   const ref = useRef(null);
   // Lit once, on the way down: passed unseen, the lamp is simply lit (useArrival)
   const { arrived, still } = useArrival(ref, 0.5);
   return (
     <div ref={ref} className={cx('lamp-voice', className)} data-arrived={still ? 'still' : undefined}>
       <Lamplight lit={arrived} />
-      {emblem && <Emblem className="lamp-voice__diya" name={emblem} drawn={arrived} />}
+      {emblem && <Diya className="lamp-voice__diya" name={emblem} drawn={arrived} />}
       <Quote quote={quote.text} name={quote.name} accent={quote.accent} size={quote.size ?? 'm'} align="center" />
     </div>
   );
