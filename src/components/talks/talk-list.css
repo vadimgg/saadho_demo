@@ -2,6 +2,9 @@
 .talk-list {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
+  /* The cards' layers (a film over its words) are the list's own affair: what is opened over the list
+     lies over all of them */
+  isolation: isolate;
 }
 
 @media (min-width: 700px) {

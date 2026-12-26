@@ -51,6 +51,7 @@ import { CardsWords } from './talks/CardsWords.jsx';
 import { FindLands } from './talks/FindLands.jsx';
 import { FindMarks } from './talks/FindMarks.jsx';
 import { FindPoem } from './talks/FindPoem.jsx';
+import { MoreThread } from './talks/MoreThread.jsx';
 import { MoreYears } from './talks/MoreYears.jsx';
 import { VerseHymn } from './verse/VerseHymn.jsx';
 import { VersePillar } from './verse/VersePillar.jsx';
@@ -113,6 +114,8 @@ export const STUDIES = {
     more: {
       // The list in chapters, a year each; the year one is in stays in sight, and opens the others
       years: { More: MoreYears },
+      // The years on a thread down the list's edge, a bead on it where one is
+      thread: { More: MoreThread },
     },
   },
   flow: {
