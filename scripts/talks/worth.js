@@ -35,14 +35,13 @@ export function confidenceOf(path) {
  */
 export function whyNot({ lines, language, confidence }) {
   const words = lines.map(lineWords);
+  const nobody = (share) => `YouTube wrote this English speech in Hindi letters (${Math.round(share * 100)}% of the Hindi-letter words are common English ones). Nobody can read it.`;
   const { share } = englishInHindiLetters(words.join(' '));
-  if (share !== null && share > ENGLISH_SHARE) {
-    return `YouTube wrote this English speech in Hindi letters (${Math.round(share * 100)}% of the Hindi-letter words are common English ones). Nobody can read it.`;
-  }
   if (language === 'en') {
     const wrong = hindiLettersLines(words);
-    if (wrong > HINDI_LETTERS_LINES) return `${wrong} lines of this English are written in Hindi letters.`;
+    if (wrong > HINDI_LETTERS_LINES) return wrong >= lines.length * 0.8 && share !== null ? nobody(share) : `${wrong} of its ${lines.length} lines are English written in Hindi letters.`;
   }
+  if (share !== null && share > ENGLISH_SHARE) return nobody(share);
   if (confidence !== null && confidence < LOWEST_CONFIDENCE) {
     return `YouTube is unsure of its own words (${Math.round(confidence * 100)}% sure on average), and they come out as nonsense.`;
   }
