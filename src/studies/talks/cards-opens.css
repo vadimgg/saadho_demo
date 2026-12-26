@@ -1,4 +1,13 @@
-/* The talks as rows, one of them open (CardsOpens.jsx) */
+/* The talks as rows that open where they stand (CardsOpens.jsx) */
+.cards-opens {
+  container-type: inline-size;
+}
+
+.cards-opens__list {
+  gap: 0 32px;
+  grid-template-columns: minmax(0, 1fr);
+}
+
 .card-opens {
   --row: 104px;
   /* What of the film's width a row doesn't show */
@@ -7,12 +16,12 @@
   display: grid;
   grid-template-columns: var(--row) minmax(0, 1fr);
   gap: 0 16px;
-  order: var(--at);
   min-width: 0;
   padding: 16px 0;
-  border-bottom: 1px solid var(--line);
-  /* How near the edges of the screen it may come as it opens: clear of the bars (settle.js) */
-  scroll-margin-block: calc(var(--nav-h) + var(--bar-h, 0px) + 16px) 84px;
+  /* Over it, so two side by side are ruled at one height, however long their titles */
+  border-top: 1px solid var(--line);
+  /* How near the top of the screen it may stand as it folds: clear of the bars (settle.js) */
+  scroll-margin-block: calc(var(--nav-h) + var(--bar-h, 0px) + 16px) 0px;
   overflow-anchor: none;
 }
 
@@ -41,6 +50,11 @@
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
   gap: 10px;
+}
+
+/* In as few lines as there is width for, so the rows keep one height: Safari's `pretty` takes more */
+.card-opens__head .card-opens__title {
+  text-wrap: balance;
 }
 
 .card-opens__head a {
@@ -134,31 +148,31 @@
   rotate: 180deg;
 }
 
-@media (min-width: 700px) {
-  .cards-opens {
-    gap: 6px 32px;
-    align-items: start;
-  }
-
+@container (min-width: 480px) {
   .card-opens {
-    order: var(--at-wide);
+    --row: 120px;
   }
+}
 
-  .card-opens.is-open {
-    grid-column: 1 / -1;
-    grid-template-columns: 1.25fr 1fr;
-    column-gap: 28px;
+/* ---------- Two columns, where the list has the width for them; each flows on its own (useColumns.js) ---------- */
+@container (min-width: 640px) {
+  .cards-opens__list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     align-items: start;
-    padding-bottom: 24px;
   }
 
-  .is-open .card-opens__text {
-    margin-top: 0;
+  [data-flows] .card-opens {
+    grid-area: 1 / 1;
+    margin-top: var(--top);
+  }
+
+  [data-flows] .card-opens:nth-child(even) {
+    grid-column: 2;
   }
 }
 
 @media (min-width: 1024px) {
   .card-opens {
-    scroll-margin-block: calc(var(--nav-h) + 16px) 24px;
+    scroll-margin-block: calc(var(--nav-h) + 16px) 0px;
   }
 }

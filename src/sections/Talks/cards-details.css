@@ -16,6 +16,8 @@
 }
 
 .card-details {
+  /* The two ways, to the talk and to its details, weigh the same */
+  --type-strong-weight: var(--type-meta-weight);
   position: relative;
   min-width: 0;
   container-type: inline-size;
@@ -26,6 +28,8 @@
   --small: 104px;
   /* How far the paper reaches past the words, so they keep the page's edge */
   --out: 14px;
+  /* How far a finger's room for the last line reaches past the card's foot */
+  --past-foot: 10px;
   position: relative;
   display: grid;
   grid-template-columns: minmax(0, 1fr);
@@ -72,28 +76,53 @@
 
 .card-details__name {
   margin-top: 15px;
-  transition: opacity var(--dur) var(--ease-tone) var(--dur-release);
+}
+
+/* The whole of its block is the link, a finger high where the title is one line */
+.card-details__name a {
+  position: relative;
+  display: block;
+}
+
+.card-details__name a::after {
+  content: '';
+  position: absolute;
+  inset: -13px 0 -8px;
 }
 
 .card-details__meta {
-  position: relative;
-  z-index: 1;
-  margin-top: 19px;
-  /* The turn's place */
-  padding-right: 104px;
+  margin-top: 6px;
   color: var(--ink-3);
-  transition: opacity var(--dur) var(--ease-tone);
 }
 
-.card-details__language {
-  opacity: 0;
-  transition: opacity var(--dur) var(--ease-tone);
+/* The way to the talk's page, on the line of the turn */
+.card-details__open {
+  justify-self: start;
+  height: 44px;
+  margin: 2px 0 calc(var(--past-foot) * -1);
+}
+
+/* The title is the same way: pointed at, or reached with Tab, it moves this one's arrow */
+.card-details__in:has(.card-details__name a:focus-visible) .card-details__open {
+  --lean: 1;
+}
+
+@media (hover: hover) {
+  .card-details__in:has(.card-details__name a:hover) .card-details__open {
+    --lean: 1;
+  }
+}
+
+.card-details__name,
+.card-details__meta,
+.card-details__open {
+  transition: opacity var(--dur) var(--ease-tone) var(--dur-release);
 }
 
 /* ---------- The details' face ---------- */
 .card-details__about {
   position: absolute;
-  inset: 0 0 calc(var(--type-meta-size) * var(--type-meta-lh));
+  inset: 0;
   display: flex;
   flex-direction: column;
   align-items: start;
@@ -109,7 +138,7 @@
   flex: 1;
   width: 100%;
   min-height: 0;
-  margin: 7px 0 4px;
+  margin: 7px 0 6px;
   overflow: hidden;
   color: var(--ink-2);
 }
@@ -126,21 +155,13 @@
   margin-top: 0;
 }
 
-/* Closer than a finger's height to the words over it, which its touch reaches past */
-.card-details__about .talk-onward {
-  position: relative;
-  min-height: 35px;
-}
-
-.card-details__about .talk-onward::after {
-  content: '';
-  position: absolute;
-  inset: -5px 0 -4px;
-}
-
 .card-details__when {
-  display: none;
   color: var(--ink-3);
+}
+
+/* Where the way stood before the card was turned */
+.card-details__about .talk-onward {
+  margin: 2px 0 calc(var(--past-foot) * -1);
 }
 
 /* ---------- The one control ----------
@@ -150,7 +171,7 @@
   position: absolute;
   z-index: 3;
   right: 0;
-  bottom: -10px;
+  bottom: calc(var(--past-foot) * -1);
   display: grid;
   align-items: center;
   justify-items: end;
@@ -213,7 +234,7 @@
   transition-duration: var(--dur-unfold);
 }
 
-.is-open .card-details__name {
+.is-open :is(.card-details__name, .card-details__meta, .card-details__open) {
   opacity: 0;
   transition-delay: 0s;
 }
@@ -221,11 +242,6 @@
 .is-open .card-details__about {
   opacity: 1;
   transition: opacity var(--dur-fold) var(--ease-tone) var(--dur-press);
-}
-
-.is-open .card-details__language {
-  opacity: 1;
-  transition-delay: var(--dur-quick);
 }
 
 .is-open .card-details__turn {
@@ -253,12 +269,12 @@
   .card-details--large .card-details__in {
     --small: 128px;
     grid-template-columns: 1.25fr 1fr;
-    grid-template-rows: 1fr auto auto 1fr;
+    grid-template-rows: 1fr auto auto 1fr auto;
     column-gap: 28px;
   }
 
   .card-details--large .card-details__film {
-    grid-area: 1 / 1 / 5 / 2;
+    grid-area: 1 / 1 / 6 / 2;
     align-self: start;
   }
 
@@ -270,19 +286,10 @@
   .card-details--large .card-details__meta {
     grid-area: 3 / 2;
     margin-top: 8px;
-    padding: 0;
   }
 
-  .card-details--large.is-open .card-details__meta {
-    opacity: 0;
-  }
-
-  .card-details--large .card-details__about {
-    bottom: 0;
-  }
-
-  .card-details--large .card-details__when {
-    display: block;
+  .card-details--large .card-details__open {
+    grid-area: 5 / 2;
   }
 
   .card-details--large .card-details__words {
@@ -290,7 +297,7 @@
     grid-template-columns: 1fr 1.25fr;
     gap: 28px;
     align-items: start;
-    margin: 14px 0 16px;
+    margin: 14px 0;
   }
 
   .card-details--large .card-details__words > :only-child {
@@ -300,14 +307,6 @@
 
   .card-details--large .card-details__asked .talk-question:first-child {
     margin-top: 0;
-  }
-}
-
-/* A small phone's film is lower, and so is the room its words will have: a little more air at the
-   foot gives them one more line */
-@container (max-width: 330px) {
-  .card-details__meta {
-    margin-top: 23px;
   }
 }
 

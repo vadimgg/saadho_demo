@@ -66,8 +66,32 @@
   }
 }
 
+.ways--quiet .ways__row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 2px;
+  margin-inline: -8px;
+  padding: 0;
+  border: 0;
+}
+
+.ways--quiet .ways__one {
+  grid-auto-flow: column;
+  gap: 5px;
+  padding-inline: 8px;
+}
+
+.ways__count {
+  color: var(--ink-3);
+  font-variant-numeric: tabular-nums;
+}
+
+.ways__one:has(:checked) .ways__count {
+  color: inherit;
+}
+
 @media (max-width: 380px) {
-  .ways__one {
+  .ways:not(.ways--quiet) .ways__one {
     padding-inline: 3px;
   }
 }

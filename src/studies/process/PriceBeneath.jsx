@@ -9,7 +9,7 @@ export function PriceBeneath({ figure }) {
   return (
     <p className="price-beneath">
       <span className="price-beneath__amount t-statement-l">{figure.amount}</span>{' '}
-      {figure.per && <span className="price-beneath__per t-body">{figure.per}</span>}
+      {figure.unit && <span className="price-beneath__unit t-body">{figure.unit}</span>}
     </p>
   );
 }

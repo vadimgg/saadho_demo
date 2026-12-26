@@ -28,15 +28,21 @@
   }
 }
 
-.talks__more {
-  display: grid;
-  justify-items: center;
-  gap: 12px;
-  padding-top: 30px;
+/* Begun at another time, its top comes under the header and what stays there */
+.talks__list {
+  scroll-margin-top: calc(var(--nav-h) + var(--bar-h, 0px) - 12px);
 }
 
-.talks__shown {
-  color: var(--ink-3);
+/* A link to a time: the page was built with the newest talks, which are kept out of sight until the
+   others have come, or are not to be had */
+.talks__list[aria-busy] {
+  animation: talks-wait 4s step-end;
+}
+
+@keyframes talks-wait {
+  from {
+    opacity: 0;
+  }
 }
 
 /* What a search finds changes with each letter: the footer keeps out of sight */

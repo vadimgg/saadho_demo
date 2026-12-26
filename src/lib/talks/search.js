@@ -10,6 +10,8 @@ import { countChoices, passes } from './filters.js';
 import { slips } from './near.js';
 import { isHindi, isSmall, wordsOf } from './words.js';
 
+/** What kind of place it is (places.js). */
+const KIND = { title: 'title', subtitle: 'title', tag: 'subject', topic: 'subject', question: 'question', summary: 'description' };
 /** What finding a word there is worth: the title before the tag, and so on. */
 const WORTH = { title: 100, subtitle: 90, tag: 68, topic: 60, question: 48, summary: 32 };
 const isTold = (where) => where === 'question' || where === 'summary';
@@ -33,9 +35,12 @@ export function makeSearch({ talks, topics, tags }) {
   /** A text that can be searched: where it stands, which one there it is, and its words. */
   const text = (where, written, which) => ({ where, which, words: wordsOf(written).map(({ word, from, to }) => ({ at: placeOf(word), from, to })) });
 
+  /** A subject: its name, and the other words that lead to it, as one text. */
+  const subjectText = (where, key, names) => ({ ...text(where, names.join(' '), key), names });
+
   const filed = {
-    tag: new Map(tags.map((t) => [t.key, text('tag', [t.name, ...(t.also ?? [])].join(' '), t.key)])),
-    topic: new Map(topics.map((t) => [t.key, text('topic', t.name, t.key)])),
+    tag: new Map(tags.map((t) => [t.key, subjectText('tag', t.key, [t.name, ...(t.also ?? [])])])),
+    topic: new Map(topics.map((t) => [t.key, subjectText('topic', t.key, [t.name])])),
   };
   const newest = [...talks].sort((a, b) => (a.published < b.published ? 1 : a.published > b.published ? -1 : 0));
   const entries = newest.map((talk) => ({
@@ -80,8 +85,9 @@ export function makeSearch({ talks, topics, tags }) {
   function lookUp(word) {
     if (!looked.has(word)) {
       let found = fitting(word, vocabulary);
-      if (!found.size && !isSmall(word)) found = slips(word, vocabulary);
-      looked.set(word, { word, ...table(found), everywhere: [...found].some(([at, fit]) => fit >= FIT.sound - 0.05 && common.has(at)) });
+      const isGuess = !found.size && !isSmall(word);
+      if (isGuess) found = slips(word, vocabulary);
+      looked.set(word, { word, isGuess, ...table(found), everywhere: [...found].some(([at, fit]) => fit >= FIT.sound - 0.05 && common.has(at)) });
     }
     return looked.get(word);
   }
@@ -103,16 +109,32 @@ export function makeSearch({ talks, topics, tags }) {
   function readText({ where, words }, must) {
     const told = isTold(where);
     const each = must.map(() => 0), marks = [];
+    let closest = { fit: 0 };
     for (const { at, from, to } of words) {
       if (told && common.has(at)) continue;
       let hit = false;
       for (let i = 0; i < must.length; i++) {
         const fit = must[i].fit[at];
         if (fit) { hit = true; each[i] = Math.max(each[i], fit * WORTH[where]); }
+        if (fit > closest.fit) closest = { fit, from };
       }
       if (hit) marks.push([from, to]);
     }
-    return { each, marks, has: each.filter(Boolean).length };
+    return { each, marks, closest, has: each.filter(Boolean).length };
+  }
+
+  /** Which of a subject's words was found: marks in its name, or another word that leads to it (`also`). */
+  function nameFound({ names }, { marks, closest }) {
+    let start = 0;
+    for (const name of names) {
+      const end = start + name.length, first = start;
+      if (closest.from < end) {
+        const inIt = marks.filter(([from]) => from >= first && from < end).map(([from, to]) => [from - first, to - first]);
+        return name === names[0] ? { marks: inIt } : { marks: [], also: { text: name, marks: inIt } };
+      }
+      start = end + 1;
+    }
+    return { marks: [] };
   }
 
   /** "Death" isn't what every talk on "Karma, Dharma & Death" is about; "mind" is for those on "Mind". */
@@ -126,11 +148,25 @@ export function makeSearch({ talks, topics, tags }) {
     return pairs / (all.length - 1);
   }
 
+  /** Where a talk has most of what is asked for: the best of each kind, the strongest first. */
+  function placesOf(read) {
+    const most = Math.max(...read.map(([, { has }]) => has));
+    const places = new Map();
+    for (const [one, reading] of read) {
+      const { where, which, names } = one, kind = KIND[where];
+      if (reading.has < most || places.has(kind)) continue;
+      places.set(kind, { kind, where, ...(which !== undefined && { which }), ...(names ? nameFound(one, reading) : { marks: reading.marks }) });
+    }
+    return [...places.values()];
+  }
+
+  /** [{ id, score, places: [{ kind, where, which, marks, also }] }]: `marks` in the text that `where` names. */
   function findIn(pool, { all, must }) {
     const found = [], readings = new Map();
     for (const { talk, texts } of pool) {
       const best = must.map(() => 0);
-      let shown = null, isFiled = false;
+      const read = [];
+      let isFiled = false;
       for (const one of texts) {
         // A tag's words are the same for every talk that carries it
         let reading = readings.get(one);
@@ -138,12 +174,11 @@ export function makeSearch({ talks, topics, tags }) {
         if (!isAbout(one, reading)) continue;
         reading.each.forEach((worth, i) => { best[i] = Math.max(best[i], worth); });
         if (one.where === 'tag') isFiled = true;
-        if (!shown || reading.has > shown.has) shown = { where: one.where, which: one.which, marks: reading.marks, has: reading.has };
+        read.push([one, reading]);
       }
-      if (!shown || best.includes(0)) continue;
+      if (!read.length || best.includes(0)) continue;
       const score = best.reduce((a, b) => a + b) / best.length + (isFiled ? FILED : 0) + TOGETHER * together(texts[0], all);
-      const { where, which, marks } = shown;
-      found.push({ id: talk.id, score: Math.round(score * 10) / 10, where, ...(which !== undefined && { which }), marks: where === 'tag' || where === 'topic' ? [] : marks });
+      found.push({ id: talk.id, score: Math.round(score * 10) / 10, places: placesOf(read) });
     }
     // The pool is newest first, and stays so among equals
     return found.sort((a, b) => b.score - a.score);
@@ -187,10 +222,10 @@ export function makeSearch({ talks, topics, tags }) {
   return {
     find(query, chosen = {}) {
       const asked = read(query);
-      if (!asked.must.length) return { subjects: [], talks: [], near: null };
+      if (!asked.must.length) return { subjects: [], talks: [], near: null, isGuess: false };
       const pool = entries.filter(({ talk }) => passes(talk, chosen)), found = findIn(pool, asked);
       const nothing = !found.length && asked.tells && (pool.length === entries.length || !findIn(entries, asked).length);
-      return { subjects: subjects(asked, chosen), talks: found, near: nothing ? nearest(asked) : null };
+      return { subjects: subjects(asked, chosen), talks: found, near: nothing ? nearest(asked) : null, isGuess: asked.must.some((one) => one.isGuess) };
     },
     filter: (chosen = {}) => newest.filter((talk) => passes(talk, chosen)).map(({ id }) => id),
     counts: (chosen = {}) => countChoices(talks, topics, tags, chosen),

@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { PenIcon } from '#components/icons/PenIcon.jsx';
+import { useTalksContext } from '#components/talks/TalksContext.js';
 import { cx } from '#lib/cx.js';
 import './staying-bar.css';
 
@@ -11,10 +12,12 @@ import './staying-bar.css';
  * sign:     a small picture before the words (decoration)
  * now, change: what is on show, and what a press does, read aloud
  * onChange: the press, given its event;  onSearch, and onNear just before it
+ * Before the search it leaves room for the way through the list (TalksContext, `bar`).
  * children: what lies in the bar behind the words (decoration)
  */
 export function StayingBar({ head, lead, sign, now, change, search, onChange, onSearch, onNear, className, children }) {
   const gone = useGoneBy(head);
+  const { setBar } = useTalksContext();
   return (
     <div className={cx('staying-bar', gone && 'is-on', className)} inert={!gone}>
       {children}
@@ -27,6 +30,7 @@ export function StayingBar({ head, lead, sign, now, change, search, onChange, on
           </span>
           <PenIcon name="down" />
         </button>
+        <span className="staying-bar__room" ref={setBar} />
         <button type="button" className="staying-bar__search" aria-label={search} onPointerDown={onNear} onClick={onSearch}>
           <PenIcon name="search" />
         </button>

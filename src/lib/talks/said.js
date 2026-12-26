@@ -3,7 +3,7 @@
    The words of all the talks are far too many to send, so they lie in small pieces beside the site
    (saidPieces.js says how). A search fetches the one that holds the word, and then the lines that are
    shown, a small piece for each talk. A better search, on a server for example, would replace this file
-   alone: makeSaid(…) → said(query) → { count, talks: [{ id, at, text, marks, more }] }. */
+   alone: makeSaid(…) → said(query) → { talks: [{ id, more }], isGuess, read(id) → { at, text, marks } }. */
 
 import { FIT, fitting, known } from './match.js';
 import { slips } from './near.js';
@@ -11,11 +11,11 @@ import { LINES_IN_PIECE, readPlaces } from './saidPieces.js';
 import { isHindi, isSmall, wordsOf } from './words.js';
 
 /**
- * fetchPiece(name) → a promise of what the piece holds. said(query, { count, among }) → a promise of
- * { count, talks: [{ id, at, text, marks, more }] }: in how many talks it is said, and the best
- * `count` of them, of those in `among` (a Set of ids) if there is one. `at` is in seconds, `more` how
- * many other times it is said there. A word of the query that nobody says finds nothing: every word
- * must be said, close together.
+ * fetchPiece(name) → a promise of what the piece holds. said(query) → a promise of { talks, isGuess, read }:
+ * `talks` is every talk it is said in, the best first, with how many `more` times it is said there
+ * than its best moment; read(id) → a promise of that moment, { at, text, marks }, `at` in seconds: only
+ * then are its words fetched. A word of the query that nobody says finds nothing: every word must be
+ * said, close together. `isGuess`: a word was taken for another, a letter or two away (near.js).
  */
 export function makeSaid(fetchPiece) {
   const fetched = new Map(), vocabularies = new Map();
@@ -36,13 +36,17 @@ export function makeSaid(fetchPiece) {
     return vocabularies.get(name);
   }
 
-  /** Where one word is said: Map(talk → Map(line → how well it fits)), and the words that were taken for it. */
+  /** Where one word is said: Map(talk → Map(line → how well it fits, and OWN if in its own letters)), and the words that were taken for it. */
   async function whereSaid(word, { version, from }) {
     const names = new Set(known(word).sounds.map(({ bones }) => `${version}-w${Math.max(0, from.findLastIndex((first) => first <= bones))}`));
     // A word with two sounds is in two pieces, and may be in both: once is enough
     const vocabulary = [...new Map((await Promise.all([...names].map(vocabularyOf))).flat().map((one) => [one.word, one])).values()];
     let fits = fitting(word, vocabulary);
-    if (!fits.size) fits = slips(word, vocabulary);
+    const isGuess = !fits.size;
+    if (isGuess) fits = slips(word, vocabulary);
+    // A word as it was typed always comes before one in the other letters, which only sounds like it
+    const { hindi } = known(word);
+    fits = new Map([...fits].map(([i, fit]) => [i, vocabulary[i].hindi === hindi ? fit + OWN : fit]));
     const talks = new Map(), taken = new Set();
     for (const [i, fit] of [...fits].sort((a, b) => b[1] - a[1])) {
       taken.add(vocabulary[i].word);
@@ -52,10 +56,10 @@ export function makeSaid(fetchPiece) {
         for (const line of lines) if (!talks.get(talk).has(line)) talks.get(talk).set(line, fit);
       }
     }
-    return { talks, taken };
+    return { talks, taken, isGuess };
   }
 
-  return async function said(query, { count = 5, among } = {}) {
+  return async function said(query) {
     const asked = [...new Set(wordsOf(query).map(({ word }) => word))].filter((word) => !isSmall(word) && (word.length > 1 || isHindi(word)));
     if (!asked.length) return NOWHERE;
     const index = await get('index');
@@ -65,7 +69,6 @@ export function makeSaid(fetchPiece) {
     const found = [];
     for (const [talk, lines] of words[0].talks) {
       const [id, length] = index.talks[talk];
-      if (among && !among.has(id)) continue;
       const moments = together([lines, ...words.slice(1).map((word) => word.talks.get(talk))]);
       if (!moments.length) continue;
       const [best] = moments;
@@ -73,14 +76,16 @@ export function makeSaid(fetchPiece) {
       found.push({ id, talk, best, more: moments.length - 1, score: best.fit * 10 + Math.min(2, moments.length / Math.sqrt(length)) });
     }
     // The talks are newest first, and stay so among equals
-    const first = found.sort((a, b) => b.score - a.score || a.talk - b.talk).slice(0, count);
+    found.sort((a, b) => b.score - a.score || a.talk - b.talk);
     const taken = new Set(words.flatMap((word) => [...word.taken]));
-    const talks = await Promise.all(first.map(async ({ id, talk, best, more }) => {
+    const byId = new Map(found.map((one) => [one.id, one]));
+    const read = async (id) => {
+      const { talk, best } = byId.get(id);
       const lines = await Promise.all(best.lines.map(async (line) => (await get(`${index.version}-t${talk}-${Math.floor(line / LINES_IN_PIECE)}`))[line % LINES_IN_PIECE]));
       const text = lines.map(([, line]) => line).join(' ');
-      return { id, at: lines[0][0], text, marks: wordsOf(text).filter(({ word }) => taken.has(word)).map(({ from, to }) => [from, to]), more };
-    }));
-    return { count: found.length, talks };
+      return { at: lines[0][0], text, marks: wordsOf(text).filter(({ word }) => taken.has(word)).map(({ from, to }) => [from, to]) };
+    };
+    return { talks: found.map(({ id, more }) => ({ id, more })), isGuess: words.some((word) => word.isGuess), read };
   };
 }
 
@@ -102,7 +107,9 @@ function together([first, ...others]) {
   // Only for one word does the order say which is best
   return others.length ? moments.sort((a, b) => b.fit - a.fit) : moments;
 }
-const NOWHERE = { count: 0, talks: [] };
+const NOWHERE = { talks: [], isGuess: false };
+/** More than any fit: what a word in its own letters has over one that only sounds like it. */
+const OWN = 1;
 /** Said in two lines is a little less than said in one. */
 const APART = FIT.whole / 10;
 const mean = (numbers) => numbers.reduce((a, b) => a + b) / numbers.length;

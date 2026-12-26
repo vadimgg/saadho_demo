@@ -9,7 +9,7 @@
 }
 
 .price-beneath__amount,
-.price-beneath__per {
+.price-beneath__unit {
   display: block;
 }
 
@@ -19,6 +19,6 @@
   white-space: nowrap;
 }
 
-.price-beneath__per {
+.price-beneath__unit {
   color: var(--section-ink-2);
 }
