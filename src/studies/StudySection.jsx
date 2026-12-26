@@ -38,7 +38,7 @@ export default function StudySection({ kind, at, picked, design, content, page }
   const drawn = repainted(kind, content, { theme: theme.current, shrine: shrine.current, daybreak: daybreak.current });
   return (
     <>
-      {shown && (
+      {shown && groups.some((g) => g.options.length > 1) && (
         <div className="study-section" ref={rail}>
           <div className="study-section__menu">
             <StudyMenu

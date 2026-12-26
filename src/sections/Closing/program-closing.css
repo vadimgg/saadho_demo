@@ -4,6 +4,8 @@
 /* The marker (closing/ClosingMark): as wide as the column, so its light has the room it
    reaches for, with air between it and the line */
 .program-closing__mark {
+  /* Its light reaches the line under it, and lies behind it as a painting does */
+  z-index: -1;
   align-self: stretch;
   margin-bottom: var(--section-title-gap);
 }
@@ -14,6 +16,8 @@
    lamplight */
 .program-closing__lamp {
   position: relative;
+  /* Under the words, which its paper reaches (closing-call__inner holds them both) */
+  z-index: -1;
   isolation: isolate;
   display: grid;
   place-items: center;
@@ -23,13 +27,14 @@
   margin-bottom: 0;
   /* The painting's width: a small thing at the end, never wider than the column (geometry) */
   --closing-w: min(40rem, 100vw - 2 * var(--gutter));
-  /* The stone stands close under the section before it: its own paper above is already air */
-  --icon-gap-above: 0.5rem;
+  /* From the section's edge to the ring: the room in which the light fades out */
+  --icon-gap-above: 3rem;
   --icon-gap-below: 0rem;
   --lamp-heart: var(--paper-painted);
   --lamp-tone: var(--paper-painted);
   --lamp-reach: 34rem;
-  --lamp-shape: 1.6;
+  /* No taller than the stone and its air, so it ends inside the section */
+  --lamp-shape: 2;
   --lamp-glow: 100%;
   --lamp-glow-mid: 60%;
   --lamp-mid-at: 45%;
@@ -49,10 +54,23 @@
   /* The sheet's paper above and below the stone (`blank`, shares of its height) is air
      already, its mask fading it out, so it is taken back from the page's space: the stone
      itself stands the page's icon gaps from the section's edge and from the words under it */
+  --paper-above: calc(var(--painting-blank-top, 0) * var(--painting-ratio, 0) * var(--closing-w));
   margin-block:
-    calc(var(--icon-gap-above) - var(--painting-blank-top, 0) * var(--painting-ratio, 0) * var(--closing-w))
+    calc(var(--icon-gap-above) - var(--paper-above))
     calc(var(--icon-gap-below) - var(--painting-blank-bottom, 0) * var(--painting-ratio, 0) * var(--closing-w));
-  mask-image: radial-gradient(closest-side, #000 72%, transparent);
+  /* Round, and at the top gone by the section's edge, whole by the ring: the rest of that paper
+     lies over the section before. The blacks only say how much of the painting shows */
+  --edge: calc(var(--paper-above) - var(--icon-gap-above));
+  mask-image:
+    radial-gradient(closest-side, #000 72%, transparent),
+    linear-gradient(
+      transparent var(--edge),
+      rgb(0 0 0 / 0.16) calc(var(--edge) + var(--icon-gap-above) * 0.25),
+      rgb(0 0 0 / 0.5) calc(var(--edge) + var(--icon-gap-above) * 0.5),
+      rgb(0 0 0 / 0.84) calc(var(--edge) + var(--icon-gap-above) * 0.75),
+      #000 var(--paper-above)
+    );
+  mask-composite: intersect;
   opacity: 0;
   transform: translateY(calc(6px * var(--motion)));
   transition:

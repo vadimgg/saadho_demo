@@ -32,6 +32,7 @@ export function useStayInSection(ref, design) {
   }, [design, ref]);
 
   return useCallback(() => {
-    before.current = ref.current.getBoundingClientRect().bottom;
+    // A section with nothing to choose has no menu, so nothing to call this
+    before.current = ref.current?.getBoundingClientRect().bottom ?? null;
   }, [ref]);
 }

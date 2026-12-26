@@ -1,4 +1,5 @@
 import { formNamed } from '#forms/formNamed.js';
+import { leadsTo } from '#lib/leadsTo.js';
 
 /**
  * The call a section makes with <Cta />, as Call draws it: the page's own (its `cta`), or the words
@@ -14,6 +15,7 @@ export async function callIn(parts, page) {
   }
   const cta = { ...page.cta, ...tag.attrs };
   if (!cta.label || !cta.href) throw new Error('has a <Cta />, but neither it nor the page says its label and href');
+  await leadsTo(cta.href, page);
   return { label: cta.label, href: cta.href };
 }
 

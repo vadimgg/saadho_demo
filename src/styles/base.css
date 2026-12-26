@@ -136,7 +136,6 @@ ol {
      .t-body / .t-body-s reading text (paragraphs, an item's words); smaller notes and intros
      .t-meta             small secondary text: hints, times, field names
      .t-label            small letterspaced capitals, for things you act on and small titles
-     .t-signature        a name written in script under someone's words (Quote's `sign`)
      .t-strong           the sans at its strong weight, on a small word you act on
    No italics, no coloured highlights inside text. Roles carry no colour: that is the
    component's, from what lies beneath.
@@ -311,14 +310,6 @@ ol {
   line-height: var(--type-label-lh);
   letter-spacing: var(--type-label-track);
   text-transform: uppercase;
-}
-
-.t-signature {
-  font-family: var(--font-script);
-  font-size: var(--type-signature-size);
-  font-weight: var(--type-signature-weight);
-  line-height: var(--type-signature-lh);
-  font-variation-settings: normal;
 }
 
 /* After the roles, so it holds on any of them */

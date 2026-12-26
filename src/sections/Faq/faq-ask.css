@@ -76,12 +76,11 @@
 
 /* ---------- The card ---------- */
 
-/* Its pages share one cell, so the old and new can cross; its height is the asked page's
-   (--ask-h, which useAsk measures), glided to as the page turns, and the cell is as tall as
-   the card, whatever the longest page is. Under reduced motion it changes at once */
+/* Its pages lie one over another, so the old and new can cross, the asked one alone giving the card
+   its height, in the built page as after; once useAsk has measured it (--ask-h) the card glides
+   from one to the next. Under reduced motion it changes at once */
 .faq-ask__card {
-  display: grid;
-  grid-template-rows: minmax(0, 1fr);
+  position: relative;
   height: var(--ask-h, auto);
   overflow: clip;
   scroll-margin-top: var(--ask-top);
@@ -106,9 +105,6 @@
 }
 
 .faq-ask__page {
-  grid-area: 1 / 1;
-  /* Its own height, which the card takes */
-  align-self: start;
   display: flex;
   flex-direction: column;
   min-width: 0;
@@ -118,6 +114,11 @@
   /* Unseen once its words have gone, so nothing in it can be found or reached */
   visibility: hidden;
   transition: visibility 0s linear var(--dur);
+}
+
+.faq-ask__page:not([data-state='asked']) {
+  position: absolute;
+  inset: 0 0 auto;
 }
 
 /* Its words, unseen: a little low, ready to rise into place. Reset there out of sight once
@@ -317,11 +318,8 @@
 
 /* Without script nothing can be asked, so every question and its answer is laid out on the card */
 @media (scripting: none) {
-  .faq-ask__card {
-    display: block;
-  }
-
-  .faq-ask__page {
+  .faq-ask__page:not([data-state='asked']) {
+    position: static;
     visibility: visible;
   }
 

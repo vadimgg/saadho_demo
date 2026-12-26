@@ -14,17 +14,7 @@
   scroll-margin-top: var(--nav-h);
 }
 
-.program-section {
-  /* Prototype (?breaks=, Section.jsx): the wave's colours: the section's own ground, a brush
-     line in the accent that reads on it, and a paler wash behind the wave */
-  --edge: var(--paper);
-  --edge-ink: var(--clay-600);
-  --edge-band: var(--paper-2);
-}
-
 .program-section--sand {
-  --edge: var(--paper-2);
-  --edge-band: var(--paper-3);
   background: var(--paper-2);
   --section-line: var(--line-strong);
 }
@@ -42,9 +32,6 @@
 }
 
 .program-section--night {
-  --edge: var(--bark);
-  --edge-ink: var(--ochre);
-  --edge-band: color-mix(in srgb, var(--bark) 80%, var(--on-dark));
   --section-ink: var(--on-dark);
   --section-ink-2: var(--on-dark-2);
   --section-accent: var(--clay-300);
@@ -77,7 +64,6 @@
   max-width: var(--measure);
   margin-inline: auto;
 }
-
 
 /* A painting along the foot (Section's `foot`), from edge to edge behind the content: its top
    dissolves into the surface it is painted on and its foot into the section's own colour,

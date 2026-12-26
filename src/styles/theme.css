@@ -36,8 +36,7 @@
   --surface: #fffcf7;      /* cards, form fields */
   --bark: #2d221c;         /* dark, cozy evening section */
   --bark-2: #3b2d25;
-  /* Prototype: the dark the Shivalinga backdrop is painted in (src/paintings/linga-glow.png,
-     ProseShrine); a ground of this runs into the painting unseen. A theme whose paintings are
+  /* The dark the shrine's paintings are painted in (ProseShrine); a ground of this runs into the painting unseen. A theme whose paintings are
      painted on a night of their own sets its own (Page themes, below) */
   --night-painted: #271407;
   /* The same night in shadow, the deepest hour of a moonless night (mixed in oklab so it keeps
@@ -64,8 +63,7 @@
   --pigment-violet: #8f7fc4;
   --pigment-rose: #e5806f;
   --pigment-apricot: #f2a24e;
-  /* and the drawn Shivalinga's (an archived closing, src/archive/program/closing/Shivalinga),
-     which the painted bottom bar paints with too: the gold of the pool it stands in; its stone,
+  /* and the painted bottom bar's, first the drawn Shivalinga's: the gold of the pool it stands in; its stone,
      a warm umber (which warms the ink of the process path's thread); the sindoor marked down
      it; the ash of its three bands */
   --pigment-gold: #eba640;

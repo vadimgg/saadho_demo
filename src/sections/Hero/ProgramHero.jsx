@@ -1,7 +1,6 @@
 import { island } from '#lib/island.jsx';
-import { Button } from '#components/Button.jsx';
-import { ArrowIcon } from '#components/icons/BrushIcons.jsx';
 import { FactStrip } from '#components/FactStrip.jsx';
+import { Call } from '#sections/parts/Call.jsx';
 import { PageHero } from './PageHero.jsx';
 
 /**
@@ -14,15 +13,7 @@ export function ProgramHero({ content, align, call = true, cta, facts, factsLabe
     <PageHero
       content={content}
       align={align}
-      actions={
-        call && cta
-          ? [
-              <Button key="cta" href={cta.href} iconAfter={<ArrowIcon />}>
-                {cta.label}
-              </Button>,
-            ]
-          : []
-      }
+      actions={call && cta ? [<Call key="cta" cta={cta} />] : []}
       facts={facts.length > 0 && <FactStrip facts={facts} aria-label={factsLabel} arrive />}
     />
   );

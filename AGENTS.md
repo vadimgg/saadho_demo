@@ -38,8 +38,10 @@ Imports use `#sections/…`, `#components/…`, `#lib/…`, `#assets/…` (packa
 - A section is a tag. Its attributes are settings; everything inside is Markdown. `src/lib/readSection.js`
   turns that into plain data, and the section's own `<kind>.js` says which words are which. So a
   React design is given props and never knows about Markdown.
-- What a tag may hold is checked as the site builds. Anything wrong stops the build and names the
-  page and the section. Say what is wrong in words an editor understands.
+- What a tag may hold is checked as the site builds: `attrs` and `holds` in the section's `<kind>.js`,
+  and `src/lib/smallTags.js` for the small tags. Anything wrong stops the build and names the page and
+  the section. Say what is wrong in words an editor understands, and add the mistake to
+  `checks/content/mistakes.test.js` (`npm test`).
 - No component asks which page it is on, or tests for a particular key or label. If it needs to know
   something, the content says it.
 - A page names its own look: `theme` and `marks` in its front matter, `design` on each section.
@@ -118,10 +120,11 @@ from `images.yaml`; decoration has none.
 A page's look is what its MDX says. Other designs are tried on its study page, `/study/<its address>`.
 While you work (`make dev`) a Studies button stands bottom left on every page, and leads there.
 
-- **The menus:** each section has one at its top right: `‹ gallery · window-mala ›` steps through the
-  designs, and the name opens the list, with whatever else can be tried there (a painting, the
-  daybreak, a time zone). Beside the Studies button is the whole page's (theme, marks, bar card), with the
-  way back to the page's own looks. The button hides and shows them all; what is chosen stays.
+- **The menus:** each section has one at its top right, a plain drop-down button, `gallery: cards-paper ⌄`
+  (a tool, so a plain chevron and no brush), that opens the list of designs, with whatever else can be tried
+  there (a painting, the daybreak, a time zone). A section with nothing to choose has none. Beside the
+  Studies button is the whole page's, `theme: nightfall ⌄`, with Marks and the bar's card under their own
+  headings and the way back to the page's own looks. The button hides and shows them all; what is chosen stays.
 - **The address says what is chosen**, so a link shows it: `?faq=ask`, `?theme=valley`. Where a page has two
   sections of a kind, `?faq.<id>=ask` is one of them. `src/studies/choiceGroups.js` lists what there is.
 - **For a screenshot,** `?studies=0` leaves the button and the menus out, on any page.

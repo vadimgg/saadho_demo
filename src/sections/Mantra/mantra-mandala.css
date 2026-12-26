@@ -1,4 +1,4 @@
-/* The mantra as a yantra (MantraMandala.jsx): on a band of clay or pale gold (its tone), ॐ
+/* The mantra as a yantra (MantraMandala.jsx): on clay, ॐ
    at the centre, the syllables and the mala's beads on a ring around it, each syllable's
    reading outside.
 
@@ -10,6 +10,10 @@
 .mantra-mandala {
   /* Room inside the band, above and below the figure */
   --band-y: calc(var(--section-head-gap) * 1.25);
+  /* Devanagari's letters hang in the upper part of their line: set this much (of the letter's
+     size) lower, their bodies, not their boxes, sit on the ring and in the circles of the choices
+     (geometry; measured on the painted letters न म य, which carry no sign above the headline) */
+  --hang: 0.14;
   /* The band's colour runs past the page's edges and is cut there, without a scrollbar */
   overflow-x: clip;
 }
@@ -17,7 +21,7 @@
 /* The head, the band and the paragraphs, in this order down a phone's one column; on a laptop
    the band stands beside the other two (below) */
 .mantra-mandala__layout {
-  /* The room between the head, the line the paragraph turns on and the paragraphs (geometry) */
+  /* On a laptop, the room between the head, the paragraphs and the choice under them (geometry) */
   --mantra-flow: 1.5rem;
   max-width: var(--measure);
   margin-inline: auto;
@@ -53,40 +57,19 @@
 
 /* ---------- The band ---------- */
 
-/* Clay from edge to edge, as the invitation's band: its parts read cream, the readings' small
-   words the soft ochre (ochre itself is too dark to read on clay), and ॐ and the beads the
-   soft gold. It holds the stacking context the light is laid in. The tone sets the colours
-   the figure reads (--mandala-*), so the gold below changes nothing else */
+/* Clay from edge to edge: its parts read cream, the readings' small words the soft ochre (ochre
+   itself is too dark to read on clay), and ॐ and the beads the soft gold. It holds the stacking
+   context the light is laid in */
 .mantra-mandala__band {
   position: relative;
   isolation: isolate;
-  margin-top: var(--section-head-gap);
   padding-block: var(--band-y);
   text-align: center;
   --section-ink: var(--on-clay);
   --section-ink-2: color-mix(in srgb, var(--on-clay) 82%, transparent);
   --section-accent: var(--ochre-soft);
-  --mandala-ground: var(--clay-600);
-  --mandala-script: var(--section-ink);
-  /* ॐ is the figure's centre: the soft gold lifted toward the cream, so it holds on the clay */
-  --mandala-om: color-mix(in srgb, var(--ochre-soft) 65%, var(--on-clay));
-  --mandala-bead: var(--ochre-soft);
+  --mandala-ground: var(--paper-grain), var(--clay-600);
   color: var(--section-ink);
-}
-
-/* Archive: the gold tone, here and in its light below, is for the archived mandala-gold
-   (src/archive/program/mantra/). Pale gold, for a page whose clay band comes just before. Its
-   words read as on the paper: the syllables and ॐ in clay, the sounds in ink, the elements in
-   clay (both AA for small type on the gold), the bridge in the second ink; the beads in ochre,
-   darker than the gold, as a mala's are */
-.mantra-mandala--gold .mantra-mandala__band {
-  --section-ink: var(--ink);
-  --section-ink-2: var(--ink-2);
-  --section-accent: var(--clay-600);
-  --mandala-ground: var(--ochre-soft);
-  --mandala-script: var(--section-accent);
-  --mandala-om: var(--section-accent);
-  --mandala-bead: var(--ochre);
 }
 
 .mantra-mandala__band::before {
@@ -94,7 +77,7 @@
   position: absolute;
   z-index: -2;
   inset: 0 -100vmax;
-  background: var(--paper-grain), var(--mandala-ground);
+  background: var(--mandala-ground);
 }
 
 /* ---------- The figure ---------- */
@@ -118,9 +101,6 @@
   /* The syllables, and ॐ, sized as parts of the drawing (geometry) */
   --script: 13.5cqi;
   --om: 23cqi;
-  /* Devanagari's letters hang in the upper part of their line: set this much lower, their
-     bodies, not their boxes, sit on the ring (geometry) */
-  --hang: 0.14;
   /* Breaths before the round begins: none without an Om */
   --om-beats: 0;
 }
@@ -149,7 +129,7 @@
   --delay: var(--at);
   --invocation-write: var(--dur-slow) var(--ease-calm);
   --type-display-size: var(--script);
-  color: var(--mandala-script);
+  color: var(--section-ink);
 }
 
 /* Outside the ring, read where a seal's inscription runs: its box set outward from its
@@ -179,13 +159,6 @@
 .mantra-mandala__element {
   color: var(--section-accent);
   text-wrap: balance;
-}
-
-/* An element's emblem, once drawn, over its reading: the size of a letter or two (geometry) */
-.mantra-mandala__emblem {
-  --delay: var(--at);
-  width: 28px;
-  height: 28px;
 }
 
 /* A syllable that can be chosen: a ring around its letter, drawn in the accent when chosen.
@@ -256,7 +229,8 @@
   place-items: center;
   width: 44px;
   height: 44px;
-  padding: 0;
+  /* The letter, lowered by --hang as on the ring (padding twice that moves the middle by it) */
+  padding: calc(var(--hang) * 2em) 0 0;
   border: 1px solid color-mix(in srgb, var(--section-ink) 30%, transparent);
   border-radius: 50%;
   background: none;
@@ -330,7 +304,7 @@
   color: var(--section-accent);
 }
 
-/* The mala's beads on the ring between the syllables, in the tone's bead colour, each
+/* The mala's beads on the ring between the syllables, in the soft gold, each
    touched in turn after the syllable before it */
 .mantra-mandala__bead {
   position: absolute;
@@ -338,11 +312,13 @@
   top: calc(var(--cy) - cos(var(--a)) * var(--ring));
   translate: -50% -50%;
   --delay: calc((var(--i) + var(--om-beats)) * var(--dur-syllable));
-  color: var(--mandala-bead);
+  color: var(--section-accent);
 }
 
-/* ॐ at the centre: written first, as the mantra begins, in the tone's colour for it */
+/* ॐ at the centre: written first, as the mantra begins, in the soft gold lifted toward the cream,
+   so it holds on the clay */
 .mantra-mandala__om {
+  color: color-mix(in srgb, var(--ochre-soft) 65%, var(--on-clay));
   position: absolute;
   left: 50%;
   top: var(--cy);
@@ -352,15 +328,9 @@
 .mantra-mandala__om-script {
   --invocation-write: var(--dur-settle) var(--ease-calm);
   --type-display-size: var(--om);
-  color: var(--mandala-om);
 }
 
-.mantra-mandala__om-sound {
-  color: var(--mandala-om);
-}
-
-/* The light at the centre, added to the clay so it warms toward amber (as the invitation's
-   diya does), coming up as ॐ is written and breathing after, while the round is said */
+/* The light at the centre, added to the clay so it warms toward amber, coming up as ॐ is written and breathing after, while the round is said */
 .mantra-mandala__light {
   --lamp-heart: color-mix(in srgb, var(--ochre-soft) 30%, var(--ochre));
   --lamp-tone: var(--ochre);
@@ -373,109 +343,33 @@
   --lamp-kindle: var(--dur-bloom) var(--ease-bloom) var(--dur-quick);
 }
 
-/* On the gold, the light gilds the ground (Lamplight's 'gild'): full ochre at its heart, so ॐ
-   stands in saturated gold light, half as strong at its middle so it fades smoothly to the
-   plain gold, reaching a little less far than on the clay, so the readings stay on the plain
-   gold */
-.mantra-mandala--gold .mantra-mandala__light {
-  --lamp-heart: var(--ochre);
-  --lamp-glow: 100%;
-  --lamp-glow-mid: 50%;
-  --lamp-mid-at: 45%;
-  --lamp-reach: 62cqi;
-}
-
-/* The narrowest phones (a figure under 360px: the page's column at 390 and less): the
-   readings are type, not drawing, so they keep their size while the rings shrink with the
-   figure, and Ya / Space and Ma / Water reached within 7px of the column's edge at 360. On
-   the gold, the rings draw in a little, so the side readings keep a gutter's room inside the
-   page's own (geometry), and a long element wraps a little sooner, so it holds there too.
-   Asked of the figure, the syllables' and beads' container */
-@container (max-width: 22.5rem) {
-  .mantra-mandala--gold .mantra-mandala__syllable,
-  .mantra-mandala--gold .mantra-mandala__bead {
-    --ring: 23cqi;
-    --outer: 31.5cqi;
-  }
-
-  .mantra-mandala--gold .mantra-mandala__reading {
-    max-width: 4em;
-  }
-}
-
-.mantra-mandala__bridge {
-  max-width: 26em;
-  margin: var(--section-item-gap) auto 0;
-  color: var(--section-ink-2);
-  text-wrap: balance;
-}
-
 /* ---------- After the band, on the paper ---------- */
 
-.mantra-mandala__om-text,
 .mantra-mandala__body {
+  /* A paragraph, so wider than a line */
+  max-width: 30em;
   margin: var(--band-y) auto 0;
   text-align: center;
-}
-
-.mantra-mandala__om-text {
-  max-width: 24em;
-  color: var(--section-ink);
-  text-wrap: balance;
-}
-
-.mantra-mandala__body {
   color: var(--section-ink-2);
-}
-
-.mantra-mandala__om-text + .mantra-mandala__body {
-  margin-top: var(--mantra-flow);
-}
-
-/* A phone: what Om is stands right under the head's lines, as on a laptop, then the band, then the
-   paragraphs */
-@media (max-width: 63.99rem) {
-  .mantra-mandala__head {
-    margin-bottom: 0;
-  }
-
-  .mantra-mandala__om-text {
-    margin-top: var(--mantra-flow);
-  }
-
-  .mantra-mandala__om-text + .mantra-mandala__band {
-    margin-top: var(--section-head-gap);
-  }
 }
 
 .mantra-mandala__body > * + * {
   margin-top: var(--section-para-gap);
 }
 
-/* The sadhana's words: a paragraph, so wider than a line */
-.mantra-mandala__body {
-  max-width: 30em;
-}
-
 /* ---------- A laptop: the mantra beside the words about it ----------
-   The head and the paragraphs on the left, set from the left; the band on the right as a
-   card of its colour, as tall as the three, its figure centred in it. */
+   The head, the paragraphs and the choice on the left, set from the left, as one column; on the
+   right the clay, a disc as tall as it is wide, its figure centred in it. */
 @media (min-width: 64rem) {
-  /* The words down the left read as one column: set from the edge, their lines ending where the
-     paragraphs do, and a single gap before and after the line the paragraph turns on
-     (geometry) */
   .mantra-mandala__layout {
     /* The disc with its two rings: as wide as its column, the outer ring on both of its edges; and how
        far that ring stands off the disc (geometry) */
     --disc: 600px;
     --disc-ring: 12px;
-    /* Its corners, and the room above its figure and below its readings (geometry) */
-    --disc-corner: 6rem;
-    --disc-pad: 2.5rem;
     --lines-wrap: pretty;
     display: grid;
     grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
-    grid-template-rows: auto auto auto 1fr;
+    grid-template-rows: auto auto 1fr;
     column-gap: clamp(48px, 7vw, 120px);
     max-width: none;
   }
@@ -486,79 +380,62 @@
     text-align: start;
   }
 
-  /* What Om is, under the lines that name the elements, in the ink of the paper: the serif, the line
-     the paragraph turns on */
-  .mantra-mandala__om-text--beside {
+  .mantra-mandala__body {
     grid-area: 2 / 1;
-    align-self: start;
-    max-width: none;
     margin: 0;
     text-align: start;
-    text-wrap: pretty;
   }
 
-  .mantra-mandala__body,
-  .mantra-mandala__om-text + .mantra-mandala__body {
-    grid-area: 3 / 1;
-    align-self: start;
-    margin: var(--mantra-flow) 0 0;
-    text-align: start;
+  /* The band steps aside, so the disc and the choice each take their own place */
+  .mantra-mandala__band {
+    display: contents;
   }
 
-  /* With no line on what Om is between them, the head's own room is the gap above the paragraphs,
-     not that and the paragraphs' own as well */
-  .mantra-mandala__layout:not(:has(.mantra-mandala__om-text)) > .mantra-mandala__body {
-    margin-top: 0;
+  .mantra-mandala__band::before {
+    content: none;
   }
 
   /* The syllables to choose from and the reading of the one chosen: under the paragraphs, on the
-     paper, from the left edge, in the paper's colours */
-  .mantra-mandala__layout > .mantra-mandala__meanings {
-    grid-area: 4 / 1;
-    align-self: start;
+     paper, in the section's own colours again (section.css) */
+  .mantra-mandala__meanings {
+    grid-area: 3 / 1;
     max-width: 30em;
     margin: var(--mantra-flow) 0 0;
     text-align: start;
+    --section-ink: var(--ink);
+    --section-ink-2: var(--ink-2);
+    --section-accent: var(--clay-600);
   }
 
-  .mantra-mandala__layout > .mantra-mandala__meanings .mantra-mandala__chooser {
+  .mantra-mandala__chooser {
     justify-content: flex-start;
   }
 
-  .mantra-mandala__layout > .mantra-mandala__meanings .mantra-mandala__meaning-text {
+  .mantra-mandala__meaning-text {
     text-wrap: pretty;
   }
 
-  .mantra-mandala__layout > .mantra-mandala__band {
-    grid-area: 1 / 2 / 5 / 3;
+  .mantra-mandala__disc {
+    grid-area: 1 / 2 / 4 / 3;
     align-self: center;
-    margin-top: 0;
-  }
-
-  .mantra-mandala__band {
+    position: relative;
+    isolation: isolate;
     display: flex;
     flex-direction: column;
     justify-content: center;
     width: calc(min(100%, var(--disc)) - 2 * var(--disc-ring));
-    justify-self: start;
     /* The outer ring, not the disc, stands on the column's edge */
     margin-inline-start: var(--disc-ring);
-    padding-block: 0;
-    /* A disc: as tall as it is wide, the figure at its middle */
     aspect-ratio: 1;
     border-radius: 50%;
+    background: var(--mandala-ground);
+    /* A double border, two shades: this finer ring in clay, and inside it, half way to the disc,
+       one of golden yellow (geometry: the gaps and the line weights) */
+    outline: 1px solid color-mix(in srgb, var(--clay-600) 55%, transparent);
+    outline-offset: var(--disc-ring);
   }
 
-  .mantra-mandala__band::before {
-    inset: 0;
-    border-radius: inherit;
-    -webkit-mask-image: none;
-    mask-image: none;
-  }
-
-  /* A double border, two shades: a ring of golden yellow standing off the disc, half way to the
-     outer ring, and outside it a finer one in clay (geometry: the gaps and the line weights) */
-  .mantra-mandala__band::after {
+  .mantra-mandala__disc::after {
     content: '';
     position: absolute;
     inset: calc(var(--disc-ring) / -2);
@@ -567,13 +444,12 @@
     pointer-events: none;
   }
 
-  .mantra-mandala__band {
-    outline: 1px solid color-mix(in srgb, var(--clay-600) 55%, transparent);
-    outline-offset: var(--disc-ring);
+  /* The readings are read from further off than a phone's: a step larger */
+  .mantra-mandala__sound {
+    --type-statement-s-size: var(--type-statement-m-size);
+    --type-statement-s-lh: var(--type-statement-m-lh);
   }
 
-  /* The readings are read from further off than a phone's: the elements a step larger (the
-     sounds, in the JSX, a role larger) */
   .mantra-mandala__element {
     --type-label-size: 0.875rem;
   }

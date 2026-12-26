@@ -15,26 +15,25 @@ function fmt(locale, zone, opts) {
   if (!formatters.has(key)) formatters.set(key, new Intl.DateTimeFormat(locale, { timeZone: zone, ...opts }));
   return formatters.get(key);
 }
-const DAY = { day: 'numeric' };
-const MONTH = { month: 'short' };
 const WEEKDAY = { weekday: 'long' };
-const LONG = { day: 'numeric', month: 'long' };
-const SHORT = { weekday: 'short', day: 'numeric', month: 'short' };
+const WEEKDAY_SHORT = { weekday: 'short' };
+// Written out, not asked of Intl: browsers differ on September's, and the page is built elsewhere
+const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sept', 'Oct', 'Nov', 'Dec'];
 const CLOCK = { hour: 'numeric', minute: '2-digit', hour12: true };
 const ISO = { year: 'numeric', month: '2-digit', day: '2-digit' };
 
 /** An ISO date as the UTC midnight that starts it (the program's calendar day). */
-export const dateOf = (iso) => new Date(`${iso}T00:00:00Z`);
+const dateOf = (iso) => new Date(`${iso}T00:00:00Z`);
 const part = (f, date, type) => f.formatToParts(date).find((p) => p.type === type)?.value ?? '';
 
 /** Several days, the month said once where the days run on within it: "31 Jan, 7, 14, 21, 28 Feb". */
 function runOf(dates) {
   const groups = [];
   for (const d of dates) {
-    const month = fmt('en-GB', 'UTC', MONTH).format(d);
+    const month = MONTHS[d.getUTCMonth()];
     const last = groups[groups.length - 1];
-    if (last?.month === month) last.days.push(fmt('en-GB', 'UTC', DAY).format(d));
-    else groups.push({ month, days: [fmt('en-GB', 'UTC', DAY).format(d)] });
+    if (last?.month === month) last.days.push(d.getUTCDate());
+    else groups.push({ month, days: [d.getUTCDate()] });
   }
   return groups.map((g) => `${g.days.join(', ')} ${g.month}`).join(', ');
 }
@@ -46,39 +45,15 @@ function sharedWeekday(dates) {
 }
 
 /**
- * A session's days in two parts, for designs that set them apart: `weekday` ("Saturday", or
- * "Sundays" when every day shares one, '' when they don't) and `days` ("23 January", or
- * "31 Jan, 7, 14, 21, 28 Feb").
+ * A session's days as the schedule says them: "Saturday · 23 Jan" for a day of its own; "Sundays,
+ * 31 Jan, 7, 14, 21, 28 Feb" for days that share a weekday, the month said once where they run on
+ * within it; else every date.
  */
-export function datesOf(on) {
+export function formatDays(on) {
   const dates = on.map(dateOf);
-  if (dates.length === 1) return { weekday: fmt('en-GB', 'UTC', WEEKDAY).format(dates[0]), days: fmt('en-GB', 'UTC', LONG).format(dates[0]) };
   const weekday = sharedWeekday(dates);
-  return { weekday: weekday && `${weekday}s`, days: runOf(dates) };
-}
-
-/**
- * A session's days as a date-led design sets them: what leads, large ("23 Jan"; "Sundays" for
- * days that share a weekday; else the first day), then, small, the one day's weekday
- * ("Saturday") or every day ("31 Jan, 7, 14, 21, 28 Feb").
- */
-export function leadOf(on) {
-  const dates = on.map(dateOf);
-  const short = fmt('en-GB', 'UTC', { day: 'numeric', month: 'short' });
-  if (dates.length === 1) return { lead: short.format(dates[0]), weekday: fmt('en-GB', 'UTC', WEEKDAY).format(dates[0]) };
-  const weekday = sharedWeekday(dates);
-  return { lead: weekday ? `${weekday}s` : short.format(dates[0]), days: runOf(dates) };
-}
-
-/**
- * One day: "Saturday, 23 January". Several: "Sundays: 31 Jan, 7, 14, 21, 28 Feb", the month
- * said once where the days run on within it, and the weekday only when they share it.
- * `sep` joins the weekday to the days, where a design wants one mark for both (' · ').
- */
-export function formatDates(on, sep) {
-  const { weekday, days } = datesOf(on);
-  if (!weekday) return days;
-  return `${weekday}${sep ?? (on.length === 1 ? ', ' : ': ')}${days}`;
+  if (dates.length === 1) return `${weekday} · ${runOf(dates)}`;
+  return weekday ? `${weekday}s, ${runOf(dates)}` : runOf(dates);
 }
 
 /** A clock time of an instant in a zone: { clock: '6:30', period: 'AM' }. */
@@ -102,7 +77,7 @@ export function formatTimes(from, to) {
 /** The viewer's days for a session, worded as briefly as they read: "Fri 22 Jan", "Saturdays", "30 Jan, 6 Feb". */
 function localDays(isos, alone) {
   const dates = isos.map(dateOf);
-  if (dates.length === 1) return fmt('en-GB', 'UTC', SHORT).format(dates[0]).replace(',', '');
+  if (dates.length === 1) return `${fmt('en-GB', 'UTC', WEEKDAY_SHORT).format(dates[0])} ${runOf(dates)}`;
   const weekday = alone && sharedWeekday(dates);
   return weekday ? `${weekday}s` : runOf(dates);
 }

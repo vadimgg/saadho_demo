@@ -1,0 +1,97 @@
+/* The dots between two arrows, under a row that is leafed through (CarouselControls.jsx) */
+.carousel-controls {
+  /* A dot, and the length one on show is drawn out to: short enough that a few side by side
+     still read as dots (geometry) */
+  --dot: 8px;
+  --dot-long: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: var(--section-item-gap);
+  color: var(--section-accent);
+}
+
+.carousel-controls.is-pending {
+  visibility: hidden;
+}
+
+.carousel-controls__dots {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+}
+
+.carousel-controls__dot {
+  position: relative;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* ---------- Rings ----------
+   Each as tall as a finger's reach though drawn small, so they lie close without a miss, and the
+   row gives up room evenly on a narrow phone. Those on show are solid, drawn out into a short
+   stroke. Width is geometry on a small shape, so it is the one that animates, quickly */
+.carousel-controls--ring .carousel-controls__dot {
+  width: calc(var(--dot) + 16px);
+  height: 44px;
+}
+
+.carousel-controls--ring .carousel-controls__dot::before {
+  content: '';
+  position: absolute;
+  inset-block: calc(50% - var(--dot) / 2);
+  inset-inline: calc(50% - var(--dot) / 2);
+  border-radius: var(--dot);
+  border: 1.5px solid color-mix(in srgb, currentColor 70%, transparent);
+  transition:
+    inset-inline var(--dur) var(--ease),
+    background-color var(--dur) var(--ease-tone),
+    border-color var(--dur) var(--ease-tone);
+}
+
+.carousel-controls--ring .carousel-controls__dot:hover::before {
+  border-color: currentColor;
+}
+
+.carousel-controls--ring .carousel-controls__dot.is-on::before {
+  inset-inline: calc(50% - var(--dot-long) / 2);
+  border-color: currentColor;
+  background: currentColor;
+}
+
+/* ---------- Solid ----------
+   Faint in the section's ink, the one on show in ochre and longer, the others moving over for it;
+   a hit area of a finger's size round each (geometry). A long row wraps */
+.carousel-controls--solid,
+.carousel-controls--solid .carousel-controls__dots {
+  gap: 0.5rem;
+}
+
+.carousel-controls--solid .carousel-controls__dots {
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.carousel-controls--solid .carousel-controls__dot {
+  width: var(--dot);
+  height: var(--dot);
+  border-radius: var(--r-pill);
+  background: color-mix(in srgb, var(--section-ink) 30%, transparent);
+  transition:
+    width var(--dur) var(--ease),
+    background-color var(--dur) var(--ease-tone);
+}
+
+.carousel-controls--solid .carousel-controls__dot::after {
+  content: '';
+  position: absolute;
+  inset: -0.75rem -0.25rem;
+}
+
+.carousel-controls--solid .carousel-controls__dot.is-on {
+  width: var(--dot-long);
+  background: var(--ochre);
+}

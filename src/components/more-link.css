@@ -1,10 +1,7 @@
 /* A quiet line (.t-meta) with a link in it (.t-strong) (MoreLink.jsx), as designed in
    saadho-animations/buttons.
    Hover, in one movement: the arrow leans on and the link's clay deepens. Pressing, the
-   link sinks as the pills do and the arrow steps a little further (brush-icons.css).
-   A parent on a dark surface points --more-link-ink (and --more-link-ink-deep, for hover)
-   at its own accent; on the page they are the clay.
-   Archive: only the archived section-nav.css sets them (src/archive/nav/section/). */
+   link sinks as the pills do and the arrow steps a little further (brush-icons.css). */
 
 .more-link {
   display: inline-flex;
@@ -19,7 +16,7 @@
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  color: var(--more-link-ink, var(--clay-600));
+  color: var(--clay-600);
   transform-origin: 0 50%;
   transition:
     color var(--dur) var(--ease),
@@ -31,7 +28,7 @@
     --lean: 1;
   }
   .more-link:hover > span {
-    color: var(--more-link-ink-deep, var(--clay-700));
+    color: var(--clay-700);
   }
 }
 

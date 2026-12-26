@@ -28,8 +28,7 @@ function Rule() {
  * the line that stands out as a small tag with a clay dot, the page's name, its line, the
  * opening lines (`lede`), the paragraphs in the strong weight, and the link as a quiet line with
  * the brush arrow (MoreLink). Under each other on a phone, the photograph first; side by side with
- * room (a container query). Without a photograph the sheet is its words. Same props as the
- * kind's typedef (pages/program/programContent.js).
+ * room (a container query). Without a photograph the sheet is its words.
  */
 export function RelatedSheet({ id, eyebrow, title, lede, body, note, page }) {
   return (

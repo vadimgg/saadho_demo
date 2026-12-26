@@ -8,17 +8,17 @@
 
 .prose-shrine {
   --section-accent: var(--ochre);
-  /* The painting's width, and its shape (Prototype: the PNG's, 1671×941) */
+  /* The painting's width, and its shape (geometry of the paintings, 1671 × 941) */
   --shrine-w: clamp(700px, 100vw, 1400px);
   --shrine-shape: calc(941 / 1671);
   /* The share of its height its subject takes, halo to foot: the room it keeps in the letter
      (geometry of the painting) */
   --shrine-subject: 0.39;
   --shrine-slot: calc(var(--shrine-w) * var(--shrine-shape) * var(--shrine-subject));
-  /* His words and ours are two voices: around his, the whole gap a head keeps from its
-     content rather than the letter's closer one, so on a phone the passage reads as his words,
-     then ours, and not as one column of text (ProseLetter) */
-  --letter-voice-gap: var(--section-head-gap);
+  /* A letter is held in the hand: our words run narrower than the page's reading column, his a
+     little wider than ours */
+  --letter-w: 28em;
+  --voice-w: 36em;
   /* The painting lies behind everything in the section and is cut at its edges */
   isolation: isolate;
   overflow: clip;
@@ -26,8 +26,8 @@
 
 /* Straight after the hero (the page's dark opening, not a section), whose foot is this same
    night: nothing changes colour where they meet, so a fine hairline marks the pause (section.css)
-   and stands midway: the section keeps the seam's room under it, as the hero's facts keep it
-   over it (hero.css; where the bottom bar shows, its room is the least either side has) */
+   and the section keeps the seam's room under it (where the bottom bar shows, the bar's room is
+   the least it keeps) */
 :where(.page-part):has([data-nav='dark']:not(.program-section)) + :where(.page-part) .prose-shrine {
   padding-top: max(var(--seam-room), var(--tabbar-room-top, 0px));
 }
@@ -35,10 +35,56 @@
 /* The ground: the night the page's other dark sections share at the top, where the hero's foot
    fades into it, deepening into the dark the painting is painted in, so the painting's edges
    dissolve into its own colour, and never into a lighter or darker rim. With a backdrop only:
-   without one this is the night letter */
+   without one the section keeps its plain night */
 .prose-shrine--painted {
   background: linear-gradient(var(--bark), var(--night-painted) 40%);
 }
+
+/* ---------- The letter ---------- */
+
+.prose-shrine__head {
+  max-width: var(--letter-w);
+  margin-inline: auto;
+}
+
+/* The title's last words stand on a line of their own */
+.prose-shrine__head .section-head__title-em {
+  display: block;
+}
+
+/* The stroke under the title, in the lamp's gold */
+.prose-shrine__rule {
+  margin-inline: auto;
+  color: var(--ochre);
+}
+
+.prose-shrine__body {
+  max-width: var(--letter-w);
+  margin-inline: auto;
+  text-align: center;
+  color: var(--section-ink-2);
+}
+
+.prose-shrine--wide {
+  --letter-w: var(--voice-w);
+}
+
+.prose-shrine__body > * + * {
+  margin-top: var(--section-para-gap);
+}
+
+/* Text set on an axis wraps into even lines, or a lone word hangs off the middle */
+.prose-shrine__body p {
+  text-wrap: balance;
+}
+
+/* His words straight after ours, without a painting between them: two voices, so the whole gap a
+   head keeps from its content */
+.prose-shrine__body + .prose-shrine__voice {
+  margin-top: var(--section-head-gap);
+}
+
+/* ---------- The painting, and his words under it ---------- */
 
 .prose-shrine__painting {
   position: relative;
@@ -72,9 +118,12 @@
   transition: opacity var(--dur-settle) var(--ease-bloom);
 }
 
-/* The diya over his words, as on the night's letter, with its light turned down: the
+/* The diya over his words, with its light turned down: the
    painting is the glow here, the lamp only warms the words */
 .prose-shrine__voice {
+  max-width: var(--letter-w);
+  margin-inline: auto;
+  color: var(--section-ink);
   --lamp-glow: 16%;
   --lamp-glow-mid: 6%;
   --lamp-reach: 30rem;
@@ -84,20 +133,10 @@
   --quote-name: var(--ochre);
 }
 
-.prose-shrine__invocation {
-  margin-top: var(--section-title-gap);
-  color: var(--ochre);
-}
-
-/* The stroke under the title, in the lamp's gold, centred, with the head's own gap above it */
-.prose-shrine__rule {
-  margin: var(--section-title-gap) auto 0;
-  color: var(--ochre);
-}
-
-/* A laptop with opening lines: the head is set from the left (ProseLetter), and so is its stroke */
+/* A laptop: the head and his words run a little wider than ours */
 @media (min-width: 64rem) {
-  .prose-shrine:has(.prose-letter__lede) .prose-shrine__rule {
-    margin-inline: 0;
+  .prose-shrine__head,
+  .prose-shrine__voice {
+    max-width: var(--voice-w);
   }
 }

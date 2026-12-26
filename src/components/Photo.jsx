@@ -4,7 +4,7 @@ import './photo.css';
 
 /**
  * A photo, or a labelled placeholder that says which photo belongs here.
- * `photo` is an entry from src/assets.js, or a photo from the content: its size (`width`,
+ * `photo` is a photo as photoNamed gives it (lib/images.js): its size (`width`,
  * `height`), when it has one, goes on the <img>, so the browser keeps its shape while it loads.
  */
 export function Photo({ photo, className, style, eager = false }) {

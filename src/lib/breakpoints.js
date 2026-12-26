@@ -23,17 +23,3 @@ export const TABBAR_HIDDEN = '(max-height: 520px)';
  * the same.
  */
 export const STACKED = '(max-width: 860px) and (min-height: 521px), (max-width: 600px)';
-
-/**
- * Wide enough for a program page's sections to stand in two columns or rows (the head beside
- * the text, three experiences side by side): a laptop. The sections' CSS asks the same, as
- * `(min-width: 64rem)`; narrower, they are one column, as on a phone.
- */
-export const SECTION_SPLIT = '(min-width: 64rem)';
-
-/**
- * Archive: used only by the archived ScheduleBand and ScheduleRows (src/archive/program/schedule/).
- * Wide enough for a schedule's batches to stand side by side (components/program/schedule),
- * so none is hidden behind a choice; narrower, they are chosen with tabs.
- */
-export const SCHEDULE_SPREAD = '(min-width: 880px)';

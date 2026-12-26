@@ -304,12 +304,12 @@
   }
 }
 
-/* Before a dark section the hairline between them stands midway: the seam's room under the
-   facts (the bottom bar's room, where it shows from the top of the page, is part of it, and on
-   a phone more than the seam's own: the facts may not stand under the bar) as that section
-   keeps over its first line (prose-shrine.css) */
-:where(.page-part):has(+ :where(.page-part) .program-section--night) .hero .fact-strip {
-  padding-bottom: max(0px, calc(var(--seam-room) - var(--tabbar-room-top, 0px)));
+/* The facts stand the same on every page, whatever section follows: the room the strip keeps
+   under its words (--foot, fact-strip.css), less what the bottom bar already holds clear
+   (--tabbar-room-top, where it shows from the top of the page), so they are never under the bar
+   and never far above it */
+.hero .fact-strip {
+  padding-bottom: max(0px, calc(var(--foot) - var(--tabbar-room-top, 0px)));
 }
 
 /* A phone: the facts take less room under the call, so the words above stand lower on the
@@ -317,7 +317,6 @@
 @media (max-width: 600px) {
   .hero .fact-strip {
     gap: 12px 20px;
-    padding: 20px 0 24px;
   }
 
   .hero__copy {

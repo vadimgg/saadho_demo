@@ -48,7 +48,7 @@ export default function Study({ page }) {
         Studies
       </button>
       {shown && (
-        <StudyMenu name="page" groups={[looks.theme, looks.marks, looks.tray]} onChoose={choose}>
+        <StudyMenu name="theme" groups={[looks.theme, looks.marks, looks.tray]} onChoose={choose}>
           {changed && (
             <button
               type="button"

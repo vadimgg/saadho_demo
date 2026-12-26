@@ -13,6 +13,7 @@ export const process = {
     'line-centred': { stacked: 'centred' },
   },
   attrs: { painting: z.string().optional() },
+  holds: { opening: Infinity, items: 1, itemParts: { Figure: 1 }, parts: { Cta: 1, Note: 1 } },
   async read({ opening, items, parts }, { painting }, page) {
     if (!items.length) throw new Error('needs a step: a line that starts with ###');
     return {

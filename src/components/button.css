@@ -109,19 +109,6 @@
     0 1px 1px rgba(60, 22, 12, 0.16);
 }
 
-/* A fine outline on the paper */
-.btn--secondary {
-  border-color: var(--line-strong);
-  color: var(--ink);
-}
-
-@media (hover: hover) {
-  .btn--secondary:hover {
-    border-color: var(--ink-3);
-    background-color: color-mix(in srgb, var(--ink) 3%, transparent);
-  }
-}
-
 /* A faint clay wash inside a fine clay outline (Donate, in the header and the menu);
    hover firms the outline */
 .btn--tint {
@@ -138,34 +125,6 @@
 
 .btn--tint:active {
   background-color: color-mix(in srgb, var(--clay-600) 9%, transparent);
-}
-
-/* On photographs: a pane of frosted glass */
-.btn--light {
-  border-color: var(--frost-edge);
-  background-color: var(--frost-fill);
-  backdrop-filter: var(--frost-filter);
-  color: var(--on-dark);
-}
-
-@media (hover: hover) {
-  .btn--light:hover {
-    border-color: color-mix(in srgb, var(--cream-light) 60%, transparent);
-    background-color: color-mix(in srgb, var(--cream-light) 18%, transparent);
-  }
-}
-
-/* Archive: for the archived ContributionPass and ClosingTicket (src/archive/program/).
-   On dark sections */
-.btn--cream {
-  background: var(--on-dark);
-  color: var(--clay-700);
-}
-
-@media (hover: hover) {
-  .btn--cream:hover {
-    background: #fff;
-  }
 }
 
 /* ---------- Pour (pour, poured): clay pours in from the top ----------

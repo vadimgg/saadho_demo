@@ -1,24 +1,22 @@
 import { useCallback, useEffect, useId, useRef, useState } from 'react';
-import { ArrowIcon } from '#components/icons/BrushIcons.jsx';
-import { StepButton } from '#components/StepButton.jsx';
 import { useDismiss } from '#lib/hooks.js';
 import { useListPlace } from './useListPlace.js';
 import './study-menu.css';
 
 /**
- * The menu that changes a look, on every section of a study page and for the page as a whole: a
- * small pill that says what is on show, with the ways to the one before and the one after beside
- * it, and a list of everything there is to choose, opened by the name. The list stays open while
- * looks are tried from it; Esc, a press elsewhere or moving on by keyboard closes it, so only one
- * is ever open. With nothing to choose, the pill says so and is only words.
+ * The menu that changes a look, on every section of a study page and for the page as a whole: one
+ * plain drop-down button, `gallery: cards-paper ⌄`, that opens the list of everything there is to
+ * choose. The list stays open while looks are tried from it; Esc, a press elsewhere or moving on
+ * by keyboard closes it, so only one is ever open. A tool, so a plain chevron, not the brush's.
+ * With nothing to choose there is no menu at all.
  *
- * name:     whose looks they are ('gallery', 'page')
- * groups:   what there is to choose (choiceGroups.js). The pill steps through the first
+ * name:     what the button says first ('gallery', 'theme'), for the first group's choice
+ * groups:   what there is to choose (choiceGroups.js); one with nothing to choose isn't listed
  * onChoose: (group, name) => void
  * children: what stands at the list's foot, in sight however long the list
  *
- * Keyboard: the pill's three buttons, then the list, where each group is one stop and the arrow
- * keys choose in it (they are radio buttons).
+ * Keyboard: the button, then the list, where each group is one stop and the arrow keys choose
+ * in it (they are radio buttons).
  */
 export function StudyMenu({ name, groups, onChoose, children }) {
   const id = useId();
@@ -26,9 +24,8 @@ export function StudyMenu({ name, groups, onChoose, children }) {
   const opener = useRef(null);
   const list = useRef(null);
   const [open, setOpen] = useState(false);
-  const [said, setSaid] = useState('');
-  const [first] = groups;
-  const at = first.options.findIndex((o) => o.name === first.current);
+  const listed = groups.filter((g) => g.options.length > 1);
+  const [lead] = listed;
   useListPlace(open, opener, list);
 
   const close = useCallback(() => {
@@ -51,32 +48,10 @@ export function StudyMenu({ name, groups, onChoose, children }) {
     if (row.offsetTop < scrollTop || row.offsetTop + row.offsetHeight > scrollTop + clientHeight) {
       scroller.scrollTop = row.offsetTop - (clientHeight - row.offsetHeight) / 2;
     }
-  }, [open, first.current]);
+  }, [open, lead?.current]);
 
-  const step = (by) => {
-    const count = first.options.length;
-    const next = (at + by + count) % count;
-    onChoose(first, first.options[next].name);
-    setSaid(`${first.options[next].label}, ${next + 1} of ${count}`);
-  };
-
-  const words = (
-    <>
-      <span className="study-menu__of">{name}</span>
-      <span className="study-menu__dot" aria-hidden="true">·</span>
-      <span className="study-menu__name">{first.options[at].label}</span>
-    </>
-  );
-
-  if (!groups.some((g) => g.options.length > 1)) {
-    return (
-      <p className="study-menu study-menu__pill study-menu__pill--only t-meta">
-        {words}
-        <span className="study-menu__none">no others yet</span>
-      </p>
-    );
-  }
-  const steps = first.options.length > 1;
+  if (!lead) return null;
+  const current = lead.options.find((o) => o.name === lead.current);
   return (
     <div
       className="study-menu"
@@ -85,19 +60,15 @@ export function StudyMenu({ name, groups, onChoose, children }) {
       aria-label={`Studies: ${name}`}
       onBlur={(e) => e.relatedTarget && !e.currentTarget.contains(e.relatedTarget) && setOpen(false)}
     >
-      <div className="study-menu__pill t-meta">
-        {steps && <StepButton dir={-1} className="study-menu__step" label={`Previous ${first.label.toLowerCase()}`} onClick={() => step(-1)} />}
-        <button type="button" ref={opener} className="study-menu__open" aria-expanded={open} aria-controls={open ? id : undefined} onClick={() => (open ? close() : setOpen(true))}>
-          {words}
-          {!steps && <ArrowIcon className="icon-arrow--sm study-menu__down" />}
-        </button>
-        {steps && <StepButton dir={1} className="study-menu__step" label={`Next ${first.label.toLowerCase()}`} onClick={() => step(1)} />}
-      </div>
-      <span className="visually-hidden" role="status">{said}</span>
+      <button type="button" ref={opener} className="study-menu__open t-meta" aria-expanded={open} aria-controls={open ? id : undefined} onClick={() => (open ? close() : setOpen(true))}>
+        <span className="study-menu__of">{lead === groups[0] ? name : lead.label.toLowerCase()}:</span>
+        <span className="study-menu__name">{current.label}</span>
+        <span className="study-menu__chevron" aria-hidden="true" />
+      </button>
       {open && (
         <div className="study-menu__list" id={id} ref={list}>
           <div className="study-menu__groups">
-            {groups.map((group) => (
+            {listed.map((group) => (
               <div key={group.key} className="study-menu__group" role="radiogroup" aria-labelledby={`${id}-${group.label}`}>
                 <p className="study-menu__label t-label" id={`${id}-${group.label}`}>{group.label}</p>
                 {group.options.map((o) => (
