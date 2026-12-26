@@ -1,6 +1,6 @@
 /* When a word finds nothing: the words it may have been meant to be. */
 
-import { FIT, known } from './match.js';
+import { FIT, fitting, known } from './match.js';
 import { difference } from './sound.js';
 
 /** How many letters to change, add, leave out or swap to make one word the other; over `most`, just more. */
@@ -45,4 +45,11 @@ export function slips(asked, vocabulary, most = asked.length < 8 ? 1 : 2) {
     found.set(i, FIT.slip);
   });
   return found;
+}
+
+/** The words of a vocabulary that are taken for the one asked for: { fits: Map(place in the list → fit), isGuess }.
+    `isGuess`: none fits it, and these are a letter or two away. */
+export function takenFor(word, vocabulary) {
+  const fits = fitting(word, vocabulary);
+  return fits.size ? { fits, isGuess: false } : { fits: slips(word, vocabulary), isGuess: true };
 }

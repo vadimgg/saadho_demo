@@ -1,0 +1,61 @@
+/* What is said in a talk, line by line (SaidLines.jsx) */
+.said-line {
+  --now-wash: transparent;
+  display: grid;
+  grid-template-columns: var(--said-time, 44px) minmax(0, 1fr);
+  gap: 0 8px;
+  padding: 7px 12px;
+  border-radius: var(--r-sm);
+  background: var(--now-wash);
+  color: var(--ink-2);
+  /* Where it comes to when it is brought into sight (readingRoom.js): under what stays at the top of
+     the screen, over what stays at its foot */
+  scroll-margin: var(--said-top, 0px) 0 var(--said-foot, 0px);
+  transition:
+    background-color var(--dur-slow) var(--ease-tone),
+    color var(--dur-slow) var(--ease-tone);
+}
+
+.said-line__at {
+  align-self: start;
+  color: var(--clay-600);
+  font-variant-numeric: tabular-nums;
+  text-align: start;
+}
+
+button.said-line__at {
+  position: relative;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Taller for a finger than its figures */
+button.said-line__at::before {
+  content: '';
+  position: absolute;
+  inset: -7px -4px -14px -12px;
+}
+
+button.said-line__at ~ .said-line__words {
+  cursor: pointer;
+}
+
+/* The line being said */
+.said-line.is-now {
+  --now-wash: color-mix(in srgb, var(--clay-600) 5%, transparent);
+  color: var(--ink);
+}
+
+/* Hindi's letters reach higher and lower */
+.said-lines:lang(hi) .said-line__words {
+  line-height: 1.75;
+}
+
+.said-lines:lang(hi) .said-line__at {
+  line-height: 1.75;
+}
+
+@media (hover: hover) {
+  .said-line:has(button.said-line__at):hover {
+    color: var(--ink);
+  }
+}

@@ -3,6 +3,7 @@
    what is said, piece by piece, for each search (said.js). Used while the site is built. */
 
 import { lengthToSeconds } from './length.js';
+import { readLine } from './transcript.js';
 
 /** The talks people may see, newest first, from the collection `talks`. */
 export const inOrder = (entries) => entries
@@ -32,6 +33,16 @@ export function transcriptsInOrder(entries, transcripts) {
   const of = new Map(transcripts.map(({ id, data }) => [id, data]));
   return inOrder(entries).filter(({ id }) => of.has(id)).map(({ id }) => ({ id, state: of.get(id).state, lines: of.get(id).lines ?? [] }));
 }
+
+/**
+ * For a talk's own page: what is said in it, to be read. Its own language first, then the other where there is a
+ * translation (two); [] where nothing can be read. transcripts: Map(name of the file → what it holds).
+ * Returns [{ language, isRaw, lines: [[second, words], …] }].
+ */
+export const transcriptsToRead = ({ id, language }, transcripts, two) => [id, two && `${id}.${language === 'hi' ? 'en' : 'hi'}`]
+  .map((name) => transcripts.get(name))
+  .filter((one) => one && one.state !== 'off')
+  .map((one) => ({ language: one.language, isRaw: one.state === 'raw', lines: one.lines.map(readLine) }));
 
 /** A date as YAML gives it, a Date or its text → "2026-12-08". */
 const day = (date) => (date instanceof Date ? date.toISOString() : String(date)).slice(0, 10);

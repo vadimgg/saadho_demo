@@ -1,0 +1,65 @@
+/* Finding a word in what is said in a talk (FindIn.jsx): a field as wide as the head it stands in */
+.find-in {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  min-height: 46px;
+  padding: 0 3px 0 14px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-pill);
+  background: var(--surface);
+  color: var(--clay-600);
+  transition:
+    border-color var(--dur) var(--ease-tone),
+    box-shadow var(--dur) var(--ease-tone);
+}
+
+.find-in:focus-within {
+  border-color: var(--clay-500);
+  box-shadow: var(--ring-focus);
+}
+
+.find-in__words {
+  flex: 1;
+  min-width: 0;
+  min-height: 44px;
+  padding: 0 0 0 10px;
+  border: 0;
+  outline: 0;
+  background: none;
+  color: var(--ink);
+  text-overflow: ellipsis;
+  appearance: none;
+}
+
+.find-in__words::placeholder {
+  color: var(--ink-3);
+  opacity: 1;
+}
+
+.find-in__words::-webkit-search-cancel-button {
+  display: none;
+}
+
+.find-in__count {
+  flex: none;
+  padding: 0 4px 0 8px;
+  color: var(--ink-3);
+  font-variant-numeric: tabular-nums;
+}
+
+.find-in__press {
+  --pen: 16px;
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 44px;
+}
+
+@media (hover: hover) {
+  .find-in__press:hover {
+    color: var(--clay-700);
+  }
+}
