@@ -95,8 +95,9 @@
   isolation: isolate;
   margin-top: var(--verse-gap);
   padding-block: var(--band-y);
-  /* The light stays on the night: it ends at the band's edges */
-  overflow-y: clip;
+  /* The light stays on the night: it ends at the band's top and foot. Not overflow-y: clip, which
+     in Safari cuts the band's sides too, short of the page's edges */
+  clip-path: inset(0 -100vmax);
 }
 
 /* The band is the section's foot: no sand under it */
