@@ -1,58 +1,72 @@
-import { useLayoutEffect } from 'react';
-import { prefersReducedMotion } from '#lib/motion.js';
-import { DAYBREAKS, SHRINES, isShrine } from './paintings.js';
-import { MARK_SET_NAMES, THEMES, choose, chosen, useChoices, useSections } from './study.js';
-import { StudySwitcher } from './StudySwitcher.jsx';
-import { TRAYS, showTray } from './trays/trays.js';
+import { useEffect, useLayoutEffect } from 'react';
+import { ArrowIcon } from '#components/icons/BrushIcons.jsx';
+import { NO_THEME, pageGroups, sectionGroups } from './choiceGroups.js';
+import { offersStudies, showMenus, useMenusShown } from './menusShown.js';
+import { findPlace, markPlace, otherAddress } from './place.js';
+import { choose, takeBack, useChoices, useSections } from './study.js';
+import { StudyMenu } from './StudyMenu.jsx';
+import { showTray } from './trays/trays.js';
+import './study-bar.css';
 import './theme-studies.css';
 
-const scrollTo = (el, block = 'start') => el?.scrollIntoView({ behavior: prefersReducedMotion() ? 'auto' : 'smooth', block });
-
-/** Where a row's name takes you: its section, the top of the page (the hero), or its end. */
-const goTo = ({ kind, id }) => {
-  if (kind === 'hero') window.scrollTo({ top: 0, behavior: prefersReducedMotion() ? 'auto' : 'smooth' });
-  else if (kind === 'closing') scrollTo(document.getElementById('main'), 'end');
-  else scrollTo(document.getElementById(id));
-};
-
 /**
- * A study page's own controls: puts the theme the address asks for on <html>, as a page's layout
- * does, shows the bar's card it asks for, and draws the switcher: the page's look first, then its sections in
- * order, the first of each kind.
+ * A study page's own controls, bottom left: the Studies button, which shows and hides every
+ * menu, and beside it the menu of what is chosen for the whole page. Puts the theme
+ * the address asks for on <html>, as a page's layout does, and its card in the bar.
  * page: { theme, marks }: the page's own look
  */
 export default function Study({ page }) {
   const choices = useChoices();
   const sections = useSections();
-  const theme = chosen(choices, 'theme', THEMES, page.theme);
-  const tray = chosen(choices, 'tray', TRAYS, 'ink');
+  const shown = useMenusShown();
+  const looks = pageGroups(choices, page);
+  const theme = looks.theme.current;
+  const tray = looks.tray.current;
 
   useLayoutEffect(() => {
     // A page may wear no theme: the site's own colours
-    if (theme) document.documentElement.dataset.theme = theme;
+    if (theme === NO_THEME) delete document.documentElement.dataset.theme;
+    else document.documentElement.dataset.theme = theme;
   }, [theme]);
   useLayoutEffect(() => showTray(tray), [tray]);
 
-  const row = (key, label, names, own, go) => ({
-    key,
-    label,
-    choices: names,
-    current: chosen(choices, key, names, own),
-    onChoose: (name) => choose(key, name),
-    onLabel: go,
-  });
-  const rows = [
-    row('theme', 'Theme', THEMES, page.theme),
-    row('marks', 'Marks', MARK_SET_NAMES, page.marks),
-    row('tray', 'Bar card', TRAYS, 'ink'),
-  ];
-  const seen = new Set();
-  for (const s of sections) {
-    if (isShrine(s.content)) rows.push(row('shrine', 'Shrine', SHRINES, SHRINES[0], () => goTo(s)));
-    if (seen.has(s.kind)) continue;
-    seen.add(s.kind);
-    rows.push(row(s.kind, s.kind, s.designs, s.design, () => goTo(s)));
-    if (s.kind === 'flow' && s.content.backdrop) rows.push(row('daybreak', 'Daybreak', DAYBREAKS, DAYBREAKS[0], () => goTo(s)));
-  }
-  return <StudySwitcher label="Study" rows={rows} />;
+  useEffect(() => {
+    findPlace();
+    // For when it is loaded again
+    const leaving = () => markPlace(window.location.href);
+    window.addEventListener('pagehide', leaving);
+    return () => window.removeEventListener('pagehide', leaving);
+  }, []);
+
+  if (!offersStudies()) return null;
+  const all = [...new Set([...Object.values(looks), ...sections.flatMap((s) => sectionGroups(choices, s, looks, sections))])];
+  const changed = all.some((g) => g.current !== g.own);
+  const finished = otherAddress(all.flatMap((g) => g.keys));
+  return (
+    <div className="study-bar">
+      <button type="button" className="study-bar__switch t-label" aria-pressed={shown} onClick={() => showMenus(!shown)}>
+        Studies
+      </button>
+      {shown && (
+        <StudyMenu name="page" groups={[looks.theme, looks.marks, looks.tray]} onChoose={choose}>
+          {changed && (
+            <button
+              type="button"
+              className="study-bar__way t-meta"
+              onClick={(e) => {
+                // It goes, with nothing left to take back, so focus moves on to the link after it
+                e.currentTarget.nextElementSibling.focus();
+                takeBack(all);
+              }}
+            >
+              Back to the page’s own looks
+            </button>
+          )}
+          <a className="study-bar__way t-meta" href={finished} onClick={() => markPlace(finished)}>
+            The finished page <ArrowIcon className="icon-arrow--sm" />
+          </a>
+        </StudyMenu>
+      )}
+    </div>
+  );
 }

@@ -1,0 +1,33 @@
+/* Where a section's menu stands on a study page (StudySection.jsx): top right in the section's
+   part of the page, under the header while the section is on screen, and gone with it. It lies
+   over the part, so it takes no room, and lets everything but the menu through to the section. */
+:where(.page-part):has(.study-section) {
+  position: relative;
+  /* Brought back (useStayInSection), the part starts right under the header: base.css keeps
+     anchors a little lower */
+  scroll-margin-top: -12px;
+}
+
+.study-section {
+  --inset: 12px;
+  position: absolute;
+  inset: 0;
+  /* Over whatever a design lifts, under the header and its sheets */
+  z-index: var(--z-sectionnav);
+  padding: var(--inset) var(--gutter);
+  pointer-events: none;
+}
+
+/* An open list lies over the next section's menu */
+.study-section:has([aria-expanded='true']) {
+  z-index: calc(var(--z-sectionnav) + 1);
+}
+
+.study-section__menu {
+  position: sticky;
+  top: calc(var(--nav-h) + var(--inset));
+  width: fit-content;
+  max-width: 100%;
+  margin-left: auto;
+  pointer-events: auto;
+}

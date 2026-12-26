@@ -1,0 +1,37 @@
+import { useCallback, useEffect, useRef } from 'react';
+
+/**
+ * Keeps the reader in a section whose design changes. Choosing never moves the page, except when
+ * the new design is so much shorter that they would be left in the section after it: then the
+ * section comes back under the header.
+ *
+ * ref:    what holds the section's menu, over the whole of its .page-part (StudySection)
+ * design: the design on show
+ * Returns what to call just before another is chosen.
+ */
+export function useStayInSection(ref, design) {
+  // Where the section ended on the screen, before the change
+  const before = useRef(null);
+
+  useEffect(() => {
+    if (before.current === null) return;
+    const ended = before.current;
+    before.current = null;
+    // Once the design has measured and laid itself out
+    let frame = requestAnimationFrame(() => {
+      frame = requestAnimationFrame(() => {
+        if (!ref.current) return;
+        const menu = ref.current.firstElementChild;
+        const middle = window.innerHeight / 2;
+        // One that ended in the screen's upper half already is left there while its menu has room
+        const least = ended >= middle ? middle : parseFloat(getComputedStyle(menu).top) + menu.offsetHeight;
+        if (ref.current.getBoundingClientRect().bottom < least) ref.current.closest('.page-part').scrollIntoView();
+      });
+    });
+    return () => cancelAnimationFrame(frame);
+  }, [design, ref]);
+
+  return useCallback(() => {
+    before.current = ref.current.getBoundingClientRect().bottom;
+  }, [ref]);
+}

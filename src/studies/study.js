@@ -1,18 +1,13 @@
 import { useMemo, useSyncExternalStore } from 'react';
-import { MARK_SET_NAMES } from './marks.js';
 
 /*
   What a study page tries, as its address says it, so a link to a choice shows that choice:
-    ?<kind>=<design>   every section of that kind in another design (?faq=ask; designs.js)
-    ?theme=<name>      the whole page in another colour theme
-    ?marks=<name>      its flames and beads drawn in another set (marks.js)
-    ?tray=<design>     the bottom bar's card of pages in another design (trays/trays.js)
-    ?shrine=linga      the passage over Ardhanarishvara, over the Shivalinga instead
-    ?daybreak=<name>   how the night's flow ends: DAYBREAKS, in paintings.js
-    ?tz=<zone>         the schedule as someone in another time zone sees it (?tz=America/New_York)
+    ?<kind>=<design>        every section of that kind in another design (?faq=ask; designs.js)
+    ?<kind>.<id>=<design>   only the section with that id, where a page has two of a kind
+    ?theme= ?marks= …       the rest of what can be tried, all in choiceGroups.js
 
-  Each section of a study page is an island of its own, and so is the switcher, so what they share
-  is kept here: the address, and the sections the page has.
+  Each section of a study page is an island of its own, and so are the page's controls, so what
+  they share is kept here: the address, and the sections the page has.
 */
 
 const listeners = new Set();
@@ -32,21 +27,28 @@ export function useChoices() {
   return useMemo(() => new URLSearchParams(search), [search]);
 }
 
-/** Makes a choice, and keeps it in the address (no new step for the browser's back button). */
-export function choose(key, value) {
+/** Writes the address anew (no new step for the browser's back button). */
+function rewrite(change) {
   const url = new URL(window.location.href);
-  url.searchParams.set(key, value);
+  change(url.searchParams);
   window.history.replaceState(window.history.state, '', url);
   tell();
 }
 
+/** Makes a choice in a group (choiceGroups.js). One that needs no saying leaves the address. */
+export const choose = (group, name) =>
+  rewrite((params) => (name === group.unsaid ? params.delete(group.key) : params.set(group.key, name)));
+
+/** Takes every choice in these groups back: the page's own looks. */
+export const takeBack = (groups) => rewrite((params) => groups.flatMap((g) => g.keys).forEach((key) => params.delete(key)));
+
 /** The one of `names` the address asks for, or `own` when it asks for none there is. */
 export const chosen = (choices, key, names, own) => (names.includes(choices.get(key)) ? choices.get(key) : own);
 
-/* The page's sections, for the switcher: { kind, id, designs, design, content }, in page order */
+/* The page's sections, in page order: { kind, at, id, designs, design, content } */
 let sections = [];
 
-/** Adds a section to the switcher; returns how to take it out again. */
+/** Adds a section to the page's; returns how to take it out again. */
 export function join(section) {
   sections = [...sections, section].sort((a, b) => a.at - b.at);
   tell();
@@ -58,8 +60,3 @@ export function join(section) {
 
 /** The page's sections, as they arrive. */
 export const useSections = () => useSyncExternalStore(follow, () => sections);
-
-/** The colour themes to try: the pages' own (styles/theme.css) and Valley (theme-studies.css). */
-export const THEMES = ['dusk', 'nightfall', 'valley'];
-
-export { MARK_SET_NAMES };

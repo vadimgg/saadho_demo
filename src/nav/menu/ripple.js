@@ -5,18 +5,10 @@
   can't drift from the menu's (and under reduced motion, where it takes no time, the
   header simply doesn't wait).
 */
-
-/** A pace written in the CSS ('740ms cubic-bezier(…)', or just '60ms'): { ms, curve }. */
-export function readPace(value = '') {
-  const dur = value.match(/(-?[\d.]+)(ms|s)\b/);
-  const ms = dur ? parseFloat(dur[1]) * (dur[2] === 's' ? 1000 : 1) : 0;
-  const bez = value.match(/cubic-bezier\(([^)]+)\)/);
-  const curve = bez ? bez[1].split(',').map(Number) : [0, 0, 1, 1];
-  return { ms, curve };
-}
+import { paceOf } from '#lib/pace.js';
 
 /** The ripple's opening, read from the tokens. */
-const rippleOpen = () => readPace(getComputedStyle(document.documentElement).getPropertyValue('--ripple-open'));
+const rippleOpen = () => paceOf(document.documentElement, '--ripple-open');
 
 /** Centre (the button) and the radius that reaches past the farthest corner. */
 export function rippleGeometry(origin) {
@@ -32,21 +24,20 @@ export function rippleGeometry(origin) {
  * MenuPulse): its centre, in the menu's own coordinates (`box`, the menu's scroller), the
  * reach past the farthest corner, and its pace from the CSS (menu.css: --pulse-pace,
  * --pulse-clay-at, --pulse-paper-at, --pulse-edge), so script and CSS never drift apart.
- * Returns { x, y, r, pace: { ms, curve }, clayAt, paperAt, edge }.
+ * Returns { x, y, r, pace (lib/pace.js), clayAt, paperAt, edge }.
  */
 export function pulseFrom(pill, box) {
   const at = pill.getBoundingClientRect();
   const x = at.left + at.width / 2;
   const y = at.top + at.height / 2 + box.scrollTop;
-  const css = getComputedStyle(box);
   return {
     x,
     y,
     r: rippleGeometry({ x, y }).R,
-    pace: readPace(css.getPropertyValue('--pulse-pace')),
-    clayAt: readPace(css.getPropertyValue('--pulse-clay-at')).ms,
-    paperAt: readPace(css.getPropertyValue('--pulse-paper-at')).ms,
-    edge: parseFloat(css.getPropertyValue('--pulse-edge')) || 0,
+    pace: paceOf(box, '--pulse-pace'),
+    clayAt: paceOf(box, '--pulse-clay-at').ms,
+    paperAt: paceOf(box, '--pulse-paper-at').ms,
+    edge: parseFloat(getComputedStyle(box).getPropertyValue('--pulse-edge')) || 0,
   };
 }
 
@@ -56,22 +47,8 @@ export const originOf = (el) => {
   return r ? { x: r.left + r.width / 2, y: r.top + r.height / 2, size: Math.min(r.width, r.height, 48) } : null;
 };
 
-// For a cubic-bezier(x1, y1, x2, y2): the time (0…1) at which the progress reaches p (0…1)
-function timeAt(p, [x1, y1, x2, y2]) {
-  const x = (s) => 3 * (1 - s) ** 2 * s * x1 + 3 * (1 - s) * s ** 2 * x2 + s ** 3;
-  const y = (s) => 3 * (1 - s) ** 2 * s * y1 + 3 * (1 - s) * s ** 2 * y2 + s ** 3;
-  let lo = 0;
-  let hi = 1;
-  for (let k = 0; k < 24; k++) {
-    const mid = (lo + hi) / 2;
-    if (y(mid) < p) lo = mid;
-    else hi = mid;
-  }
-  return x((lo + hi) / 2);
-}
-
 /**
- * How long after it starts a ripple centred on o, widening to r at pace { ms, curve },
+ * How long after it starts a ripple centred on o, widening to r at its pace (lib/pace.js),
  * takes to reach point (ms). Donate's pulse uses it to know when it passes the page's
  * name and the header's marks.
  */
@@ -80,8 +57,8 @@ export function reachAt(o, r, point, pace) {
 }
 
 // The same, for a distance from the centre (px)
-function reachDistance(distance, r, { ms, curve }) {
-  return ms ? timeAt(Math.min(1, distance / r), curve) * ms : 0;
+function reachDistance(distance, r, { ms, timeAt }) {
+  return timeAt(Math.min(1, distance / r)) * ms;
 }
 
 /**

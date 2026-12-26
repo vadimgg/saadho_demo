@@ -11,7 +11,7 @@ import './bar-answers.css';
 
 /*
   The designs of a shortcut's card of pages (the bar's Programs, Teachings: a section with pages) on
-  the study pages, by name (?tray=, the switcher's "Bar card"). The site's is ink; it and what every
+  the study pages, by name (?tray=, "Bar card" in the page's menu). The site's is ink; it and what every
   design is given are in src/nav/tabbar/trayDesign.js. Each is one unit (Name.jsx, its CSS, its own
   hooks), and how the bar answers it is in bar-answers.css.
 

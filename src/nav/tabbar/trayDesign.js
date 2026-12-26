@@ -20,7 +20,10 @@ import { TrayInk } from './TrayInk.jsx';
   keeps its light tone, over a dark section too.
 */
 
-let design = { name: 'ink', Tray: TrayInk };
+/** The site's own. */
+export const SITE_TRAY = { name: 'ink', Tray: TrayInk };
+
+let design = SITE_TRAY;
 const listeners = new Set();
 const follow = (listener) => {
   listeners.add(listener);

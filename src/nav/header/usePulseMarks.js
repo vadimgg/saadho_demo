@@ -17,7 +17,7 @@ export function usePulseMarks(pulse, marks) {
   useLayoutEffect(() => {
     if (!pulse) return setStyles(null);
     const shared = {
-      '--echo-pace': `${pulse.pace.ms}ms cubic-bezier(${pulse.pace.curve.join(', ')})`,
+      '--echo-pace': `${pulse.pace.ms}ms ${pulse.pace.css}`,
       '--echo-clay-at': `${pulse.clayAt}ms`,
       '--echo-paper-at': `${pulse.paperAt}ms`,
       '--echo-edge': `${pulse.edge}px`,
