@@ -24,7 +24,7 @@ export const process = {
         // An amount the step asks for: <Figure value="₹13000/sadhak" />
         figure: s.parts.find((p) => p.is === 'Figure')?.attrs,
       })),
-      cta: callIn(parts, page),
+      cta: await callIn(parts, page),
       note: noteIn(parts),
       backdrop: painting && (await paintingNamed(painting)),
     };

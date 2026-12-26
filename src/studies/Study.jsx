@@ -28,7 +28,8 @@ export default function Study({ page }) {
   const tray = chosen(choices, 'tray', TRAYS, page.tray);
 
   useLayoutEffect(() => {
-    document.documentElement.dataset.theme = theme;
+    // A page may wear no theme: the site's own colours
+    if (theme) document.documentElement.dataset.theme = theme;
     document.documentElement.dataset.tray = tray;
   }, [theme, tray]);
 

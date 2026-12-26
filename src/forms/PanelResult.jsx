@@ -4,9 +4,16 @@ import './panel-result.css';
 
 const COPY_CONFIRMATION_MS = 2400;
 
+/**
+ * What the panel says once it is sent: an emblem painted on, a line or two, and the link it was
+ * answered with, if any.
+ * content: the form's `done` words. when: what its note's {when} stands for (the next Satsang's day
+ * and time); a note that needs it is left out without it.
+ */
 export function PanelResult({ id, titleRef, content, hidden, inviteUrl, when }) {
   const [copiedUrl, setCopiedUrl] = useState(null);
   const address = useRef(null);
+  const note = (when || !content.note?.includes('{when}')) && content.note?.replace('{when}', when);
 
   useEffect(() => {
     if (!copiedUrl) return;
@@ -38,7 +45,7 @@ export function PanelResult({ id, titleRef, content, hidden, inviteUrl, when }) 
               {copiedUrl === inviteUrl ? content.copied : content.copy}
             </button>
           </div>
-          <p className="hp-done__note t-meta" data-rise>{content.note.replace('{when}', when)}</p>
+          {note && <p className="hp-done__note t-meta" data-rise>{note}</p>}
         </>
       )}
     </div>

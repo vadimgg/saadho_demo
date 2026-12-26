@@ -1,0 +1,115 @@
+# saadho.org. `make` lists what you can do and the pages there are.
+#
+#   make dev                  run the site and open it; it updates as you edit
+#   make mahashivratri        open one page (naad, satsang, or any page: make open P=programs/panchakshari)
+#   make study P=…            the same page with other designs to choose between
+#   make html                 write the finished pages into html/ and open them
+#   make <page> WITH=Safari   open in a particular browser
+#
+# Servers run in the background, so the terminal stays free. `make stop` stops them, and only them.
+
+PORT         ?= 5170
+PREVIEW_PORT ?= 5175
+P            ?=
+WITH         ?=
+OPEN         := open $(if $(WITH),-a "$(WITH)")
+
+ASTRO := node_modules/.bin/astro
+SITE  := http://localhost:$(PORT)
+BUILT := http://localhost:$(PREVIEW_PORT)
+# Every page there is, by its address: content/pages/programs/panchakshari.mdx is programs/panchakshari
+PAGES := $(sort $(patsubst content/pages/%.mdx,%,$(shell find content/pages -name '*.mdx')))
+
+.DEFAULT_GOAL := help
+.PHONY: help dev open mahashivratri naad satsang study html check test looks looks-save logs stop archive-app archive-studies
+
+help:
+	@echo "Saadho: make <name>"
+	@echo
+	@printf '  %-16s %s\n' dev 'Run the site and open it. It updates as you edit'
+	@printf '  %-16s %s\n' mahashivratri 'Open the Mahashivratri page'
+	@printf '  %-16s %s\n' naad 'Open the Panchakshari Naad Sadhana page'
+	@printf '  %-16s %s\n' satsang 'Open the Satsang page (a draft)'
+	@printf '  %-16s %s\n' study 'Try other designs on a page: make study P=programs/panchakshari'
+	@echo
+	@printf '  %-16s %s\n' html 'Write the finished pages into html/, list them and open them'
+	@printf '  %-16s %s\n' check 'Check everything: the content, the build, and how every page looks'
+	@printf '  %-16s %s\n' looks-save 'Remember how every page looks now, for make check to compare with'
+	@printf '  %-16s %s\n' logs 'What the running site says, errors included'
+	@printf '  %-16s %s\n' stop 'Stop the servers started here'
+	@echo
+	@printf '  %-16s %s\n' archive-app 'The old React prototype, with its gallery of designs'
+	@printf '  %-16s %s\n' archive-studies 'The old animation studies'
+	@echo
+	@echo "Pages (make open P=<page>):"
+	@$(foreach p,$(PAGES),printf '  %-26s %s\n' '$(p)' 'content/pages/$(p).mdx';)
+
+# Installed again whenever the list of packages changes
+node_modules/.installed: package.json package-lock.json
+	npm install --no-fund --no-audit
+	@touch $@
+
+# ---------- The site while you work ----------
+
+.PHONY: server
+server: node_modules/.installed
+	@$(ASTRO) dev --background --port $(PORT) >/dev/null || { $(ASTRO) dev logs; exit 1; }
+
+dev: server
+	@echo "Running at $(SITE)   (make stop ends it, make logs shows what it says)"
+	@$(OPEN) $(SITE)
+
+open: server
+	@$(OPEN) $(SITE)/$(P)
+
+mahashivratri: P := programs/mahashivratri
+naad:          P := programs/panchakshari
+satsang:       P := satsang
+mahashivratri naad satsang: open
+
+study: P := $(or $(P),programs/mahashivratri)
+study: server
+	@$(OPEN) $(SITE)/study/$(P)
+
+# ---------- The finished pages ----------
+
+html: node_modules/.installed
+	@$(ASTRO) build
+	@echo
+	@echo "The pages, as files and in the browser:"
+	@$(foreach p,$(PAGES),printf '  %-40s %s\n' 'html/$(p).html' '$(BUILT)/$(p)';)
+	@echo
+	@$(ASTRO) preview --background --port $(PREVIEW_PORT) >/dev/null
+	@$(OPEN) $(BUILT)/$(firstword $(PAGES))
+
+# ---------- Checks ----------
+
+check: test looks
+
+test: node_modules/.installed
+	@node_modules/.bin/vitest run
+	@$(ASTRO) build
+
+looks: server
+	@node checks/looks/check.mjs --base $(SITE)
+
+looks-save: server
+	@node checks/looks/check.mjs --base $(SITE) --save
+
+# ---------- Servers ----------
+
+logs:
+	@$(ASTRO) dev logs --follow
+
+stop:
+	@-$(ASTRO) dev stop
+	@-$(ASTRO) preview stop
+	@$(MAKE) --no-print-directory -C archive stop
+
+# ---------- What came before ----------
+
+archive-app:
+	@$(MAKE) --no-print-directory -C archive app
+
+archive-studies:
+	@$(MAKE) --no-print-directory -C archive help

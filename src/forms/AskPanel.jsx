@@ -12,10 +12,13 @@ import { useFoldingQuestion } from './useFoldingQuestion.js';
 import { usePanelSubmission } from './usePanelSubmission.js';
 import './ask-panel.css';
 
-export function AskPanel({
-  id, content, labels, entryLabel, person, setPerson, send, controllerRef,
-  onVisibilityChange,
-}) {
+/**
+ * A question, then the person's details (a form of the kind 'ask'): Ask Gurudev. The words it opens
+ * from become the sheet's heading, and the line under them the first line to write on.
+ * Drawn by FormButton, which says what its props are.
+ */
+export function AskPanel({ id, form, label, controllerRef, onStateChange }) {
+  const { words, shared } = form;
   const formId = `${id}-form`;
   const titleId = `${id}-title`;
   const doneId = `${id}-done`;
@@ -26,9 +29,9 @@ export function AskPanel({
   const [step, setStep] = useState('question');
   const [question, setQuestion] = useState('');
   const [error, setError] = useState(false);
-  const details = usePersonFields(person, setPerson);
+  const details = usePersonFields();
   const folding = useFoldingQuestion(controllerRef);
-  const submission = usePanelSubmission(send, controllerRef);
+  const submission = usePanelSubmission(form.name, controllerRef);
   const done = step === 'done';
 
   async function onSubmit(e) {
@@ -70,20 +73,20 @@ export function AskPanel({
     <UnfoldSheet
       id={id}
       labelledBy={done ? doneId : titleId}
-      heading={{ id: titleId, text: entryLabel, variant: 'label', ref: title, hidden: done }}
+      heading={{ id: titleId, text: label, variant: 'label', ref: title, hidden: done }}
       formId={formId}
       controllerRef={controllerRef}
-      onVisibilityChange={onVisibilityChange}
+      onStateChange={onStateChange}
       onClosed={onClosed}
       onWidth={() => !done && folding.fit()}
-      closeLabel={labels.close}
+      closeLabel={shared.close}
       bare
-      travel={({ label, line }) => done ? [] : [
-        { el: () => title.current, from: () => rectOf(label), as: 'move' },
-        { el: () => folding.refs.line.current, from: () => rectOf(line), as: 'stretch' },
+      travel={(from) => done ? [] : [
+        { el: () => title.current, from: () => rectOf(from.label), as: 'move' },
+        { el: () => folding.refs.line.current, from: () => rectOf(from.line), as: 'stretch' },
       ]}
       busy={submission.busy && !done}
-      error={!done && submission.failed ? labels.failure : undefined}
+      error={!done && submission.failed ? shared.failure : undefined}
       onSubmit={onSubmit}
       footer={
         <PanelAction
@@ -92,11 +95,11 @@ export function AskPanel({
           onClick={done ? () => controllerRef.current.close() : undefined}
           face={step}
           busy={submission.busy && !done}
-          sending={labels.sending}
+          sending={shared.sending}
           faces={{
-            question: { label: content.continue, icon: <ArrowIcon /> },
-            details: { label: content.send, icon: <ArrowIcon /> },
-            done: { label: labels.close },
+            question: { label: words.continue, icon: <ArrowIcon /> },
+            details: { label: words.send, icon: <ArrowIcon /> },
+            done: { label: shared.close },
           }}
           data-rise
         />
@@ -106,7 +109,7 @@ export function AskPanel({
         id={`${id}-question`}
         refs={folding.refs}
         question={question}
-        content={content}
+        content={words}
         error={error}
         step={step}
         onInput={(e) => {
@@ -118,9 +121,9 @@ export function AskPanel({
         onScroll={folding.onScroll}
       />
       <div className="ask-panel__details" ref={fieldsRegion} hidden={step !== 'details'}>
-        <PersonFields id={id} content={labels.person} {...details} />
+        <PersonFields id={id} content={shared.fields} {...details} />
       </div>
-      <PanelResult id={doneId} titleRef={doneTitle} hidden={!done} content={content.done} />
+      <PanelResult id={doneId} titleRef={doneTitle} hidden={!done} content={words.done} />
     </UnfoldSheet>
   );
 }
