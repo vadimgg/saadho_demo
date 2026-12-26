@@ -58,7 +58,9 @@ const STOPS = {
   'a time that goes backwards': [transcriptOf(['0:01 One', '0:20 Two', '0:10 Three']), 'lines.2 line 3: "0:10 Three" is at a time before the line above it'],
   'a line without a time': [transcriptOf(['0:01 One', 'Two']), 'line 2: "Two" starts with no time'],
   'a transcript without lines': [transcriptOf([]), 'lines is empty. A transcript without words is state: off'],
-  'a transcript in the wrong language': [transcriptOf(['0:01 One'], { language: 'hi' }), 'is in Hindi, and the talk is in English'],
+  'a transcript in the wrong language': [transcriptOf(['0:01 One'], { language: 'hi' }), 'is in Hindi, and its name says English. One of them has the wrong language'],
+  'a second-language transcript named for the talk\'s own language': [{ talks: talk({}), transcripts: { 'a-talk.en': { state: 'raw', language: 'en', source: 'uploaded', fetched: '2026-12-01', lines: ['0:01 One'] } } }, 'content/transcripts/a-talk.en.yaml, is named for English, which is the language of the talk. The talk\'s own transcript is content/transcripts/a-talk.yaml, without ".en"'],
+  'a second-language transcript in the wrong language': [{ talks: talk({}), transcripts: { 'a-talk.hi': { state: 'raw', language: 'en', source: 'uploaded', fetched: '2026-12-01', lines: ['0:01 One'] } } }, 'content/transcripts/a-talk.hi.yaml, is in English, and its name says Hindi'],
 };
 
 function transcriptOf(lines, changes = {}) {
@@ -93,6 +95,11 @@ describe('works', () => {
   });
   test('summary, questions, a subtitle and a still', () => {
     expect(readTalks({ taxonomy, talks: talk({ summary: 'S.', questions: ['One?'], subtitle: 'ASK #59', still: 2 }) })).toEqual([]);
+  });
+  test('a talk may have a second transcript, in the other language', () => {
+    const second = { state: 'raw', language: 'hi', source: 'uploaded', fetched: '2026-12-01', lines: ['0:01 नमस्ते'] };
+    const { talks, transcripts } = transcriptOf(['0:01 Hello']);
+    expect(readTalks({ taxonomy, talks, transcripts: { ...transcripts, 'a-talk.hi': second } })).toEqual([]);
   });
   test('a transcript that is off needs no lines', () => {
     expect(readTalks({ taxonomy, ...transcriptOf([], { state: 'off', note: 'Nonsense' }) })).toEqual([]);

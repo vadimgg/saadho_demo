@@ -9,7 +9,8 @@ import { taxonomy } from './taxonomy.js';
 
 const entries = (context) => [...context.store.values()].map(({ id, data }) => ({ id, data }));
 
-const files = (folder) => glob({ base: `./content/${folder}`, pattern: '*.yaml' });
+// The id is the file's name as it is: "slug.en" would lose its dot to the default
+const files = (folder) => glob({ base: `./content/${folder}`, pattern: '*.yaml', generateId: ({ entry }) => entry.replace(/\.yaml$/, '') });
 
 /** The taxonomy as its file says it, once it is known to be whole. */
 function readTaxonomy() {

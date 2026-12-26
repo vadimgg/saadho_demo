@@ -1,4 +1,4 @@
-import { ENGLISH_SHARE, englishInHindiLetters } from './scriptShare.js';
+import { ENGLISH_SHARE, HINDI_LETTERS_LINES, englishInHindiLetters, hindiLettersLines } from './scriptShare.js';
 import { lineWords } from './transcript.js';
 
 /* What no one file can say about itself: whether its topics exist, whether another file has the
@@ -82,8 +82,17 @@ export function checkTalks({ talks, taxonomy }) {
   return problems;
 }
 
+/** "slug" or "slug.en" or "slug.hi": the talk a transcript's file belongs to, and a language it names, if it does. */
+export function transcriptName(id) {
+  const m = /^(.+)\.(en|hi)$/.exec(id);
+  return m ? { talk: m[1], language: m[2] } : { talk: id, language: null };
+}
+
+const LANGUAGE_NAME = { hi: 'Hindi', en: 'English' };
+
 /**
- * The transcripts, against the talks they belong to.
+ * The transcripts, against the talks they belong to. A talk's own is <slug>.yaml, in the language
+ * it is spoken in; one in the other language is <slug>.en.yaml or <slug>.hi.yaml.
  * transcripts: [{ id, data }];  talks: [{ id, data }]
  */
 export function checkTranscripts({ transcripts, talks }) {
@@ -91,15 +100,23 @@ export function checkTranscripts({ transcripts, talks }) {
   const talkOf = new Map(talks.map(({ id, data }) => [id, data]));
   for (const { id, data } of transcripts) {
     const said = (what) => problems.push(`content/transcripts/${id}.yaml, ${what}`);
-    const talk = talkOf.get(id);
+    const name = transcriptName(id);
+    const talk = talkOf.get(name.talk);
     if (!talk) {
-      said(`has no talk: there is no content/talks/${id}.yaml. A transcript has the name of its talk.${didYouMean(id, [...talkOf.keys()])}`);
+      said(`has no talk: there is no content/talks/${name.talk}.yaml. A transcript has the name of its talk.${didYouMean(name.talk, [...talkOf.keys()])}`);
       continue;
     }
+    const language = name.language ?? talk.language;
+    if (name.language === talk.language) {
+      said(`is named for ${LANGUAGE_NAME[name.language]}, which is the language of the talk. The talk's own transcript is content/transcripts/${name.talk}.yaml, without ".${name.language}"`);
+      continue;
+    }
+    if (data.language !== language) {
+      said(`is in ${LANGUAGE_NAME[data.language]}, and its name says ${LANGUAGE_NAME[language]}. One of them has the wrong language`);
+    }
     if (data.state === 'off') continue;
-    if (data.language !== talk.language) said(`is in ${data.language === 'hi' ? 'Hindi' : 'English'}, and the talk is in ${talk.language === 'hi' ? 'Hindi' : 'English'}. One of them has the wrong language`);
     const { share } = englishInHindiLetters(data.lines.map(lineWords).join(' '));
-    if (share !== null && share > ENGLISH_SHARE) {
+    if ((share !== null && share > ENGLISH_SHARE) || (data.language === 'en' && hindiLettersLines(data.lines.map(lineWords)) > HINDI_LETTERS_LINES)) {
       said('is English speech written in Hindi letters, which nobody can read as it stands. Make it state: off, or put English captions in its place');
     }
   }

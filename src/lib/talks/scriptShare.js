@@ -30,3 +30,14 @@ export function englishInHindiLetters(text) {
 
 /** Above this share, the words are English written in Hindi letters. */
 export const ENGLISH_SHARE = 0.5;
+
+const DEVANAGARI_LETTER = /[\u0900-\u097f]/g;
+
+/** How many lines of an English transcript are mostly Devanagari. A few can be a Hindi sentence said
+    within the talk; a good many are English speech the machine wrote in Hindi letters. */
+export function hindiLettersLines(lines) {
+  return lines.filter((line) => (line.match(DEVANAGARI_LETTER) ?? []).length > line.length * 0.3).length;
+}
+
+/** English lines in Hindi letters, beyond which an English transcript is not worth showing. */
+export const HINDI_LETTERS_LINES = 2;
