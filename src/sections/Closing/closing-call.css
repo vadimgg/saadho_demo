@@ -13,6 +13,8 @@
 }
 
 .closing-call__inner {
+  /* What stands over the line may lie under it (program-closing.css), and never under the page */
+  isolation: isolate;
   display: flex;
   flex-direction: column;
   align-items: center;
