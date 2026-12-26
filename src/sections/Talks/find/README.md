@@ -25,11 +25,23 @@ It is then in the menu at the head of `/study/talks`, and `?find=doors` shows it
 | `search` | `{ q, type(words), close(), open(), wake() }`: `q` is `null` while nothing is searched for; then what is found stands in place of the list. `open()` begins with an empty field, at the page's top, as a step that Back undoes: for a phone, where searching takes the page. `wake()` fetches what the search needs, just before it is used (`SearchField` does it) |
 | `tools` | a study's menu. Draw it as it is, first in the element it belongs to, which is `position: relative` or sticky and has `data-part="find"` |
 | `children` | the count, the list and "Show more talks": the head decides where they stand |
+| `goOn` | the talk that was left part way, for `<GoOn {...goOn} />` (`../GoOn.jsx`), or `null`. The count's line says it; a head with `saysCount` may |
 | `list(end)` | the same, for a head with something of its own at the right end of the count's line, 44px high: `{list(<QuietWays … />)}` in place of `{children}`. After it is narrowed, "Show everything" stands before it; what has no room goes to a line under it |
+| `list(end, { cell })` | the same, with something of the head's own **among the talks**: `list(null, { cell: <Head … /> })`. From 1024px it is the last place of the first row; where the newest stands large, that is over the film's words, which keep clear of it however high it is. Below that it has a row of its own: after the newest where that stands large, else before the talks (always so with the cards `opens`, which are all alike). In the page's order it stands there too. It keeps its place where no talk is found; while the page is searched there is no list, and no cell |
 
 A **subject** is `{ key, name, count, on, link }`. `link` goes on an `<a>` as it is, `<a {...subject.link}>`:
 its address, `aria-current`, and what a plain press does. So it opens in a new tab, and works without script.
 `count` is how many talks there would be if it were chosen now, the language and length staying.
+
+**What a head asks of the page around it**, said once of the component, `FindLeaf.wide = true`. A head that says
+nothing has the page as it is.
+
+| It says | What it gets |
+|---|---|
+| `wide` | the list has the page's whole width: three columns from 1024px (the rows of `opens`, narrower things, from 1220px), the newest film over two of them with its words in the third; what is found stands in threes too. Below that nothing changes |
+| `saysCount` | the count's line is left out: it is only read aloud (`role="status"`), and the head says what it likes of it (`count`, `ways`, `everything.link`, `goOn`). Where no talk is found the line stands all the same, with "Show everything". A study's two menus, the head's and the cards', both come in `tools` |
+| `tagLinks` | in the list of every subject at the page's foot each tag is a link of its own |
+| `keepsCell` | it gives the list a `cell`: as many talks are shown as make whole rows with it |
 
 **Parts for heads being tried**, in `src/studies/talks/`, none of which says how a head looks:
 
@@ -52,4 +64,8 @@ its address, `aria-current`, and what a plain press does. So it opens in a new t
 - It must draw the same in the built page and as the browser takes over: what depends on the screen's
   width (`useMediaQuery`) is not there in the first drawing.
 - What is shared stands beside it: `SubjectSheet` (every subject, on the forms' sheet), `Ways` (language and
-  length), `SearchField`, `StayingBar` (what is on show, under the header once the head has gone by); in `src/components`, `Chip`, `PenIcon`, `talks/SubjectList`.
+  length), `SearchField`, `StayingBar` (what is on show, under the header once the head has gone by; `upwards`: only on the way
+  back up; `every`: with a word at its right for every subject); in `src/components`, `Chip`, `PenIcon`, `talks/SubjectList`. `SubjectSheet` and `SubjectList` take `tagLinks`: under
+  each topic its tags, each to press. Columns are the `columns` of the class given to the list, and `--subject-rule: 0`
+  takes the lines between the topics away.
+- Without script a laptop shows the list of every subject at the page's foot too (`#every-subject`): there the head can lead.

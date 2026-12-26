@@ -8,10 +8,11 @@ import './subject-list.css';
  * saved:      the row of the reader's own list, if there is one
  * topics:     [{ key, name, count, on, open, link, tags }]
  * tagNames:   under each topic, what it holds
+ * tagLinks:   the same, each to choose
  * tags:       under the open topic, its tags to choose
  * small:      closer rows, for a margin
  */
-export function SubjectList({ everything, saved, topics, tagNames = false, tags = false, small = false, className }) {
+export function SubjectList({ everything, saved, topics, tagNames = false, tagLinks = false, tags = false, small = false, className }) {
   const name = cx('subject-list__name', small ? 't-highlight' : 't-heading');
   return (
     <ul className={cx('subject-list', small && 'subject-list--small', className)}>
@@ -25,11 +26,22 @@ export function SubjectList({ everything, saved, topics, tagNames = false, tags 
       ))}
       {topics.map((topic) => (
         <li key={topic.key} className="subject-list__item">
-          <a className={cx('subject-list__row', topic.open && 'is-open')} {...topic.link}>
+          <a className={cx('subject-list__row', topic.open && 'is-open', tagLinks && topic.tags.length > 0 && 'has-words')} {...topic.link}>
             <span className={name}>{topic.name}</span>
             <span className="subject-list__count t-body-s">{topic.count}</span>
             {tagNames && <span className="subject-list__holds t-body-s">{topic.tags.map((t) => t.name).join(', ')}</span>}
           </a>
+          {tagLinks && topic.tags.length > 0 && (
+            <ul className="subject-list__words t-body-s">
+              {topic.tags.map((tag) => (
+                <li key={tag.key}>
+                  <a className="subject-list__word" {...tag.link}>
+                    <span>{tag.name}</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          )}
           {tags && topic.open && (
             <ul className="subject-list__tags arrive">
               {topic.tags.map((tag) => (

@@ -239,3 +239,57 @@
     margin-top: 0;
   }
 }
+
+/* ---------- The page's whole width: three beside each other, each film over its words, as the newest is on a
+   phone; the newest over two columns, melting into the third, where its words stand ---------- */
+@media (min-width: 1024px) {
+  [data-wide] .cards-words {
+    grid-template-columns: repeat(var(--talk-columns), minmax(0, 1fr));
+    gap: 48px 36px;
+  }
+
+  [data-wide] .card-words {
+    --melt: 34%;
+    --melt-from: to top;
+    --film-round: var(--r-md) var(--r-md) 0 0;
+    --sign-left: 14px;
+    --sign-bottom: 24px;
+    --done-at: 12px;
+    --length-bottom: 40px;
+    grid-template-columns: minmax(0, 1fr);
+    align-content: start;
+  }
+
+  [data-wide] :is(.card-words__film, .card-words__text) {
+    grid-area: auto;
+  }
+
+  [data-wide] .card-words--row .card-words__title {
+    margin-top: 4px;
+  }
+
+  [data-wide] .card-words--large {
+    --melt: 18%;
+    --melt-from: to left;
+    --film-round: var(--r-md) 0 0 var(--r-md);
+    --sign-bottom: 16px;
+    --done-at: 0;
+    --length-bottom: 12px;
+    grid-column: 1 / -1;
+    grid-template-columns: calc((200% - 36px) / 3) minmax(0, 1fr);
+    column-gap: 36px;
+  }
+
+  [data-wide] .card-words--large .card-words__length {
+    right: calc(var(--melt) + 6px);
+  }
+
+  .talk-list--cell .card-words--large {
+    grid-row: 1;
+    align-items: end;
+  }
+
+  .talk-list--cell .card-words--large .card-words__text {
+    padding-top: calc(var(--cell-h, 0px) + 32px);
+  }
+}
