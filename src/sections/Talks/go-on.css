@@ -1,0 +1,40 @@
+/* "Go on with …", in place of the count (GoOn.jsx) */
+.go-on {
+  flex: 1 1 200px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  min-height: 44px;
+  color: var(--ink-2);
+}
+
+.go-on__words {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.go-on__title,
+.go-on .icon-arrow {
+  color: var(--clay-600);
+}
+
+.go-on__time {
+  font-variant-numeric: tabular-nums;
+}
+
+.go-on .icon-arrow {
+  flex: none;
+}
+
+@media (hover: hover) {
+  .go-on:hover {
+    --lean: 1;
+  }
+
+  .go-on:hover .go-on__title {
+    color: var(--clay-700);
+  }
+}

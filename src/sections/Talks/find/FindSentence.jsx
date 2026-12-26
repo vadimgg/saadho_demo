@@ -20,7 +20,7 @@ import './find-sentence.css';
  * there.
  * What it is given: README.md.
  */
-export function FindSentence({ words, subject, everything, topics, among, first, ways, choose, count, search, tools, children }) {
+export function FindSentence({ words, subject, everything, saved, topics, among, first, ways, choose, count, search, tools, children }) {
   const { sentence } = words;
   const compact = useMediaQuery(NAV_COMPACT);
   const hydrated = useHydrated();
@@ -29,7 +29,8 @@ export function FindSentence({ words, subject, everything, topics, among, first,
   const sheet = useRef(null);
   const searching = search.q !== null;
   const open = topics.find((t) => t.open);
-  const now = subject?.name ?? (among ? topics.filter(({ key }) => among.includes(key)).map(({ name }) => name).join(', ') : sentence.everything);
+  const lead = saved?.on ? sentence.talksYou : sentence.talksOn;
+  const now = saved?.on ? sentence.saved : subject?.name ?? (among ? topics.filter(({ key }) => among.includes(key)).map(({ name }) => name).join(', ') : sentence.everything);
   const openSheet = (e) => sheet.current.open({ button: e.currentTarget, touch: e.nativeEvent.pointerType === 'touch' });
   const seek = () => {
     search.open();
@@ -49,7 +50,7 @@ export function FindSentence({ words, subject, everything, topics, among, first,
         <div className="find-sentence__say" ref={said} inert={compact && searching}>
           <div>
             <h1 className="find-sentence__title t-display">
-              {sentence.talksOn}
+              {lead}
               <br />
               {compact ? (
                 <button type="button" className="find-sentence__word" aria-haspopup="dialog" aria-label={`${now}. ${sentence.change}`} onClick={openSheet}>
@@ -82,7 +83,7 @@ export function FindSentence({ words, subject, everything, topics, among, first,
           onClose={search.close}
           className="find-sentence__search"
         />
-        <div className="find-sentence__rail">
+        {!saved?.on && <div className="find-sentence__rail">
           {(open ? open.tags : first).map((tag) => {
             // Pressed again, a tag is taken off: its topic is on show
             const link = tag.on && open ? open.link : tag.link;
@@ -97,17 +98,17 @@ export function FindSentence({ words, subject, everything, topics, among, first,
               {words.subjects.every}
             </Chip>
           )}
-        </div>
+        </div>}
         <div className="find-sentence__margin">
           <Ways ways={ways} choose={choose} />
-          <SubjectList everything={everything} topics={topics} tags small className="find-sentence__subjects" />
+          <SubjectList everything={everything} saved={saved} topics={topics} tags small className="find-sentence__subjects" />
         </div>
       </div>
       <div className="find-sentence__list">{children}</div>
       {compact && !searching && (
-        <StayingBar head={said} lead={sentence.talksOn} now={now} change={sentence.change} search={words.search.open} onChange={openSheet} onNear={search.wake} onSearch={seek} />
+        <StayingBar head={said} lead={lead} now={now} change={sentence.change} search={words.search.open} onChange={openSheet} onNear={search.wake} onSearch={seek} />
       )}
-      {compact && createPortal(<SubjectSheet controllerRef={sheet} {...{ words, everything, topics, ways, choose, count }} />, document.body)}
+      {compact && createPortal(<SubjectSheet controllerRef={sheet} {...{ words, everything, saved, topics, ways, choose, count }} />, document.body)}
     </div>
   );
 }

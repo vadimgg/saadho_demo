@@ -11,7 +11,7 @@ import { Ways } from './Ways.jsx';
  * controllerRef: given the sheet's controls: open({ button, touch }), close()
  * The rest is the head's own (README.md).
  */
-export function SubjectSheet({ controllerRef, words, everything, topics, ways, choose, count }) {
+export function SubjectSheet({ controllerRef, words, everything, saved, topics, ways, choose, count }) {
   const id = useId();
   const chosen = ways.some((way) => way.value);
   // The sheet folds back into what was pressed, then the page changes under it
@@ -44,7 +44,7 @@ export function SubjectSheet({ controllerRef, words, everything, topics, ways, c
         </div>
       }
     >
-      <SubjectList everything={closing(everything)} topics={topics.map(closing)} tagNames />
+      <SubjectList everything={closing(everything)} saved={saved && closing(saved)} topics={topics.map(closing)} tagNames />
     </UnfoldSheet>
   );
 }

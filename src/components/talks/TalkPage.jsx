@@ -1,10 +1,12 @@
 import { useMemo } from 'react';
+import { useHydrated } from '#lib/hooks.js';
 import { Chip } from '#components/Chip.jsx';
 import { ArrowIcon } from '#components/icons/BrushIcons.jsx';
 import { Ornament } from '#components/icons/Ornament.jsx';
 import { island } from '#lib/island.jsx';
-import { dayOf, langOf, lengthInWords } from '#lib/talks/tell.js';
+import { dayOf, langOf, lengthInWords, say, timeOf } from '#lib/talks/tell.js';
 import { Film } from './Film.jsx';
+import { SaveTalk } from './SaveTalk.jsx';
 import { TalksContext } from './TalksContext.js';
 import { useTalkFilm } from './useTalkFilm.js';
 import './talk-page.css';
@@ -25,19 +27,28 @@ export function TalkPage(props) {
 }
 
 function Talk({ talk, tags, base, words }) {
-  const film = useTalkFilm(talk);
+  // ?t=43: the moment a link leads to
+  const hydrated = useHydrated();
+  const at = hydrated ? parseInt(new URLSearchParams(window.location.search).get('t'), 10) : NaN;
+  const isAt = at >= 0 && at < talk.seconds;
+  const film = useTalkFilm(talk, isAt ? at : undefined);
   return (
     <article className="talk-page container">
       <a className="talk-page__back t-meta" href={base}>
         <ArrowIcon /> {words.talk.back}
       </a>
       <div className="talk-page__main">
-        <Film {...film} soon />
+        <Film {...film} soon>
+          {film.from > 0 && !film.film.on && <span className="talk-page__from t-meta">{say(isAt ? words.talk.playFrom : words.talk.goOnFrom, { time: timeOf(film.from) })}</span>}
+        </Film>
         <h1 className="talk-page__title t-title-s" lang={langOf(talk.title)}>{talk.title}</h1>
         {talk.subtitle && <p className="talk-page__subtitle" lang={langOf(talk.subtitle)}>{talk.subtitle}</p>}
-        <p className="talk-page__meta t-meta">
-          {lengthInWords(talk.seconds, words.list)} · {dayOf(talk.published)} · {words.card[talk.language]}
-        </p>
+        <div className="talk-page__meta t-meta">
+          <p>
+            {lengthInWords(talk.seconds, words.list)} · {dayOf(talk.published)} · {words.card[talk.language]}
+          </p>
+          {words.features.save && <SaveTalk talk={talk} />}
+        </div>
         {talk.summary && <p className="talk-page__summary" lang={langOf(talk.summary)}>{talk.summary}</p>}
         <div className="talk-page__tags">
           {tags.map(({ key, name }) => (
