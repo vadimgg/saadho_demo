@@ -99,9 +99,3 @@
   border-radius: 50%;
   background: var(--section-accent);
 }
-
-/* ---------- The controls (CarouselControls) ---------- */
-.voices-carousel__controls {
-  --dot: 10px;
-  --dot-long: 22px;
-}
