@@ -1,0 +1,45 @@
+/* The way back and the search, over what a head has opened (TopBar.jsx), in the colour around them */
+.talks-top-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.talks-top-bar__back {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 44px;
+  text-align: start;
+}
+
+.talks-top-bar__back .icon-arrow {
+  rotate: 180deg;
+}
+
+@media (hover: hover) {
+  .talks-top-bar__back:hover {
+    --lean: 1;
+  }
+}
+
+.talks-top-bar__search {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin-right: -12px;
+}
+
+/* What only script answers isn't offered without it; the bar keeps its height */
+@media (scripting: none) {
+  .talks-top-bar button {
+    visibility: hidden;
+  }
+}
+
+/* On a study page the head's menu stands at the bar's end */
+[data-part]:has(> .study-section) .talks-top-bar {
+  padding-right: 156px;
+}

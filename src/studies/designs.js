@@ -49,6 +49,7 @@ import { RelatedSankalpa } from './related/RelatedSankalpa.jsx';
 import { CardsOpens } from './talks/CardsOpens.jsx';
 import { CardsWords } from './talks/CardsWords.jsx';
 import { FindLands } from './talks/FindLands.jsx';
+import { FindPoem } from './talks/FindPoem.jsx';
 import { VerseHymn } from './verse/VerseHymn.jsx';
 import { VersePillar } from './verse/VersePillar.jsx';
 import { VersePrayer } from './verse/VersePrayer.jsx';
@@ -94,6 +95,8 @@ export const STUDIES = {
     find: {
       // Five painted places, from the valley's day to the night, the subjects standing in them
       lands: { Find: FindLands },
+      // What people come with, in a few lines, and one for one's own words; no picture
+      poem: { Find: FindPoem },
     },
     // How a talk stands in the list: { Cards }
     card: {
