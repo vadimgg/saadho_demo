@@ -1,4 +1,4 @@
-/* Quick sign-in: compact, left-aligned fields (uses .field from satsang/form.css) */
+/* Quick sign-in: compact, left-aligned fields (uses .field from form.css) */
 
 .signin {
   display: flex;
@@ -78,14 +78,6 @@
   margin-top: 2px;
 }
 
-.signin__switch svg {
-  transform: none;
-}
-
-.signin__link.signin__switch:hover svg {
-  transform: translateX(calc(3px * var(--motion)));
-}
-
 /* The terms, under the button */
 .signin__legal {
   margin: 0;
@@ -116,7 +108,7 @@
   gap: 6px;
 }
 
-/* Smaller boxes, a smaller digit (geometry: satsang/form.css) */
+/* Smaller boxes, a smaller digit (geometry: form.css) */
 .signin .field__otp input {
   height: 50px;
   font-size: 1.25rem;
@@ -141,23 +133,31 @@
   justify-content: space-between;
 }
 
-/* .t-meta .t-strong */
+/* .t-meta .t-strong. It answers as the site's quiet links do (more-link.css): the brush arrow
+   leans on and the clay deepens; a press steps the arrow further */
 .signin__link {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  gap: 8px;
   color: var(--clay-600);
   border-radius: 4px;
+  transition: color var(--dur) var(--ease);
 }
 
-.signin__link svg {
-  width: 14px;
-  height: 14px;
-  transition: transform 400ms var(--ease);
+/* The way back: the arrow turned round */
+.signin__back {
+  transform: scaleX(-1);
 }
 
-.signin__link:hover svg {
-  transform: translateX(calc(-3px * var(--motion)));
+@media (hover: hover) {
+  .signin__link:hover {
+    --lean: 1;
+    color: var(--clay-700);
+  }
+}
+
+.signin__link:active {
+  --push: 1;
 }
 
 /* ---------- Signed in: a thin clay circle and check draw themselves ---------- */

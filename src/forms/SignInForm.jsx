@@ -1,5 +1,4 @@
 import { Fragment, useEffect, useRef, useState } from 'react';
-import { ArrowLeft, ArrowRight } from 'lucide-react';
 import { Button } from '#components/Button.jsx';
 import { ArrowIcon } from '#components/icons/BrushIcons.jsx';
 import { useHydrated } from '#lib/hooks.js';
@@ -240,7 +239,7 @@ export function SignInForm({ idPrefix = 'si', onSignedIn, onStepChange }) {
         </Button>
         <div className="signin__links">
           <button type="button" className="signin__link t-meta t-strong" onClick={() => goStep('start')}>
-            <ArrowLeft aria-hidden="true" /> {via === 'mobile' ? words.changeMobile : words.changeEmail}
+            <ArrowIcon className="icon-arrow--sm signin__back" /> {via === 'mobile' ? words.changeMobile : words.changeEmail}
           </button>
           <button type="button" className="signin__link t-meta t-strong">
             {words.resend}
@@ -313,7 +312,7 @@ export function SignInForm({ idPrefix = 'si', onSignedIn, onStepChange }) {
           className="signin__link signin__switch t-meta t-strong"
           onClick={() => choose(via === 'mobile' ? 'email' : 'mobile', { focus: true })}
         >
-          {via === 'mobile' ? words.useEmail : words.useMobile} <ArrowRight aria-hidden="true" />
+          {via === 'mobile' ? words.useEmail : words.useMobile} <ArrowIcon className="icon-arrow--sm" />
         </button>
       </div>
 
