@@ -1,6 +1,6 @@
 /*
   A gallery photo's shape, which every gallery design lays its photos by: the photo's width over
-  its height, from the size the content gives it (GalleryPhoto, pages/program/programContent.js).
+  its height, from the size the content gives it (src/sections/Gallery/gallery.js, `read`).
   A photo sent without a size is taken as a landscape.
 */
 

@@ -50,9 +50,9 @@ import './gallery-window.css';
  * named by the heading, and focusable; the centre photo is a slide ("3 of 6") with its alt; the
  * slivers are hidden from screen readers, as previews of photos the arrows reach; a polite live
  * region names the photo moved to once the stage settles (GalleryStatus).
- * Takes the gallery kind's props (programContent.js).
+ * Takes the gallery kind's props (src/sections/Gallery/gallery.js, `read`).
  */
-export function GalleryWindow({ id, eyebrow, title, intro, photos }) {
+export function GalleryWindow({ id, eyebrow, title, titleEm, intro, photos }) {
   const stage = useRef(null);
   const count = photos.length;
   const many = count > 1;
@@ -67,7 +67,7 @@ export function GalleryWindow({ id, eyebrow, title, intro, photos }) {
 
   return (
     <Section id={id} surface="night" column={false} className="gallery-window">
-      <SectionHead className="gallery-window__head" id={id} eyebrow={eyebrow} title={title} intro={intro} align="center" />
+      <SectionHead className="gallery-window__head" id={id} eyebrow={eyebrow} title={title} titleEm={titleEm} intro={intro} align="center" />
       <WindowStage
         stageRef={stage}
         photos={photos}

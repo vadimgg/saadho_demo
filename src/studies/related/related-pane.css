@@ -102,7 +102,6 @@
   background-color: color-mix(in srgb, var(--glass-milky) 76%, transparent);
   background-image: var(--glass-milky-sheen);
   box-shadow: var(--glass-milky-edges);
-  -webkit-backdrop-filter: var(--glass-milky-filter);
   backdrop-filter: var(--glass-milky-filter);
   transition: background-color var(--dur-slow) var(--ease-tone);
 }

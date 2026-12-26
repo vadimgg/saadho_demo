@@ -25,9 +25,9 @@ const LEADING_FIGURE = /^(\d[\d.,]*)\s+(\S.*)$/;
  * The figure is first a faint impression and inks in as it comes into view: a change of light,
  * so it stays under reduced motion. Once, on the way down: passed unseen (a jump, the page
  * opened below it) it is simply inked (useArrival, data-arrived="still"). Same props as the
- * kind's typedef (pages/program/programContent.js).
+ * kind's content (src/sections/Related/related.js, `read`).
  */
-export function RelatedMeasure({ id, eyebrow, title, lede, body, note, page }) {
+export function RelatedMeasure({ id, eyebrow, title, titleEm, lede, body, note, page }) {
   const figureRef = useRef(null);
   const inked = useArrival(figureRef, 1);
   const [, figure, rest] = LEADING_FIGURE.exec(page.title) ?? [];
@@ -36,7 +36,7 @@ export function RelatedMeasure({ id, eyebrow, title, lede, body, note, page }) {
       <div className="related-measure__frame">
         <div className="related-measure__spread">
           <div className="related-measure__words">
-            <SectionHead className="related-measure__head" id={id} eyebrow={eyebrow} title={title} intro={lede} />
+            <SectionHead className="related-measure__head" id={id} eyebrow={eyebrow} title={title} titleEm={titleEm} intro={lede} />
             {note && <p className="related-measure__note t-label">{note}</p>}
             {body?.length > 0 && (
               <div className="related-measure__body">

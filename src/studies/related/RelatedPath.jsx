@@ -13,15 +13,15 @@ import './related-path.css';
  * the link's words with the brush arrow, which leans on as the card is hovered or focused.
  * Under each other and centred on a phone; side by side with room (a container query), the
  * words from one edge beside the card. Without a photograph the card is its words. Same
- * props as the kind's typedef (pages/program/programContent.js).
+ * props as the kind's content (src/sections/Related/related.js, `read`).
  */
-export function RelatedPath({ id, eyebrow, title, lede, body, note, page }) {
+export function RelatedPath({ id, eyebrow, title, titleEm, lede, body, note, page }) {
   return (
     <Section id={id} column={false} className="related-path">
       <div className="related-path__frame">
         <div className="related-path__spread">
           <div className="related-path__words">
-            <SectionHead className="related-path__head" id={id} eyebrow={eyebrow} title={title} intro={lede} />
+            <SectionHead className="related-path__head" id={id} eyebrow={eyebrow} title={title} titleEm={titleEm} intro={lede} />
             {note && <p className="related-path__note t-label">{note}</p>}
             {body?.length > 0 && (
               <div className="related-path__body">

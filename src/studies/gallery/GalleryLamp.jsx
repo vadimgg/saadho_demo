@@ -47,9 +47,9 @@ import './gallery-lamp.css';
  * shapes, always waits dim.
  * One photo: it stands alone, lit, with its caption; nothing to move, so no count and no focus.
  * Many: the row runs on, the count keeps up.
- * Takes the gallery kind's props (programContent.js).
+ * Takes the gallery kind's props (src/sections/Gallery/gallery.js, `read`).
  */
-export function GalleryLamp({ id, eyebrow, title, intro, photos }) {
+export function GalleryLamp({ id, eyebrow, title, titleEm, intro, photos }) {
   const row = useRef(null);
   const items = useRef([]);
   const many = photos.length > 1;
@@ -64,7 +64,7 @@ export function GalleryLamp({ id, eyebrow, title, intro, photos }) {
 
   return (
     <Section id={id} surface="night" column={false} className="gallery-lamp">
-      <SectionHead className="gallery-lamp__head" align="center" id={id} eyebrow={eyebrow} title={title} intro={intro} />
+      <SectionHead className="gallery-lamp__head" align="center" id={id} eyebrow={eyebrow} title={title} titleEm={titleEm} intro={intro} />
       <div className="gallery-lamp__stage" data-room={room} data-arrived={unseen ? 'still' : undefined}>
         <ol
           ref={row}

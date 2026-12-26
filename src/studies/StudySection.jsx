@@ -1,7 +1,7 @@
 import { useEffect } from 'react';
 import { MarkSetContext } from '#components/icons/markSets.js';
 import { ViewerZoneContext, isZone } from '#lib/viewerZone.js';
-import { PICKED, STUDIES } from './designs.js';
+import { designsOf, drawing } from './designs.js';
 import { DAYBREAKS, SHRINES, repainted } from './paintings.js';
 import { MARK_SET_NAMES, THEMES, chosen, join, useChoices } from './study.js';
 
@@ -14,13 +14,13 @@ import { MARK_SET_NAMES, THEMES, chosen, join, useChoices } from './study.js';
  */
 export default function StudySection({ kind, at, picked, design, content, page }) {
   const choices = useChoices();
-  const studied = STUDIES[kind] ?? {};
-  const name = chosen(choices, kind, [...Object.keys(picked), ...Object.keys(studied)], design);
-  const [Design, look] = studied[name] ?? [PICKED[kind], picked[name]];
+  const designs = designsOf(kind, picked);
+  const name = chosen(choices, kind, designs, design);
+  const [Design, look] = drawing(kind, name, picked);
   const zone = choices.get('tz');
 
   useEffect(
-    () => join({ kind, at, id: content.id, design, designs: [...Object.keys(picked), ...Object.keys(studied)], content }),
+    () => join({ kind, at, id: content.id, design, designs, content }),
     // The section stays as it was built; only its design changes
     // eslint-disable-next-line react-hooks/exhaustive-deps
     [],

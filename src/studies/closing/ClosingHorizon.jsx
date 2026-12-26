@@ -1,9 +1,9 @@
 import { useRef } from 'react';
 import { useArrival } from '#lib/hooks.js';
-import { Button } from '#components/Button.jsx';
-import { ArrowIcon } from '#components/icons/BrushIcons.jsx';
 import { Ornament } from '#components/icons/Ornament.jsx';
 import { Quote } from '#components/Quote.jsx';
+import { Call } from '#sections/parts/Call.jsx';
+import { Lines } from '#sections/parts/Lines.jsx';
 import './closing-horizon.css';
 
 /**
@@ -31,15 +31,13 @@ export function ClosingHorizon({ text, note, cta, after, quote }) {
           <Ornament className="closing-horizon__stroke" name="rule-l" stretch drawn={painted.arrived} />
           <div className="closing-horizon__say">
             <p className="closing-horizon__text t-title">{text}</p>
-            {note && <p className="closing-horizon__note t-lede">{note}</p>}
+            {note && <p className="closing-horizon__note t-lede"><Lines value={note} /></p>}
           </div>
           {(cta || after || quote) && (
             <div className="closing-horizon__act">
               {cta && (
                 <div className="closing-horizon__cta">
-                  <Button href={cta.href} iconAfter={<ArrowIcon />}>
-                    {cta.label}
-                  </Button>
+                  <Call cta={cta} />
                 </div>
               )}
               {after && <p className="closing-horizon__after t-body-s">{after}</p>}

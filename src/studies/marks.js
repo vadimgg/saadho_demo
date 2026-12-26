@@ -27,13 +27,20 @@ addDrawings({
   'rudraksha-faces-gold': rudrakshaFacesGold,
 });
 
-Object.assign(MARK_SETS, {
-  // The flame in the ornament's gold, as the brush's is; the rudraksha in ink
+/* The sets under study, in the order the switcher lists them. A set the pages use (icons/markSets.js)
+   is written here as `null`, only for its place. */
+const STUDIED = {
+  // A tall flame of two brushed tongues, in the ornament's gold as the brush's flame is; the rudraksha
+  // as a brushed ring with a tassel under it, in ink
   leaf: { flame: 'flame-two-tongues', bead: 'rudraksha-tassel' },
+  // A flame of three nested tongues; the rudraksha drawn as its faces, four curved strokes
   'leaf-faces': { flame: 'flame-three-tongues', bead: 'rudraksha-faces' },
+  'leaf-gold': null,
   // Both in the leaf's own tones, wherever they are put
   'leaf-all-gold': { flame: 'flame-two-tongues-gold', bead: 'rudraksha-tassel-gold' },
   'leaf-faces-gold': { flame: 'flame-three-tongues-gold', bead: 'rudraksha-faces-gold' },
-});
+};
 
-export const MARK_SET_NAMES = Object.keys(MARK_SETS);
+Object.assign(MARK_SETS, Object.fromEntries(Object.entries(STUDIED).filter(([, set]) => set)));
+
+export const MARK_SET_NAMES = [...Object.keys(MARK_SETS).filter((name) => !(name in STUDIED)), ...Object.keys(STUDIED)];

@@ -43,9 +43,9 @@ import './gallery-strip.css';
  * Few photos: when all of them fit, the row simply stands in the column from its edge, without
  * the count or the line, and nothing in it can be scrolled; one photo stands alone with its
  * caption. Many: the row runs on and the count keeps up.
- * Takes the gallery kind's props (programContent.js).
+ * Takes the gallery kind's props (src/sections/Gallery/gallery.js, `read`).
  */
-export function GalleryStrip({ id, eyebrow, title, intro, photos }) {
+export function GalleryStrip({ id, eyebrow, title, titleEm, intro, photos }) {
   const row = useRef(null);
   const frames = useRef([]);
   const { arrived, still } = useArrival(row, 0.4);
@@ -90,7 +90,7 @@ export function GalleryStrip({ id, eyebrow, title, intro, photos }) {
   let order = 0;
   return (
     <Section id={id} surface="night" column={false} className="gallery-strip">
-      <SectionHead className="gallery-strip__head" id={id} eyebrow={eyebrow} title={title} intro={intro} />
+      <SectionHead className="gallery-strip__head" id={id} eyebrow={eyebrow} title={title} titleEm={titleEm} intro={intro} />
       <ol
         ref={row}
         className={cx('gallery-strip__row', arriving && !still && 'is-arriving')}

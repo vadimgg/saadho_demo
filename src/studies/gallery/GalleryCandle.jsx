@@ -41,9 +41,9 @@ const nameOf = (photo) => photo.caption || photo.alt;
  * each photo a group described as a slide ("3 of 6"), those not on show inert; the rail's
  * frames are buttons, the one on show aria-current; a polite live region says the new photo's
  * place and caption once the reader changes it.
- * Takes the gallery kind's props (programContent.js).
+ * Takes the gallery kind's props (src/sections/Gallery/gallery.js, `read`).
  */
-export function GalleryCandle({ id, eyebrow, title, intro, photos }) {
+export function GalleryCandle({ id, eyebrow, title, titleEm, intro, photos }) {
   const stage = useRef(null);
   const rail = useRef(null);
   const frames = useRef([]);
@@ -56,7 +56,7 @@ export function GalleryCandle({ id, eyebrow, title, intro, photos }) {
 
   return (
     <Section id={id} surface="night" column={false} className="gallery-candle">
-      <SectionHead className="gallery-candle__head" id={id} eyebrow={eyebrow} title={title} intro={intro} align="center" />
+      <SectionHead className="gallery-candle__head" id={id} eyebrow={eyebrow} title={title} titleEm={titleEm} intro={intro} align="center" />
       <div
         className="gallery-candle__show"
         {...(many && { role: 'group', 'aria-roledescription': 'carousel', 'aria-labelledby': headingId(id) })}

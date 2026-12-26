@@ -1,6 +1,6 @@
-import { Button } from '#components/Button.jsx';
-import { ArrowIcon } from '#components/icons/BrushIcons.jsx';
 import { Quote } from '#components/Quote.jsx';
+import { Call } from '#sections/parts/Call.jsx';
+import { Lines } from '#sections/parts/Lines.jsx';
 import { ClosingMark } from '#sections/Closing/ClosingMark.jsx';
 import './closing-card.css';
 
@@ -27,12 +27,10 @@ export function ClosingCard({ text, note, cta, after, quote, mark }) {
         <div className="closing-card__card">
           {mark && <ClosingMark className="closing-card__mark" mark={mark} />}
           <p className="closing-card__text t-title">{text}</p>
-          {note && <p className="closing-card__note t-body">{note}</p>}
+          {note && <p className="closing-card__note t-body"><Lines value={note} /></p>}
           {cta && (
             <div className="closing-card__cta">
-              <Button href={cta.href} iconAfter={<ArrowIcon />}>
-                {cta.label}
-              </Button>
+              <Call cta={cta} />
             </div>
           )}
           {after && <p className="closing-card__after t-body-s">{after}</p>}

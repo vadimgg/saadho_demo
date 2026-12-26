@@ -45,7 +45,7 @@ import './gallery-window-numeral.css';
  * Accessibility: the title is read whole, from a hidden copy, while its lines rise; the stage
  * is a carousel named by the heading, its centre a slide ("3 of 6"); the figures are for the
  * eye, and a polite live region names the photo moved to once the stage settles.
- * Takes the gallery kind's props (programContent.js).
+ * Takes the gallery kind's props (src/sections/Gallery/gallery.js, `read`).
  */
 export function GalleryWindowNumeral({ id, eyebrow, title, intro, photos }) {
   const opening = useRef(null);

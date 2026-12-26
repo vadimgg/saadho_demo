@@ -49,7 +49,7 @@ const THREADS = { thread: threadInk, gold: threadGoldInk, dry: threadDryInk, fad
  * own place in a column, in order along a row), its waypoint put down as the stroke reaches
  * it, and last the lamp comes up. Scroll-driven where the browser can, so the way keeps pace
  * with the reader and never makes them wait; elsewhere walked once, in turn, as the steps come
- * into view. The words are always there to be read. Same props as the kind's typedef (pages/program/programContent.js); a step's
+ * into view. The words are always there to be read. Same props as the kind's content (src/sections/Process/process.js, `read`); a step's
  * `icon` stands in its waypoint's place, larger.
  * Reduced motion: nothing travels; each leg fades in where it would be drawn.
  *
@@ -89,7 +89,7 @@ const THREADS = { thread: threadInk, gold: threadGoldInk, dry: threadDryInk, fad
  *          'full': as heavy as it is painted, as the way was first drawn in it
  *            (path-misty-full).
  */
-export function ProcessPath({ id, eyebrow, title, intro, steps, cta, note, backdrop, arrival = 'summit', marks = 'dots', ground = false, stroke = 'thread', weight = 'thin' }) {
+export function ProcessPath({ id, eyebrow, title, titleEm, intro, steps, cta, note, backdrop, arrival = 'summit', marks = 'dots', ground = false, stroke = 'thread', weight = 'thin' }) {
   const list = useRef(null);
   const points = useRef([]);
   const legs = usePathLegs(list, points, pinAt(steps.length - 1) + 1);
@@ -117,7 +117,7 @@ export function ProcessPath({ id, eyebrow, title, intro, steps, cta, note, backd
         thread && weight === 'fine' && 'process-path--fine',
       )}
     >
-      <SectionHead id={id} eyebrow={eyebrow} title={title} intro={intro} align="center" />
+      <SectionHead id={id} eyebrow={eyebrow} title={title} titleEm={titleEm} intro={intro} align="center" />
       <div className="process-path__frame">
         <ol
           ref={list}

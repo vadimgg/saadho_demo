@@ -1,10 +1,10 @@
 import { useRef } from 'react';
 import { cx } from '#lib/cx.js';
 import { useArrival } from '#lib/hooks.js';
-import { Button } from '#components/Button.jsx';
-import { ArrowIcon } from '#components/icons/BrushIcons.jsx';
 import { Ornament } from '#components/icons/Ornament.jsx';
 import { Quote } from '#components/Quote.jsx';
+import { Call } from '#sections/parts/Call.jsx';
+import { Lines } from '#sections/parts/Lines.jsx';
 import './closing-facing.css';
 
 /**
@@ -58,12 +58,10 @@ export function ClosingFacing({ text, note, cta, after, quote }) {
               </div>
               <div className="closing-facing__answer">
                 {quote && line}
-                {note && <p className="closing-facing__note t-lede">{note}</p>}
+                {note && <p className="closing-facing__note t-lede"><Lines value={note} /></p>}
                 {cta && (
                   <div className="closing-facing__cta">
-                    <Button href={cta.href} iconAfter={<ArrowIcon />}>
-                      {cta.label}
-                    </Button>
+                    <Call cta={cta} />
                   </div>
                 )}
                 {after && <p className="closing-facing__after t-body-s">{after}</p>}

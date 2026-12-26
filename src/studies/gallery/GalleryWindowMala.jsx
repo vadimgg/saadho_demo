@@ -46,7 +46,7 @@ import './gallery-window-mala.css';
  * Accessibility: as the window gallery's: the stage a carousel named by the heading, the
  * arrows real buttons (dimmed, still focusable, at the ends), the beads and figures hidden from
  * screen readers, which hear where they are from the live region (GalleryStatus).
- * Takes the gallery kind's props (programContent.js).
+ * Takes the gallery kind's props (src/sections/Gallery/gallery.js, `read`).
  */
 export function GalleryWindowMala({ id, eyebrow, title, intro, photos }) {
   const head = useRef(null);

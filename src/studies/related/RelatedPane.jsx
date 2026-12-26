@@ -20,16 +20,16 @@ import './related-pane.css';
  * it has one. The card keeps its portrait's shape and grows with long words rather than cut
  * them. Without a photograph the card is its words on the sheet. Under each other and centred
  * on a phone; side by side with room (a container query), the words from one edge, the card on
- * the other. Same props as the kind's typedef (pages/program/programContent.js).
+ * the other. Same props as the kind's content (src/sections/Related/related.js, `read`).
  */
-export function RelatedPane({ id, eyebrow, title, lede, body, note, page }) {
+export function RelatedPane({ id, eyebrow, title, titleEm, lede, body, note, page }) {
   const photo = page.photo && { ...page.photo, position: page.photo.positionNarrow ?? page.photo.position };
   return (
     <Section id={id} column={false} className="related-pane">
       <div className="related-pane__frame">
         <div className="related-pane__spread">
           <div className="related-pane__words">
-            <SectionHead className="related-pane__head" id={id} eyebrow={eyebrow} title={title} intro={lede} />
+            <SectionHead className="related-pane__head" id={id} eyebrow={eyebrow} title={title} titleEm={titleEm} intro={lede} />
             {note && <p className="related-pane__note t-label">{note}</p>}
             {body?.length > 0 && (
               <div className="related-pane__body">

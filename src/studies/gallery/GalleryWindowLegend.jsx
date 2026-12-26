@@ -59,7 +59,7 @@ const figure = (n) => String(n).padStart(2, '0');
  * rise; only the centre photo's legend is read; the stage is a carousel named by the heading,
  * its centre a slide ("3 of 6"); the figures and the stroke are for the eye, and a polite live
  * region names the photo moved to once the stage settles (GalleryStatus).
- * Takes the gallery kind's props (programContent.js).
+ * Takes the gallery kind's props (src/sections/Gallery/gallery.js, `read`).
  */
 export function GalleryWindowLegend({ id, eyebrow, title, intro, photos }) {
   const opening = useRef(null);

@@ -45,9 +45,9 @@ const WHOLE = { objectPosition: '50% 50%' };
  * two or three keep the row and the count, the ends of the row standing empty. Many: the row
  * runs on, the count keeps up. The caption keeps the room of the longest, so the count never
  * jumps; with no captions at all there is none.
- * Takes the gallery kind's props (programContent.js).
+ * Takes the gallery kind's props (src/sections/Gallery/gallery.js, `read`).
  */
-export function GalleryNiche({ id, eyebrow, title, intro, photos }) {
+export function GalleryNiche({ id, eyebrow, title, titleEm, intro, photos }) {
   const row = useRef(null);
   const items = useRef([]);
   const { at, settled, told, atStart, atEnd, goTo, step, onKeyDown } = useCentre(row, items, photos.length);
@@ -64,7 +64,7 @@ export function GalleryNiche({ id, eyebrow, title, intro, photos }) {
 
   return (
     <Section id={id} surface="night" column={false} className="gallery-niche">
-      <SectionHead className="gallery-niche__head" align="center" id={id} eyebrow={eyebrow} title={title} intro={intro} />
+      <SectionHead className="gallery-niche__head" align="center" id={id} eyebrow={eyebrow} title={title} titleEm={titleEm} intro={intro} />
       <div className="gallery-niche__gallery" data-arrived={still && !stirred ? 'still' : undefined}>
         <ol
           ref={row}

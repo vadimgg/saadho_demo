@@ -24,9 +24,9 @@ import './related-portrait.css';
  * passed unseen (a jump, the page opened below it) it is simply there in colour (useArrival,
  * data-arrived="still"). It is the page's own picture and not part of the link, so it keeps
  * its alt text. Without it the words stand alone from the same edge. Same props as the kind's
- * typedef (pages/program/programContent.js).
+ * content (src/sections/Related/related.js, `read`).
  */
-export function RelatedPortrait({ id, eyebrow, title, lede, body, note, page }) {
+export function RelatedPortrait({ id, eyebrow, title, titleEm, lede, body, note, page }) {
   const photoRef = useRef(null);
   const shown = useArrival(photoRef, 0.2);
   const { photo } = page;
@@ -45,7 +45,7 @@ export function RelatedPortrait({ id, eyebrow, title, lede, body, note, page }) 
         </div>
       )}
       <div className="related-portrait__words">
-        <SectionHead className="related-portrait__head" id={id} eyebrow={eyebrow} title={title} intro={lede} />
+        <SectionHead className="related-portrait__head" id={id} eyebrow={eyebrow} title={title} titleEm={titleEm} intro={lede} />
         {note && <p className="related-portrait__note t-label">{note}</p>}
         {body?.length > 0 && (
           <div className="related-portrait__body">

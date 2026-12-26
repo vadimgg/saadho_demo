@@ -1,7 +1,7 @@
 import { cx } from '#lib/cx.js';
-import { Button } from '#components/Button.jsx';
-import { ArrowIcon } from '#components/icons/BrushIcons.jsx';
 import { Quote } from '#components/Quote.jsx';
+import { Call } from '#sections/parts/Call.jsx';
+import { Lines } from '#sections/parts/Lines.jsx';
 import { ClosingMark } from '#sections/Closing/ClosingMark.jsx';
 import './closing-word.css';
 
@@ -41,12 +41,10 @@ export function ClosingWord({ text, note, cta, after, quote, mark }) {
           />
         )}
         <p className={cx('closing-word__text', quote ? 't-lede' : 't-statement-l')}>{text}</p>
-        {note && <p className={cx('closing-word__note', quote ? 't-body-s' : 't-lede')}>{note}</p>}
+        {note && <p className={cx('closing-word__note', quote ? 't-body-s' : 't-lede')}><Lines value={note} /></p>}
         {cta && (
           <div className="closing-word__cta">
-            <Button href={cta.href} iconAfter={<ArrowIcon />}>
-              {cta.label}
-            </Button>
+            <Call cta={cta} />
           </div>
         )}
         {after && <p className="closing-word__after t-body-s">{after}</p>}

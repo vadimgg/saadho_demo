@@ -1,10 +1,10 @@
 import { useRef } from 'react';
 import { cx } from '#lib/cx.js';
 import { useArrival } from '#lib/hooks.js';
-import { Button } from '#components/Button.jsx';
-import { ArrowIcon } from '#components/icons/BrushIcons.jsx';
 import { Ornament } from '#components/icons/Ornament.jsx';
 import { Quote } from '#components/Quote.jsx';
+import { Call } from '#sections/parts/Call.jsx';
+import { Lines } from '#sections/parts/Lines.jsx';
 import './closing-tiles.css';
 
 /**
@@ -42,12 +42,10 @@ export function ClosingTiles({ text, note, cta, after, quote, mark }) {
           <div className="closing-tiles__tile closing-tiles__tile--call" style={{ '--i': 0 }}>
             {mark && <Ornament className="closing-tiles__mark" name={mark} drawn={laid.arrived} />}
             <p className="closing-tiles__text t-title">{text}</p>
-            {note && <p className="closing-tiles__note t-body">{note}</p>}
+            {note && <p className="closing-tiles__note t-body"><Lines value={note} /></p>}
             {cta && (
               <div className="closing-tiles__cta">
-                <Button href={cta.href} iconAfter={<ArrowIcon />}>
-                  {cta.label}
-                </Button>
+                <Call cta={cta} />
               </div>
             )}
           </div>

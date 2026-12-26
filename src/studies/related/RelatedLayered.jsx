@@ -21,16 +21,16 @@ import './related-layered.css';
  * sides. The photograph is the page's own picture, not part of the link, so it keeps
  * its alt text; it opens in black and white and blooms into colour as it comes into view
  * (BloomPhoto). Without it the sheet stands alone, measured and centred. Same props as the
- * kind's typedef (pages/program/programContent.js).
+ * kind's content (src/sections/Related/related.js, `read`).
  */
-export function RelatedLayered({ id, eyebrow, title, lede, body, note, page }) {
+export function RelatedLayered({ id, eyebrow, title, titleEm, lede, body, note, page }) {
   return (
     <Section id={id} column={false} className="related-layered">
       <div className="related-layered__frame">
         <div className={cx('related-layered__spread', page.photo && 'related-layered__spread--photo')}>
           {page.photo && <BloomPhoto className="related-layered__photo" photo={page.photo} inView />}
           <div className="related-layered__sheet">
-            <SectionHead className="related-layered__head" id={id} eyebrow={eyebrow} title={title} intro={lede} />
+            <SectionHead className="related-layered__head" id={id} eyebrow={eyebrow} title={title} titleEm={titleEm} intro={lede} />
             {note && <p className="related-layered__note t-label">{note}</p>}
             {body?.length > 0 && (
               <div className="related-layered__body">
