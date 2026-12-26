@@ -172,6 +172,12 @@ night-flow-daybreak-wide:
   width: 2172
   height: 724
 
+valley-at-dusk:
+  file: paintings/valley-at-dusk.webp
+  focus: '49.5% 64%'
+  width: 2172
+  height: 724
+
 misty-mountains:
   file: paintings/misty-mountains.webp
   width: 1600

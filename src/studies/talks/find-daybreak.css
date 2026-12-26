@@ -6,12 +6,12 @@
   --open: 88px;
   /* How high the sun stands over the words in the mist */
   --rise: 48px;
-  /* The painting's height, three times as wide; its sun is at 65% 49% */
-  --tall: 360px;
+  /* The painting's height, three times as wide; its sun is at 49.5% 64% */
+  --tall: 350px;
   /* How much lower than the words ask the night comes as a place opens */
   --deeper: 0px;
   /* How much of the night lies behind the title and the search */
-  --dusk: 60%;
+  --dusk: 45%;
   /* How far the sky goes on under the count's line, fading into the page */
   --under: 40px;
 
@@ -42,11 +42,12 @@
   mask-image: linear-gradient(#000 calc(100% - 90px), transparent);
 }
 
-/* The painting, softened, and the mist before it: they move as one */
+/* The painting and the mist before it: they move as one */
 .find-daybreak__dawn {
   position: absolute;
   inset: 0 0 -400px;
-  background: linear-gradient(var(--night) calc(var(--sun) - 0.3 * var(--tall)), var(--paper-dawn) calc(var(--sun) + 40px));
+  /* What goes on over the painting, and under it */
+  background: linear-gradient(var(--night) var(--sun), var(--paper) 0);
   transition: translate var(--dur-settle) var(--ease-unfold);
 }
 
@@ -55,18 +56,15 @@
   translate: 0 calc((var(--down, 24px) + var(--deeper)) * var(--motion));
 }
 
-/* Its full orange was louder than the films under it */
 .find-daybreak__dawn img {
   position: absolute;
-  top: calc(var(--sun) - 0.49 * var(--tall));
+  top: calc(var(--sun) - 0.64 * var(--tall));
   left: 50%;
   width: calc(3 * var(--tall));
   max-width: none;
   height: var(--tall);
-  translate: -65% 0;
-  opacity: 0.85;
-  filter: saturate(0.62) brightness(1.04);
-  mask-image: linear-gradient(transparent, #000 60px);
+  translate: -49.5% 0;
+  mask-image: linear-gradient(transparent, #000 40px);
 }
 
 .find-daybreak__dawn::after {
@@ -85,10 +83,10 @@
       transparent calc(var(--dimmed) + 60px)
     ),
     linear-gradient(
-      transparent calc(var(--sun) + 4px),
-      color-mix(in srgb, var(--paper) 74%, transparent) var(--words),
-      color-mix(in srgb, var(--paper) 94%, transparent) calc(var(--words) + 50px),
-      var(--paper) calc(var(--words) + 100px)
+      transparent calc(var(--sun) + 10px),
+      color-mix(in srgb, var(--paper) 50%, transparent) var(--words),
+      color-mix(in srgb, var(--paper) 88%, transparent) calc(var(--words) + 40px),
+      var(--paper) calc(var(--words) + 0.1 * var(--tall))
     );
 }
 
@@ -277,7 +275,7 @@
   .find-daybreak {
     --open: 104px;
     --rise: 54px;
-    --tall: 420px;
+    --tall: 400px;
   }
 
   /* Three and two */
@@ -301,7 +299,8 @@
     --gap: 14px;
     --open: 132px;
     --rise: 62px;
-    --tall: max(560px, 48vw);
+    /* As wide as the screen on both sides of its sun */
+    --tall: max(480px, 34.5vw);
     --deeper: 18px;
   }
 
@@ -329,7 +328,7 @@
 /* The painting is larger there, and its light reaches higher */
 @media (min-width: 1500px) {
   .find-daybreak {
-    --dusk: 92%;
+    --dusk: 70%;
   }
 }
 
