@@ -1,4 +1,5 @@
-/* A talk's film (Film.jsx), over its still */
+/* A talk's film (Film.jsx), over its still. A card may set the sign's light (--sign-light), its size
+   (--sign) and the side it stands on (--sign-left, --sign-right) */
 .film__play {
   position: absolute;
   inset: 0;
@@ -8,17 +9,19 @@
 
 .film__sign {
   position: absolute;
+  right: var(--sign-right, auto);
   bottom: 12px;
-  left: 12px;
+  left: var(--sign-left, 12px);
   display: grid;
   place-items: center;
-  width: 48px;
-  height: 48px;
+  width: var(--sign, 48px);
+  height: var(--sign, 48px);
   border: 1px solid var(--frost-edge);
   border-radius: 50%;
   background: color-mix(in srgb, var(--shade) 58%, transparent);
   backdrop-filter: var(--frost-filter);
   color: var(--cream-light);
+  opacity: var(--sign-light, 1);
   transition:
     background-color var(--dur) var(--ease-tone),
     scale var(--dur-release) var(--ease),

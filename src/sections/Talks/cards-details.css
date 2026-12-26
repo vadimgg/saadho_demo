@@ -207,13 +207,10 @@
 }
 
 .is-open .card-details__film {
+  --sign-light: 0;
   border-radius: calc(var(--r-sm) / var(--k));
   transform: translate(var(--x), var(--y)) scale(var(--k));
   transition-duration: var(--dur-unfold);
-}
-
-.is-open .card-details__film .film__sign {
-  opacity: 0;
 }
 
 .is-open .card-details__name {

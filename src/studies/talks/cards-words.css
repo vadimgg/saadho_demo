@@ -1,0 +1,200 @@
+/* The talks with their words first (CardsWords.jsx) */
+.cards-words {
+  margin-top: 8px;
+}
+
+.card-words {
+  --still-ground: transparent;
+  --still-w: 60%;
+  --still-at: var(--face) 50%;
+  --still-mask: linear-gradient(to right, transparent, color-mix(in srgb, #000 12%, transparent) 18%, color-mix(in srgb, #000 88%, transparent) 58%, #000 74%);
+  --sign-left: auto;
+  --sign-right: 12px;
+  --lines: 3;
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  min-width: 0;
+  /* As it grows it keeps clear of the bars (settle.js) */
+  scroll-margin-block: calc(var(--nav-h) + var(--bar-h, 0px) + 16px) 84px;
+  overflow-anchor: none;
+}
+
+.card-words__film {
+  grid-area: 1 / 1;
+}
+
+/* Its melted side has no corners to round: Safari would draw their edge, a hair's breadth of the picture */
+.card-words:not(.has-film) .film {
+  border-radius: 0 var(--round, var(--r-md)) var(--round, var(--r-md)) 0;
+}
+
+/* The film's words stand round it: the title on it, the rest under it */
+.card-words__text {
+  display: contents;
+}
+
+.card-words__title {
+  grid-area: 1 / 1;
+  z-index: 1;
+  align-self: center;
+  width: 60%;
+  padding-block: 8px;
+  /* What is beside the words is the film's to be pressed */
+  pointer-events: none;
+  transition:
+    opacity var(--dur) var(--ease-tone),
+    visibility 0s;
+}
+
+.card-words__title a {
+  overflow-wrap: anywhere;
+  pointer-events: auto;
+  transition: color var(--dur) var(--ease);
+}
+
+.card-words__title a:lang(hi) {
+  line-height: 1.5;
+}
+
+@media (hover: hover) {
+  .card-words__title a:hover {
+    color: var(--clay-600);
+  }
+}
+
+/* The film has its place */
+.has-film .card-words__title {
+  opacity: 0;
+  visibility: hidden;
+  transition-delay: 0s, var(--dur);
+}
+
+.card-words__says {
+  margin-top: 12px;
+  color: var(--ink-2);
+}
+
+/* A tone darker than elsewhere: in a row it can reach the picture's edge */
+.card-words__foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 34px;
+  color: var(--ink-2);
+}
+
+.card-words__shut {
+  --pen: 13px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  margin-block: -5px;
+  color: var(--clay-600);
+}
+
+@media (hover: hover) {
+  .card-words__shut:hover {
+    color: var(--clay-700);
+  }
+}
+
+/* ---------- A phone: the newest large, the rest as rows with the face at their end ---------- */
+@media (max-width: 699px) {
+  .card-words {
+    border-bottom: 1px solid var(--line);
+  }
+
+  .card-words--large {
+    padding-bottom: 14px;
+  }
+
+  .card-words--row.has-film {
+    padding-block: 12px;
+  }
+
+  .card-words--row:not(.has-film) {
+    --still-w: 100%;
+    --still-mask: linear-gradient(to right, transparent, color-mix(in srgb, #000 14%, transparent) 30%, color-mix(in srgb, #000 90%, transparent) 62%, #000 78%);
+    --sign: 40px;
+    --sign-right: 8px;
+    --round: var(--r-sm);
+    --lines: 2;
+    padding-right: 104px;
+  }
+
+  .card-words--row:not(.has-film) .card-words__film {
+    position: absolute;
+    inset: 12px 0 12px auto;
+    width: 148px;
+  }
+
+  .card-words--row:not(.has-film) .film {
+    height: 100%;
+    aspect-ratio: auto;
+  }
+
+  .card-words--row:not(.has-film) .card-words__text {
+    display: block;
+    position: relative;
+    z-index: 1;
+    pointer-events: none;
+  }
+
+  .card-words--row:not(.has-film) .card-words__title {
+    width: auto;
+    padding: 16px 0 0;
+    font-size: var(--type-statement-s-size);
+    line-height: var(--type-statement-s-lh);
+  }
+
+  .card-words--row:not(.has-film) .card-words__says {
+    margin-top: 5px;
+  }
+
+  .card-words--row:not(.has-film) .card-words__foot {
+    min-height: 0;
+    padding: 5px 0 16px;
+  }
+}
+
+/* ---------- Wider: two columns, and the newest over both ---------- */
+@media (min-width: 700px) {
+  .cards-words {
+    gap: 44px 36px;
+    align-items: start;
+  }
+
+  /* Its words on the left, the film whole on the right, so nothing is covered when it plays */
+  .card-words--large {
+    --still-w: 100%;
+    --still-at: 50% 50%;
+    --still-mask: linear-gradient(to right, transparent, color-mix(in srgb, #000 30%, transparent) 14%, #000 44%);
+    --lines: 5;
+    grid-column: 1 / -1;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr);
+    align-items: center;
+    padding-bottom: 32px;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .card-words--large .card-words__film {
+    grid-area: 1 / 2;
+  }
+
+  .card-words--large .card-words__text {
+    display: block;
+  }
+
+  .card-words--large .card-words__title {
+    width: auto;
+    padding: 0;
+    opacity: 1;
+    visibility: visible;
+  }
+
+  .card-words--large .card-words__foot {
+    margin-top: 4px;
+  }
+}
