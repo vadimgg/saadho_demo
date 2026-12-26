@@ -15,11 +15,11 @@ import './cards-words.css';
  * whole beside them: three of its sides are a film's, and the one its words stand by grows out of the
  * paper. On a phone the newest has its words under its film, the others are rows, and one of them grows
  * to the large card while its film plays.
- * talks, lead: as every list of cards takes them (TalksPage)
+ * talks, lead, cell: as every list of cards takes them (TalksPage)
  */
-export function CardsWords({ talks, lead }) {
+export function CardsWords({ talks, lead, cell }) {
   return (
-    <TalkList className="cards-words">
+    <TalkList className="cards-words" lead={lead} cell={cell}>
       {talks.map((talk, i) => (
         <CardWords key={talk.id} talk={talk} large={lead && !i} soon={!i} />
       ))}

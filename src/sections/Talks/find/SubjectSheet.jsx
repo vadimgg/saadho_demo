@@ -9,9 +9,10 @@ import { Ways } from './Ways.jsx';
  * Every subject to choose from, on the forms' sheet, with the language and the length at its foot.
  * A subject closes it; a way leaves it open, and the counts change.
  * controllerRef: given the sheet's controls: open({ button, touch }), close()
+ * tagLinks: the tags under each topic are to choose too
  * The rest is the head's own (README.md).
  */
-export function SubjectSheet({ controllerRef, words, everything, saved, topics, ways, choose, count }) {
+export function SubjectSheet({ controllerRef, words, everything, saved, topics, ways, choose, count, tagLinks }) {
   const id = useId();
   const chosen = ways.some((way) => way.value);
   // The sheet folds back into what was pressed, then the page changes under it
@@ -45,7 +46,13 @@ export function SubjectSheet({ controllerRef, words, everything, saved, topics, 
       }
     >
       <div data-stay>
-        <SubjectList everything={closing(everything)} saved={saved && closing(saved)} topics={topics.map(closing)} tagNames />
+        <SubjectList
+          everything={closing(everything)}
+          saved={saved && closing(saved)}
+          topics={topics.map((topic) => ({ ...closing(topic), tags: topic.tags.map(closing) }))}
+          tagNames={!tagLinks}
+          tagLinks={tagLinks}
+        />
       </div>
     </UnfoldSheet>
   );
