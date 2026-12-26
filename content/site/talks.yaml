@@ -180,6 +180,10 @@ places:
 lands:
   paintings: [land-valley, land-mountains, land-daybreak, land-linga, land-union]
 
+# The head `daybreak`: its one painting (assets/images.yaml)
+daybreak:
+  painting: night-flow-daybreak-wide
+
 # The head `poem`: what people come with, a few to a line, and a line for one's own words.
 # Each word as it is said, then the subject it leads to, a key of taxonomy.yaml
 poem:

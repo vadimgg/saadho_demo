@@ -48,6 +48,7 @@ import { RelatedPrint } from './related/RelatedPrint.jsx';
 import { RelatedSankalpa } from './related/RelatedSankalpa.jsx';
 import { CardsOpens } from './talks/CardsOpens.jsx';
 import { CardsWords } from './talks/CardsWords.jsx';
+import { FindDaybreak } from './talks/FindDaybreak.jsx';
 import { FindLands } from './talks/FindLands.jsx';
 import { FindPoem } from './talks/FindPoem.jsx';
 import { VerseHymn } from './verse/VerseHymn.jsx';
@@ -97,6 +98,8 @@ export const STUDIES = {
       lands: { Find: FindLands },
       // What people come with, in a few lines, and one for one's own words; no picture
       poem: { Find: FindPoem },
+      // One sky from night to morning: the search in the night, the places in the mist; one goes in
+      daybreak: { Find: FindDaybreak },
     },
     // How a talk stands in the list: { Cards }
     card: {
