@@ -8,36 +8,15 @@
    outline on the cream page, frosted glass over a photo. Signed out, a quiet
    "Sign in" label sits in your place. Hover (or tap) opens a small card under
    either: a quick sign-in, or your Sadhana Space. (The phone menu's foot holds the same
-   pair.) The pill itself is Button, variant tint, size sm (button.css), at the header's
-   pace. */
+   pair.) The pill itself is Button, variant tint, size sm (button.css); the header's pace and
+   the frost are the pair's (pair-pill.css). */
 .nav__donate {
   position: relative;
   flex: none;
-  transition:
-    color var(--tone-t),
-    border-color var(--tone-t),
-    background-color var(--tone-t),
-    text-shadow var(--tone-t),
-    backdrop-filter var(--tone-t),
-    -webkit-backdrop-filter var(--tone-t),
-    transform var(--dur-release) var(--ease);
 }
 
-/* Over a photo: frosted glass, with the faint glow behind cream text, as on the links */
-.nav--light .nav__donate {
-  color: var(--on-dark);
-  text-shadow: var(--glow-on-photo);
-  border-color: var(--frost-edge);
-  background-color: var(--frost-fill);
-  backdrop-filter: var(--frost-filter);
-}
-
-/* Hover firms its outline. As its panel opens, the outline firms and clay pours into
-   the pill (below), as if one movement pours down through the pill and the sheet. */
-.nav--light .nav__donate:hover {
-  border-color: color-mix(in srgb, var(--cream-light) 75%, transparent);
-}
-
+/* As its panel opens, the outline firms and clay pours into the pill (below), as if one
+   movement pours down through the pill and the sheet */
 .nav__item--donate.is-open .nav__donate {
   border-color: var(--clay-600);
   text-shadow: none;

@@ -215,6 +215,7 @@
    brush's divider (a dab between its two strokes), the stroke and dots left out; the arrival's
    divider has its flame for the dab. Side by side it is the line as ever. */
 .process-line__divider {
+  --strokes-delay: calc(var(--wait) + var(--dur-quick));
   display: none;
 }
 
@@ -242,10 +243,7 @@
   left: 50%;
   translate: -50% 0;
   display: flex;
-  align-items: center;
-  gap: 10px;
   height: var(--mark-h);
-  color: var(--section-accent);
 }
 
 .process-line__dab {
@@ -255,11 +253,6 @@
 .process-line__dab--arrival {
   --ornament-gold: var(--section-accent);
   width: var(--mark-w);
-}
-
-.process-line__rule {
-  --delay: calc(var(--wait) + var(--dur-quick));
-  color: color-mix(in srgb, var(--section-ink-2) 60%, transparent);
 }
 
 /* The head's last words stand on a line of their own, under the title's first */

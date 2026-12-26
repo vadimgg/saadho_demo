@@ -1,5 +1,6 @@
 import { Button } from '#components/Button.jsx';
 import { SectionPanel } from './SectionPanel.jsx';
+import './pair-pill.css';
 import './donate.css';
 
 /**
@@ -16,7 +17,7 @@ export function DonateMenu({ donate, menus, pillRef, loadPhoto, onPanelHeight })
   const open = menus.openKey === donate.key;
   return (
     <div {...(hasPanel ? menus.itemProps(donate.key, { className: 'nav__item--donate' }) : { className: 'nav__item nav__item--donate' })}>
-      <Button variant="tint" size="sm" href={donate.href} pour poured={open} className="nav__donate" ref={pillRef}>
+      <Button variant="tint" size="sm" href={donate.href} pour poured={open} className="nav__pair-pill nav__donate" ref={pillRef}>
         {donate.label}
       </Button>
       {hasPanel && <SectionPanel section={donate} open={open} loadPhoto={loadPhoto} onHeight={onPanelHeight} onNavigate={menus.close} />}

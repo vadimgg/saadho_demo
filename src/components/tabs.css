@@ -8,6 +8,7 @@
      --tabs-ink-hover     an option under the pointer
      --tabs-current       the current option's words
      --tabs-current-fill  the wash behind them
+     --tabs-current-glaze a sheen over that wash (none, unless the fill is a solid one)
      --tabs-line          the hairline round the row
      --tabs-focus         the keyboard's ring (a dark surface wants a lighter clay)
      --tabs-gap           from the row to its panel */
@@ -17,6 +18,7 @@
   --tabs-ink-hover: var(--section-ink, var(--ink));
   --tabs-current: var(--section-accent, var(--clay-600));
   --tabs-current-fill: color-mix(in srgb, var(--tabs-current) 10%, transparent);
+  --tabs-current-glaze: none;
   --tabs-line: var(--section-line, var(--line));
   --tabs-focus: var(--clay-500);
   --tabs-gap: var(--section-head-gap);
@@ -58,6 +60,7 @@
 
 .tabs__tab[aria-selected='true'] {
   background-color: var(--tabs-current-fill);
+  background-image: var(--tabs-current-glaze);
   color: var(--tabs-current);
 }
 

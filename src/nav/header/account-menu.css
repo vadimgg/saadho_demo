@@ -7,29 +7,8 @@
    The same brush figure for everyone (the bottom bar's You), so it reads at a glance as
    "your space"; your photo (or initial) waits inside the card. How it answers hover, a
    press and your card opening is the Avatar's own (avatar.css, pressable), the same as
-   in the phone menu. Here it adds the header's light: Donate's pace, and frosted glass
-   over a photo. (Donate pours; You soaks: the two open differently.) */
-
-/* The same pace as Donate (donate.css): the two read as a pair */
-.nav__avatar {
-  transition:
-    color var(--tone-t),
-    border-color var(--tone-t),
-    background-color var(--tone-t),
-    text-shadow var(--tone-t),
-    backdrop-filter var(--tone-t),
-    -webkit-backdrop-filter var(--tone-t),
-    transform var(--dur-release) var(--ease);
-}
-
-/* Over a photo: frosted glass, as on Donate, with the faint glow behind cream marks */
-.nav--light .nav__avatar {
-  color: var(--on-dark);
-  border-color: var(--frost-edge);
-  background-color: var(--frost-fill);
-  backdrop-filter: var(--frost-filter);
-  text-shadow: var(--glow-on-photo);
-}
+   in the phone menu. Here it adds the header's light: Donate's pace and its frosted glass
+   over a photo (pair-pill.css). (Donate pours; You soaks: the two open differently.) */
 
 .nav--light .nav__avatar .avatar-figure {
   filter: drop-shadow(0 1px 6px color-mix(in srgb, var(--shade) 40%, transparent));
@@ -51,36 +30,12 @@
   animation: you-settle 1.2s var(--ease-calm) 700ms both;
 }
 
-/* The right end of the bar, close beside Donate so the two read as a pair. It hugs the
-   right edge, so while its width glides after signing in or out, your circle (or the
-   label) stays put at the end and the rest drifts over. */
+/* The bar's right end (NavEnd, nav-end.css), close beside Donate so the two read as a pair */
 .nav__item--account {
-  position: relative;
-  flex: none;
-  display: flex;
-  align-items: center;
-  justify-content: flex-end;
   margin-left: calc(var(--pair-gap) - var(--row-gap));
-  /* Back from stepping away (below) with the header's light */
-  transition: opacity var(--tone-t);
 }
 
-/* While the phone menu is open, its foot holds your space, so your circle steps away (away
-   in AccountMenu, which also takes it out of reach): it fades at the header's pace as the
-   menu's ripple comes, and returns with the header's light as the ripple drains */
-.nav__item--account.is-away {
-  opacity: 0;
-  transition: opacity var(--tone) var(--ease-tone);
-}
-
-/* Signing in or out, the two cross-fade: while the card folds away, the label (or your
-   initial) fades where it is; then, as the space glides to its new width, your initial
-   settles in (or, after signing out, the label fades back) */
-.nav__item--account.is-leaving .nav__avatar {
-  opacity: 0;
-  transition: opacity 320ms var(--ease-tone) 100ms;
-}
-
+/* After signing in, your circle settles in */
 .nav__item--account.is-arriving .nav__avatar {
   animation: nav-arrive 760ms var(--ease-unfold) 60ms both;
 }
@@ -212,12 +167,4 @@
   .nav__drop-signout::before {
     transform: none;
   }
-}
-
-/* The compact layout: just left of ☰ at the top right (menu-button.css), with no Donate
-   beside it. Its card hangs from the row's end there (navbar.css, drop-card.css), so the
-   item stays unpositioned */
-:root[data-nav-layout='compact'] .nav__inner:not([data-measuring]) > .nav__item--account {
-  position: static;
-  margin-left: 0;
 }

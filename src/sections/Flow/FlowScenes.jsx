@@ -1,11 +1,12 @@
 import { useRef } from 'react';
 import { island } from '#lib/island.jsx';
 import { cx } from '#lib/cx.js';
-import { useArrival, useArrivals, useMediaQuery } from '#lib/hooks.js';
+import { useArrivals, useMediaQuery } from '#lib/hooks.js';
 import { Ornament } from '#components/icons/Ornament.jsx';
 import { BarIcon } from '#components/icons/BarIcon.jsx';
 import { Section } from '#sections/parts/Section.jsx';
 import { SectionHead } from '#sections/parts/SectionHead.jsx';
+import { NightPainting } from '#sections/parts/NightPainting.jsx';
 import { focusVars } from '#sections/parts/focusVars.js';
 import emberMark from '#assets/marks/ember.svg?url';
 import threadMark from '#assets/marks/thread.svg?url';
@@ -121,7 +122,9 @@ export function FlowScenes({ id, eyebrow, title, intro, icon, moments, backdrop,
                     {m.text}
                   </p>
                 )}
-                {m.backdrop && <Scene backdrop={m.backdrop} />}
+                {/* Its painting, lit as it comes into view. Fetched with the page, after what matters
+                    first: small, and never late, however fast the reader comes back up to it */}
+                {m.backdrop && <NightPainting className="flow-scenes__scene" backdrop={m.backdrop} fetchPriority="low" />}
                 {m.photos.length > 0 && <Photos photos={m.photos} arrived={i < reached} still={walk.still[i]} />}
               </li>
             );
@@ -194,26 +197,6 @@ function Photos({ photos, arrived, still }) {
           style={p.position ? { objectPosition: p.position } : undefined}
         />
       ))}
-    </div>
-  );
-}
-
-/** A moment's painting, under its words or across from them: lit as it comes into view, or
-    there at once when it was passed unseen. */
-function Scene({ backdrop }) {
-  const ref = useRef(null);
-  const lit = useArrival(ref, 0.35);
-  return (
-    <div
-      ref={ref}
-      className={cx('flow-scenes__scene', lit.arrived && 'is-lit')}
-      aria-hidden="true"
-      data-arrived={lit.still ? 'still' : undefined}
-      style={focusVars(backdrop)}
-    >
-      {/* Fetched with the page, after what matters first: small, and never late, however fast
-          the reader comes back up to it */}
-      <img className="flow-scenes__image" src={backdrop.src} alt="" fetchPriority="low" decoding="async" />
     </div>
   );
 }

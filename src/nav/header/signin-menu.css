@@ -2,33 +2,12 @@
    Sign in (SignInMenu.jsx): the label, and the card holding the quick sign-in.
    ========================================================= */
 
-/* The right end of the bar, hugging the right edge while its width glides (see
-   account-menu.css) */
+/* The bar's right end (NavEnd, nav-end.css) */
 .nav__item--signin {
-  position: relative;
-  flex: none;
-  display: flex;
-  align-items: center;
-  justify-content: flex-end;
   margin-left: -4px;
-  /* Back from stepping away (below) with the header's light */
-  transition: opacity var(--tone-t);
 }
 
-/* While the phone menu is open, its foot holds the way in, so Sign in steps away (away
-   in SignInMenu, which also takes it out of reach): it fades at the header's pace as the
-   menu's ripple comes, and returns with the header's light as the ripple drains */
-.nav__item--signin.is-away {
-  opacity: 0;
-  transition: opacity var(--tone) var(--ease-tone);
-}
-
-/* Signing in: the label fades where it is while the card folds away (see account-menu.css) */
-.nav__item--signin.is-leaving .nav__signin {
-  opacity: 0;
-  transition: opacity 320ms var(--ease-tone) 100ms;
-}
-
+/* After signing out, the label fades back */
 .nav__item--signin.is-arriving .nav__signin {
   animation: nav-arrive-fade 640ms var(--ease-tone) 60ms both;
 }
@@ -39,90 +18,12 @@
   }
 }
 
-/* Sign in speaks like the section links: brighter on hover, resting on the same fine
-   line; as its card unfolds it fills with clay from the word's centre (on the cream
-   header; over a photo it stays cream, where clay wouldn't read) */
+/* Sign in speaks like the section links (NavWord, nav-word.css); it fills with clay in step
+   with its card */
 .nav__signin {
-  position: relative;
+  --word-pad: 4px;
+  --word-bloom: 900ms var(--ease-unfold) 80ms;
   height: 40px;
-  padding-inline: 4px;
-  white-space: nowrap;
-  opacity: 0.74;
-  transition:
-    opacity var(--tone-t),
-    text-shadow var(--tone-t),
-    transform var(--dur-release) var(--ease);
-}
-
-/* A press sinks the word at once, as on the links */
-.nav__signin:active {
-  opacity: 1;
-  transform: translateY(calc(0.5px * var(--motion))) scale(calc(1 - 0.04 * var(--motion)));
-  transition:
-    opacity var(--dur-press),
-    transform var(--dur-press) ease-out;
-}
-
-.nav__signin:hover,
-.nav__item--signin.is-open .nav__signin {
-  opacity: 1;
-}
-
-.nav--light .nav__signin {
-  text-shadow: var(--glow-on-photo);
-}
-
-.nav__signin::after {
-  content: '';
-  position: absolute;
-  left: 4px;
-  right: calc(4px + var(--type-label-track));
-  top: calc(50% + 13px);
-  height: 1px;
-  background: currentColor;
-  opacity: 0.9;
-  /* Ink drawn in from the left as you come to it; leaving, it lifts away to the right */
-  transform: scaleX(0);
-  transform-origin: 100% 50%;
-  transition:
-    transform 320ms var(--ease-calm),
-    opacity var(--tone-t),
-    background-color var(--tone-t);
-}
-
-.nav__signin:hover::after,
-.nav__item--signin.is-open .nav__signin::after {
-  transform: none;
-  transform-origin: 0 50%;
-  transition:
-    transform var(--dur-draw) var(--ease-calm),
-    opacity var(--tone-t),
-    background-color var(--tone-t);
-}
-
-.nav--light .nav__signin::after {
-  box-shadow: 0 1px 8px color-mix(in srgb, var(--shade) 45%, transparent);
-}
-
-.nav__signin .nav__link-bloom {
-  padding-inline: 4px;
-}
-
-.nav:not(.nav--light) .nav__item--signin.is-open .nav__link-bloom {
-  opacity: 1;
-  --bloom: 150%;
-  transition:
-    opacity 200ms var(--ease-tone),
-    --bloom 900ms var(--ease-unfold) 80ms;
-}
-
-.nav:not(.nav--light) .nav__item--signin.is-open .nav__signin::after {
-  opacity: 0.7;
-  background-color: var(--clay-600);
-  transition:
-    transform var(--dur-draw) var(--ease-calm),
-    opacity var(--tone-t),
-    background-color 900ms var(--ease-unfold) 80ms;
 }
 
 .nav__drop-lede {
@@ -142,15 +43,11 @@
   margin: 4px 0 0;
 }
 
-/* The compact layout: just left of ☰ at the top right (menu-button.css). Its card hangs
-   from the row's end there (navbar.css, drop-card.css), so the item stays unpositioned.
-   The word gets ☰'s tap height, and a long one gives way before the logo does, ending in
-   "…" (its clay copy too), so the row never overflows */
+/* The compact layout: the word gets ☰'s tap height, and a long one gives way before the logo
+   does, ending in "…" (its clay copy too), so the row never overflows */
 :root[data-nav-layout='compact'] .nav__inner:not([data-measuring]) > .nav__item--signin {
-  position: static;
   flex: 0 1 auto;
   min-width: 0;
-  margin-left: 0;
 }
 
 :root[data-nav-layout='compact'] .nav__inner:not([data-measuring]) > .nav__item--signin .nav__signin {
@@ -162,27 +59,11 @@
   text-overflow: ellipsis;
 }
 
-:root[data-nav-layout='compact'] .nav__inner:not([data-measuring]) > .nav__item--signin .nav__link-bloom {
+:root[data-nav-layout='compact'] .nav__inner:not([data-measuring]) > .nav__item--signin .nav__word-bloom {
   display: block;
   /* Geometry, not type: the clay copy's line is the word's 48px tap height, so it lies
      exactly over the word */
   line-height: 48px;
   overflow: clip;
   text-overflow: ellipsis;
-}
-
-/* Reduced motion: its line fades in and out where it is instead of being drawn */
-@media (prefers-reduced-motion: reduce) {
-  .nav__signin::after,
-  .nav__signin:hover::after,
-  .nav__item--signin.is-open .nav__signin::after {
-    transform: none;
-  }
-  .nav__signin::after {
-    opacity: 0;
-  }
-  .nav__signin:hover::after,
-  .nav__item--signin.is-open .nav__signin::after {
-    opacity: 0.9;
-  }
 }

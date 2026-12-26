@@ -12,9 +12,6 @@
      it, the next one waiting just past the screen's edge; two side by side on a tablet,
      three on a laptop (below) */
   --slide-w: 100%;
-  /* The gold of the light, the names and the controls: reads on the night, where the clay
-     would sink */
-  --carousel-gold: var(--ochre);
   /* The row runs past the page's edges and is cut at the screen's, without a scrollbar */
   overflow-x: clip;
 }
@@ -68,11 +65,6 @@
 
 .list-carousel__slide.is-lit {
   opacity: 1;
-}
-
-/* The title's last words in the carousel's gold, as the names under the icons */
-.list-carousel__head .section-head__title-em {
-  color: var(--carousel-gold);
 }
 
 /* The icon's place, across the slide's width; the gold dust drifts round it over a field a little
@@ -199,7 +191,7 @@
 
 .list-carousel__name {
   margin: 0 0 var(--section-text-gap);
-  color: var(--carousel-gold);
+  color: var(--section-accent);
   text-wrap: balance;
 }
 
@@ -289,7 +281,7 @@
 /* ---------- The controls (CarouselControls) ---------- */
 .list-carousel__controls {
   margin-top: calc(var(--section-item-gap) * 1.2);
-  color: var(--carousel-gold);
+  color: var(--section-accent);
 }
 
 /* ---------- The close ---------- */
@@ -299,7 +291,7 @@
   margin: var(--section-item-gap) auto 0;
   text-align: center;
   /* The lede, as a section's closing words are, in the gold of the dots and the names */
-  color: var(--carousel-gold);
+  color: var(--section-accent);
   text-wrap: balance;
 }
 

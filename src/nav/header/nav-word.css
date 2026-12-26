@@ -1,0 +1,146 @@
+/* =========================================================
+   A word of the header that opens something (NavWord.jsx): the section links and "Sign in",
+   in the small-caps voice (.t-label). Its item sets:
+     --word-pad    the room either side of the word, inside it
+     --word-bloom  the pace the clay fills it at, that of what it opens
+   ========================================================= */
+
+.nav__word {
+  --word-pad: 0px;
+  --word-bloom: var(--dur-bloom) var(--ease-bloom) var(--bloom-delay);
+  position: relative;
+  padding-inline: var(--word-pad);
+  white-space: nowrap;
+  color: var(--fg);
+  opacity: 0.74;
+  transition:
+    opacity var(--tone-t),
+    color var(--tone-t),
+    text-shadow var(--tone-t),
+    transform var(--dur-release) var(--ease);
+}
+
+.nav__word:hover,
+.nav__word[aria-current='page'],
+.nav__item.is-open .nav__word {
+  opacity: 1;
+}
+
+/* A press sinks the word at once, as on the pills */
+.nav__word:active {
+  opacity: 1;
+  transform: translateY(calc(0.5px * var(--motion))) scale(calc(1 - 0.04 * var(--motion)));
+  transition:
+    opacity var(--dur-press),
+    transform var(--dur-press) ease-out;
+}
+
+/* A faint glow behind cream text: lifts it off busy photos without a visible box.
+   It fades with the text rather than switching off. */
+.nav--light .nav__word {
+  text-shadow: var(--glow-on-photo);
+}
+
+/* The line: each word has its own, the width of its word (the trailing letterspace
+   trimmed so it ends with the last letter). Hover another word and ink is drawn under it
+   from the left; move on and it lifts away to the right as the next is drawn, so the ink
+   seems to pass along the bar (saadho-animations/header). Where you are rests on it. */
+.nav__word::after {
+  content: '';
+  position: absolute;
+  left: var(--word-pad);
+  right: calc(var(--word-pad) + var(--type-label-track));
+  top: calc(50% + 13px);
+  height: 1px;
+  background: currentColor;
+  opacity: 0.9;
+  transform: scaleX(0);
+  transform-origin: 100% 50%;
+  transition:
+    transform 320ms var(--ease-calm),
+    opacity var(--tone-t),
+    background-color var(--tone-t);
+}
+
+.nav__word[aria-current='page']::after {
+  transform: none;
+}
+
+/* The word you're on, and the open one: ink drawn in from the left */
+.nav__word:hover::after,
+.nav__item.is-open .nav__word::after {
+  transform: none;
+  transform-origin: 0 50%;
+  transition:
+    transform var(--dur-draw) var(--ease-calm),
+    opacity var(--tone-t),
+    background-color var(--tone-t);
+}
+
+.nav--light .nav__word::after {
+  box-shadow: 0 1px 8px color-mix(in srgb, var(--shade) 45%, transparent);
+}
+
+/* As what it opens unfolds, the word fills with the logo's clay: a clay copy of it lies over
+   it, revealed by a widening soft circle (--bloom), spreading from the word's centre. The word
+   beneath turns to ink with the rest of the header first, so it never starts from an
+   unreadable cream. Its line warms at the same pace. Leaving, the clay fades with the header.
+   Over a photo (Sign in's card, which leaves the header as it is) it stays cream, where clay
+   wouldn't read. */
+.nav__word-bloom {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  padding-inline: var(--word-pad);
+  color: var(--clay-600);
+  text-shadow: none;
+  pointer-events: none;
+  opacity: 0;
+  --bloom: 0%;
+  -webkit-mask-image: radial-gradient(ellipse farthest-side at 50% 50%, #000 calc(var(--bloom) - 32%), transparent var(--bloom));
+  mask-image: radial-gradient(ellipse farthest-side at 50% 50%, #000 calc(var(--bloom) - 32%), transparent var(--bloom));
+  /* Reset only once it has faded out */
+  transition:
+    opacity var(--tone-t),
+    --bloom 0s linear 900ms;
+}
+
+.nav:not(.nav--light) .nav__item.is-open .nav__word-bloom {
+  opacity: 1;
+  --bloom: 150%;
+  transition:
+    opacity 200ms var(--ease-tone),
+    --bloom var(--word-bloom);
+}
+
+.nav:not(.nav--light) .nav__item.is-open .nav__word::after {
+  opacity: 0.7;
+  background-color: var(--clay-600);
+  transition:
+    transform var(--dur-draw) var(--ease-calm),
+    opacity var(--tone-t),
+    background-color var(--word-bloom);
+}
+
+/* Reduced motion: the clay word fades in whole instead of spreading from its centre, and
+   the line fades in and out where it is instead of being drawn */
+@media (prefers-reduced-motion: reduce) {
+  .nav__word-bloom {
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+  .nav__word::after,
+  .nav__word:hover::after,
+  .nav__item.is-open .nav__word::after {
+    transform: none;
+  }
+  .nav__word::after {
+    opacity: 0;
+  }
+  .nav__word[aria-current='page']::after,
+  .nav__word:hover::after,
+  .nav__item.is-open .nav__word::after {
+    opacity: 0.9;
+  }
+}
