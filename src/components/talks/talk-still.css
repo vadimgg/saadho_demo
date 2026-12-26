@@ -2,7 +2,9 @@
      --still-at      the part of it that stays in sight where it is cut (object-position)
      --still-w       how much of its place it fills, from the right
      --still-mask    how it melts into what is under it
-     --still-ground  what is under it, until it has come */
+     --still-ground  what is under it, until it has come
+     --still-scale   how near it is drawn
+     --done-at       how high over its foot the line of what was watched runs */
 .talk-still {
   position: relative;
   display: block;
@@ -19,6 +21,7 @@
   object-fit: cover;
   object-position: var(--still-at, 50% 50%);
   mask-image: var(--still-mask, none);
+  scale: var(--still-scale, 1);
   transition: scale var(--dur-settle) var(--ease-settle);
 }
 
@@ -26,7 +29,7 @@
 .talk-still[style*='--done']::after {
   content: '';
   position: absolute;
-  bottom: 0;
+  bottom: var(--done-at, 0);
   left: 0;
   width: var(--done);
   height: 3px;

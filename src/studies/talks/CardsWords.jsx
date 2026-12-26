@@ -5,15 +5,15 @@ import { TalkList } from '#components/talks/TalkList.jsx';
 import { useTalksContext } from '#components/talks/TalksContext.js';
 import { useTalkFilm } from '#components/talks/useTalkFilm.js';
 import { cx } from '#lib/cx.js';
-import { langOf, metaOf } from '#lib/talks/tell.js';
-import faces from './faces.json';
+import { inHindiLetters, langOf, lengthInWords, monthOf, timeOf } from '#lib/talks/tell.js';
 import { settle } from './settle.js';
 import './cards-words.css';
 
 /**
- * The talks with what they are about before anything is pressed. The title leads; the picture steps
- * back and melts into the paper, and becomes the whole film when it is pressed. On a phone all but the
- * newest are rows, and one grows to the large card while its film plays.
+ * The talks with what they are about before anything is pressed. The words lead, and the film stands
+ * whole beside them: three of its sides are a film's, and the one its words stand by grows out of the
+ * paper. On a phone the newest has its words under its film, the others are rows, and one of them grows
+ * to the large card while its film plays.
  * talks, lead: as every list of cards takes them (TalksPage)
  */
 export function CardsWords({ talks, lead }) {
@@ -33,6 +33,7 @@ function CardWords({ talk, large, soon }) {
   const { film, ...place } = useTalkFilm(talk);
   const { summary, questions = [] } = talk;
   const says = summary ?? questions[0];
+  const inHindi = talk.language === 'hi' && !inHindiLetters(talk.title);
 
   // On a phone the row grows to its film and folds after it; elsewhere nothing changes its place
   const grows = () => !large && window.matchMedia('(max-width: 699px)').matches;
@@ -46,7 +47,6 @@ function CardWords({ talk, large, soon }) {
     <article
       className={cx('card-words', 'arrive', large ? 'card-words--large' : 'card-words--row', film.on && 'has-film')}
       ref={card}
-      style={{ '--face': `${faces[talk.id]}%` }}
       onKeyDown={(e) => {
         if (e.key !== 'Escape' || !film.on) return;
         e.stopPropagation();
@@ -54,7 +54,13 @@ function CardWords({ talk, large, soon }) {
       }}
     >
       <div className="card-words__film" data-settle="film">
-        <Film film={{ ...film, play: (from) => turn(() => film.play(from)) }} {...place} soon={soon} />
+        <Film film={{ ...film, play: (from) => turn(() => film.play(from)) }} {...place} soon={soon}>
+          {!film.on && (
+            <span className="card-words__length t-label" aria-hidden="true">
+              {timeOf(talk.seconds)}
+            </span>
+          )}
+        </Film>
       </div>
       <div className="card-words__text" data-settle="words">
         <h2 className={cx('card-words__title', large ? 't-heading-l' : 't-heading')}>
@@ -69,7 +75,11 @@ function CardWords({ talk, large, soon }) {
           </p>
         )}
         <div className="card-words__foot t-meta">
-          <p>{metaOf(talk, words.list)}</p>
+          <p>
+            <span className="visually-hidden">{lengthInWords(talk.seconds, words.list)} · </span>
+            {monthOf(talk.published)}
+            {inHindi && ` · ${words.list.inHindi}`}
+          </p>
           {film.on && (
             <button type="button" className="card-words__shut" onClick={() => turn(film.stop)}>
               <PenIcon name="close" />
