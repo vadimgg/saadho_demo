@@ -95,9 +95,29 @@
 .card-words__foot {
   display: flex;
   align-items: center;
+  flex-wrap: wrap;
   justify-content: space-between;
+  column-gap: 16px;
   min-height: 34px;
   color: var(--ink-2);
+}
+
+/* The way to the talk's page, as quiet as the words beside it */
+.card-words__open {
+  --type-strong-weight: var(--type-meta-weight);
+  height: 44px;
+  margin-block: -5px;
+}
+
+/* The title is the same way: pointed at, or reached with Tab, it moves this one's arrow */
+.card-words:has(.card-words__title a:focus-visible) .card-words__open {
+  --lean: 1;
+}
+
+@media (hover: hover) {
+  .card-words:has(.card-words__title a:hover) .card-words__open {
+    --lean: 1;
+  }
 }
 
 .card-words__shut {
@@ -169,7 +189,7 @@
     line-height: var(--type-statement-s-lh);
   }
 
-  .card-words--row:not(.has-film) .card-words__title a {
+  .card-words--row:not(.has-film) :is(.card-words__title a, .card-words__open) {
     pointer-events: auto;
   }
 
