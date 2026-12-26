@@ -116,6 +116,8 @@
 }
 
 .ways--plain :checked + .ways__word {
+  /* The line hangs under the word, which stays level with the others */
+  margin-bottom: -3px;
   padding-bottom: 3px;
   background: var(--clay-stroke) 0 100% / 100% 5px no-repeat;
 }
@@ -124,7 +126,21 @@
   color: var(--ink);
 }
 
+@media (max-width: 400px) {
+  .ways--plain .ways__one {
+    padding-inline: 6px;
+  }
+}
+
 @media (max-width: 380px) {
+  .ways--plain .ways__name {
+    margin-right: 4px;
+  }
+
+  .ways--plain .ways__one {
+    padding-inline: 4px;
+  }
+
   .ways:not(.ways--quiet, .ways--plain) .ways__one {
     padding-inline: 3px;
   }

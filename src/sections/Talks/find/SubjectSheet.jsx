@@ -46,13 +46,14 @@ export function SubjectSheet({ controllerRef, words, everything, saved, topics, 
       list
       onSubmit={(e) => e.preventDefault()}
       footer={
-        <div className={cx('subject-sheet__foot', wide && 'subject-sheet__foot--row')}>
+        <div className={cx('subject-sheet__foot', wide && 'subject-sheet__foot--row')} data-rise={wide || undefined}>
           <Ways ways={ways} choose={choose} plain={wide} />
           {chosen && (wide ? <MoreLink className="subject-sheet__show" label={show} onClick={close} /> : <Button onClick={close}>{show}</Button>)}
         </div>
       }
     >
-      <div data-stay>
+      {/* So wide a sheet opens as bare paper, and its words come up by light */}
+      <div data-stay data-rise={wide || undefined}>
         <SubjectList
           everything={wide ? null : closing(everything)}
           saved={!wide && saved ? closing(saved) : null}

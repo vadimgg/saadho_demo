@@ -116,6 +116,7 @@
 }
 
 .subject-list__word[aria-current] span {
+  margin-bottom: -3px;
   padding-bottom: 3px;
   background: var(--clay-stroke) 0 100% / 100% 5px no-repeat;
 }
