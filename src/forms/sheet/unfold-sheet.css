@@ -227,6 +227,24 @@
   display: none;
 }
 
+/* One that lies across the page (`wide`) */
+.hp--wide {
+  --hp-width: 1120px;
+  padding: 16px 30px 14px;
+}
+
+.hp--wide .hp__head {
+  padding-top: 22px;
+}
+
+.hp--wide .hp__close {
+  top: 14px;
+}
+
+.hp--wide .hp__foot {
+  padding-bottom: 18px;
+}
+
 /* A narrow, upright screen (lib/breakpoints.js, STACKED): the sheet stands at its foot */
 @media (max-width: 860px) and (min-height: 521px), (max-width: 600px) {
   .hp {

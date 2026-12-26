@@ -1,0 +1,94 @@
+/* A few plain words in one line (WordLine.jsx). Those without room wrap to a line of their own, which is cut
+   off: so it is right before the script has measured it, and without it */
+.word-line {
+  /* Between two words. Each has half of it, so a finger finds it */
+  --word-gap: 22px;
+  min-width: 0;
+}
+
+.word-line__words {
+  display: flex;
+  flex-wrap: wrap;
+  height: 44px;
+  margin-inline: calc(var(--word-gap) / -2);
+  overflow: hidden;
+  color: var(--ink-2);
+}
+
+.word-line__item {
+  max-width: 100%;
+}
+
+.word-line__item[data-out] {
+  visibility: hidden;
+}
+
+.word-line__word {
+  display: flex;
+  align-items: center;
+  height: 44px;
+  padding-inline: calc(var(--word-gap) / 2);
+  white-space: nowrap;
+  transition: color var(--dur-slow) var(--ease-tone);
+}
+
+.word-line__word:focus-visible {
+  outline-offset: -4px;
+}
+
+.word-line__name {
+  position: relative;
+  overflow: hidden;
+  padding-block: 2px;
+  text-overflow: ellipsis;
+}
+
+/* The brush's line, drawn under the word as it is chosen */
+.word-line__name::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 0;
+  height: 5px;
+  background: var(--clay-stroke) 0 100% / 100% 100% no-repeat;
+  opacity: 0;
+  scale: calc(1 - var(--motion)) 1;
+  transform-origin: 0 50%;
+  transition:
+    opacity var(--dur-draw) var(--ease-tone),
+    scale 0s linear var(--dur-draw);
+}
+
+.is-on .word-line__word {
+  color: var(--clay-600);
+}
+
+.is-on .word-line__name::after {
+  opacity: 1;
+  scale: 1;
+  transition:
+    opacity var(--dur-draw) var(--ease-tone),
+    scale var(--dur-slow) var(--ease-calm);
+}
+
+@media (hover: hover) {
+  .word-line__word:hover {
+    color: var(--clay-600);
+  }
+}
+
+@media (min-width: 1024px) {
+  .word-line {
+    --word-gap: 28px;
+  }
+}
+
+/* Until it is measured, the one on show stands where there is always room for it */
+@media (max-width: 759px) {
+  .word-line__words:not([data-measured]) .word-line__item:first-child {
+    order: -2;
+  }
+
+  .word-line__words:not([data-measured]) .is-on {
+    order: -1;
+  }
+}

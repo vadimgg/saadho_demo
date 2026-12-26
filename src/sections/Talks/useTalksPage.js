@@ -210,6 +210,10 @@ export function useTalksPage({ base, title, subject: builtOn, topics, tags, firs
       topics: topics
         .filter((t) => counts.topics[t.key])
         .map((t) => ({ ...subject(t.key), open: t.key === topic, tags: t.tags.filter((key) => counts.tags[key]).map((key) => subject(key, t.key)) })),
+      // With the topics and tags that have no talk just now, so nothing moves as the others are counted
+      index: topics
+        .filter((t) => built.counts.topics[t.key])
+        .map((t) => ({ ...subject(t.key), open: t.key === topic, tags: t.tags.filter((key) => built.counts.tags[key]).map((key) => subject(key, t.key)) })),
       first: offered,
       ways,
       choose,
