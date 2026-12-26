@@ -23,11 +23,11 @@
   margin-left: auto;
 }
 
-.quiet-ways__open .pen-icon {
+.quiet-ways__line [aria-expanded] .pen-icon {
   transition: rotate var(--dur-release) var(--ease);
 }
 
-.quiet-ways__open[aria-expanded='true'] .pen-icon {
+.quiet-ways__line [aria-expanded='true'] .pen-icon {
   rotate: 180deg;
 }
 

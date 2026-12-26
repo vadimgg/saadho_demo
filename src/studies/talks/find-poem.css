@@ -1,0 +1,153 @@
+/* The head of the talks as words on the paper (FindPoem.jsx): type, room, and one stroke of gold */
+.find-poem {
+  padding-top: calc(var(--nav-h) + 18px);
+  padding-bottom: var(--section-y);
+}
+
+.find-poem__head {
+  position: relative;
+  padding-bottom: 10px;
+  text-align: center;
+}
+
+.find-poem__title {
+  margin-bottom: 10px;
+  color: var(--clay-600);
+}
+
+/* ---------- What people come with ---------- */
+.find-poem__line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+}
+
+.find-poem__word {
+  display: inline-flex;
+  align-items: center;
+  min-height: 46px;
+  padding-inline: 8px;
+  transition:
+    color var(--dur-slow) var(--ease-tone),
+    opacity var(--dur-slow) var(--ease-tone);
+}
+
+.find-poem__dot {
+  width: 6px;
+  height: 6px;
+  margin: 6px 4px 0;
+  color: var(--ochre);
+}
+
+/* The one under the pointer or the keyboard is lit and the rest go quiet, as a poem is read */
+@media (hover: hover) {
+  .find-poem__whole:has(.find-poem__word:hover) .find-poem__word:not(:hover) {
+    color: var(--ink-2);
+  }
+
+  .find-poem__word:hover {
+    color: var(--clay-600);
+  }
+}
+
+.find-poem__field {
+  max-width: 420px;
+  margin: 10px auto 0;
+}
+
+/* ---------- One of them ---------- */
+.find-poem .talks-top-bar {
+  margin-top: -12px;
+  color: var(--clay-600);
+}
+
+.find-poem__rule {
+  margin: var(--section-mark-gap-above) auto var(--section-mark-gap-below);
+  color: var(--ochre);
+}
+
+.find-poem__near {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+
+/* ---------- Every subject, as a book's index ---------- */
+.find-poem__index:not(.is-open) {
+  display: none;
+}
+
+.find-poem__index {
+  columns: 300px 3;
+  column-gap: 48px;
+  padding-block: 8px 24px;
+}
+
+.find-poem__entry {
+  padding-bottom: 14px;
+  break-inside: avoid;
+}
+
+.find-poem__topic {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+}
+
+.find-poem__tags {
+  display: flex;
+  flex-wrap: wrap;
+  margin-inline: -8px;
+}
+
+.find-poem__tags a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding-inline: 8px;
+  color: var(--ink-2);
+}
+
+.find-poem__index [aria-current] {
+  color: var(--clay-600);
+}
+
+@media (hover: hover) {
+  .find-poem__index a:hover {
+    color: var(--clay-600);
+  }
+}
+
+@media (max-width: 379px) {
+  .find-poem__word {
+    padding-inline: 5px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .find-poem {
+    padding-top: calc(var(--nav-h) + 40px);
+  }
+
+  .find-poem__title {
+    margin-bottom: 18px;
+  }
+
+  .find-poem__word {
+    min-height: 58px;
+    padding-inline: 14px;
+  }
+
+  .find-poem__field {
+    margin-top: 20px;
+  }
+}
+
+/* Without script the index can't be opened: it stands open */
+@media (scripting: none) {
+  .find-poem__index:not(.is-open) {
+    display: block;
+  }
+}

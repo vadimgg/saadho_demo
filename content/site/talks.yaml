@@ -181,3 +181,14 @@ lands:
       hint: Shiva, freedom
       painting: land-union
       subjects: [shiva-shakti, awakening-liberation]
+
+# The head `poem`: what people come with, a few to a line, and a line for one's own words.
+# Each word as it is said, then the subject it leads to, a key of taxonomy.yaml
+poem:
+  own: or in your own words
+  lines:
+    - { anger: anger, fear: fear-depression, grief: grief }
+    - { loneliness: loneliness, love: love }
+    - { a restless mind: restlessness }
+    - { karma: karma, desire: desire, death: death }
+    - { meditation: meditation, Shiva: shiva }
