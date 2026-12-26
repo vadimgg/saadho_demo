@@ -1,5 +1,4 @@
 import { useEffect, useLayoutEffect } from 'react';
-import { ArrowIcon } from '#components/icons/BrushIcons.jsx';
 import { NO_THEME, pageGroups, sectionGroups } from './choiceGroups.js';
 import { offersStudies, showMenus, useMenusShown } from './menusShown.js';
 import { findPlace, markPlace, otherAddress } from './place.js';
@@ -63,7 +62,7 @@ export default function Study({ page }) {
             </button>
           )}
           <a className="study-bar__way t-meta" href={finished} onClick={() => markPlace(finished)}>
-            The finished page <ArrowIcon className="icon-arrow--sm" />
+            The finished page <span className="study-bar__go" aria-hidden="true" />
           </a>
         </StudyMenu>
       )}

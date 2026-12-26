@@ -15,14 +15,14 @@ import './verse-hymn.css';
  * turnover never reads as a line of its own. The last line, the close, is set apart as a
  * temple's hymn sheet sets its invocation: after the tripundra, painted on as it comes into
  * view, a step larger and in the clay. The name is signed under it, flush right, after a stroke
- * of the brush, as a book signs a poem. Same props as the kind's typedef (pages/program/programContent.js).
+ * of the brush, as a book signs a poem. Same props as the kind's content (src/sections/Verse/verse.js, `read`).
  *
  * surface: 'sand' (the default) | 'dawn': the poem on the dawn's warm paper (the hymn-dawn
  *          design), the section's `backdrop`, the dawn's mountains, laid along its foot from
  *          edge to edge (Section's `foot`), so a night that ends in dawn above runs on into it.
  *          The hymn on the sand leaves the backdrop out.
  */
-export function VerseHymn({ id, eyebrow, title, lines, name, backdrop, surface = 'sand' }) {
+export function VerseHymn({ id, eyebrow, title, titleEm, lines, name, backdrop, surface = 'sand' }) {
   const markRef = useRef(null);
   // Painted on once, on the way down: passed unseen, it simply stands (useArrival)
   const painted = useArrival(markRef, 1);
@@ -32,7 +32,7 @@ export function VerseHymn({ id, eyebrow, title, lines, name, backdrop, surface =
   return (
     <Section id={id} surface={surface} column={false} foot={ground || undefined} className="verse-hymn">
       <div className="verse-hymn__page">
-        <SectionHead id={id} eyebrow={eyebrow} title={title} />
+        <SectionHead id={id} eyebrow={eyebrow} title={title} titleEm={titleEm} />
         <figure className="verse-hymn__poem">
           <blockquote className="verse-hymn__lines">
             {body.map((line, i) => (

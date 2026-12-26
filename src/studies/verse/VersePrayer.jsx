@@ -19,15 +19,14 @@ import './verse-prayer.css';
  * reached together one after another: a change of light, so reduced motion keeps it, with
  * everything shown at once. It happens once, on the way down: a line the reader did not see
  * coming (gone by in a jump, above the screen when the page opened) is simply there
- * (data-arrived="still"). Same props as the kind's typedef (pages/program/programContent.js).
+ * (data-arrived="still"). Same props as the kind's content (src/sections/Verse/verse.js, `read`).
  *
- * surface: 'dawn' (the default) | 'sand'. The backdrop is painted on the dawn's paper, so it is
- *          laid only there.
- * mark:    the brush mark under the title (TitleMark), in the clay with it: the client's
- *          tripundra with its bindu, brushed in gold leaf (the default), or another Ornament
- *          name; null draws none
+ * The backdrop is painted on the dawn's paper, so it is laid there.
+ * mark: the brush mark under the title (TitleMark), in the clay with it: the client's
+ *       tripundra with its bindu, brushed in gold leaf (the default), or another Ornament
+ *       name; null draws none
  */
-export function VersePrayer({ id, eyebrow, title, lines, name, backdrop, surface = 'dawn', mark = 'tripundra-bindu' }) {
+export function VersePrayer({ id, eyebrow, title, titleEm, lines, name, backdrop, mark = 'tripundra-bindu' }) {
   const items = useRef([]);
   const reducedMotion = useMediaQuery('(prefers-reduced-motion: reduce)');
   const walk = useArrivals(items);
@@ -42,11 +41,11 @@ export function VersePrayer({ id, eyebrow, title, lines, name, backdrop, surface
     'data-arrived': walk.still[i] ? 'still' : undefined,
   });
   return (
-    <Section id={id} surface={surface} column={false} foot={surface === 'dawn' ? backdrop : undefined} className="verse-prayer">
+    <Section id={id} surface="dawn" column={false} foot={backdrop} className="verse-prayer">
       <SectionHead
         id={id}
         eyebrow={eyebrow}
-        title={title}
+        title={title} titleEm={titleEm}
         align="center"
         mark={mark && <TitleMark name={mark} />}
         className="verse-prayer__head"

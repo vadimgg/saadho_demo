@@ -30,9 +30,9 @@ import './gallery-spread.css';
  *
  * One photo stands beside the head alone; any number repeat the rules; a last upright photo
  * alone keeps its caption beside it. A photo without a caption keeps no room for one. The
- * photos are not links. Same props as the kind's typedef (pages/program/programContent.js).
+ * photos are not links. Same props as the kind's content (src/sections/Gallery/gallery.js, `read`).
  */
-export function GallerySpread({ id, eyebrow, title, intro, photos }) {
+export function GallerySpread({ id, eyebrow, title, titleEm, intro, photos }) {
   const rows = useMemo(() => spreadRows(photos), [photos]);
   const items = useRef([]);
   const { reached, from, still } = useArrivals(items);
@@ -40,7 +40,7 @@ export function GallerySpread({ id, eyebrow, title, intro, photos }) {
     <Section id={id} surface="paper" column={false} className="gallery-spread">
       <div className="gallery-spread__frame">
         <div className="gallery-spread__layout">
-          <SectionHead className="gallery-spread__head" id={id} eyebrow={eyebrow} title={title} intro={intro} />
+          <SectionHead className="gallery-spread__head" id={id} eyebrow={eyebrow} title={title} titleEm={titleEm} intro={intro} />
           <ol className="gallery-spread__photos" style={{ '--rows': rows.length, '--from': from }}>
             {rows.flatMap((row, r) =>
               row.items.map(({ index: i, ratio, col, span, lower, beside, side }) => {

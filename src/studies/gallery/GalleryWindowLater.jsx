@@ -52,7 +52,7 @@ const figure = (n) => String(n).padStart(2, '0');
  * ways' visible words are their names; the index and the outgoing caption are hidden from
  * screen readers, and a polite live region names the photo moved to (GalleryStatus). The
  * title, while its words are drawn apart, is read from a hidden copy.
- * Takes the gallery kind's props (programContent.js).
+ * Takes the gallery kind's props (src/sections/Gallery/gallery.js, `read`).
  */
 export function GalleryWindowLater({ id, eyebrow, title, intro, photos, earlier, later }) {
   const head = useRef(null);

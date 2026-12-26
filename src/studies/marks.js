@@ -28,8 +28,10 @@ addDrawings({
 });
 
 Object.assign(MARK_SETS, {
-  // The flame in the ornament's gold, as the brush's is; the rudraksha in ink
+  // A tall flame of two brushed tongues, in the ornament's gold as the brush's flame is; the rudraksha
+  // as a brushed ring with a tassel under it, in ink
   leaf: { flame: 'flame-two-tongues', bead: 'rudraksha-tassel' },
+  // A flame of three nested tongues; the rudraksha drawn as its faces, four curved strokes
   'leaf-faces': { flame: 'flame-three-tongues', bead: 'rudraksha-faces' },
   // Both in the leaf's own tones, wherever they are put
   'leaf-all-gold': { flame: 'flame-two-tongues-gold', bead: 'rudraksha-tassel-gold' },

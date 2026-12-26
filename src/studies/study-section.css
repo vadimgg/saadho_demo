@@ -31,3 +31,12 @@
   margin-left: auto;
   pointer-events: auto;
 }
+
+/* Gone up under the header: faded out, and out of the tab order and reach (`inert`) */
+.study-section__menu[data-gone] {
+  opacity: 0;
+}
+
+.study-section__menu {
+  transition: opacity var(--dur-quick) var(--ease-tone);
+}

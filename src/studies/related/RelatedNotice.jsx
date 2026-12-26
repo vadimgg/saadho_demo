@@ -18,10 +18,10 @@ import './related-notice.css';
  * One column in the card on a phone; with room (a container query) a measured card, the title
  * on one side and the words on the other, the link's row across both, its words on its far
  * edge. Without a photograph the row is its words; without the label or the line, the head is
- * what is left of it, or nothing. Same props as the kind's typedef
- * (pages/program/programContent.js).
+ * what is left of it, or nothing. Same props as the kind's content
+ * (src/sections/Related/related.js, `read`).
  */
-export function RelatedNotice({ id, eyebrow, title, lede, body, note, page }) {
+export function RelatedNotice({ id, eyebrow, title, titleEm, lede, body, note, page }) {
   return (
     <Section id={id} column={false} className="related-notice">
       <div className="related-notice__frame">
@@ -32,7 +32,7 @@ export function RelatedNotice({ id, eyebrow, title, lede, body, note, page }) {
               {note && <p className="related-notice__tag t-meta t-strong">{note}</p>}
             </div>
           )}
-          <SectionHead className="related-notice__head" id={id} title={title} />
+          <SectionHead className="related-notice__head" id={id} title={title} titleEm={titleEm} />
           {(lede || body?.length > 0) && (
             <div className="related-notice__words">
               {lede && <SectionIntro className="related-notice__lede" intro={lede} />}

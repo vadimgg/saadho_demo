@@ -132,8 +132,10 @@ While you work (`make dev`) a Studies button stands bottom left on every page, a
 
 To work on a design:
 
-- **Try:** a new file in `src/studies/<kind>/` and a line in `src/studies/designs.js`. It takes the
-  content the kind's `read` gives, and is in the section's menu by its name. Never change a picked
+- **Try:** a new file in `src/studies/<kind>/` (a component, named like `FaqQuiet.jsx`, exported by name) and, in
+  `src/studies/designs.js`, its import and a line in the kind's list of `STUDIES` (`quiet: [FaqQuiet],`, or
+  `[FaqAsk, { surface: 'sand' }]` to try props of a design that is there). It takes the content the kind's
+  `read` gives, and is in the section's menu by its name, after the page's own. Nothing else. Never change a picked
   design to try something: add one beside it.
 - **Pick:** move it to `src/sections/<Kind>/`, give it its island, add its name to the kind's
   `designs`, and name it in the page's MDX.

@@ -22,11 +22,11 @@ import './process-sentence.css';
  * As the reader comes to the steps (useArrivals), each arrow is drawn on as the step it points
  * to is reached, steps reached together one after another; once, on the way down: a step passed
  * unseen, or reached in a leap, is simply there (data-arrived). The words are always there to be
- * read. Same props as the kind's typedef (pages/program/programContent.js); it keeps no place
+ * read. Same props as the kind's content (src/sections/Process/process.js, `read`); it keeps no place
  * for a step's label or icon.
  * Reduced motion: nothing travels; the arrows fade in where they would be drawn.
  */
-export function ProcessSentence({ id, eyebrow, title, intro, steps, cta, note }) {
+export function ProcessSentence({ id, eyebrow, title, titleEm, intro, steps, cta, note }) {
   const list = useRef(null);
   const items = useRef([]);
   const row = useRowFits(list);
@@ -34,7 +34,7 @@ export function ProcessSentence({ id, eyebrow, title, intro, steps, cta, note })
   const last = steps.length - 1;
   return (
     <Section id={id} surface="sand" column={false} className="process-sentence">
-      <SectionHead id={id} eyebrow={eyebrow} title={title} intro={intro} align="center" className="process-sentence__head" />
+      <SectionHead id={id} eyebrow={eyebrow} title={title} titleEm={titleEm} intro={intro} align="center" className="process-sentence__head" />
       <ol ref={list} className="process-sentence__steps" data-layout={row ? 'row' : 'column'} style={{ '--from': walk.from }}>
         {steps.map((s, i) => (
           <li

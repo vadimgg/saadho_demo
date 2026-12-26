@@ -20,9 +20,9 @@ import './related-print.css';
  * where it has one. It opens in black and white and blooms into colour as it comes into
  * view, once, on the way down: passed unseen (a jump, the page opened below it) it is simply
  * there in colour (useArrival, data-arrived="still"). Without a photograph the caption stands
- * alone. Same props as the kind's typedef (pages/program/programContent.js).
+ * alone. Same props as the kind's content (src/sections/Related/related.js, `read`).
  */
-export function RelatedPrint({ id, eyebrow, title, lede, body, note, page }) {
+export function RelatedPrint({ id, eyebrow, title, titleEm, lede, body, note, page }) {
   const printRef = useRef(null);
   const printed = useArrival(printRef);
   const photo = page.photo && { ...page.photo, position: page.photo.positionNarrow ?? page.photo.position };
@@ -31,7 +31,7 @@ export function RelatedPrint({ id, eyebrow, title, lede, body, note, page }) {
       <div className="related-print__frame">
         <div className="related-print__spread">
           <div className="related-print__words">
-            <SectionHead className="related-print__head" id={id} eyebrow={eyebrow} title={title} intro={lede} />
+            <SectionHead className="related-print__head" id={id} eyebrow={eyebrow} title={title} titleEm={titleEm} intro={lede} />
             {note && <p className="related-print__note t-label">{note}</p>}
             {body?.length > 0 && (
               <div className="related-print__body">

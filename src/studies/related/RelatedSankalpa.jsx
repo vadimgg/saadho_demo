@@ -18,16 +18,16 @@ import './related-sankalpa.css';
  *
  * The mark is painted on once, on the way down: passed unseen (a jump, the page opened below
  * it) it simply stands (useArrival, data-arrived="still"). Without the line or the paragraphs,
- * the mark leads straight to the page. Same props as the kind's typedef
- * (pages/program/programContent.js).
+ * the mark leads straight to the page. Same props as the kind's content
+ * (src/sections/Related/related.js, `read`).
  */
-export function RelatedSankalpa({ id, eyebrow, title, lede, body, note, page }) {
+export function RelatedSankalpa({ id, eyebrow, title, titleEm, lede, body, note, page }) {
   const markRef = useRef(null);
   const painted = useArrival(markRef, 1);
   return (
     <Section id={id} column={false} className="related-sankalpa">
       <div className="related-sankalpa__passage">
-        <SectionHead id={id} eyebrow={eyebrow} title={title} intro={lede} align="center" className="related-sankalpa__head" />
+        <SectionHead id={id} eyebrow={eyebrow} title={title} titleEm={titleEm} intro={lede} align="center" className="related-sankalpa__head" />
         <div ref={markRef} className="related-sankalpa__mark" aria-hidden="true" data-arrived={painted.still ? 'still' : undefined}>
           <Ornament className="related-sankalpa__tripundra" name="tripundra" drawn={painted.arrived} />
         </div>

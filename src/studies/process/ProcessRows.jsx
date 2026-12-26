@@ -18,18 +18,18 @@ import './process-rows.css';
  * As the reader comes down (useArrivals), each stroke is ruled as the step under it is reached
  * and the flame put down as the outcome is, steps reached together one after another; once, on
  * the way down: a step passed unseen, or reached in a leap, is simply there (data-arrived). The
- * words are always there to be read. Same props as the kind's typedef
- * (pages/program/programContent.js); a step's `icon` stands over its label, in the place the
+ * words are always there to be read. Same props as the kind's content
+ * (src/sections/Process/process.js, `read`); a step's `icon` stands over its label, in the place the
  * flame keeps.
  * Reduced motion: nothing travels; the strokes fade in where they would be ruled.
  */
-export function ProcessRows({ id, eyebrow, title, intro, steps, cta, note }) {
+export function ProcessRows({ id, eyebrow, title, titleEm, intro, steps, cta, note }) {
   const items = useRef([]);
   const walk = useArrivals(items);
   const last = steps.length - 1;
   return (
     <Section id={id} surface="sand" column={false} className="process-rows">
-      <SectionHead id={id} eyebrow={eyebrow} title={title} intro={intro} align="center" className="process-rows__head" />
+      <SectionHead id={id} eyebrow={eyebrow} title={title} titleEm={titleEm} intro={intro} align="center" className="process-rows__head" />
       <div className="process-rows__frame">
         <ol className="process-rows__steps" style={{ '--from': walk.from }}>
           {steps.map((s, i) => {

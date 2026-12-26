@@ -73,7 +73,22 @@
 
 @media (hover: hover) {
   .study-bar__way:hover {
-    --lean: 1;
     background: color-mix(in srgb, var(--on-dark) 10%, transparent);
+  }
+}
+
+/* A small plain chevron pointing on, as the menus' pointing down (study-menu.css): a tool's, not the brush's */
+.study-bar__go {
+  width: 6px;
+  height: 6px;
+  border: solid currentcolor;
+  border-width: 1.5px 1.5px 0 0;
+  rotate: 45deg;
+  transition: translate var(--dur-quick) var(--ease-tone);
+}
+
+@media (hover: hover) {
+  .study-bar__way:hover .study-bar__go {
+    translate: 2px 0;
   }
 }

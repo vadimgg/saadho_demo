@@ -22,7 +22,7 @@
   On a phone the spreads give way to one column (`side`, below).
 */
 
-/** A photo without a size is taken as a 3:2 landscape (the GalleryPhoto typedef) */
+/** A photo without a size is taken as a 3:2 landscape (a gallery photo) */
 const UNSIZED = 3 / 2;
 
 /** Narrower than this, a photo is a portrait; wider than WIDE, a landscape; between, nearly
