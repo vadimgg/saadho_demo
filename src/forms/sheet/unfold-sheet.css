@@ -137,7 +137,8 @@
   display: none;
 }
 
-/* While the sheet moves, its travellers (the line) cross from one part to another */
+/* While the sheet moves, its travellers (the line) cross from one part to another (moving() and
+   glide() in the script say when) */
 .hp:is(.is-moving, .is-gliding) .hp__scroll {
   overflow: visible;
   -webkit-mask-image: none;
