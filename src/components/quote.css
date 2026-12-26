@@ -2,8 +2,6 @@
    The words take the colour around them; the name is a softer shade of it, after a short line. */
 
 /* A parent (or an element around the quote) may set:
-     --quote-line  the length of the short line by the name (32px). Archive: only the archived
-                   prose-band.css and prose-union.css set it (src/archive/program/prose/)
      --quote-name  the colour of the name and its lines (a softer shade of the words), an accent
      --quote-rule  the colour of the brush's stroke over a name signed with it (sign: 'brush'),
                    the name's own by default
@@ -30,7 +28,6 @@
   color: var(--quote-name, color-mix(in srgb, currentColor 62%, transparent));
 }
 
-/* Archive: size 'l' serves the archived ProseUnion and ProseBand (src/archive/program/prose/) */
 .quote--l figcaption {
   margin-top: 30px;
 }
@@ -39,20 +36,13 @@
 .quote--center figcaption::after {
   content: '';
   flex: none;
-  width: var(--quote-line, 32px);
+  width: 32px;
   height: 1px;
   background: currentColor;
   opacity: 0.6;
-  transform-origin: 0 50%;
 }
 
-/* The opening mark hangs in the margin, so the words themselves line up (marks) */
-.quote--marks blockquote p:first-child {
-  text-indent: -0.42em;
-}
-
-/* Centred (align="center"): the name between two lines keeps the row on the axis, and the
-   mark no longer hangs, since there is no edge for the words to line up on */
+/* Centred (align="center"): the name between two lines keeps the row on the axis */
 .quote--center {
   text-align: center;
 }
@@ -92,13 +82,8 @@
   color: var(--quote-rule, currentColor);
 }
 
-.quote--center.quote--marks blockquote p:first-child {
-  text-indent: 0;
-}
-
 /* Set to the end (align="end"): the words and the name against the edge the quote faces, as a
-   voice set across an axis from another (closing/ClosingFacing). The opening mark no longer
-   hangs, since the words line up on the other edge */
+   voice set across an axis from another (studies/closing/ClosingFacing) */
 .quote--end {
   text-align: end;
 }
@@ -112,105 +97,4 @@
   flex-direction: column;
   align-items: flex-end;
   gap: 12px;
-}
-
-.quote--end.quote--marks blockquote p:first-child {
-  text-indent: 0;
-}
-
-/* A warm light that passes over a voice while it is read (arrive) */
-.quote--arrive::before {
-  content: '';
-  position: absolute;
-  z-index: -1;
-  inset: -22% -12% -26% -16%;
-  border-radius: 50%;
-  pointer-events: none;
-  opacity: 0;
-  background: radial-gradient(closest-side, color-mix(in srgb, var(--ochre) 16%, transparent), transparent);
-}
-
-/* ---------- The light follows the reading, where scroll timelines exist ---------- */
-@supports (animation-timeline: view()) {
-  /* read: each sentence lights as it reaches the reading line. A sentence is an inline box,
-     which can't be a view timeline's subject, so each takes a window of its paragraph's,
-     placed by --f, how far down the paragraph it starts */
-  .quote--read blockquote p {
-    view-timeline: --quote-read block;
-  }
-
-  .quote--read .quote__s {
-    animation: quote-read linear both;
-    animation-timeline: --quote-read;
-    animation-range: cover calc(3% + 30% * var(--f)) cover calc(22% + 30% * var(--f));
-  }
-
-  /* arrive: the voice rises from the page's dusk into full light as it reaches the lower
-     third of the screen; then its name's line is drawn, and the warm light passes */
-  .quote--arrive {
-    view-timeline: --quote-voice block;
-    animation: quote-arrive linear both;
-    animation-timeline: view();
-    animation-range: entry 0% cover 36%;
-  }
-
-  .quote--arrive figcaption::before {
-    animation: quote-draw linear both;
-    animation-timeline: --quote-voice;
-    animation-range: cover 16% cover 40%;
-  }
-
-  .quote--arrive::before {
-    animation: quote-warm linear both;
-    animation-timeline: --quote-voice;
-    animation-range: cover 12% cover 88%;
-  }
-}
-
-@keyframes quote-read {
-  from {
-    opacity: 0.26;
-  }
-}
-
-@keyframes quote-arrive {
-  from {
-    opacity: 0.14;
-    transform: translateY(calc(32px * var(--motion)));
-  }
-}
-
-/* Reduced motion: the line simply stands (nothing is drawn) */
-@keyframes quote-draw {
-  from {
-    transform: scaleX(calc(1 - var(--motion)));
-  }
-}
-
-@keyframes quote-warm {
-  0%,
-  100% {
-    opacity: 0;
-  }
-  38%,
-  62% {
-    opacity: 1;
-  }
-}
-
-/* Signed (sign): the name is written, not labelled, so it takes no lines, and leans a little as
-   a hand does. Where it sits is the words' own (start or centre) */
-.quote--sign figcaption {
-  margin-top: 12px;
-  rotate: -2deg;
-  transform-origin: left center;
-}
-
-.quote--sign.quote--center figcaption {
-  transform-origin: center;
-}
-
-.quote--sign figcaption::before,
-.quote--sign figcaption::after {
-  content: none;
 }

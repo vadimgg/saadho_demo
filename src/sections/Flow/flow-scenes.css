@@ -17,7 +17,7 @@
   --scenes-foot: var(--scenes-night);
 
   /* The marks' light, as in the concept: the thread and the embers are painted in their own
-     copper and gold (program/marks/), and give off the orange the lit gold icons give off; the flame
+     copper and gold (assets/marks), and give off the orange the lit gold icons give off; the flame
      and a content's own marker are inked in the embers' apricot touched with it */
   --section-accent: var(--ochre);
   --ember: color-mix(in srgb, var(--pigment-apricot), var(--pigment-ember) 35%);
@@ -52,7 +52,7 @@
   /* Between one moment and the next: an hour of the night apart */
   --moment-gap: calc(var(--section-item-gap) * 1.5);
 
-  /* A scene (Prototype: the paintings' shape, 1672×941): how wide it is painted, and the share
+  /* A scene (the paintings' shape, 1672 × 941): how wide it is painted, and the share
      of its height its subject keeps in the moment, mist to foot (geometry of the paintings).
      On a phone about one and a half screens wide, so its subject reads at about the width of
      the words; its subject stands a little right of the words' middle (--scene-at) */
@@ -607,15 +607,6 @@
   .flow-scenes__dawn--sunrise.is-risen {
     transition: --dawn-rise var(--rise-pace) var(--ease-tone);
   }
-}
-
-/* The closing line, centred under the night, before the dawn */
-.flow-scenes__coda {
-  max-width: var(--measure);
-  margin: var(--section-head-gap) auto 0;
-  color: var(--section-ink-2);
-  text-align: center;
-  text-wrap: balance;
 }
 
 /* ---------- With room: each scene beside its words ----------

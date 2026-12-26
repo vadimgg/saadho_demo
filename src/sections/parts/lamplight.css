@@ -58,12 +58,3 @@
 .lamplight--add {
   mix-blend-mode: screen;
 }
-
-/* Archive: gilded is for the archived mantra row, swatches and mandala-gold (src/archive/program/mantra/).
-   Gilded: on a pale ground, ochre laid over it darkens it toward brown, and screen barely
-   shows; overlay keeps the ground's lightness and pushes its hue toward ochre, so the heart
-   reads as saturated gold light on paper. The parent tunes it strong (its ochre near full at
-   the heart), since overlay softens what it lays */
-.lamplight--gild {
-  mix-blend-mode: overlay;
-}

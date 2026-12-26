@@ -14,6 +14,7 @@ export const gallery = {
     earlier: z.string().default('Earlier'),
     later: z.string().default('Later'),
   },
+  holds: { opening: Infinity, parts: { Photo: Infinity } },
   async read({ opening, parts }, { earlier, later }) {
     const photos = parts.filter((p) => p.is === 'Photo');
     if (!photos.length) throw new Error('needs a <Photo />');

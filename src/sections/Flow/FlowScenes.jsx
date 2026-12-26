@@ -6,6 +6,7 @@ import { Ornament } from '#components/icons/Ornament.jsx';
 import { BarIcon } from '#components/icons/BarIcon.jsx';
 import { Section } from '#sections/parts/Section.jsx';
 import { SectionHead } from '#sections/parts/SectionHead.jsx';
+import { focusVars } from '#sections/parts/focusVars.js';
 import emberMark from '#assets/marks/ember.svg?url';
 import threadMark from '#assets/marks/thread.svg?url';
 import { useMarkAt } from './useMarkAt.js';
@@ -13,11 +14,10 @@ import { useSunrise } from './useSunrise.js';
 import './flow-scenes.css';
 
 /**
- * Flow as the night's scenes (the client's concept, ref/paintings/references): the night told
+ * Flow as the night's scenes (the client's concept): the night told
  * in small paintings, each moment's `backdrop` glowing in the dark by its words. The moments
  * hang on one thread of the brush down the left, each marked by an ember laid across it, the
- * concept's own copper thread and gold ember (program/marks/, traced by
- * scripts/trace-night-flow-marks.py), and the culmination by the brush's flame. As a moment is
+ * concept's own copper thread and gold ember (assets/marks), and the culmination by the brush's flame. As a moment is
  * reached its words come up from the dark and its ember is put down, then the thread runs on
  * from it toward the next moment; its painting is lit as it comes into view. A moment is
  * reached as it comes up low on the screen and stays so (useArrivals); moments reached
@@ -34,27 +34,25 @@ import './flow-scenes.css';
  * than the design's dawn, never lower than a phone's floor). Without a backdrop the night ends
  * on its own, as a night section does.
  *
- * `sunrise` (a design's prop, not the content's: `scenes-rising` in sections.js) makes that
+ * `sunrise` (a design's prop, not the content's: `designs` in flow.js) makes that
  * dawn a sunrise the reader scrolls through: as it comes up the screen the sky over it stays
  * night, while the sun's own light comes up in the fold of the mountains where its focus is,
  * then swells, spreads along the ridges and rises a little over them, and the night lifts from
  * the horizon upward. Once, on the way down: it never sets again (useSunrise), and a dawn
  * reached unseen, or under reduced motion, has simply risen.
  *
- * The scenes are painted for it (ref/paintings/mahashivratri/night-flow-*): a small subject
+ * The scenes are painted for it: a small subject
  * low and to the right, the left third empty night, the edges the night it falls to
  * (--night-deep). On a phone a scene sits under its words, its mist rising behind them. Where
  * the section is wide enough, the scenes take turns either side of the thread and the words
  * (`layout` 'alternate'), each centred on its words and placed by its own focus, so one on the
  * left reads as well as one on the right; until both sides have the room, and in `beside`, each
- * lies to the right of its words. A moment without a painting is its words alone. Same props as
- * the kind's typedef (pages/program/programContent.js); a moment's `mark` replaces its ember, and
- * the section's `icon` (a painted drawing of the bottom bar's, icons/BarIcon) keys every moment in its place, and
- * its `time` is its label. `layout` is a design's prop, not the content's (`scenes-beside` in
- * sections.js).
+ * lies to the right of its words. A moment without a painting is its words alone. The
+ * section's `icon` (a painted drawing of the bottom bar's, icons/BarIcon) marks every moment in the
+ * ember's place. `layout` is a design's prop, not the content's.
  * Reduced motion: everything shown and lit, nothing travels.
  */
-export function FlowScenes({ id, eyebrow, title, intro, icon, moments, coda, backdrop, sunrise = false, layout = 'alternate', startLeft = false }) {
+export function FlowScenes({ id, eyebrow, title, intro, icon, moments, backdrop, sunrise = false, layout = 'alternate', startLeft = false }) {
   const items = useRef([]);
   const marks = useRef([]);
   const reducedMotion = useMediaQuery('(prefers-reduced-motion: reduce)');
@@ -98,14 +96,14 @@ export function FlowScenes({ id, eyebrow, title, intro, icon, moments, coda, bac
                 <span ref={(el) => (marks.current[i] = el)} className="flow-scenes__mark" aria-hidden="true" data-arrived={arrived(i)}>
                   {icon ? (
                     <span className={cx('flow-scenes__coin', i < reached && 'is-drawn')}>
-                      {m.mark || culmination ? (
-                        <Ornament className="flow-scenes__ember" name={m.mark ?? 'flame'} drawn={i < reached} />
+                      {culmination ? (
+                        <Ornament className="flow-scenes__ember" name="flame" drawn={i < reached} />
                       ) : (
                         <BarIcon name={icon} className="flow-scenes__coin-icon" />
                       )}
                     </span>
-                  ) : m.mark || culmination ? (
-                    <Ornament className="flow-scenes__ember" name={m.mark ?? 'flame'} drawn={i < reached} />
+                  ) : culmination ? (
+                    <Ornament className="flow-scenes__ember" name="flame" drawn={i < reached} />
                   ) : (
                     <img className={cx('flow-scenes__ember flow-scenes__ember--painted', i < reached && 'is-drawn')} src={emberMark} alt="" />
                   )}
@@ -130,7 +128,6 @@ export function FlowScenes({ id, eyebrow, title, intro, icon, moments, coda, bac
           })}
         </ol>
       </div>
-      {coda && <p className="flow-scenes__coda t-lede">{coda}</p>}
       {backdrop && <Dawn backdrop={backdrop} sunrise={sunrise} />}
     </Section>
   );
@@ -154,7 +151,7 @@ function Dawn({ backdrop, sunrise }) {
       aria-hidden="true"
       data-arrived={sun.still ? 'still' : undefined}
       style={{
-        ...(backdrop.focus && { '--focus-x': backdrop.focus.x, '--focus-y': backdrop.focus.y }),
+        ...focusVars(backdrop),
         ...(backdrop.width && { '--dawn-shape': backdrop.height / backdrop.width }),
       }}
     >
@@ -212,7 +209,7 @@ function Scene({ backdrop }) {
       className={cx('flow-scenes__scene', lit.arrived && 'is-lit')}
       aria-hidden="true"
       data-arrived={lit.still ? 'still' : undefined}
-      style={backdrop.focus && { '--focus-x': backdrop.focus.x, '--focus-y': backdrop.focus.y }}
+      style={focusVars(backdrop)}
     >
       {/* Fetched with the page, after what matters first: small, and never late, however fast
           the reader comes back up to it */}

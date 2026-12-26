@@ -6,8 +6,9 @@ import { flushSync } from 'react-dom';
  * least as wide as the design's CSS asks of it there (its min-width in the row), else false, and
  * the design stacks them. Measured, never counted, so more steps or longer words simply stack:
  * the list is laid out as its row for a moment (data-measuring, which the design's CSS treats as
- * its row) and fits when nothing runs past it. Checked before the paint, and again whenever the
- * list's size changes or the fonts arrive, so the wrong layout is never seen. While measuring,
+ * its row) and fits when nothing runs past it. Which it is stands on the list as data-layout, 'row' or
+ * 'column': before React, rowFits.js has said so already. Checked again before each paint, and
+ * whenever the list's size changes or the fonts arrive, so the wrong layout is never seen. While measuring,
  * the design's CSS changes only where things stand, never hides them: display: none would
  * cancel a stroke being drawn.
  *
@@ -23,6 +24,7 @@ export function useRowFits(listRef) {
     // A pixel's grace, for widths that fall on a fraction of one
     const ok = list.scrollWidth <= list.clientWidth + 1;
     delete list.dataset.measuring;
+    list.dataset.layout = ok ? 'row' : 'column';
     setFits(ok);
   }, [listRef]);
 

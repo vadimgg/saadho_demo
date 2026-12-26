@@ -1,7 +1,7 @@
 /*
   Saadho design tokens: every design value but colour (type, shape, depth, layers, layout,
   motion). Colour is the theme, in theme.css, so it can be changed in one place.
-  Everything else in the prototype reads from these variables.
+  Everything else reads from these variables.
 
   Values only one component needs (its choreography, its geometry) stay in that
   component's CSS, defined on its root.
@@ -47,10 +47,8 @@
                       small titles, the time over an item's heading       sans */
 
   /* The faces. Changing typeface: --font-serif with its axes here, and the roles' weights
-     below (prototype: ?serif=<id> tries candidates, fontPreview.js). */
+     below. */
   --font-serif: 'Literata', 'Iowan Old Style', Georgia, serif;
-  /* The hand that signs a voice (.t-signature): a name written under someone's words */
-  --font-script: 'Italianno', 'Snell Roundhand', cursive;
   /* Italics: always Newsreader's, wherever the page sets one (the closing's accent line) */
   --font-italic: 'Newsreader', var(--font-serif);
   /* The serif's own variation axes, so changing typeface is one edit (with --font-serif).
@@ -62,8 +60,8 @@
   --serif-axes-display: normal;
   --font-sans: 'Plus Jakarta Sans', ui-sans-serif, system-ui, -apple-system, sans-serif;
   /* Sacred lines in Devanagari (a mantra, an invocation): the serif has none, so a serif made
-     for it, whose light weight sits with the serif's lightest. index.html loads weight 300 only, and
-     the browser fetches its files (about 65KB) only where such a line shows. It leads the
+     for it, whose light weight sits with the serif's lightest. The browser
+     fetches its files (about 65KB a weight) only where such a line shows. It leads the
      stack: after the serif, the generic `serif` would answer first with a system face */
   --font-devanagari: 'Noto Serif Devanagari', var(--font-serif);
 
@@ -71,10 +69,7 @@
      around the 17px body: close steps, because a quiet page tells things apart by voice
      (serif or sans, light, capitals) more than by size. */
   --fs-2xs: 0.75rem;     /* 12 */
-  --fs-xs: 0.8125rem;    /* 13; Archive: only the archived mantra-painted.css uses it */
   --fs-sm: 0.9375rem;    /* 15 */
-  --fs-md: 1.0625rem;    /* 17 */
-  --fs-lg: 1.1875rem;    /* 19 */
   /* Large roles are fluid: each grows in a straight line from its size on a 360px phone
      to its size on a 1440px laptop, then rests (clamp). This is that line: 0 at 360px,
      1px at 1440px, so `min + N * var(--type-grow)` adds N px across the way. */
@@ -190,46 +185,27 @@
      a component points --type-label-track here */
   --type-label-track-tight: 0.12em;
 
-  /* The signature: a name written under someone's words. Script faces read small, so it is larger
-     than the label it replaces */
-  --type-signature-size: 2.5rem;                                                      /* 40 */
-  --type-signature-lh: 1.1;
-  --type-signature-weight: 400;
-
   /* The sans at its strong weight: a small word you act on, a field's name (.t-strong) */
   --type-strong-weight: 600;
 
-  /* Shorthands, for `font:` where a class can't reach. They don't carry tracking, the
+  /* Shorthands, for `font:` where a class can't reach, for the roles that need one. They don't carry tracking, the
      capitals or the serif's axes (letter-spacing: var(--type-<role>-track); the serif
      roles add font-variation-settings: var(--serif-axes)). Resolved here on :root, so a
      component re-pointing a role's token for itself reaches the class, not these. */
-  --font-display: var(--type-display-weight) var(--type-display-size) / var(--type-display-lh) var(--font-serif);
   --font-title: var(--type-title-weight) var(--type-title-size) / var(--type-title-lh) var(--font-serif);
-  --font-title-s: var(--type-title-s-weight) var(--type-title-s-size) / var(--type-title-s-lh) var(--font-serif);
   --font-heading: var(--type-heading-weight) var(--type-heading-size) / var(--type-heading-lh) var(--font-serif);
-  --font-heading-l: var(--type-heading-l-weight) var(--type-heading-l-size) / var(--type-heading-l-lh) var(--font-serif);
-  --font-highlight: var(--type-highlight-weight) var(--type-highlight-size) / var(--type-highlight-lh) var(--font-serif);
-  --font-statement-l: var(--type-statement-l-weight) var(--type-statement-l-size) / var(--type-statement-l-lh) var(--font-serif);
   --font-statement-m: var(--type-statement-m-weight) var(--type-statement-m-size) / var(--type-statement-m-lh) var(--font-serif);
-  --font-statement-s: var(--type-statement-s-weight) var(--type-statement-s-size) / var(--type-statement-s-lh) var(--font-serif);
   --font-statement-xs: var(--type-statement-xs-weight) var(--type-statement-xs-size) / var(--type-statement-xs-lh) var(--font-serif);
-  --font-lede: var(--type-lede-weight) var(--type-lede-size) / var(--type-lede-lh) var(--font-sans);
   --font-body: var(--type-body-weight) var(--type-body-size) / var(--type-body-lh) var(--font-sans);
-  --font-body-l: var(--type-body-l-weight) var(--type-body-l-size) / var(--type-body-l-lh) var(--font-sans);
   --font-body-s: var(--type-body-s-weight) var(--type-body-s-size) / var(--type-body-s-lh) var(--font-sans);
-  --font-meta: var(--type-meta-weight) var(--type-meta-size) / var(--type-meta-lh) var(--font-sans);
   --font-label: var(--type-label-weight) var(--type-label-size) / var(--type-label-lh) var(--font-sans);
 
   /* Shape */
   --r-sm: 10px;
   --r-md: 16px;
   --r-lg: 24px;
-  --r-xl: 32px;          /* Archive: only the archived tabbar-looks.css, closing-mala.css, closing-vow.css, verse-pothi.css */
-  /* The page's small lamps, one size wherever they appear: a flame (the end of the rhythm, the
-     closing's) and the diya over a quote, which is a wide, low bowl and so reads smaller than a
-     flame of the same width: set larger. The carousel's emblems are illustrations, larger
-     again, and keep their own. */
-  --icon-lamp: 40px;
+  /* The diya over a quote: a wide, low bowl, which reads smaller than a flame of the same width, so
+     it is set larger */
   --icon-diya: 64px;
   --r-pill: 999px;
 
@@ -251,13 +227,9 @@
   --photo-unlit: brightness(0.5) saturate(0.55);
 
   /* Layers: everything that floats, in one order */
-  --z-sectionnav: 40; /* the archived section navigator, the header's second line (under the
-                         header's sheets and the phone menu, which simply cover it), and the
-                         mantra's chant HUD */
   --z-menu: 45;     /* phone menu (its ripple's rim sits just below) */
   --z-header: 50;
   --z-tabbar: 60;
-  --z-drawer: 100;
   --z-skip: 200;
 
   /* Layout */
@@ -272,7 +244,7 @@
   /* The room either side of the hairline between the hero and the page's first section, two
      thirds of a section's: 80px on a laptop, 60px on a small phone */
   --seam-room: calc(var(--section-y) * 2 / 3);
-  /* Inside a page section (components/program): the same few gaps everywhere, so a variant
+  /* Inside a page section (src/sections): the same few gaps everywhere, so a variant
      of a section keeps the rhythm of the others. Close inside a thing, wide between things,
      so each item reads as one and the items stand apart */
   --section-eyebrow-gap: 14px;  /* a small label over the title or heading it names */

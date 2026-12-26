@@ -1,0 +1,23 @@
+/* A row that is leafed through (useDeck), across the whole screen: its first thing stands on the
+   page's margin (the padding and the snap both keep it), and one passing through the margins fades
+   rather than being cut. The section holding it clips itself across (overflow-x), and says how far
+   apart its things stand (--deck-gap). */
+.deck {
+  /* The page's margin, worked out from the screen's width */
+  --bleed: max(var(--gutter), (100vw - var(--container)) / 2);
+  display: flex;
+  gap: var(--deck-gap);
+  margin: 0 calc(var(--bleed) * -1);
+  padding: 0 var(--bleed);
+  scroll-padding-inline: var(--bleed);
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 var(--bleed), #000 calc(100% - var(--bleed)), transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 var(--bleed), #000 calc(100% - var(--bleed)), transparent);
+}
+
+.deck::-webkit-scrollbar {
+  display: none;
+}

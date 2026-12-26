@@ -38,11 +38,19 @@ const address = `/${Astro.params.slug ?? ''}`;
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,200..900;1,7..72,200..900&family=Plus+Jakarta+Sans:wght@400..700&family=Noto+Serif+Devanagari:wght@300;700&family=Newsreader:ital,opsz,wght@1,6..72,400&family=Italianno&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,200..900;1,7..72,200..900&family=Plus+Jakarta+Sans:wght@400..700&family=Noto+Serif+Devanagari:wght@300;700&family=Newsreader:ital,opsz,wght@1,6..72,400&display=swap"
     />
     {/* The navigation's layout, before the first paint (nav/useNavLayout.js takes it from here) */}
     <script is:inline define:vars={{ NAV_COMPACT }}>
       document.documentElement.dataset.navLayout = matchMedia(NAV_COMPACT).matches ? 'compact' : 'full';
+    </script>
+    {/* A page opened at one of its sections goes straight there. A smooth scroll sets out for where
+        the section is before the fonts come, and stops short of it (base.css) */}
+    <script is:inline>
+      if (location.hash) {
+        document.documentElement.style.scrollBehavior = 'auto';
+        addEventListener('load', () => document.documentElement.style.removeProperty('scroll-behavior'), { once: true });
+      }
     </script>
   </head>
   <body>

@@ -19,8 +19,8 @@ import './faq-ask.css';
  * the answer asked, gliding to the next one's height as the page turns. A quiet control
  * under the head lays every question and answer out on one sheet instead, for reading straight
  * through, and takes them back. On a laptop the questions stand in a column on the right from the
- * top of the section, level with the label and the title, with the card under them on the left. (Suggested questions beside a program's helper, and a game's
- * dialogue choices and collected entries, reinterpreted; the app's cards.) Same props as the kind's typedef (pages/program/programContent.js), with the control's words (showAll, hideAll).
+ * top of the section, level with the label and the title, with the card under them on the left.
+ * showAll, hideAll: the control's words.
  * surface: its ground, a design choice rather than content: 'sand' (the default, the card a
  *   sheet of paper on it) or 'night' (the card a sheet of the night's lighter dark, lifted by a
  *   hairline of its light; the section is `data-nav="dark"`, so the header turns smoky over it).

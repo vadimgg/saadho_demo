@@ -6,12 +6,13 @@ export const voices = {
     carousel: {},
   },
   attrs: {},
+  holds: { parts: { Voice: Infinity } },
   read({ parts }) {
     const said = parts.filter((p) => p.is === 'Voice');
     if (!said.length) throw new Error('needs a <Voice>');
     return {
-      items: said.map(({ attrs: { name, lang }, opening }, i) => {
-        if (!name || !opening.length) throw new Error(`voice ${i + 1} needs its words and a name`);
+      items: said.map(({ attrs: { name, lang }, opening }) => {
+        if (!opening.length) throw new Error(`has a <Voice name="${name}"> without words`);
         return { text: opening.map((p) => p.text).join('\n'), name, lang };
       }),
     };

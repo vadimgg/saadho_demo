@@ -14,11 +14,11 @@ import './program-closing.css';
  * A painting (a Shivalinga, for a program of Shiva's) lies on its own paper, which fades into
  * the page's at its edges; as the close comes into view it comes up, settling a little, and a
  * lamp's light comes up around it, then breathes. Without one, the marker, lit as the closings
- * light it (closing/ClosingMark: the flame put down in gold, its light coming up around it);
+ * light it (ClosingMark: the flame put down in gold, its light coming up around it);
  * without either this is the plain call.
  *
- * text, note?, cta?: as ClosingCall; painting?: { src, alt?, width?, height?, blank? } (assets.js
- * PAINTINGS; `blank` is its paper above and below its subject, as shares of its height: the
+ * text, note?, cta?: as ClosingCall; painting?: { src, alt?, width?, height?, blank? } (paintingNamed,
+ * lib/images.js; `blank` is its paper above and below its subject, as shares of its height: the
  * close takes it back so the subject sits --icon-gap-above and -below from what is round it); mark?: 'dot' | 'drop' | 'flame' (icons/Ornament), drawn when there is no painting.
  */
 export function ProgramClosing({ painting, mark, ...call }) {
