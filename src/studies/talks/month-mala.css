@@ -1,0 +1,187 @@
+/* All the years on one thread (MonthMala.jsx) */
+.month-mala {
+  /* The beads: a year's, a month's (never wider than its place), and the one that is lit */
+  --year: 9px;
+  --month: min(7px, 0.8 * 100cqw / var(--years) / 13);
+  --lit: 15px;
+  --light: 52px;
+
+  /* Out through the page's margin: the light at the thread's end stops at the screen's edge */
+  overflow-x: clip;
+  margin-inline: calc(var(--gutter) * -1);
+  padding-inline: var(--gutter);
+}
+
+.month-mala__say {
+  display: flex;
+  justify-content: center;
+  color: var(--clay-600);
+}
+
+.month-mala__told {
+  display: grid;
+  justify-items: center;
+  /* So wide that the arrows stay under the finger as the months change */
+  width: min(100% - 88px, 300px);
+}
+
+.month-mala__month {
+  display: inline-grid;
+  align-items: center;
+  min-height: 44px;
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+/* The brush's line under it, as under what can be changed in the talks' title */
+.month-mala__go {
+  color: var(--clay-600);
+  background: var(--clay-stroke) 0 calc(100% - 6px) / 100% 5px no-repeat;
+}
+
+@media (hover: hover) {
+  .month-mala__go:hover {
+    color: var(--clay-700);
+  }
+}
+
+.month-mala__count {
+  margin-top: -4px;
+  color: var(--ink-3);
+}
+
+/* ---------- The thread and its beads ----------
+   On a phone out into the page's margin, for as much length as there is */
+.month-mala__held {
+  margin-inline: calc(12px - var(--gutter));
+  container-type: inline-size;
+}
+
+.month-mala__string {
+  position: relative;
+  height: 48px;
+  cursor: pointer;
+  /* Sideways it is the light's, up and down the page's */
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.month-mala__thread {
+  position: absolute;
+  top: calc(50% - 4px);
+  right: 0;
+  left: 0;
+  color: var(--line-strong);
+}
+
+.month-mala__thread .ornament {
+  width: 100%;
+  max-width: none;
+  height: 8px;
+}
+
+.month-mala__bead {
+  position: absolute;
+  top: 50%;
+  left: calc(var(--at) * 100%);
+  width: var(--month);
+  translate: -50% -50%;
+  color: color-mix(in srgb, var(--clay-600) 36%, var(--paper));
+}
+
+.month-mala__bead .ornament,
+.month-mala__light .ornament {
+  width: 100%;
+}
+
+.month-mala__bead--year {
+  width: var(--year);
+  color: var(--clay-500);
+}
+
+/* Those on show in the list */
+.month-mala__bead.is-on {
+  color: var(--clay-500);
+}
+
+/* The bead that is lit, in its light: moved, not placed, and with no width of its own that would widen the page */
+.month-mala__light {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 0;
+  color: var(--ochre);
+  pointer-events: none;
+  translate: calc(var(--along) * 100cqw);
+  transition: translate calc(var(--dur) * var(--motion)) var(--ease);
+}
+
+.month-mala__light::before {
+  content: '';
+  position: absolute;
+  top: calc(50% - var(--light) / 2);
+  left: calc(var(--light) / -2);
+  width: var(--light);
+  height: var(--light);
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--ochre) 44%, transparent), transparent);
+}
+
+.month-mala__light .ornament {
+  max-width: none;
+  position: absolute;
+  top: calc(50% - var(--lit) / 2);
+  left: calc(var(--lit) / -2);
+  width: var(--lit);
+}
+
+/* ---------- The years under it ---------- */
+.month-mala__years {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  margin-top: -10px;
+}
+
+.month-mala__year {
+  container-type: inline-size;
+}
+
+.month-mala__name {
+  display: grid;
+  place-items: center start;
+  min-height: 44px;
+  color: var(--ink-3);
+  font-variant-numeric: tabular-nums;
+}
+
+.month-mala__name[aria-current] {
+  color: var(--clay-600);
+}
+
+@media (hover: hover) {
+  .month-mala__name:hover {
+    color: var(--clay-600);
+  }
+}
+
+.month-mala__short {
+  display: none;
+}
+
+/* On a narrow phone they would run into one another */
+@container (max-width: 43px) {
+  .month-mala__whole {
+    display: none;
+  }
+
+  .month-mala__short {
+    display: inline;
+  }
+}
+
+@media (min-width: 700px) {
+  .month-mala__held {
+    margin-inline: 0;
+  }
+}
