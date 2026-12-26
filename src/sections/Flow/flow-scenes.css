@@ -734,9 +734,8 @@
   height: auto;
   aspect-ratio: 1;
   object-fit: cover;
-  border-radius: 10px;
-  /* The same light hairline as the gallery's cards, so photographs side by side stand apart */
-  border: 1px solid color-mix(in srgb, var(--paper) 55%, transparent);
+  border-radius: var(--r-sm);
+  border: 1px solid var(--photo-edge);
   box-shadow: var(--shadow-sm);
 }
 

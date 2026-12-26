@@ -92,8 +92,7 @@
   overflow: hidden;
   border-radius: var(--r-md);
   background: var(--night-deep);
-  /* A light hairline: the photographs are dark, so a dark one would vanish into them */
-  border: 1px solid color-mix(in srgb, var(--paper) 55%, transparent);
+  border: 1px solid var(--photo-edge);
   /* Grows from its middle, so the cards stand on one line as they grow */
   transform-origin: 50% 50%;
 }
