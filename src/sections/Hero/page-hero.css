@@ -387,15 +387,13 @@
   /* The name a little firmer than the display's 400, over the lighter line under it (geometry
      of this design: the poster's name) */
   font-weight: 600;
+  /* The tracking also follows a line's last letter, and being negative draws the line's box in
+     from the right: given back, so the letters are centred and not the box */
+  padding-inline-end: calc(-1 * var(--type-display-track));
 }
 
 .hero--centred .hero__ctas {
   justify-content: center;
-}
-
-/* The facts follow the words to the middle (text-align is inherited, so any strip does) */
-.hero--centred .hero__strip {
-  text-align: center;
 }
 
 /* A screen more than twice as wide as it is tall (a laptop's browser under its bars): a photo

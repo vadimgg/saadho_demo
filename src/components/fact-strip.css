@@ -2,7 +2,8 @@
   Facts on one hairline (FactStrip.jsx), each the same shape (value + one quiet line: .t-statement-s
   over .t-meta).
   Spread edge to edge with equal gaps, so the row reads evenly
-  whatever the length of each fact.
+  whatever the length of each fact. Under centred words (align 'centre') the row is balanced about
+  the middle instead: see the end.
 */
 
 .fact-strip {
@@ -110,5 +111,69 @@
 
   .fact-strip__sub {
     margin-top: 3px !important;
+  }
+}
+
+/* ---------- Centred (fact-strip--centred, align 'centre') ----------
+   Under words down the middle, each fact is centred in a column of its own, and the columns mirror
+   each other about the axis, whatever their number: the middle one of an odd number stands on it,
+   and an even number parts at it */
+.fact-strip--centred {
+  text-align: center;
+}
+
+/* One row: a column is as wide as the wider of its own fact and the one facing it across the
+   axis, and all share alike what is left. The facing fact's words are set in the column too,
+   unseen and without height, to hold that room. They give it up first (they may break anywhere),
+   so in a row too full to mirror, a fact still keeps to its line */
+@media (min-width: 861px) {
+  .fact-strip--centred {
+    display: grid;
+    grid-auto-flow: column;
+    justify-content: stretch;
+  }
+
+  .fact-strip--centred > div {
+    min-width: auto;
+  }
+
+  .fact-strip--centred > div::before,
+  .fact-strip--centred > div::after {
+    display: block;
+    height: 0;
+    overflow: hidden;
+    visibility: hidden;
+    overflow-wrap: anywhere;
+  }
+
+  .fact-strip--centred > div::before {
+    content: attr(data-facing-value);
+    font: var(--type-statement-s-weight) var(--type-statement-s-size) / 1 var(--font-serif);
+    font-variation-settings: var(--serif-axes);
+  }
+
+  .fact-strip--centred > div::after {
+    content: attr(data-facing-sub);
+    font: var(--type-meta-weight) var(--type-meta-size) / 1 var(--font-sans);
+  }
+}
+
+/* Two to a row: each takes half, so they part at the axis. A fact too long for its half has a
+   row to itself, as the first of an odd number does */
+@media (max-width: 860px) {
+  .fact-strip--centred {
+    --between: 20px;
+    display: flex;
+    flex-wrap: wrap;
+    column-gap: var(--between);
+  }
+
+  .fact-strip--centred > div {
+    flex: 1 1 auto;
+    min-width: calc(50% - var(--between) / 2);
+  }
+
+  .fact-strip--centred > div:first-child:nth-last-child(odd) {
+    min-width: 100%;
   }
 }
