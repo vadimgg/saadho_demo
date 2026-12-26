@@ -4,6 +4,8 @@ import { cx } from '#lib/cx.js';
 import { useArrivals, useMediaQuery } from '#lib/hooks.js';
 import { Ornament } from '#components/icons/Ornament.jsx';
 import { BarIcon } from '#components/icons/BarIcon.jsx';
+import { PaintedIcon } from '#components/icons/PaintedIcon.jsx';
+import { PAINTED_ICONS } from '#components/icons/paintedIcons.js';
 import { Section } from '#sections/parts/Section.jsx';
 import { SectionHead } from '#sections/parts/SectionHead.jsx';
 import { NightPainting } from '#sections/parts/NightPainting.jsx';
@@ -49,11 +51,12 @@ import './flow-scenes.css';
  * (`layout` 'alternate'), each centred on its words and placed by its own focus, so one on the
  * left reads as well as one on the right; until both sides have the room, and in `beside`, each
  * lies to the right of its words. A moment without a painting is its words alone. The
- * section's `icon` (a painted drawing of the bottom bar's, icons/BarIcon) marks every moment in the
- * ember's place. `layout` is a design's prop, not the content's.
+ * section's `icon` (a drawing of the bottom bar's, icons/BarIcon, or a small painting,
+ * icons/PaintedIcon) marks every moment in the ember's place, on a coin, and `lastIcon` (a small
+ * painting) the culmination in the flame's. `layout` is a design's prop, not the content's.
  * Reduced motion: everything shown and lit, nothing travels.
  */
-export function FlowScenes({ id, eyebrow, title, intro, icon, moments, backdrop, sunrise = false, layout = 'alternate', startLeft = false, momentIcon, finalIcon }) {
+export function FlowScenes({ id, eyebrow, title, intro, icon, lastIcon, moments, backdrop, sunrise = false, layout = 'alternate', startLeft = false }) {
   const items = useRef([]);
   const marks = useRef([]);
   const reducedMotion = useMediaQuery('(prefers-reduced-motion: reduce)');
@@ -75,7 +78,7 @@ export function FlowScenes({ id, eyebrow, title, intro, icon, moments, backdrop,
         <ol className={cx('flow-scenes__moments', layout === 'alternate' && 'flow-scenes__moments--alternate')}>
           {moments.map((m, i) => {
             const culmination = i === last;
-            const drawing = culmination ? finalIcon : momentIcon;
+            const drawing = culmination ? lastIcon : icon;
             return (
               <li
                 key={i}
@@ -98,11 +101,13 @@ export function FlowScenes({ id, eyebrow, title, intro, icon, moments, backdrop,
                 <span ref={(el) => (marks.current[i] = el)} className="flow-scenes__mark" aria-hidden="true" data-arrived={arrived(i)}>
                   {icon ? (
                     <span className={cx('flow-scenes__coin', i < reached && 'is-drawn')}>
-                      {drawing ?? (culmination ? (
+                      {drawing in PAINTED_ICONS ? (
+                        <PaintedIcon name={drawing} className="flow-scenes__coin-painting" />
+                      ) : culmination ? (
                         <Ornament className="flow-scenes__ember" name="flame" drawn={i < reached} />
                       ) : (
                         <BarIcon name={icon} className="flow-scenes__coin-icon" />
-                      ))}
+                      )}
                     </span>
                   ) : culmination ? (
                     <Ornament className="flow-scenes__ember" name="flame" drawn={i < reached} />
