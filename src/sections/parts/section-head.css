@@ -24,12 +24,6 @@
   color: var(--section-accent);
 }
 
-/* On the night the eyebrow is gold, as the theme's accent there; on light grounds it stays clay,
-   because ochre does not pass contrast on cream (section.css) */
-.program-section--night .section-head__eyebrow {
-  color: var(--ochre);
-}
-
 .section-head__title {
   color: var(--section-ink);
   text-wrap: balance;

@@ -1,9 +1,10 @@
 import { useRef } from 'react';
-import { cx } from '#lib/cx.js';
 import { useNavContent } from '#nav/navContent.js';
 import { SignInForm } from '#forms/SignInForm.jsx';
 import { SignInIntro } from '#forms/SignInIntro.jsx';
 import { DropCard } from './DropCard.jsx';
+import { NavEnd } from './NavEnd.jsx';
+import { NavWord } from './NavWord.jsx';
 import './signin-menu.css';
 
 /**
@@ -14,30 +15,17 @@ import './signin-menu.css';
  * The card stays while someone types in it, and through the "You're signed in." moment
  * (it folds away by itself once read; SignInForm reports its step).
  * menus: useNavMenus(); swap: useAccountSwap() (signing in folds the card first).
- * away: the phone menu is open, whose own foot holds the way in, so this steps away
- *   (fades, out of reach).
+ * away: the phone menu is open, whose own foot holds the way in (NavEnd).
  */
 export function SignInMenu({ menus, swap, onSignIn, away = false }) {
   const { signIn } = useNavContent();
   const done = useRef(false);
   const open = menus.openKey === 'signin';
   return (
-    <div
-      ref={swap.itemRef}
-      inert={away}
-      {...menus.itemProps('signin', {
-        className: cx('nav__item--signin', swap.arriving && 'is-arriving', swap.leaving && 'is-leaving', away && 'is-away'),
-        form: true,
-        holdOpen: () => done.current,
-      })}
-    >
-      <button className="nav__signin t-label" aria-controls="drop-signin" {...menus.triggerProps('signin')}>
+    <NavEnd name="signin" menus={menus} swap={swap} away={away} form holdOpen={() => done.current}>
+      <NavWord as="button" className="nav__signin" aria-controls="drop-signin" {...menus.triggerProps('signin')}>
         {signIn.label}
-        {/* Clay copy that blooms as the card unfolds, like the section links (nav-links.css) */}
-        <span className="nav__link-bloom" aria-hidden="true">
-          {signIn.label}
-        </span>
-      </button>
+      </NavWord>
       <DropCard id="drop-signin" className="nav__drop--signin" inert={!open}>
         {/* The card's own name stays for assistive technology; the welcome is what is seen */}
         <p className="nav__drop-title visually-hidden">{signIn.label}</p>
@@ -50,6 +38,6 @@ export function SignInMenu({ menus, swap, onSignIn, away = false }) {
           onSignedIn={(contact) => swap.afterFold(() => onSignIn?.(contact))}
         />
       </DropCard>
-    </div>
+    </NavEnd>
   );
 }

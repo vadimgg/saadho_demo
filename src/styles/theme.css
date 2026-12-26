@@ -94,6 +94,8 @@
   --on-dark-2: #cdbba9;
   --cream-light: #fff8f0;         /* the brightest cream */
   --on-clay: var(--cream-light);  /* text on a clay fill */
+  /* The clay's glaze: a sheen over a clay fill, from its top edge (a button, the chosen tab) */
+  --clay-glaze: linear-gradient(180deg, rgba(255, 236, 220, 0.1), rgba(255, 236, 220, 0) 55%);
 
   /* Lines */
   --line: #e7dccc;
@@ -105,6 +107,9 @@
   /* Over photos */
   --shade: #140e0a;  /* deep warm shade: scrims and glows that lift cream text off a photo */
   --glow-on-photo: 0 1px 12px color-mix(in srgb, var(--shade) 40%, transparent);
+  /* A framed photograph's hairline: a light one, as the photographs are dark and a dark one
+     would vanish into them; side by side, they stand apart by it */
+  --photo-edge: color-mix(in srgb, var(--paper) 55%, transparent);
   /* Frost: a small pane of frosted glass on a photo (light buttons, the header's pills) */
   --frost-edge: color-mix(in srgb, var(--cream-light) 40%, transparent);
   --frost-fill: color-mix(in srgb, var(--cream-light) 10%, transparent);

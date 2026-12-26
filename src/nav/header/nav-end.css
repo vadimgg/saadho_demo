@@ -1,0 +1,38 @@
+/* =========================================================
+   The right end of the header (NavEnd.jsx): "Sign in", or your circle once you have.
+   ========================================================= */
+
+/* It hugs the right edge, so while its width glides after signing in or out, what stands there
+   stays put at the end and the rest drifts over. Its small card hangs from it */
+.nav__end {
+  position: relative;
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  /* Back from stepping away (below) with the header's light */
+  transition: opacity var(--tone-t);
+}
+
+/* While the phone menu is open, its foot holds the same, so this steps away (NavEnd also takes
+   it out of reach): it fades at the header's pace as the menu's ripple comes, and returns with
+   the header's light as the ripple drains */
+.nav__end.is-away {
+  opacity: 0;
+  transition: opacity var(--tone) var(--ease-tone);
+}
+
+/* Signing in or out, the two cross-fade: while the card folds away, what stands here fades
+   where it is; then, as the space glides to its new width, the other arrives, in its own way
+   (signin-menu.css, account-menu.css) */
+.nav__end.is-leaving > :first-child {
+  opacity: 0;
+  transition: opacity 320ms var(--ease-tone) 100ms;
+}
+
+/* The compact layout: just left of ☰ at the top right (menu-button.css). Its card hangs from
+   the row's end there (navbar.css, drop-card.css), so the item stays unpositioned */
+:root[data-nav-layout='compact'] .nav__inner:not([data-measuring]) > .nav__end {
+  position: static;
+  margin-left: 0;
+}

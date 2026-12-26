@@ -1,0 +1,30 @@
+/* =========================================================
+   Donate and you, the header's matched pair (DonateMenu.jsx, AccountMenu.jsx): what the two
+   share, over their own (donate.css, account-menu.css). They change with the header's light at
+   its pace, and over a photo each is a pane of frosted glass, with the faint glow behind its
+   cream marks, as on the links.
+   ========================================================= */
+
+.nav__pair-pill {
+  transition:
+    color var(--tone-t),
+    border-color var(--tone-t),
+    background-color var(--tone-t),
+    text-shadow var(--tone-t),
+    backdrop-filter var(--tone-t),
+    -webkit-backdrop-filter var(--tone-t),
+    transform var(--dur-release) var(--ease);
+}
+
+.nav--light .nav__pair-pill {
+  color: var(--on-dark);
+  text-shadow: var(--glow-on-photo);
+  border-color: var(--frost-edge);
+  background-color: var(--frost-fill);
+  backdrop-filter: var(--frost-filter);
+}
+
+/* Hover firms its outline */
+.nav--light .nav__pair-pill:hover {
+  border-color: color-mix(in srgb, var(--cream-light) 75%, transparent);
+}

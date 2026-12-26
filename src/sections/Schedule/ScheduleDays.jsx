@@ -2,10 +2,10 @@ import { useMemo } from 'react';
 import { island } from '#lib/island.jsx';
 import { useViewerZone } from '#lib/viewerZone.js';
 import { Tabs } from '#components/Tabs.jsx';
-import { Ornament } from '#components/icons/Ornament.jsx';
 import { Section } from '#sections/parts/Section.jsx';
 import { SectionCta } from '#sections/parts/SectionCta.jsx';
 import { SectionHead } from '#sections/parts/SectionHead.jsx';
+import { TitleMark } from '#sections/parts/TitleMark.jsx';
 import { ScheduleNotes } from './ScheduleNotes.jsx';
 import { ScheduleTime } from './ScheduleTime.jsx';
 import { formatDays, showsLocal } from './scheduleFormat.js';
@@ -29,7 +29,7 @@ export function ScheduleDays({ id, eyebrow, title, titleEm, zone, batches, batch
   );
   return (
     <Section id={id} column={false} className="schedule-days">
-      <SectionHead className="schedule-days__head" id={id} eyebrow={eyebrow} title={title} titleEm={titleEm} align="center" mark={<Ornament className="schedule-days__rule" name="rule-m" />} />
+      <SectionHead className="schedule-days__head" id={id} eyebrow={eyebrow} title={title} titleEm={titleEm} align="center" mark={<TitleMark name="rule-m" />} />
       <Tabs label={batchesLabel} items={batches} value={batch.id} onChange={choose}>
         <ol className="schedule-days__list">
           {sessions.map((s, i) => (

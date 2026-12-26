@@ -2,7 +2,7 @@ import { useRef } from 'react';
 import { island } from '#lib/island.jsx';
 import { cx } from '#lib/cx.js';
 import { useInView, useReadTo } from '#lib/hooks.js';
-import { Ornament } from '#components/icons/Ornament.jsx';
+import { StrokesAround } from '#components/StrokesAround.jsx';
 import { Section } from '#sections/parts/Section.jsx';
 import { SectionHead } from '#sections/parts/SectionHead.jsx';
 import { TitleMark } from '#sections/parts/TitleMark.jsx';
@@ -52,11 +52,9 @@ export function VerseChant({ id, eyebrow, title, lines, name, mark = 'tripundra'
           ))}
         </blockquote>
         {name && (
-          <figcaption ref={(el) => (nameRef.current[0] = el)} className="verse-chant__name t-author">
-            <Ornament className="verse-chant__rule" name="rule-left" drawn={signed} />
+          <StrokesAround as="figcaption" ref={(el) => (nameRef.current[0] = el)} className="verse-chant__name t-author" drawn={signed}>
             <span className="verse-chant__who">{name}</span>
-            <Ornament className="verse-chant__rule" name="rule-right" drawn={signed} />
-          </figcaption>
+          </StrokesAround>
         )}
       </figure>
     </Section>

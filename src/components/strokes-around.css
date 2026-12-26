@@ -1,0 +1,18 @@
+/* The brush's two strokes either side of something (StrokesAround.jsx), in a fainter ink than
+   what they stand beside. The parent may set:
+     --strokes-gap      the air between a stroke and what it stands beside
+     --strokes-delay    when they are drawn out, after what stands between them
+     --strokes-display  none leaves only what stands between them */
+.strokes-around {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--strokes-gap, 10px);
+  color: var(--section-accent);
+}
+
+.strokes-around__stroke {
+  --delay: var(--strokes-delay, 0ms);
+  display: var(--strokes-display, block);
+  color: color-mix(in srgb, var(--section-ink-2) 60%, transparent);
+}
