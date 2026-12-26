@@ -1,10 +1,16 @@
 ---
-import favicon from '#assets/brand/favicon.svg?url';
-import { NAV_COMPACT } from '#lib/breakpoints.js';
+// First, so every component's own styles come after them
 import '#styles/theme.css';
 import '#styles/tokens.css';
 import '#styles/base.css';
 import '#styles/motion.css';
+import favicon from '#assets/brand/favicon.svg?url';
+import PaintedFooter from '#footer/PaintedFooter.jsx';
+import { NAV_COMPACT } from '#lib/breakpoints.js';
+import { NEAR } from '#lib/near.js';
+import firstPaint from '#nav/firstPaint.js?raw';
+import { readNav } from '#nav/readNav.js';
+import SiteChrome from '#nav/SiteChrome.jsx';
 
 /**
  * Every page's frame: its head, its look (on <html>, so the header, the menus and the footer wear
@@ -12,11 +18,14 @@ import '#styles/motion.css';
  * page: { title, description?, theme?, marks?, section?, draft? }, as a page's content says them
  */
 const { page } = Astro.props;
-const { title, description, theme = 'dusk', draft } = page;
+const { title, description, theme = 'dusk', marks, section, draft } = page;
+const { nav, footer } = await readNav(section);
+// The page's own address: of its content, so a study of it is marked as the page is
+const address = `/${Astro.params.slug ?? ''}`;
 ---
 
 <!doctype html>
-<html lang="en" data-theme={theme} data-tabbar="brush-contrast" data-tray="ink">
+<html lang="en" data-theme={theme}>
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
@@ -39,7 +48,16 @@ const { title, description, theme = 'dusk', draft } = page;
   <body>
     <div class="site">
       <a class="skip-link" href="#main">Skip to content</a>
-      <slot />
+      <SiteChrome client:load nav={nav} section={section} address={address} marks={marks} />
+      {/* What the phone menu covers: SiteChrome makes it inert while the menu is open */}
+      <div id="page">
+        <slot />
+        <PaintedFooter client:visible={NEAR} footer={footer} year={new Date().getFullYear()} />
+      </div>
+      {/* The header's look over this page, before the first paint (nav/firstPaint.js) */}
+      <script is:inline set:html={firstPaint} />
+      {/* Where SiteChrome puts the phone menu and the bottom bar, last on the page */}
+      <div id="site-end"></div>
     </div>
   </body>
 </html>

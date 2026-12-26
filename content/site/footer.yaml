@@ -1,0 +1,27 @@
+# The footer's own words. The sections it lists, and their pages, are in navigation.yaml.
+
+quote: 'Raising the consciousness of humanity one seeker at a time..'
+
+# The marks under the quote. Without an address (href: '') a mark is drawn, but isn't a link yet.
+# key: which mark it is (youtube, instagram, facebook, linkedin or email)
+social:
+  - { key: youtube, label: YouTube, href: '' }
+  - { key: instagram, label: Instagram, href: '' }
+  - { key: facebook, label: Facebook, href: '' }
+  - { key: linkedin, label: LinkedIn, href: '' }
+  - { key: email, label: Email, href: 'mailto:programs@saadho.org' }
+
+# On a phone the links are folded away; this opens and closes them
+moreLinks: More links
+fewerLinks: Fewer links
+
+# After the year, which is always the current one
+copyright: Saadho Sangha Foundation
+
+# The footer's own links, under a small title in the column of a section that has pages (its key)
+terms:
+  under: teachings
+  label: Terms
+  links:
+    - { label: Privacy, href: /privacy }
+    - { label: 'Terms & Conditions', href: /terms }

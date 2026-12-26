@@ -1,8 +1,7 @@
 /**
  * One social mark, in the colour of the text round it: the brands' own logos are solid (YouTube,
  * Facebook, LinkedIn), Instagram's and the email's are line drawings.
- * name: 'youtube' | 'instagram' | 'facebook' | 'linkedin' | 'email'. A name it doesn't know
- * draws nothing.
+ * name: 'youtube' | 'instagram' | 'facebook' | 'linkedin' | 'email'
  */
 const MARKS = {
   youtube: (
@@ -35,12 +34,11 @@ const MARKS = {
 
 const SOLID = new Set(['youtube', 'facebook', 'linkedin']);
 
-export function SocialIcon({ name, className }) {
+export function SocialIcon({ name }) {
   const mark = MARKS[name];
-  if (!mark) return null;
   const solid = SOLID.has(name);
   return (
-    <svg className={className} viewBox="0 0 24 24" fill={solid ? 'currentColor' : 'none'} stroke={solid ? 'none' : 'currentColor'} strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false" data-mark={name}>
+    <svg viewBox="0 0 24 24" fill={solid ? 'currentColor' : 'none'} stroke={solid ? 'none' : 'currentColor'} strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false" data-mark={name}>
       {mark}
     </svg>
   );

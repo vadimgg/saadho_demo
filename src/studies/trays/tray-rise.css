@@ -5,7 +5,7 @@
    The sheet spans the screen's foot, its top corners rounded, only as tall as its pages and
    never taller than the screen under the header (a long list scrolls inside it). It lies
    beneath the bar's glass and places and above the bar's veil (tabbar.css), so it comes up
-   from behind the bar as the bar sinks (tabbar.css, data-tray='rise'): the bar is the sheet's
+   from behind the bar as the bar sinks (bar-answers.css): the bar is the sheet's
    edge, as White Cube's bottom nav is.
    The surface and its words keep separate tempos, as Aman's do. The sheet glides up at a
    sheet's unfolding pace; once it is nearly up, the tab's drawing fades in and settles at its
@@ -108,7 +108,7 @@
 
 /* The tab's own drawing heading the sheet, in clay as its tab is while the sheet is open, and
    flat on the paper: the sheen the bar paints over gold on a dark ground would read as a
-   smudge here (tabbar-brush.css paints the drawing; a line drawing takes the colour) */
+   smudge here (tabbar.css paints the drawing; a line drawing takes the colour) */
 .tab-tray--rise .tab-tray__icon {
   --brush-fill: var(--clay-600);
   --brush-sheen-lit: transparent;

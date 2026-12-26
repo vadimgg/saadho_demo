@@ -2,6 +2,7 @@ import { defineCollection } from 'astro:content';
 import { file, glob } from 'astro/loaders';
 import { z } from 'astro/zod';
 import { MARK_SETS } from '#components/icons/markSets.js';
+import * as site from '#nav/navSchema.js';
 
 /* What content/ and assets/images.yaml may hold. A file that doesn't fit stops the build and is
    named, with what is wrong in it. What a page's sections may hold is with each section
@@ -50,4 +51,11 @@ export const image = z.strictObject({
 });
 const images = defineCollection({ loader: file('assets/images.yaml'), schema: image });
 
-export const collections = { pages, images };
+/** The words every page shares, a file each in content/site (src/nav/readNav.js reads them). */
+const siteFile = (name, schema) => defineCollection({ loader: glob({ base: './content/site', pattern: `${name}.yaml` }), schema });
+const navigation = siteFile('navigation', site.navigation);
+const footer = siteFile('footer', site.footer);
+const signIn = siteFile('sign-in', site.signIn);
+const notReady = siteFile('not-ready', site.notReady);
+
+export const collections = { pages, images, navigation, footer, signIn, notReady };

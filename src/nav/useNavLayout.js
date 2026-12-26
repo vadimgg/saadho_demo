@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { flushSync } from 'react-dom';
-import { useMediaQuery } from '#lib/hooks.js';
+import { useHydrated, useMediaQuery } from '#lib/hooks.js';
 import { NAV_COMPACT } from '#lib/breakpoints.js';
 
 /**
@@ -9,14 +9,15 @@ import { NAV_COMPACT } from '#lib/breakpoints.js';
  *   'compact'  logo · Sign in / you · ☰, with the phone menu and the bottom bar
  *
  * Compact on narrow screens (NAV_COMPACT), and also whenever the full header's row
- * doesn't fit the window. So whatever the content (more sections, longer labels, edited
- * in the CMS), the links never collide: the header simply hands over to the ☰, and comes
- * back as soon as there's room. Each width always gets the same answer, however you
- * arrived at it.
+ * doesn't fit the window. So whatever the content (more sections, longer labels), the links
+ * never collide: the header simply hands over to the ☰, and comes back as soon as there's
+ * room. Each width always gets the same answer, however you arrived at it.
  *
  * The answer goes on <html data-nav-layout="full|compact">, which every part's CSS
  * follows (header, phone menu, bottom bar, --nav-h, the page's padding for the bar). It
- * is set and checked before the browser paints, so the wrong layout is never seen.
+ * is set and checked before the browser paints, so the wrong layout is never seen: on
+ * arriving at a page by SiteLayout's inline script and firstPaint.js, which this leaves
+ * alone until React knows the window (the built HTML has none).
  *
  * Checking: while compact, the row is laid out full for a moment by marking the row
  * itself (data-measuring), whose compact rules let go of it (the header's parts' CSS).
@@ -28,6 +29,7 @@ import { NAV_COMPACT } from '#lib/breakpoints.js';
  * rowRef: the header's row (.nav__inner). Returns true when compact.
  */
 export function useNavLayout(rowRef) {
+  const hydrated = useHydrated();
   const narrow = useMediaQuery(NAV_COMPACT);
   const [tooTight, setTooTight] = useState(false);
   const compact = narrow || tooTight;
@@ -48,9 +50,10 @@ export function useNavLayout(rowRef) {
 
   // Apply the layout, then check the row in it
   useLayoutEffect(() => {
+    if (!hydrated) return;
     document.documentElement.dataset.navLayout = compact ? 'compact' : 'full';
     measure();
-  }, [compact, measure]);
+  }, [hydrated, compact, measure]);
 
   // …and again when the window or row resizes, the fonts arrive (they change the labels'
   // widths), or the row's contents change. Settled at once, so it lands before the paint.

@@ -1,35 +1,22 @@
-/* The footer's words, on whatever ground the outer footer gives them. The outer footer sets
-   these on itself; the defaults are the painted footer's.
-   Archive: the hooks below are set only by the archived HimalayaFooter
-   (src/archive/footer/himalaya-footer.css); the painted footer takes the defaults.
-     --footer-ink            text and links
-     --footer-title          a column's section title
-     --footer-group          a group's small title inside a column
-     --footer-hover          a link under the pointer
-     --footer-line           the hairline over the base row
-     --footer-logo           the logo's colour
-     --footer-logo-w         the logo's width (--footer-logo-w-narrow on a narrow screen,
-                             which follows --footer-logo-w when only that is set)
-     --footer-top-gap        room above the brand and columns (--footer-top-gap-narrow likewise)
-     --footer-base-gap       room above the base row (--footer-base-gap-narrow likewise)
-     --footer-cols-top       room above the columns, beside the brand (none on a narrow screen) */
+/* The footer's words, on the painted footer's bare paper (painted-footer.css, which sets how far they
+   rise onto the painting: --footer-top-gap) */
 .footer-links__top,
 .footer-links__base {
-  color: var(--footer-ink, var(--ink-2));
+  color: var(--ink-2);
 }
 
 .footer-links__top {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
   gap: 48px;
-  margin-top: var(--footer-top-gap, clamp(16px, 2vw, 40px));
+  margin-top: var(--footer-top-gap);
   /* A very long word in a label breaks rather than push the page wider */
   overflow-wrap: anywhere;
 }
 
 .footer-links__logo {
-  width: var(--footer-logo-w, 168px);
-  color: var(--footer-logo, var(--clay-600));
+  width: 168px;
+  color: var(--clay-600);
 }
 
 .footer-links__brand p {
@@ -37,8 +24,8 @@
   max-width: 30ch;
 }
 
-/* The marks under the quote, each in its own hairline tile, in the footer's ink; the tile and the
-   mark take the footer's hover colour under the pointer */
+/* The marks under the quote, each in its own hairline tile, in ink; the tile and the mark turn
+   clay under the pointer */
 .footer-links__social {
   display: flex;
   flex-wrap: wrap;
@@ -56,7 +43,7 @@
   height: 38px;
   border: 1px solid color-mix(in srgb, currentColor 28%, transparent);
   border-radius: 50%;
-  color: var(--footer-ink, var(--ink-2));
+  color: var(--ink-2);
   transition:
     color var(--dur) var(--ease),
     border-color var(--dur) var(--ease),
@@ -69,7 +56,7 @@
 }
 
 .footer-links__social :is(a, span):hover {
-  color: var(--footer-hover, var(--clay-600));
+  color: var(--clay-600);
   border-color: currentColor;
   background: color-mix(in srgb, currentColor 8%, transparent);
 }
@@ -91,14 +78,15 @@
   color: var(--brand-linkedin);
 }
 
-/* The quote, in the serif and the brand's own colour, a step above the note */
+/* The quote, in the serif and the brand's own colour */
 .footer-links__quote {
-  color: var(--footer-title, var(--clay-600));
+  color: var(--clay-600);
   text-wrap: balance;
 }
 
-/* The control that unfolds the columns (a phone), under the brand's words, from their edge */
+/* The control that unfolds the columns (a phone, below), under the brand's words, from their edge */
 .footer-links__more {
+  display: none;
   margin-top: 20px;
 }
 
@@ -108,12 +96,12 @@
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 140px), 1fr));
   gap: 36px 24px;
-  margin-top: var(--footer-cols-top, 12px);
+  margin-top: 12px;
 }
 
 /* A group's small title is the page's label, in the logo's rust: quieter than its section */
 .footer-links__groups {
-  --group-label: var(--footer-group, var(--clay-600));
+  --group-label: var(--clay-600);
 }
 
 /* A column's section, and the groups inside it (.t-label) */
@@ -123,7 +111,7 @@
 }
 
 .footer-links__title {
-  color: var(--footer-title, var(--clay-600));
+  color: var(--clay-600);
 }
 
 .footer-links__cols li + li {
@@ -147,14 +135,14 @@
 
 .footer-links__cols a:hover,
 .footer-links__base a:hover {
-  color: var(--footer-hover, var(--clay-600));
+  color: var(--clay-600);
 }
 
 .footer-links__base {
-  margin-top: var(--footer-base-gap, 32px);
+  margin-top: 32px;
   padding-top: 14px;
   /* Hairline that respects the container's side padding */
-  --hairline: var(--footer-line, color-mix(in srgb, var(--ink-2) 24%, transparent));
+  --hairline: color-mix(in srgb, var(--ink-2) 24%, transparent);
   background: linear-gradient(var(--hairline), var(--hairline)) center top / calc(100% - var(--gutter) * 2) 1px no-repeat;
   display: flex;
   flex-wrap: wrap;
@@ -180,11 +168,10 @@
   .footer-links__top {
     grid-template-columns: minmax(0, 1fr);
     gap: 32px;
-    margin-top: var(--footer-top-gap-narrow, var(--footer-top-gap, 4px));
   }
 
   .footer-links__logo {
-    width: var(--footer-logo-w-narrow, var(--footer-logo-w, 132px));
+    width: 132px;
   }
 
   .footer-links__cols {
@@ -192,7 +179,7 @@
   }
 
   .footer-links__base {
-    margin-top: var(--footer-base-gap-narrow, var(--footer-base-gap, 24px));
+    margin-top: 24px;
   }
 }
 
@@ -209,5 +196,16 @@
 
   .footer-links__cols > :nth-child(2):nth-last-child(2) {
     grid-row: span 2;
+  }
+}
+
+/* …and folded behind the control, where script is there to unfold them */
+@media (max-width: 560px) and (scripting: enabled) {
+  .footer-links__more {
+    display: inline-flex;
+  }
+
+  .footer-links__cols:not(.is-open) {
+    display: none;
   }
 }

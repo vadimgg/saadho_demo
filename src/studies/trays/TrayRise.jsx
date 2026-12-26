@@ -11,7 +11,7 @@ import './tray-rise.css';
  * head has settled, the pages arrive one by one, top to bottom (tray-rise.css).
  * Closing mirrors opening (Toteme): the words go first, then the sheet sinks back behind
  * the bar as the bar comes back. The × closes it, and so does pulling its head down
- * (useTrayRiseDrag). The props are TabTray's (trays/trays.js).
+ * (useTrayRiseDrag). The props: nav/tabbar/trayDesign.js.
  */
 export function TrayRise({ drawing, onClose, ...props }) {
   const { ref, open, tabRef, section } = props;

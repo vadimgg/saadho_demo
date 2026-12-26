@@ -30,7 +30,6 @@
   border-color: var(--frost-edge);
   background-color: var(--frost-fill);
   backdrop-filter: var(--frost-filter);
-  -webkit-backdrop-filter: var(--frost-filter);
 }
 
 /* Hover firms its outline. As its panel opens, the outline firms and clay pours into
@@ -43,7 +42,6 @@
   border-color: var(--clay-600);
   text-shadow: none;
   backdrop-filter: none;
-  -webkit-backdrop-filter: none;
 }
 
 /* The clay pour is Button's (button.css, pour): here it pours in step with the sheet

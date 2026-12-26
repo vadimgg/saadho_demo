@@ -131,8 +131,9 @@
   background:
     var(--glass-milky-sheen),
     linear-gradient(180deg, color-mix(in srgb, var(--glass-milky) 72%, transparent) 0%, color-mix(in srgb, var(--paper) 50%, transparent) 100%);
+  /* Only the standard property, everywhere: the build adds -webkit- for older Safari, and where it
+     finds both written it keeps the -webkit- one alone, which Chrome doesn't know */
   backdrop-filter: var(--glass-milky-filter);
-  -webkit-backdrop-filter: var(--glass-milky-filter);
   box-shadow: var(--glass-milky-edges);
 }
 
@@ -141,7 +142,6 @@
     var(--glass-smoky-sheen),
     linear-gradient(180deg, color-mix(in srgb, var(--glass-smoky) 50%, transparent) 0%, color-mix(in srgb, var(--glass-smoky) 28%, transparent) 100%);
   backdrop-filter: var(--glass-smoky-filter);
-  -webkit-backdrop-filter: var(--glass-smoky-filter);
   box-shadow: var(--glass-smoky-edges);
 }
 
@@ -323,9 +323,8 @@
 /* =========================================================
    The compact layout: logo · Sign in (or your circle) · ☰ (phones and tablets, or
    whenever the full row doesn't fit; useNavLayout sets data-nav-layout on <html>). The
-   links and Donate live in the phone menu. After scrolling, the bottom bar rises too
-   (TabBar.jsx, tabbar.css); ☰ above and Menu below balance each other. (Where the bar's
-   Menu is the way in, ☰ is only the open menu's ×, and Sign in keeps the end: menu-button.css.)
+   links and Donate live in the phone menu, opened by the bottom bar's Menu (tabbar.css);
+   ☰ is then only the open menu's ×, except on a phone on its side (menu-button.css).
    The bar's height drops to 64px with --nav-h.
    Each part's compact rule is written for .nav__inner:not([data-measuring]) > part:
    while useNavLayout checks whether the full row fits, it marks the row, and the parts
@@ -348,5 +347,26 @@
 @media (prefers-reduced-motion: reduce) {
   .nav__fold {
     clip-path: inset(0 0 -90px 0);
+  }
+}
+
+/* Without script the header can't tell what lies beneath it, so it stays at the top of the page, on
+   paper of its own, and Sign in, which would do nothing, goes. Nor is there a phone layout or its
+   menu: a narrow screen keeps the logo, and the footer lists every page */
+@media (scripting: none) {
+  .nav {
+    position: absolute;
+    background: var(--paper-sheet);
+  }
+
+  .nav__item--signin {
+    display: none;
+  }
+}
+
+@media (scripting: none) and (max-width: 1023px) {
+  .nav__links,
+  .nav__item--donate {
+    display: none;
   }
 }

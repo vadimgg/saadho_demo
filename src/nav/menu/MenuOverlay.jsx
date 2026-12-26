@@ -44,11 +44,10 @@ import './menu.css';
  *
  * origin: { x, y, size } of the button pressed (default: the header's ☰).
  * view / onViewChange: the level on show (null: the sections; a section's key or Donate's;
- *   'signin'; 'account'), held by the app (the menu's own foot opens 'signin' and 'account').
+ *   'signin'; 'account'), held by SiteChrome (the menu's own foot opens 'signin' and 'account').
  * live: Sunday's doors are open; a small clay "Live" sits beside Satsang.
  * active / activeHref: the current page's section key, and its own address (its line is
  *   marked in its section's level).
- * feature: { session, status } puts the next Satsang above the foot (preview: ?menu=next).
  * returnFocusRef: where focus goes back to when the menu closes from inside (the ☰, or the
  *   bottom bar's Menu where the header shows no ☰ at rest).
  * onPulse(pulse | null): Donate's pulse began (ripple.js, pulseFrom: where, how far, at
@@ -57,7 +56,7 @@ import './menu.css';
  * Focus: opening moves it onto the menu (then Tab walks its lines); moving between
  * levels it follows you in (to the level's name) and back out (to what opened it);
  * closing returns it to the button that opens it (returnFocusRef). The page behind is inert
- * meanwhile (App.jsx).
+ * meanwhile (SiteChrome).
  */
 export function MenuOverlay({
   open,
@@ -65,7 +64,6 @@ export function MenuOverlay({
   onClose,
   view,
   onViewChange,
-  feature,
   live,
   active,
   activeHref,
@@ -191,7 +189,6 @@ export function MenuOverlay({
               view={view}
               active={active}
               live={live}
-              feature={feature}
               user={user}
               go={go}
               openerRef={focusRef}
@@ -210,8 +207,8 @@ export function MenuOverlay({
                 current={activeHref}
                 shown={view === s.key}
                 open={open}
-                word={steps.word(s.key, 'level', { pulse: s.key === nav.donate?.key })}
-                clay={active === s.key || s.key === nav.donate?.key}
+                word={steps.word(s.key, 'level', { pulse: s.key === nav.donate.key })}
+                clay={active === s.key || s.key === nav.donate.key}
                 headRef={focusRef(`head:${s.key}`)}
                 onBack={back}
                 onNavigate={onClose}

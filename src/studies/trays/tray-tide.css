@@ -3,7 +3,7 @@
 
    White Cube's bottom nav, where the bar is the lip of a sheet, and Google Maps' sheets docked
    to the bottom bar: nothing separate appears. While the card is open the bar's glass is solid
-   paper (tabbar-brush.css), and the same paper carries on upward from the bar's top edge, a
+   paper (bar-answers.css), and the same paper carries on upward from the bar's top edge, a
    sheet across the screen as tall as its pages (never past the header: a long list scrolls in
    it), square at its foot so the two read as one surface, its top corners rounded and a soft
    shade only above that edge. Dynamic Island's way: the compact thing enlarged where it stands,
@@ -12,7 +12,7 @@
    keep the screen's gutters, so they line up with the page; where the sheet is wide enough (a
    tablet in the compact layout) the groups stand side by side.
    Motion: the sheet's top edge rises out of the bar's as the logo's waves rise, the client's dry
-   brush stroke (brush/stroke.svg) as its leading edge, the wash ink paints its card with
+   brush stroke (assets/icons/tabbar/stroke.svg) as its leading edge, the wash ink paints its card with
    (tray-ink.css), at a sheet's pace; each line is written in gold as the edge passes it, from the
    foot up, settling to its ink, the section's name last. Closing, the lines fade where they are
    and the edge sinks back into the bar. Pulled down by its top line, the sheet sinks into the
@@ -22,7 +22,7 @@
 .tab-tray--tide {
   /* Geometry: the air the sheet keeps under the header at its tallest, and between its last
      line and the coin rising out of the bar into its foot (--tabbar-reach: how far the coin
-     stands over the bar's edge, tabbar-brush.css); and how deep a long list's lines dissolve
+     stands over the bar's edge, tabbar.css); and how deep a long list's lines dissolve
      into the paper at its ends as they scroll (below) */
   --tide-air: 16px;
   --tide-foot: 10px;
@@ -160,7 +160,7 @@
 }
 
 /* The section's name and its groups' titles in the bar's own voice, as its tabs say them
-   (tabbar-brush.css): the label role in the serif at the serif's weight, so the sheet and the
+   (tabbar.css): the label role in the serif at the serif's weight, so the sheet and the
    bar under it speak as one surface. Geometry: tracked a little tighter than the sans's label,
    the serif's capitals being wider */
 .tab-tray--tide :is(.tab-tray__head .t-label, .tab-tray__label) {

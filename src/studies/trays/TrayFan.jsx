@@ -9,7 +9,7 @@ import './tray-fan.css';
  * you pressed; its lines, gathered toward the tab and turned about it, swing up into place one
  * after another, nearest first. Closing, they fold back toward the tab and the card gathers
  * into it; replaced by another tab's card, it gives way at once (tray-fan.css; each line's
- * pivot and the card's leaving: useTrayFan). The props are TabTray's (trays/trays.js).
+ * pivot and the card's leaving: useTrayFan). The props: nav/tabbar/trayDesign.js.
  */
 export function TrayFan(props) {
   useTrayFan(props.ref, props.tabRef, props.section, Boolean(props.to));
