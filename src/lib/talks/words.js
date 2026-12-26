@@ -35,7 +35,7 @@ export function wordsOf(text) {
 /* Endings, and how much must be left for one to be an ending. Hindi: रिश्ता, रिश्तों; मिलता, मिले.
    English: attachments, attached; spiritual, spirituality; relation, relationships. */
 const HINDI_ENDING = /(?<=..[^्])(ता|ते|ती)$|(?<=...)(ाओं|ाएं|ियों|ियां|ुओं|ों|ें|ो|े|ा)$/;
-const ENGLISH_ENDING = /(?<=.{4})(ations?|ati(ng|ve)|ates?)$|(?<=.{3})(ships?|ings?|ness|ity|ies|ed|es|(?<!s)s|e|y|ly)$/;
+const ENGLISH_ENDING = /(?<=.{4})(ations?|ati(ng|ve)|ates?|ity|ly|y)$|(?<=.{3})(ships?|ings?|ness|ies|ed|es|(?<!s)s|e)$/;
 
 /** A word (plain) without its ending, so that one form finds another. */
 export const stem = (word) => word.replace(isHindi(word) ? HINDI_ENDING : ENGLISH_ENDING, '');
@@ -47,9 +47,9 @@ const SMALL = `a an the of to in is are was do does did i im my me we our us you
   this that these there then than being get up out into
   deal handle stop overcome control manage rid help need want tell explain cant dont doesnt isnt wont im ive
   का की के को है हैं हूं हो था थे थी में से पर पे और या क्या कैसे कैसी कैसा क्यों क्यूं कब कहां कौन कि जो जब तो ही भी ने मैं हम तुम आप मेरा मेरी
-  मेरे अपना अपनी अपने मुझे हमें यह ये वह वो इस उस एक ना न नहीं कर करें करे करना करूं होता होती मत रोकें रोके पाएं पायें
+  मेरे अपना अपनी अपने मुझे हमें यह ये वह वो इस उस एक ना न नहीं कर करें करे करना करूं होता होती मत हुआ हुई हुए रोकें रोके पाएं पायें
   ka ki ke ko hai hain hoon hun hu ho tha the thi mein se par pe aur ya kya kaise kaisi kyon kyun kyu kab kahan kaun jo
   jab to hi bhi ne main mai hum tum aap mera meri mere apna apni apne mujhe yeh ye woh wo is us ek na nahi nahin kar
-  roken roke paye payen karen kare karna karu karun hota hoti`;
+  roken roke paye payen karen kare karna karu karun hota hoti hua hui hue`;
 const small = new Set(SMALL.split(/\s+/).map(plain));
 export const isSmall = (word) => small.has(word);
