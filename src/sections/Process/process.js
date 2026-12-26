@@ -3,6 +3,16 @@ import { paintingNamed } from '#lib/images.js';
 import { toLines } from '#lib/readSection.js';
 import { callIn, noteIn } from '../call.js';
 
+/** An amount the step asks for, <Figure value="₹13000/sadhak" label="…" />: the amount, and from
+    its first slash on, whom or what it is for, which is set smaller. A value with no slash is all
+    amount. */
+function figureOf(part) {
+  if (!part) return undefined;
+  const { value, label } = part.attrs;
+  const [, amount, per] = value.match(/^([^/]*)(.*)$/s);
+  return { amount, per, label };
+}
+
 /** Steps taken in order towards an outcome: each ### a step, "### Step 1 | Submit Your Intent". */
 export const process = {
   name: 'Process',
@@ -22,8 +32,7 @@ export const process = {
         title: s.text,
         label: s.label,
         text: s.paragraphs[0]?.text,
-        // An amount the step asks for: <Figure value="₹13000/sadhak" />
-        figure: s.parts.find((p) => p.is === 'Figure')?.attrs,
+        figure: figureOf(s.parts.find((p) => p.is === 'Figure')),
       })),
       cta: await callIn(parts, page),
       note: noteIn(parts),

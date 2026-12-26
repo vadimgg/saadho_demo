@@ -95,8 +95,8 @@ export function ProcessLine({ id, eyebrow, title, titleEm, intro, steps, cta, no
               <h3 className="process-line__title t-heading">{s.title}</h3>
               {(s.text || s.figure) && (
                 <div className="process-line__text">
-                  {s.figure && <ProcessFigure figure={s.figure} />}
                   {s.text && <p className="t-body">{s.text}</p>}
+                  {s.figure && <ProcessFigure figure={s.figure} />}
                 </div>
               )}
             </li>
