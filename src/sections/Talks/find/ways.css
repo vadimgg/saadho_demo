@@ -108,7 +108,8 @@
 
 .ways--plain .ways__one {
   min-height: 44px;
-  padding-inline: 9px;
+  /* Closer on a small phone, so that the minutes keep to one line */
+  padding-inline: clamp(4px, 4px + (100vw - 360px) * 0.13, 9px);
 }
 
 .ways--plain .ways__one:has(:checked) {
@@ -126,21 +127,7 @@
   color: var(--ink);
 }
 
-@media (max-width: 400px) {
-  .ways--plain .ways__one {
-    padding-inline: 6px;
-  }
-}
-
 @media (max-width: 380px) {
-  .ways--plain .ways__name {
-    margin-right: 4px;
-  }
-
-  .ways--plain .ways__one {
-    padding-inline: 4px;
-  }
-
   .ways:not(.ways--quiet, .ways--plain) .ways__one {
     padding-inline: 3px;
   }
