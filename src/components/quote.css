@@ -42,6 +42,11 @@
   opacity: 0.6;
 }
 
+/* The opening mark hangs in the margin, so the words themselves line up (marks) */
+.quote--marks:not(.quote--center, .quote--end) blockquote p:first-child {
+  text-indent: -0.42em;
+}
+
 /* Centred (align="center"): the name between two lines keeps the row on the axis */
 .quote--center {
   text-align: center;
@@ -97,4 +102,26 @@
   flex-direction: column;
   align-items: flex-end;
   gap: 12px;
+}
+
+/* ---------- The light follows the reading (read), where scroll timelines exist ----------
+   Each sentence lights as it reaches the reading line. A sentence is an inline box, which can't
+   be a view timeline's subject, so each takes a window of its paragraph's, placed by --f, how far
+   down the paragraph it starts */
+@supports (animation-timeline: view()) {
+  .quote--read blockquote p {
+    view-timeline: --quote-read block;
+  }
+
+  .quote--read .quote__s {
+    animation: quote-read linear both;
+    animation-timeline: --quote-read;
+    animation-range: cover calc(3% + 30% * var(--f)) cover calc(22% + 30% * var(--f));
+  }
+}
+
+@keyframes quote-read {
+  from {
+    opacity: 0.26;
+  }
 }

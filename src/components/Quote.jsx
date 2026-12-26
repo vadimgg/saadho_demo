@@ -1,7 +1,11 @@
+import { Fragment } from 'react';
 import { cx } from '#lib/cx.js';
 import { withAccent } from '#lib/withAccent.jsx';
 import { Ornament } from '#components/icons/Ornament.jsx';
 import './quote.css';
+
+// A sentence ends at . ! or ?, perhaps followed by a closing quote mark
+const SENTENCE_END = /(?<=[.!?][”’"]?)\s+/;
 
 /**
  * Someone's words and their name (after a short line): a seeker's, or Gurudev's. Line
@@ -11,22 +15,41 @@ import './quote.css';
  * align:  'start' | 'center' | 'end': centred, the name stands between two short lines; set to
  *         the end, words and name lie against the edge it faces (a voice across an axis)
  * accent: a word, or a list of them, in the words to set in the gold (the parent's --quote-accent, else the ochre)
+ * marks:  wraps the words in quotation marks (the opening one hangs in the margin)
+ * read:   each sentence comes to full light as it is read, following the scroll where the browser
+ *         can (quote.css); elsewhere it stands lit
  * sign:   'lines' (the short lines by the name) | 'brush': signed as a letter is, under a
  *         stroke of the brush (Ornament's sign-off; longer for size 'l'), over the name when
  *         centred or set to the end, before it otherwise.
  * The parent may colour the name and its lines, and the stroke (quote.css).
  */
-export function Quote({ quote, name, accent, size = 's', align = 'start', sign = 'lines', className, style }) {
+export function Quote({ quote, name, accent, size = 's', align = 'start', marks = false, read = false, sign = 'lines', className, style }) {
+  const paras = quote.split('\n');
   const brush = sign === 'brush';
   const role = size === 'highlight' ? 't-highlight' : `t-statement-${size}`;
   return (
-    <figure className={cx('quote', `quote--${size}`, align === 'center' && 'quote--center', align === 'end' && 'quote--end', brush && 'quote--brush', className)} style={style}>
+    <figure className={cx('quote', `quote--${size}`, align === 'center' && 'quote--center', align === 'end' && 'quote--end', marks && 'quote--marks', read && 'quote--read', brush && 'quote--brush', className)} style={style}>
       <blockquote>
-        {quote.split('\n').map((p, i) => (
-          <p key={i} className={role}>
-            {withAccent(p, accent, 'quote__accent')}
-          </p>
-        ))}
+        {paras.map((p, i) => {
+          const text = marks ? `${i === 0 ? '“' : ''}${p}${i === paras.length - 1 ? '”' : ''}` : p;
+          const sentences = read ? text.split(SENTENCE_END) : [text];
+          return (
+            <p key={i} className={role}>
+              {sentences.map((s, k) => (
+                <Fragment key={k}>
+                  {k > 0 && ' '}
+                  {read ? (
+                    <span className="quote__s" style={{ '--f': k / sentences.length }}>
+                      {s}
+                    </span>
+                  ) : (
+                    withAccent(s, accent, 'quote__accent')
+                  )}
+                </Fragment>
+              ))}
+            </p>
+          );
+        })}
       </blockquote>
       <figcaption className="t-author">
         {brush && <Ornament className="quote__rule" name={size === 'l' ? 'rule-m' : 'rule-s'} />}
