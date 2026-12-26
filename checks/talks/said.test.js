@@ -9,7 +9,12 @@ function saying(transcripts) {
   const pieces = saidPieces(Object.entries(transcripts).map(([id, lines]) => (Array.isArray(lines) ? { id, state: 'raw', lines } : { id, ...lines })));
   const fetched = [];
   // As a browser gets them: written down and read again
-  const said = makeSaid(async (name) => { fetched.push(name); return JSON.parse(JSON.stringify(pieces.get(name))); });
+  const search = makeSaid(async (name) => { fetched.push(name); return JSON.parse(JSON.stringify(pieces.get(name))); });
+  /** The best few as the page asks for them: { count, talks: [{ id, more, at, text, marks }] }. */
+  const said = async (query, { count = 5 } = {}) => {
+    const { talks, read } = await search(query);
+    return { count: talks.length, talks: await Promise.all(talks.slice(0, count).map(async (hit) => ({ ...hit, ...(await read(hit.id)) }))) };
+  };
   return { said, fetched, pieces };
 }
 
@@ -59,9 +64,16 @@ describe('what is said', () => {
     for (const query of ['', 'the', 'और', 'a']) expect(await said(query)).toEqual({ count: 0, talks: [] });
   });
 
-  it('looks only among the talks it is given, and gives as many as it is asked for', async () => {
-    expect(await ids('love', { among: new Set(['child']) })).toEqual(['child']);
-    expect(await ids('love', { count: 1 })).toEqual(['mind']);
+  it('puts the word as it was typed before one that only sounds like it, however often that is said', async () => {
+    const { said: search } = saying({
+      heard: ['0:03 नारद मनी मनी', '0:20 मनी की बात', '0:40 मनी'],
+      often: ['0:03 money, only money', '0:30 all this money', '0:50 money'],
+      written: ['0:00 He asked', '0:15 for more money', '0:30 and went', '0:45 away'],
+    });
+    expect((await search('money')).talks.map(({ id }) => id)).toEqual(['often', 'written', 'heard']);
+    expect((await search('मनी')).talks.map(({ id }) => id)).toEqual(['heard', 'often', 'written']);
+    const { said: both } = saying({ one: ['0:00 मनी और मनी, यह मनी', '0:15 it is about money'] });
+    expect((await both('money')).talks).toMatchObject([{ at: 15, text: 'it is about money', more: 1 }]);
   });
 });
 
@@ -92,7 +104,7 @@ describe('the pieces', () => {
     const search = makeSaid(async (name) => { if (broken) throw new Error('offline'); return pieces.get(name); });
     await expect(search('मन')).rejects.toThrow('offline');
     broken = false;
-    expect((await search('मन')).count).toBe(1);
+    expect((await search('मन')).talks.length).toBe(1);
   });
 });
 
