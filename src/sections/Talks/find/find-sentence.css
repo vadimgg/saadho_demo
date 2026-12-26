@@ -1,6 +1,5 @@
 /* The head of the talks as a sentence (FindSentence.jsx) */
 .find-sentence {
-  --bar-h: 52px;
   padding-top: calc(var(--nav-h) + 26px);
   padding-bottom: var(--section-y);
 }
@@ -9,7 +8,23 @@
   position: relative;
 }
 
-/* ---------- The sentence ---------- */
+/* ---------- The sentence ----------
+   On a phone it folds away while the page is searched */
+.find-sentence__say {
+  display: grid;
+  grid-template-rows: 1fr;
+  transition:
+    grid-template-rows calc(var(--dur-slow) * var(--motion)) var(--ease),
+    opacity var(--dur) var(--ease-tone);
+}
+
+.find-sentence__say > div {
+  min-height: 0;
+  padding-bottom: 20px;
+  overflow: clip;
+  overflow-clip-margin: 8px;
+}
+
 .find-sentence__word {
   --pen: 17px;
   color: var(--clay-600);
@@ -58,11 +73,46 @@
   color: var(--clay-600);
 }
 
+@media (max-width: 1023px) {
+  .is-searching .find-sentence__say {
+    grid-template-rows: 0fr;
+    opacity: 0;
+  }
+
+  .is-searching .find-sentence__say > div {
+    padding-bottom: 0;
+  }
+
+  /* The field stays under the header over all that is found, so it stands in the whole of it */
+  .is-searching .find-sentence__side {
+    display: contents;
+  }
+
+  .is-searching .find-sentence__search {
+    position: sticky;
+    z-index: var(--z-page-bar);
+    top: calc(var(--nav-h) + 10px);
+    margin-bottom: 24px;
+  }
+
+  /* What goes by under it doesn't show between it and the header */
+  .is-searching .find-sentence__search::before {
+    content: '';
+    position: absolute;
+    inset: -11px calc(var(--gutter) * -1) calc(100% + 1px);
+    background: var(--paper);
+  }
+
+  .is-searching .find-sentence__rail {
+    display: none;
+  }
+}
+
 /* ---------- The words to choose ---------- */
 .find-sentence__rail {
   display: flex;
   gap: 8px;
-  margin: 24px calc(var(--gutter) * -1) 14px;
+  margin: 14px calc(var(--gutter) * -1);
   padding: 3px var(--gutter);
   overflow-x: auto;
   scrollbar-width: none;
@@ -76,58 +126,6 @@
 
 .find-sentence__margin {
   display: none;
-}
-
-/* ---------- Under the header once the sentence has gone by ---------- */
-.find-sentence__bar {
-  position: fixed;
-  z-index: var(--z-page-bar);
-  top: var(--nav-h);
-  right: 0;
-  left: 0;
-  display: flex;
-  align-items: center;
-  height: var(--bar-h);
-  padding-inline: var(--gutter);
-  background: color-mix(in srgb, var(--paper-sheet) 88%, transparent);
-  backdrop-filter: var(--glass-milky-filter);
-  border-bottom: 1px solid var(--edge-soft);
-  opacity: 0;
-  visibility: hidden;
-  translate: 0 calc(-8px * var(--motion));
-  transition:
-    opacity var(--dur) var(--ease-tone),
-    translate var(--dur) var(--ease),
-    visibility 0s linear var(--dur);
-}
-
-.find-sentence__bar.is-on {
-  opacity: 1;
-  visibility: visible;
-  translate: none;
-  transition-delay: 0s;
-}
-
-.find-sentence__again {
-  --pen: 14px;
-  flex: 1;
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  min-width: 0;
-  height: 100%;
-  text-align: start;
-}
-
-.find-sentence__again > span {
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.find-sentence__now,
-.find-sentence__again .pen-icon {
-  color: var(--clay-600);
 }
 
 .subject-sheet__foot {
@@ -158,8 +156,7 @@
     --type-display-size: 3rem;
   }
 
-  .find-sentence__rail,
-  .find-sentence__bar {
+  .find-sentence__rail {
     display: none;
   }
 

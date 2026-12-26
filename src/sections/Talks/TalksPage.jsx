@@ -1,13 +1,18 @@
-import { useEffect, useRef } from 'react';
+import { Suspense, lazy, useRef } from 'react';
 import { Button } from '#components/Button.jsx';
 import { SubjectList } from '#components/talks/SubjectList.jsx';
-import { TalksContext } from '#components/talks/TalksContext.js';
+import { TalksContext, useTalksContext } from '#components/talks/TalksContext.js';
 import { island } from '#lib/island.jsx';
 import { say } from '#lib/talks/tell.js';
 import { CardsDetails } from './CardsDetails.jsx';
 import { FindSentence } from './find/FindSentence.jsx';
-import { useTalksPage } from './useTalksPage.js';
+import { useFirstNew } from './useFirstNew.js';
+import { importFound, useTalksPage } from './useTalksPage.js';
 import './talks-page.css';
+
+// If it can't be fetched, the words say so (Lost)
+const Found = lazy(() => importFound().catch(() => ({ default: Lost })));
+const Lost = () => <p role="status">{useTalksContext().words.search.failed}</p>;
 
 /**
  * The talks: a head that says what is on show and finds a talk (`Find`), the list under it, or
@@ -20,21 +25,21 @@ import './talks-page.css';
  * The rest is the content (talks.js).
  */
 export function TalksPage({ Find = FindSentence, Cards = CardsDetails, tools, ...content }) {
-  const { context, head, list } = useTalksPage(content, Cards);
+  const { context, head, list, found } = useTalksPage(content, Cards);
   const { words } = context;
   const { talks, total, narrowed } = list;
   const cards = useRef(null);
 
-  // The keyboard goes on from the first of the talks that "Show more talks" added
-  const from = useRef(null);
-  useEffect(() => {
-    if (from.current === null) return;
-    cards.current.querySelectorAll('article')[from.current]?.querySelector('a, button')?.focus({ preventScroll: true });
-    from.current = null;
-  }, [talks.length]);
+  const more = useFirstNew(cards, talks.length);
 
-  // The list, with something of the head's own at the end of its first line
-  const drawn = (end) => (
+  // The list, with something of the head's own at the end of its first line; or what is found
+  const drawn = (end) => found ? (
+    <div className="talks__found">
+      <Suspense>
+        <Found {...found} ask={content.ask} />
+      </Suspense>
+    </div>
+  ) : (
     <>
       <div className="talks__count t-body-s">
         <span role="status">{total === 1 ? words.list.one : total ? say(words.list.count, { n: total }) : words.list.none}</span>
@@ -56,7 +61,7 @@ export function TalksPage({ Find = FindSentence, Cards = CardsDetails, tools, ..
           <Button
             variant="tint"
             onClick={() => {
-              from.current = talks.length;
+              more();
               list.showMore();
             }}
           >
@@ -74,7 +79,7 @@ export function TalksPage({ Find = FindSentence, Cards = CardsDetails, tools, ..
         <Find {...head} tools={tools?.find} list={drawn}>
           {drawn()}
         </Find>
-        {!narrowed && (
+        {!narrowed && !found && (
           <section className="talks__every" aria-labelledby="every-subject">
             <div className="container">
               <h2 className="t-title" id="every-subject">{words.subjects.every}</h2>

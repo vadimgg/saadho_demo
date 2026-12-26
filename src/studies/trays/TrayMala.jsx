@@ -62,7 +62,7 @@ function Beads({ groups, current, open, onNavigate }) {
 
 /**
  * mala: the bar's mark threads its beads. The pressed tab is the meru, the japa mala's guru
- * bead, where the string is tied and where you turn back rather than cross it: on the coin (here),
+ * bead, where the string is tied and where you turn back rather than cross it: in the bar's middle (onCoin),
  * the coin itself; otherwise a small sindoor bead of the card's own, seated just above the tab's
  * drawing. A brush thread is painted up from it (the Ornament's rule laid down a run, its heavy
  * start at the meru), and each page is put down on it as a small bead with its name beside it,
@@ -76,7 +76,7 @@ function Beads({ groups, current, open, onNavigate }) {
  * (useTrayMala measures; tray-mala.css lays out and paints). Closing, the names and beads fade
  * fast, the thread with them. The props: nav/tabbar/trayDesign.js.
  */
-export function TrayMala({ here, ...props }) {
+export function TrayMala({ onCoin, ...props }) {
   const { ref, tabRef, section, open } = props;
   useTrayMala(ref, tabRef, section);
   // The bar is given its page's marks; a study may ask for others (?marks=)
@@ -86,7 +86,7 @@ export function TrayMala({ here, ...props }) {
       <span className="tray-mala__thread">
         <Ornament name="rule-l" stretch="down" drawn={open} className="tray-mala__string" />
       </span>
-      {!here && (
+      {!onCoin && (
         <span className="tray-mala__meru">
           <Ornament name="bead" drawn={open} className="tray-mala__meru-bead" />
         </span>

@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useRef } from 'react';
 import { createPortal } from 'react-dom';
 import { Chip } from '#components/Chip.jsx';
 import { PenIcon } from '#components/icons/PenIcon.jsx';
@@ -6,28 +6,36 @@ import { SubjectList } from '#components/talks/SubjectList.jsx';
 import { NAV_COMPACT } from '#lib/breakpoints.js';
 import { cx } from '#lib/cx.js';
 import { useHydrated, useMediaQuery } from '#lib/hooks.js';
+import { SearchField } from './SearchField.jsx';
+import { StayingBar } from './StayingBar.jsx';
 import { SubjectSheet } from './SubjectSheet.jsx';
 import { Ways } from './Ways.jsx';
 import './find-sentence.css';
 
 /**
  * The head of the talks as a sentence: "Talks on anger in Hindi". On a phone the subject is pressed to
- * choose another, on the sheet of subjects, and under it are the words to begin with, or the tags of
- * the topic; once it has gone by, a thin bar under the header says it still. On a laptop it stands in
- * the page's margin, with the subjects always there.
+ * choose another, on the sheet of subjects, and under it are the search and the words to begin with, or
+ * the tags of the topic; once it has gone by, a thin bar under the header says it still. Searching, it
+ * folds away and the field stays. On a laptop it stands in the page's margin, with the subjects always
+ * there.
  * What it is given: README.md.
  */
-export function FindSentence({ words, subject, everything, topics, among, first, ways, choose, count, tools, children }) {
+export function FindSentence({ words, subject, everything, topics, among, first, ways, choose, count, search, tools, children }) {
   const { sentence } = words;
   const compact = useMediaQuery(NAV_COMPACT);
   const hydrated = useHydrated();
   const said = useRef(null);
-  const gone = useGoneBy(said);
+  const field = useRef(null);
   const sheet = useRef(null);
+  const searching = search.q !== null;
   const open = topics.find((t) => t.open);
   const now = subject?.name ?? (among ? topics.filter(({ key }) => among.includes(key)).map(({ name }) => name).join(', ') : sentence.everything);
-  const change = `${now}. ${sentence.change}`;
   const openSheet = (e) => sheet.current.open({ button: e.currentTarget, touch: e.nativeEvent.pointerType === 'touch' });
+  const seek = () => {
+    search.open();
+    // In the same press, or a phone keeps its keyboard down
+    field.current.focus({ preventScroll: true });
+  };
   const word = (
     <span className="find-sentence__subject arrive" key={now}>
       {now}
@@ -35,32 +43,45 @@ export function FindSentence({ words, subject, everything, topics, among, first,
   );
 
   return (
-    <div className="find-sentence container">
+    <div className={cx('find-sentence', 'container', searching && 'is-searching')}>
       <div className="find-sentence__side" data-part="find">
         {tools}
-        <h1 className="find-sentence__title t-display" ref={said}>
-          {sentence.talksOn}
-          <br />
-          {compact ? (
-            <button type="button" className="find-sentence__word" aria-haspopup="dialog" aria-label={change} onClick={openSheet}>
-              {word}
-              <PenIcon name="down" />
-            </button>
-          ) : (
-            <span className="find-sentence__word">{word}</span>
-          )}
-        </h1>
-        {ways.some((way) => way.said) && (
-          <p className="find-sentence__ways">
-            {ways.filter((way) => way.said).map((way) => (
-              <button key={way.key} type="button" className="find-sentence__way t-body arrive" onClick={() => choose({ [way.key]: null })}>
-                {way.said}
-                <PenIcon name="close" />
-                <span className="visually-hidden">: {sentence.takeOff}</span>
-              </button>
-            ))}
-          </p>
-        )}
+        <div className="find-sentence__say" ref={said} inert={compact && searching}>
+          <div>
+            <h1 className="find-sentence__title t-display">
+              {sentence.talksOn}
+              <br />
+              {compact ? (
+                <button type="button" className="find-sentence__word" aria-haspopup="dialog" aria-label={`${now}. ${sentence.change}`} onClick={openSheet}>
+                  {word}
+                  <PenIcon name="down" />
+                </button>
+              ) : (
+                <span className="find-sentence__word">{word}</span>
+              )}
+            </h1>
+            {ways.some((way) => way.said) && (
+              <p className="find-sentence__ways">
+                {ways.filter((way) => way.said).map((way) => (
+                  <button key={way.key} type="button" className="find-sentence__way t-body arrive" onClick={() => choose({ [way.key]: null })}>
+                    {way.said}
+                    <PenIcon name="close" />
+                    <span className="visually-hidden">: {sentence.takeOff}</span>
+                  </button>
+                ))}
+              </p>
+            )}
+          </div>
+        </div>
+        <SearchField
+          ref={field}
+          {...{ words, search, subject, choose }}
+          open={searching}
+          // A press takes the page on a phone; reached by Tab, nothing changes until a letter is typed
+          onOpen={() => compact && !searching && seek()}
+          onClose={search.close}
+          className="find-sentence__search"
+        />
         <div className="find-sentence__rail">
           {(open ? open.tags : first).map((tag) => {
             // Pressed again, a tag is taken off: its topic is on show
@@ -83,29 +104,10 @@ export function FindSentence({ words, subject, everything, topics, among, first,
         </div>
       </div>
       <div className="find-sentence__list">{children}</div>
-      {compact && (
-        <div className={cx('find-sentence__bar', gone && 'is-on')} inert={!gone}>
-          <button type="button" className="find-sentence__again t-statement-s" aria-haspopup="dialog" aria-label={change} onClick={openSheet}>
-            <span>
-              {sentence.talksOn} <span className="find-sentence__now">{now}</span>
-            </span>
-            <PenIcon name="down" />
-          </button>
-        </div>
+      {compact && !searching && (
+        <StayingBar head={said} lead={sentence.talksOn} now={now} change={sentence.change} search={words.search.open} onChange={openSheet} onNear={search.wake} onSearch={seek} />
       )}
       {compact && createPortal(<SubjectSheet controllerRef={sheet} {...{ words, everything, topics, ways, choose, count }} />, document.body)}
     </div>
   );
-}
-
-/** Whether an element has gone up under the header. */
-function useGoneBy(ref) {
-  const [gone, setGone] = useState(false);
-  useEffect(() => {
-    const header = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--nav-h'));
-    const watch = new IntersectionObserver(([e]) => setGone(!e.isIntersecting && e.boundingClientRect.top < header), { rootMargin: `${-header}px 0px 0px 0px` });
-    watch.observe(ref.current);
-    return () => watch.disconnect();
-  }, [ref]);
-  return gone;
 }

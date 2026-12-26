@@ -1,4 +1,5 @@
 import { getCollection, getEntry } from 'astro:content';
+import { formNamed } from '#forms/formNamed.js';
 import { subjectOf } from '#lib/talks/address.js';
 import { countChoices, passes } from '#lib/talks/filters.js';
 import { talksForPage, textForSearch } from '#lib/talks/load.js';
@@ -44,6 +45,8 @@ export const talks = {
       tags: tags.map(({ key, name }) => ({ key, name })),
       first,
       words,
+      // For a question no talk answers
+      ask: words.features.ask ? await formNamed('ask') : null,
       built: {
         talks: on.slice(0, FIRST).map((talk) => ({ ...talk, ...texts.get(talk.id) })),
         total: on.length,

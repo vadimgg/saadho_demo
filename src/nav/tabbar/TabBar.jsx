@@ -21,6 +21,12 @@ const TabFace = ({ icon, children }) => (
 );
 
 /**
+ * The shortcut on the coin: the middle one of all the places, Menu counted. An even number has no
+ * middle, so no place is raised: a coin beside the middle would weigh the bar to one side.
+ */
+const middleOf = (shortcuts) => (shortcuts.length % 2 === 0 ? shortcuts[shortcuts.length / 2] : undefined);
+
+/**
  * Releasing a place (tap, click, Enter): its drawing springs back past its size and a fine ring
  * spreads from it (tabbar.css). Hover and press are CSS only; replay tidies the flag away once
  * played, so the next release plays again.
@@ -29,8 +35,12 @@ const release = (e) => replay(e.currentTarget, 'press');
 
 /**
  * The bar along a phone's foot: up to four shortcuts from the navigation content (tabBar), then
- * Menu, sharing the width equally. A shortcut is a section or a page; the one whose key is
- * `active`, the current page's section, stands on the coin (tab-coin.css).
+ * Menu, sharing the width equally. A shortcut is a section or a page.
+ *
+ * The coin (tab-coin.css) always stands in the middle of the bar, on every page, so the bar keeps
+ * its balance: it belongs to the middle place, whichever that is, and says nothing of where you
+ * are. The place whose key is `active`, the current page's section, is marked by its words and
+ * its drawing, lit (tabbar.css, tab-icon.css); on a page of no section, none is.
  *
  * It is glass like the header, light over the cream page and dark over dark sections (surface).
  * While `shown` it is there; it steps away while the menu is open (the header's × closes the
@@ -57,6 +67,7 @@ export function TabBar({
   menuRef,
 }) {
   const nav = useNavContent();
+  const middle = middleOf(nav.tabBar);
   const { name: design, Tray } = useTrayDesign();
 
   // The coin swells into place once, as the bar first shows on this page
@@ -93,7 +104,8 @@ export function TabBar({
 
       {nav.tabBar.map((t) => {
         const isLive = live && nav.live.section === t.key;
-        const itemCls = cx('tabbar__item', 't-label', isLive && 'is-live');
+        const onCoin = t === middle;
+        const itemCls = cx('tabbar__item', 't-label', onCoin && 'tabbar__item--coin', isLive && 'is-live');
         const current = active === t.key ? 'page' : undefined;
         const face = <TabFace icon={t.icon}>{isLive ? nav.live.label : t.label}</TabFace>;
         // A section with pages opens them above the bar (live, it leads straight to the live page).
@@ -129,7 +141,7 @@ export function TabBar({
                 tabRef={tab}
                 from={from}
                 to={to}
-                here={current === 'page'}
+                onCoin={onCoin}
                 drawing={<BarIcon name={t.icon} />}
                 onClose={trays.close}
                 onNavigate={trays.close}

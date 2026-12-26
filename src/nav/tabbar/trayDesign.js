@@ -15,7 +15,7 @@ import { TrayInk } from './TrayInk.jsx';
     from      while switching straight from another place's card: that card (a ref), to reshape one
               into the next; otherwise null
     to        on the card just replaced by another's (it is closing): the one now open; otherwise null
-    here      its place is the section you're in (on the coin)
+    onCoin    its place is the bar's middle one, on the coin (whichever page you're on)
   A design whose paper the bar becomes while it is open says so (Tray.joinsBar = true): the bar then
   keeps its light tone, over a dark section too.
 */
