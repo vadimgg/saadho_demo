@@ -9,7 +9,7 @@ export function PriceSpoken({ figure }) {
   return (
     <p className="price-spoken t-heading">
       <span className="price-spoken__amount">{figure.amount}</span>
-      {figure.per && <> <span className="price-spoken__per">{figure.per}</span></>}
+      {figure.unit && <> <span className="price-spoken__unit">{figure.unit}</span></>}
     </p>
   );
 }

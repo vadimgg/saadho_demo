@@ -15,6 +15,6 @@
 }
 
 /* Goes to the next line whole, and breaks inside only where it is longer than the line */
-.price-spoken__per {
+.price-spoken__unit {
   display: inline-block;
 }
