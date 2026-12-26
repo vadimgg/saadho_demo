@@ -1,7 +1,8 @@
 /* Where a section's menu stands on a study page (SectionMenu.jsx): top right in the section's
    part of the page, under the header while the section is on screen, and gone with it. It lies
    over the part, so it takes no room, and lets everything but the menu through to the section. */
-:where(.page-part, [data-part]):has(> .study-section, > astro-island > .study-section) {
+/* A part that is sticky stays so (:where: the page's own rules win) */
+:where(:is(.page-part, [data-part]):has(> .study-section, > astro-island > .study-section)) {
   position: relative;
   /* Brought back (useStayInSection), the part starts right under the header: base.css keeps
      anchors a little lower */
@@ -18,15 +19,20 @@
   pointer-events: none;
 }
 
-/* Over a part, which has no margin of the page's: at the end of its first line, which leaves it
-   the room (--menu-w) */
-[data-part]:has(> .study-section) {
-  --menu-w: 140px;
+/* Over a part, which has no margin of the page's */
+[data-part] > .study-section {
+  padding-inline: var(--inset);
 }
 
-[data-part] > .study-section {
-  --inset: 8px;
-  padding-inline: 0;
+/* In a line of the part's own words, with the room it needs, so it lies over nothing */
+[data-part-in='line'] > .study-section {
+  position: static;
+  padding: 0;
+}
+
+[data-part-in='line'] .study-section__menu {
+  position: relative;
+  top: auto;
 }
 
 /* An open list lies over the next section's menu */

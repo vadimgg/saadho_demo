@@ -12,7 +12,7 @@ import './talks-page.css';
 /**
  * The talks: a head that says what is on show and finds a talk (`Find`), the list under it, or
  * beside it (`Cards`), and at the foot every subject.
- * Find:  the head's design, given the list as its children (find/README.md)
+ * Find:  the head's design, given the list to stand where it likes (find/README.md)
  * Cards: how the talks stand in the list: { talks, lead }, `lead` when the first is the newest of all
  *        and stands large. It may say of itself that it needs the summaries and questions
  *        (Cards.needsTexts), and how many are enough at a time on a phone (Cards.phoneStep)
@@ -33,38 +33,46 @@ export function TalksPage({ Find = FindSentence, Cards = CardsDetails, tools, ..
     from.current = null;
   }, [talks.length]);
 
+  // The list, with something of the head's own at the end of its first line
+  const drawn = (end) => (
+    <>
+      <div className="talks__count t-body-s">
+        <span role="status">{total === 1 ? words.list.one : total ? say(words.list.count, { n: total }) : words.list.none}</span>
+        <span className="talks__end">
+          {narrowed && (
+            <button type="button" className="talks__clear" onClick={list.clear}>
+              {words.list.everything}
+            </button>
+          )}
+          {tools?.card && <span data-part="card" data-part-in="line">{tools.card}</span>}
+          {end}
+        </span>
+      </div>
+      <div ref={cards}>
+        <Cards talks={talks} lead={!narrowed} />
+      </div>
+      {total > talks.length && (
+        <div className="talks__more">
+          <Button
+            variant="tint"
+            onClick={() => {
+              from.current = talks.length;
+              list.showMore();
+            }}
+          >
+            {words.list.more}
+          </Button>
+          <span className="talks__shown t-meta">{say(words.list.shown, { n: talks.length, all: total })}</span>
+        </div>
+      )}
+    </>
+  );
+
   return (
     <TalksContext.Provider value={context}>
       <div className="talks">
-        <Find {...head} tools={tools?.find}>
-          <div className="talks__list" data-part="card">
-            {tools?.card}
-            <div className="talks__count t-body-s">
-              <span role="status">{total === 1 ? words.list.one : total ? say(words.list.count, { n: total }) : words.list.none}</span>
-              {narrowed && (
-                <button type="button" className="talks__clear" onClick={list.clear}>
-                  {words.list.everything}
-                </button>
-              )}
-            </div>
-            <div ref={cards}>
-              <Cards talks={talks} lead={!narrowed} />
-            </div>
-          </div>
-          {total > talks.length && (
-            <div className="talks__more">
-              <Button
-                variant="tint"
-                onClick={() => {
-                  from.current = talks.length;
-                  list.showMore();
-                }}
-              >
-                {words.list.more}
-              </Button>
-              <span className="talks__shown t-meta">{say(words.list.shown, { n: talks.length, all: total })}</span>
-            </div>
-          )}
+        <Find {...head} tools={tools?.find} list={drawn}>
+          {drawn()}
         </Find>
         {!narrowed && (
           <section className="talks__every" aria-labelledby="every-subject">

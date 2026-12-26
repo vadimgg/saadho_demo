@@ -33,6 +33,8 @@ export function useStayInSection(ref, design) {
   }, [design, ref]);
 
   return useCallback(() => {
+    // One in a line of its own stands before what changes, which can't leave it behind
+    if (ref.current?.closest('[data-part-in]')) return;
     // A section with nothing to choose has no menu, so nothing to call this
     before.current = ref.current?.getBoundingClientRect().bottom ?? null;
   }, [ref]);

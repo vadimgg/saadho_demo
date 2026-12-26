@@ -2,12 +2,19 @@
 .talks__count {
   display: flex;
   align-items: center;
+  flex-wrap: wrap;
   justify-content: space-between;
-  gap: 16px;
+  gap: 0 16px;
   min-height: 44px;
-  /* On a study page the menu of the cards stands at this line's end (study-section.css) */
-  padding-right: var(--menu-w, 0px);
-  color: var(--ink-3);
+  color: var(--ink-2);
+}
+
+/* What stands at the line's end: the way back to everything, and the head's own */
+.talks__end {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 16px;
 }
 
 .talks__clear {
@@ -19,10 +26,6 @@
   .talks__clear:hover {
     color: var(--clay-700);
   }
-}
-
-.talks__list {
-  position: relative;
 }
 
 .talks__more {
