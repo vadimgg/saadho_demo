@@ -2,8 +2,7 @@
    come with the page; the questions and summaries on the first touch of the search (search.addText);
    what is said, piece by piece, for each search (said.js). Used while the site is built. */
 
-/** "1:02:12" → 3732 */
-export const secondsOf = (length) => String(length).split(':').reduce((sum, part) => sum * 60 + +part, 0);
+import { lengthToSeconds } from './length.js';
 
 /** The talks people may see, newest first, from the collection `talks`. */
 export const inOrder = (entries) => entries
@@ -17,7 +16,7 @@ export const talksForPage = (entries) => inOrder(entries).map(({ id, data }) => 
   title: data.title,
   ...(data.subtitle && { subtitle: data.subtitle }),
   published: day(data.published),
-  seconds: secondsOf(data.length),
+  seconds: lengthToSeconds(data.length),
   language: data.language,
   topics: data.topics,
   tags: data.tags,

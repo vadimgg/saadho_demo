@@ -9,6 +9,7 @@
    Words are kept by sound, so that ध्यान and "dhyan" are in the same piece. The version changes with
    the words, so that a piece kept by the browser never meets a newer index. */
 
+import { readLine } from './transcript.js';
 import { soundsOf } from './sound.js';
 import { isHindi, isSmall, wordsOf } from './words.js';
 
@@ -17,17 +18,16 @@ const WORDS_IN_PIECE = 16_000;
 /** Lines of 15 seconds in a piece of text. */
 export const LINES_IN_PIECE = 40;
 
-const LINE = /^(?:(\d+):)?(\d+):(\d\d)\s+(.*)$/s;
-/** "1:02:12 what is said" → [3732, "what is said"]. */
-export function readLine(line) {
-  const [, hours = 0, minutes, seconds, text] = line.match(LINE) ?? [];
-  if (text === undefined) throw new Error(`A line of a transcript begins with its time, like "0:12 What is said": ${line.slice(0, 60)}`);
-  return [hours * 3600 + minutes * 60 + +seconds, text];
+/** A line of a transcript as [second, words]. The schema has seen every one by now. */
+function readSaid(line) {
+  const read = readLine(line);
+  if (!read) throw new Error(`A line of a transcript begins with its time, like "0:12 What is said": ${line.slice(0, 60)}`);
+  return read;
 }
 
 /** transcripts: [{ id, state, lines }], the newest talk first. → Map(name → what the piece holds). */
 export function saidPieces(transcripts) {
-  const told = transcripts.filter(({ state, lines }) => state !== 'off' && lines.length).map(({ id, lines }) => ({ id, lines: lines.map(readLine) }));
+  const told = transcripts.filter(({ state, lines }) => state !== 'off' && lines.length).map(({ id, lines }) => ({ id, lines: lines.map(readSaid) }));
   const words = wordPieces(told);
   const version = shortHash(JSON.stringify([told, words]));
   const pieces = new Map([['index', { version, talks: told.map(({ id, lines }) => [id, lines.length]), from: words.map(({ from }) => from) }]]);

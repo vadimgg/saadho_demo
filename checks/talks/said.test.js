@@ -1,7 +1,8 @@
 import { describe, expect, it } from 'vitest';
-import { inOrder, secondsOf, talksForPage, textForSearch, transcriptsInOrder } from '#lib/talks/load.js';
+import { inOrder, talksForPage, textForSearch, transcriptsInOrder } from '#lib/talks/load.js';
 import { makeSaid } from '#lib/talks/said.js';
-import { LINES_IN_PIECE, readLine, saidPieces } from '#lib/talks/saidPieces.js';
+import { LINES_IN_PIECE, saidPieces } from '#lib/talks/saidPieces.js';
+import { readLine } from '#lib/talks/transcript.js';
 
 /** A search over transcripts made up here, and the pieces it fetched. */
 function saying(transcripts) {
@@ -49,7 +50,8 @@ describe('what is said', () => {
   it('knows the hours', async () => {
     expect(await said('burns')).toMatchObject([{ at: 3732 }]);
     expect(readLine('1:02:12 what is said')).toEqual([3732, 'what is said']);
-    expect(() => readLine('what is said')).toThrow(/begins with its time/);
+    expect(readLine('what is said')).toBeNull();
+    expect(() => saidPieces([{ id: 'x', state: 'raw', lines: ['what is said'] }])).toThrow(/begins with its time/);
   });
 
   it('gives nothing for small words, or for nothing', async () => {
@@ -99,7 +101,6 @@ describe('what is loaded when', () => {
   it('puts the newest first and leaves out drafts', () => {
     expect(inOrder(entries).map(({ id }) => id)).toEqual(['new', 'old']);
     expect(talksForPage(entries)[0]).toEqual({ id: 'new', youtube: 'x'.repeat(11), title: 'new', published: '2026-12-08', seconds: 3732, language: 'hi', topics: ['mind'], tags: ['ego'] });
-    expect(secondsOf('12:12')).toBe(732);
   });
 
   it('sends the summaries and questions apart', () => {
