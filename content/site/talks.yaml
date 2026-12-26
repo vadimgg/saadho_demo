@@ -1,0 +1,29 @@
+# The talks' pages: what they are made of, and their words (the page adds the words here).
+#
+# features: each is a switch. One that is off ships no script and no markup, and its place is
+# not there. At launch the owner keeps the ones they want; all stand on while the design is
+# worked out, so every one can be seen.
+#
+#   said     search finds a talk by what is said in it, at its moment (needs transcripts)
+#   read     read what is said beside the film, the phrase being said marked (needs transcripts)
+#   two      read a talk in the other language too (needs a translation of its transcript)
+#   share    share a talk with its picture: the phone's share sheet, else WhatsApp, Facebook, X, Telegram, email
+#   line     share a line, or the talk from a moment: "from 4:12"
+#   lang     filter by Hindi or English
+#   length   filter by length
+#   resume   "go on where you stopped"
+#   save     save a talk for later, on this phone
+#   next     three close talks at the end of a talk's page
+#   ask      "Ask Gurudev", when no talk answers
+features:
+  said: true
+  read: true
+  two: true
+  share: true
+  line: true
+  lang: true
+  length: true
+  resume: true
+  save: true
+  next: true
+  ask: true

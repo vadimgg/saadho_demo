@@ -1,7 +1,7 @@
 import { readFileSync, readdirSync } from 'node:fs';
 import { parse } from 'yaml';
 
-/* astro:content, for the tests: the site's own pages, images and forms, read from their files. */
+/* astro:content, for the tests: the site's own pages, images, forms and talks, read from their files. */
 
 const root = new URL('../../', import.meta.url);
 const read = (path) => readFileSync(new URL(path, root), 'utf8');
@@ -19,6 +19,10 @@ const COLLECTIONS = {
   }),
   images: Object.entries(parse(read('assets/images.yaml'))).map(([id, data]) => ({ id, data })),
   forms: filesIn('content/forms', '.yaml').map((form) => ({ ...form, data: parse(read(form.filePath)) })),
+  talks: filesIn('content/talks', '.yaml').map((talk) => ({ ...talk, data: parse(read(talk.filePath)) })),
+  transcripts: filesIn('content/transcripts', '.yaml').map((file) => ({ ...file, data: parse(read(file.filePath)) })),
+  taxonomy: [{ id: 'taxonomy', data: parse(read('content/site/taxonomy.yaml')) }],
+  talksPage: [{ id: 'talks', data: parse(read('content/site/talks.yaml')) }],
 };
 
 export const getCollection = async (name) => COLLECTIONS[name];

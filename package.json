@@ -32,13 +32,14 @@
     "lucide-react": "^1.96.0",
     "node-html-parser": "^9.0.23",
     "react": "^19.3.1",
-    "react-dom": "^19.3.1"
+    "react-dom": "^19.3.1",
+    "yaml": "^2.9.1"
   },
   "devDependencies": {
     "pixelmatch": "^8.0.0",
     "playwright": "1.61.1",
     "pngjs": "^7.0.0",
-    "vitest": "^5.1.2",
-    "yaml": "^2.9.1"
+    "read-excel-file": "^9.3.32",
+    "vitest": "^5.1.2"
   }
 }
