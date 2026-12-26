@@ -109,6 +109,7 @@ export class UnfoldMotion {
     this.listen(window, 'resize', refit);
     this.listen(window.visualViewport, 'resize', refit);
     this.listen(window.visualViewport, 'scroll', refit);
+    this.listen(this.scroll, 'scroll', () => this.set({ scrolled: this.scroll.scrollTop }), { passive: true });
     // What is on it grew or shrank by itself, not through change()
     this.growth = new ResizeObserver(() => {
       if (this.sheet && Math.abs(this.card.offsetHeight - this.sheet.h) >= 1) this.refit(true);
@@ -556,14 +557,23 @@ export class UnfoldMotion {
     this.gliding = { from: before.sheet, to: this.sheet, pace, animation: this.playing[0] };
   }
 
-  /** The scroller begins at its top, or, when what is chosen (data-in-sight) is further down, with that a third down. */
+  /** The scroller begins at its top, or, when what is chosen (data-in-sight) is further down, with that about a
+      third down, beginning with a whole row. */
   showChosen() {
     this.scroll.scrollTop = 0; // not where it was left last time
+    this.set({ scrolled: 0 });
     const chosen = this.scroll.querySelector('[data-in-sight]');
     if (!chosen) return;
     const a = rectOf(chosen);
     const b = rectOf(this.scroll);
-    if (a.y + a.h > b.y + b.h - parseFloat(getComputedStyle(this.scroll).paddingBottom)) this.scroll.scrollTop = a.y - b.y - b.h / 3;
+    const css = getComputedStyle(this.scroll);
+    const foot = b.y + b.h - parseFloat(css.paddingBottom);
+    if (a.y + a.h <= foot) return;
+    const to = Math.min(a.y - b.y - b.h / 3, this.scroll.scrollHeight - this.scroll.clientHeight);
+    const above = b.y + parseFloat(css.scrollPaddingTop);
+    const row = [...chosen.closest('ul').children].map((el) => rectOf(el).y - above).findLast((y) => y <= to);
+    // …unless that would push the chosen one, near the list's end, under the foot
+    this.scroll.scrollTop = row > 0 && a.y + a.h - row <= foot ? row : to;
   }
 
   /** Scrolls a field to the middle of the sheet (never the page behind it). */
