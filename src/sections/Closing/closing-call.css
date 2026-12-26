@@ -4,7 +4,7 @@
 
    It is the page's last section, and reads as one: its line in the title's voice and its note
    in the lede's, at a section head's gap; the call at the room a section keeps above its call
-   (SectionCta), and the quiet line under it as close as a schedule's note is (ScheduleCall) */
+   (SectionCta), and the quiet line under it as close as a section's note is to its call */
 
 .closing-call {
   padding-block: var(--section-y) calc(var(--section-y) * 0.35);

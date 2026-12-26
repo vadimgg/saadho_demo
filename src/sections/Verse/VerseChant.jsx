@@ -23,8 +23,8 @@ const READ_AT = 0.62;
  * poem is in view). Once the reading reaches the name, the brush's two strokes are drawn out
  * from it either side, as a centred Quote stands its name between two lines. A line that
  * wraps on a phone wraps evenly, and more breath lies between two lines than inside one, so
- * it still reads as one line of verse. Same props as the kind's typedef (pages/program/programContent.js),
- * and the design's own:
+ * it still reads as one line of verse.
+ * The design's own props:
  * mark: the ornament under the title (icons/Ornament): 'tripundra', the brush's (the default),
  *       or one of the client's marks brushed in gold leaf, in the section's clay
  *       ('moon-over-waves', 'tripundra-bindu') or in its leaf ('moon-over-waves-gold',

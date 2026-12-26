@@ -77,8 +77,7 @@ const ABOVE_ANY_PAGE = 1000000;
 
 /**
  * How far the reader has come through a list: how many of its items have crossed a focus
- * line across the screen (their top at or above it): the steps of a walk (useWalk) and the
- * beads of the archived vigil (useStrung) are drawn as the reader passes them.
+ * line across the screen (their top at or above it), so the steps of a walk (useWalk) are drawn as the reader passes them.
  *
  * itemsRef: a ref holding the items' elements, in order (as they are when it starts).
  * line():   the line's distance from the top of the screen, in px. Measured when it starts

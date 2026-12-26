@@ -1,11 +1,11 @@
-/* The schedule led by its days (ScheduleDays.jsx), on the night or a light ground: a row each
+/* The schedule led by its days (ScheduleDays.jsx): a row each
    between hairlines, its days, its time and what it is, on the section's centred axis. A rule
    lies between one and the next, not edge to edge, drawn finer at its ends than in the middle. */
 
 .schedule-days {
   /* The room between the parts of a session (its day, days, time, name, words), the same each (geometry) */
   --session-gap: 0.5rem;
-  /* The colour of the stroke under the title and the times: the section's clay on a light ground */
+  /* The colour of the stroke under the title and the times */
   --schedule-mark: var(--section-accent);
   /* The rows are a little wider than reading text, so the longest run of days keeps to a line
      or two (geometry) */
@@ -15,12 +15,6 @@
   --days-rule-w: 20rem;
   --days-rule-h: 2px;
   --days-rule: color-mix(in srgb, var(--section-line) 70%, transparent);
-}
-
-/* Archive: the night is the archived 'days' design (src/archive/program/schedule/designs.js).
-   On the night, gold: it reads there, where the clay would sink (as the list on the night does) */
-.schedule-days--night {
-  --schedule-mark: var(--ochre);
 }
 
 .schedule-days__rule {

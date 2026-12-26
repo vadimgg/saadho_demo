@@ -3,7 +3,7 @@ import { island } from '#lib/island.jsx';
 import { QuoteIcon } from '#components/icons/QuoteIcon.jsx';
 import { CarouselControls } from '#sections/parts/CarouselControls.jsx';
 import { Section } from '#sections/parts/Section.jsx';
-import { SectionHead } from '#sections/parts/SectionHead.jsx';
+import { SectionHead, headingId } from '#sections/parts/SectionHead.jsx';
 import { useDeck } from '#sections/parts/useDeck.js';
 import '#sections/parts/deck.css';
 import './voices-carousel.css';
@@ -15,8 +15,7 @@ import './voices-carousel.css';
  * trackpad or the arrow keys once it has focus; the row snaps to each. One card at a phone's
  * width, two from a tablet's. Under the row a dot for each voice between two arrows (for a
  * mouse): those in view drawn out, and touching one brings that voice to the start of the row.
- * A quote in Devanagari is set in its own face (`lang`). Same props as the kind's typedef
- * (pages/program/programContent.js).
+ * A quote in Devanagari is set in its own face (`lang`).
  */
 export function VoicesCarousel({ id, eyebrow, title, titleEm, items }) {
   const row = useRef(null);
@@ -25,7 +24,7 @@ export function VoicesCarousel({ id, eyebrow, title, titleEm, items }) {
   return (
     <Section id={id} surface="sand" column={false} className="voices-carousel">
       <SectionHead id={id} eyebrow={eyebrow} title={title} titleEm={titleEm} align="center" />
-      <ol ref={row} className="deck voices-carousel__row" tabIndex={0} aria-label={title}>
+      <ol ref={row} className="deck voices-carousel__row" tabIndex={0} aria-labelledby={headingId(id)}>
         {items.map((v, i) => (
           <li key={i} ref={(el) => (cards.current[i] = el)} className="voices-carousel__card">
             <figure>

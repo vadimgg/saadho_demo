@@ -3,11 +3,21 @@ import { NEAR } from '#lib/near.js';
 import { readSection } from '#lib/readSection.js';
 import ProcessLine from './ProcessLine.jsx';
 import { process } from './process.js';
+import rowFits from './rowFits.js?raw';
 
 const { design, content, props } = await readSection(Astro, process);
 const Study = Astro.locals.study;
 ---
 
 <div class="page-part">
-  {Study ? <Study kind={process} design={design} content={content} /> : <ProcessLine client:visible={NEAR} {...props} />}
+  {
+    Study ? (
+      <Study kind={process} design={design} content={content} />
+    ) : (
+      <>
+        <ProcessLine client:visible={NEAR} {...props} />
+        <script is:inline set:html={rowFits} />
+      </>
+    )
+  }
 </div>

@@ -127,9 +127,7 @@
   background: var(--bark);
 }
 
-/* Archive: the flame and its light (to `.steps-verses__glow`) are the archived 'verses' design
-   (src/archive/program/steps/designs.js); live, only a last step with no painting draws them. */
-/* The lamp, where the time would be */
+/* The lamp of a last step without a painting, where the time would be */
 .steps-verses__flame {
   width: var(--flame);
   margin-inline: auto;
@@ -150,7 +148,7 @@
   --lamp-glow-mid: 11%;
 }
 
-/* ---------- The night in its painting (figure="painting") ----------
+/* ---------- The night in its painting ----------
    The painting lies behind the band's words with its subject on the lamp's place, spilling
    past it on every side; the band cuts it at its top and foot, the section at its sides. Its
    width sets its subject's size: about twice a phone's width, so the tripundra reads at the
@@ -158,7 +156,7 @@
 .steps-verses__step--painted {
   --mist-w: clamp(720px, 100vw, 1360px);
   /* The room the subject keeps where the flame stood: its three bands and the light close
-     round them (geometry of the painting; Prototype: the PNG's) */
+     round them (geometry of the paintings) */
   --mist-subject: calc(var(--mist-w) * 0.06);
   /* How far the painting fades into the night at the band's foot, so no edge of it shows
      where the band ends (and runs on into a dark section below). Long: the painting's mist is

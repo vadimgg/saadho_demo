@@ -7,7 +7,7 @@ export const list = {
   name: 'List',
   designs: {
     // A carousel on the night, each with its icon lit in gold
-    'gold-lit': { figure: 'gold', glow: true },
+    'gold-lit': {},
   },
   attrs: {},
   async read({ opening, items, parts }, attrs, page) {
@@ -17,15 +17,13 @@ export const list = {
       intro: toLines(opening),
       items: await Promise.all(
         items.map(async (it) => {
-          // <Icon name="gold-harmony" emblem="sangha" />: its gold icon, and the brush emblem that
-          // stands for it where a design draws those
+          // <Icon name="gold-harmony" />
           const icon = it.parts.find((p) => p.is === 'Icon')?.attrs;
           return {
             text: it.paragraphs[0]?.text,
             name: it.text,
             lead: it.lead || undefined,
-            emblem: icon?.emblem,
-            gold: icon?.name && (await imageNamed(icon.name)).src,
+            icon: icon?.name && (await imageNamed(icon.name)).src,
           };
         }),
       ),

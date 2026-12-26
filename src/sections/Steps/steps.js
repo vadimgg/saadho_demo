@@ -2,12 +2,12 @@ import { paintingNamed, picturesIn } from '#lib/images.js';
 import { toLines } from '#lib/readSection.js';
 import { callIn, noteIn } from '../call.js';
 
-/** Steps told as verses on the night: each ### a step, "### MahaShivRatri | the Night of Grace". */
+/** Steps told as verses, the last of them the night: each ### a step, "### MahaShivRatri | the Night of Grace". */
 export const steps = {
   name: 'Steps',
   designs: {
     // Each step's <Painting /> glowing over its words
-    vibhuti: { figure: 'painting' },
+    vibhuti: {},
   },
   attrs: {},
   async read({ opening, items, parts }, attrs, page) {

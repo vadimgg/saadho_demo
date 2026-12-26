@@ -3,13 +3,9 @@
    two arrows. */
 
 .list-carousel {
-  /* The emblem in the light: the size of a held flame, the figure of the section (geometry) */
-  --carousel-emblem: clamp(84px, 84px + 24 * var(--type-grow), 108px);
-  /* A painted icon in its place: its square, the share of it its glow takes on each side,
-     and how long it takes to brush on (geometry of the icons; the pace of the emblem's
-     painting) */
-  --carousel-painting: calc(var(--carousel-emblem) * 1.45);
-  --carousel-painting-glow: 0.14;
+  /* The icon: about the size of a held flame, the figure of the section; how long it takes to
+     brush on (geometry) */
+  --carousel-icon: clamp(109.2px, 109.2px + 31.2 * var(--type-grow), 140.4px);
   --carousel-paint: calc(var(--dur-bloom) * 1.6);
   --carousel-gap: var(--section-head-gap);
   /* One: on a phone the page's whole column, so it stands on the same axis as the head above
@@ -31,7 +27,7 @@
   margin-bottom: var(--section-item-gap);
 }
 
-/* The row's stage: what lies behind the row (the lit design's mist) is laid under it here, in
+/* The row's stage: what lies behind the row (the mist) is laid under it here, in
    the page's column, still while the row moves. A grid, so the row's air (below) reaches up
    out of it rather than moving it */
 .list-carousel__stage {
@@ -42,7 +38,7 @@
   timeline-scope: --carousel-row;
 }
 
-/* The row (deck.css) keeps a little air above, where its scrolling would otherwise cut the lamps'
+/* The row (deck.css) keeps a little air above, where its scrolling would otherwise cut the icons'
    light (below them are only words) */
 .list-carousel__row {
   --deck-gap: var(--carousel-gap);
@@ -78,42 +74,28 @@
 .list-carousel__head .section-head__title-em {
   color: var(--carousel-gold);
 }
-/* Archive: from here down to the lit (glow) rules, the emblem, the painted icon and the gold
-   icon without glow serve the archived carousel, painted and gold-on-teal lists
-   (src/archive/program/list/designs.js); the live design is the gold icon lit. */
 
-/* The emblem, across the slide's width so the lamp has room to reach */
+/* The icon's place, across the slide's width; the gold dust drifts round it over a field a little
+   wider than the icon (GoldDust) */
 .list-carousel__light {
   position: relative;
-  /* The lamp's light lies behind the emblem, in the slide's own layer */
   isolation: isolate;
   align-self: stretch;
   display: grid;
   place-items: center;
   margin-bottom: var(--icon-gap-below);
-  --lamp-reach: 20rem;
-  --lamp-glow: 34%;
-  --lamp-glow-mid: 12%;
+  --dust-w: calc(var(--carousel-icon) * 1.05);
+  --dust-h: calc(var(--carousel-icon) * 0.75);
 }
 
-.list-carousel__emblem {
-  width: var(--carousel-emblem);
-  height: var(--carousel-emblem);
-  color: var(--section-ink);
-}
-
-/* A painted icon in the emblem's place (figure="painting"). Its figure lies inside a glow of
-   its own, so its square is drawn larger than the emblem's for the figure to stand as tall,
-   and the glow's margin is taken back above and below, so the name keeps the emblem's
-   distance. It is brushed on from the left as the row arrives, a soft edge sweeping across
-   it, as the emblem's strokes are painted on, every one at once, so one that comes in later is
+/* The icon's artboard is wider than tall (6 : 5). It is brushed on from the left as the row
+   arrives, a soft edge sweeping across it, every one at once, so one that comes in later is
    already painted as it does.
    Reduced motion: the sweep's play ends at once (base.css), so it simply stands painted */
-.list-carousel__painting {
+.list-carousel__icon {
   display: block;
-  width: var(--carousel-painting);
-  height: var(--carousel-painting);
-  margin-block: calc(var(--carousel-painting) * var(--carousel-painting-glow) * -1);
+  width: var(--carousel-icon);
+  height: calc(var(--carousel-icon) * 5 / 6);
   object-fit: contain;
   -webkit-mask-image: linear-gradient(100deg, #000 40%, transparent 60%);
   mask-image: linear-gradient(100deg, #000 40%, transparent 60%);
@@ -123,7 +105,7 @@
   mask-position: 100% 0;
 }
 
-.list-carousel__row.is-seen .list-carousel__painting {
+.list-carousel__row.is-seen .list-carousel__icon {
   -webkit-mask-position: 0 0;
   mask-position: 0 0;
   animation: carousel-paint var(--carousel-paint) var(--ease-calm) both;
@@ -136,80 +118,16 @@
   }
 }
 
-/* A gold icon in the emblem's place (figure="gold"), on the teal it was painted on. Its artboard
-   is wider than tall (6 : 5) and its paint carries no glow, so the light is the page's, and
-   all of it lies behind the icon, so its strokes stay as crisp as they were brushed: a warm
-   pool gathered closer than the emblem's lamp, and under it, where the icons stand on one
-   baseline, a low glow along the ground, as a lamp lights the floor it stands on. It comes
-   up with the slide, and fades as it leaves */
-.list-carousel--gold {
-  --carousel-gold-icon: calc(var(--carousel-emblem) * 1.3);
-  --gold-floor: color-mix(in srgb, var(--ochre) 34%, transparent);
-  --gold-floor-mid: color-mix(in srgb, var(--ochre) 14%, transparent);
-  --gold-floor-low: color-mix(in srgb, var(--ochre) 4%, transparent);
-}
-
-.list-carousel--gold .list-carousel__light {
-  --lamp-reach: calc(var(--carousel-gold-icon) * 1.3);
-  --lamp-shape: 1.2;
-  --lamp-glow: 58%;
-  --lamp-glow-mid: 24%;
-  --lamp-mid-at: 40%;
-  /* the icons stand on one baseline, so their weight sits a little below the box's middle */
-  --lamp-at: 58%;
-}
-
-/* The glow on the ground: a flat pool of light centred on the baseline (388 of the
-   artboard's 400) */
-.list-carousel--gold .list-carousel__light::after {
-  content: '';
-  position: absolute;
-  z-index: -1;
-  left: 50%;
-  top: 97%;
-  width: calc(var(--carousel-gold-icon) * 1.4);
-  aspect-ratio: 4.5;
-  translate: -50% -50%;
-  border-radius: 50%;
-  /* eased toward its rim, so it has no edge */
-  background: radial-gradient(closest-side, var(--gold-floor), var(--gold-floor-mid) 32%, var(--gold-floor-low) 64%, transparent);
-  pointer-events: none;
-  opacity: 0;
-  transition: opacity var(--dur-slow) var(--ease-tone);
-}
-
-.list-carousel--gold .list-carousel__slide.is-lit .list-carousel__light::after {
-  opacity: 1;
-  transition: opacity var(--dur-bloom) var(--ease-bloom) var(--dur-slow);
-}
-
-/* Its paint carries no glow to take back, so it keeps its own box */
-.list-carousel__painting--gold {
-  width: var(--carousel-gold-icon);
-  height: calc(var(--carousel-gold-icon) * 5 / 6);
-  margin: 0;
-}
-
-/* Lit (glow): the icon, in the client's lit amber, is the light itself, as in their painting,
-   on the night or on a dark ground the design lays under it. Its glow is orange, not
-   gold: on a cool dark, gold light mixes toward olive, where the painting's orange warms the
-   dark it falls on. Its glow is light, a soft halo rather than a bloom, so the brushstrokes
-   stay crisp. It has no lamp's pool behind it (ListCarousel leaves it out) and no glow on the
-   ground, and gold dust drifts round it, over a field a little wider than the icon (GoldDust).
-   The halo is on a wrapper, outside the sweep's mask, so it arrives with the paint and runs
-   past the icon's box */
-.list-carousel--glow {
+/* The icon is the light itself, as in the client's painting: its glow is orange, not gold (on a
+   cool dark, gold light mixes toward olive), a soft halo outside the sweep's mask, so it arrives
+   with the paint and runs past the icon's box. Two reaches, in px: a brushstroke's width, then a
+   little more. None at the paint's own edge, so the strokes stay crisp; and short, since on the cool
+   night orange this faint turns a dull grey (geometry) */
+.list-carousel__glow {
   --glow-near: color-mix(in srgb, var(--pigment-ember) 40%, transparent);
   --glow-far: color-mix(in srgb, var(--pigment-ember) 16%, transparent);
-}
-
-.list-carousel--glow .list-carousel__light {
-  --dust-w: calc(var(--carousel-gold-icon) * 1.05);
-  --dust-h: calc(var(--carousel-gold-icon) * 0.75);
-}
-
-.list-carousel--glow .list-carousel__light::after {
-  content: none;
+  display: block;
+  filter: drop-shadow(0 0 4px var(--glow-near)) drop-shadow(0 0 12px var(--glow-far));
 }
 
 /* The mist behind the row: one cloud across the row's places, laid on the stage, so it stays
@@ -226,7 +144,7 @@
    drives it (--carousel-row), over a reach of scroll longer than any row's, so the mist moves
    the same for every pixel scrolled, however many experiences there are.
    Reduced motion: the mist stays still (--motion) */
-.list-carousel--glow {
+.list-carousel {
   --mist-warm: color-mix(in srgb, var(--pigment-ember) 60%, var(--on-dark-2));
   --mist-cool: var(--on-dark-2);
   --mist-strength: 0.32;
@@ -234,20 +152,20 @@
   --mist-reach: 20000px;
   /* how far past the page's column it reaches each side, and how long it takes to dissolve at
      each end (geometry, by the icon, so a phone's one cloud keeps its round shape) */
-  --mist-spill: calc(var(--carousel-gold-icon) * 0.3);
-  --mist-fade: var(--carousel-gold-icon);
+  --mist-spill: calc(var(--carousel-icon) * 0.3);
+  --mist-fade: var(--carousel-icon);
 }
 
 .list-carousel__mist {
-  --mist-wisps: url('../../../assets/paintings/mist.webp') 38% 50% / calc(var(--carousel-gold-icon) * 4.5) auto repeat-x;
+  --mist-wisps: url('../../../assets/paintings/mist.webp') 38% 50% / calc(var(--carousel-icon) * 4.5) auto repeat-x;
   --mist-ends: linear-gradient(90deg, transparent, #000 var(--mist-fade), #000 calc(100% - var(--mist-fade)), transparent);
   --mist-rise: linear-gradient(transparent, rgb(0 0 0 / 0.45) 22%, #000 40%, #000 60%, rgb(0 0 0 / 0.45) 78%, transparent);
   position: absolute;
   z-index: -1;
   inset-inline: calc(var(--mist-spill) * -1);
   /* its middle at 56% down an icon's box (5/6 of an icon tall), and as tall as 1.45 icons */
-  top: calc(var(--carousel-gold-icon) * (5 / 6 * 0.56 - 0.725));
-  height: calc(var(--carousel-gold-icon) * 1.45);
+  top: calc(var(--carousel-icon) * (5 / 6 * 0.56 - 0.725));
+  height: calc(var(--carousel-icon) * 1.45);
   background: linear-gradient(var(--mist-cool), var(--mist-warm) 62%, var(--mist-cool));
   -webkit-mask: var(--mist-wisps), var(--mist-ends), var(--mist-rise);
   -webkit-mask-composite: source-in;
@@ -271,14 +189,6 @@
     -webkit-mask-position: calc(38% - var(--mist-reach) * var(--mist-parallax) * var(--motion)) 50%, 0 0, 0 0;
     mask-position: calc(38% - var(--mist-reach) * var(--mist-parallax) * var(--motion)) 50%, 0 0, 0 0;
   }
-}
-
-/* The bloom's two reaches, in px: a brushstroke's width, then a little more. Light, and none
-   at the paint's own edge, so the strokes stay crisp; and short, since on the cool night
-   orange this faint turns it a dull grey round the icon (geometry) */
-.list-carousel__glow {
-  display: block;
-  filter: drop-shadow(0 0 4px var(--glow-near)) drop-shadow(0 0 12px var(--glow-far));
 }
 
 /* Its name in the serif's heading, and its sentence under it in the body's sans, at the

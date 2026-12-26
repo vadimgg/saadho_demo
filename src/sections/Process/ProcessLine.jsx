@@ -25,11 +25,11 @@ import './process-line.css';
  * As the reader comes to the steps (useArrivals), the stroke is drawn from one mark to the next
  * and each mark put down as it reaches it, steps reached together one after another; once, on
  * the way down: a step passed unseen, or reached in a leap, is simply there (data-arrived). The
- * words are always there to be read. Same props as the kind's typedef
- * (pages/program/programContent.js); a step's `icon` stands in its mark's place, larger.
+ * words are always there to be read.
+ *
  * stacked: how it stands when it doesn't fit a row, 'line' (the default: the line running down
- * beside the steps) or 'centred' (one centred axis, a step set off from the last by the
- * brush's divider, the arrival's with its flame in the middle, the arrival's with its flame, as a phone reads a column of verses).
+ *          beside the steps) or 'centred' (one centred axis, a step set off from the last by the
+ *          brush's divider, the arrival's with its flame in the middle).
  * ground: lays the section's `backdrop` (the content's: a very pale painting, the misty Himalaya)
  *          behind the whole section from edge to edge, on the paper it is painted on, the steps
  *          over its sky and peaks (line-misty). Without a backdrop there is none.
@@ -55,8 +55,10 @@ export function ProcessLine({ id, eyebrow, title, titleEm, intro, steps, cta, no
       <SectionHead id={id} eyebrow={eyebrow} title={title} titleEm={titleEm} intro={intro} align="center" className="process-line__head" />
       <ol
         ref={list}
-        className={cx('process-line__steps', steps.some((s) => s.icon) && 'process-line__steps--icons')}
-        data-layout={row ? 'row' : 'column'}
+        className="process-line__steps"
+        // The browser's to say, before React and after (rowFits.js, useRowFits)
+        data-layout="column"
+        suppressHydrationWarning
         style={{ '--from': walk.from }}
       >
         {steps.map((s, i) => {
@@ -69,15 +71,11 @@ export function ProcessLine({ id, eyebrow, title, titleEm, intro, steps, cta, no
               style={{ '--i': i }}
             >
               <span className="process-line__mark" data-arrived={still(i)} aria-hidden="true">
-                {s.icon ? (
-                  <img className={cx('process-line__icon', i < walk.reached && 'is-drawn')} src={s.icon} alt="" decoding="async" />
-                ) : (
-                  <Ornament
-                    className={cx('process-line__marker', arrival && 'process-line__marker--arrival')}
-                    name={arrival ? 'flame' : 'dot'}
-                    drawn={i < walk.reached}
-                  />
-                )}
+                <Ornament
+                  className={cx('process-line__marker', arrival && 'process-line__marker--arrival')}
+                  name={arrival ? 'flame' : 'dot'}
+                  drawn={i < walk.reached}
+                />
               </span>
               {/* Stacked and centred, the brush's divider stands in the marks' place between steps */}
               {centred && i > 0 && (

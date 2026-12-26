@@ -20,10 +20,9 @@ export const mantra = {
     return {
       intro: toLines(opening),
       syllables: syllables.map(({ attrs, opening: [meaning] }) => ({ ...attrs, meaning: meaning?.text })),
-      om: om && { sound: om, text: '', script: omScript },
+      om: om && { sound: om, script: omScript },
       body: texts(body),
       bodyAccent: body.flatMap((p) => p.em)[0],
-      terms: [],
     };
   },
 };

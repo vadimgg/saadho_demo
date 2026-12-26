@@ -13,7 +13,7 @@ export const schedule = {
   name: 'Schedule',
   designs: {
     // Led by its days, on the paper
-    'days-light': { surface: 'paper' },
+    'days-light': {},
   },
   attrs: {
     // The zone the times are in: its offset from UTC, and its name

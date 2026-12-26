@@ -31,7 +31,6 @@ import './gallery-cards.css';
  * Sizes (gallery-cards.css): on an upright screen a card is about three fifths of the screen's
  * width, a sliver of each neighbour at the edges; on a wide one about a quarter, one neighbour
  * whole each side. Photos are set in one upright frame (5:6), cropped by their own `position`.
- * Takes the gallery kind's props (programContent.js).
  */
 export function GalleryCards({ id, eyebrow, title, intro, photos, backdrop, surface = backdrop ? 'dawn' : 'night' }) {
   const row = useRef(null);

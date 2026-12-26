@@ -30,12 +30,6 @@
   --pace: calc(var(--dur-draw) * 2);
 }
 
-.process-line__steps--icons {
-  /* A painted icon stands in its mark's place, at a size it reads at */
-  --mark-w: 40px;
-  --mark-h: 40px;
-}
-
 /* The opening line keeps a reading measure */
 .process-line__head {
   max-width: var(--measure);
@@ -121,22 +115,6 @@
 .process-line__marker--arrival {
   --ornament-gold: var(--section-accent);
   width: var(--mark-w);
-}
-
-/* The painted icon in a mark's place, coming up out of a faint impression; multiplied into
-   the sand, so its gold deepens instead of washing out */
-.process-line__icon {
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-  mix-blend-mode: multiply;
-  opacity: 0.14;
-  transition: opacity var(--dur-slow) var(--ease-tone);
-}
-
-.process-line__icon.is-drawn {
-  opacity: 1;
-  transition: opacity var(--dur-bloom) var(--ease-bloom) var(--wait);
 }
 
 /* The stroke on to the next mark, timed as that step is: drawn as it is reached */

@@ -3,8 +3,7 @@ import { InkLine } from '#components/icons/BrushIcons.jsx';
 import './button.css';
 
 /**
- * variant: primary | secondary | tint (clay wash in a clay outline: Donate) | light (on photos) | cream (on dark) | text
- *          (text draws its own hairline, InkLine)
+ * variant: primary | tint (clay wash in a clay outline: Donate) | text (draws its own hairline, InkLine)
  * iconAfter: usually <ArrowIcon />, which leans forward on hover
  * faces / face: alternate contents keyed by name, with the active key in `face`.
  * size: md | sm
