@@ -1,0 +1,14 @@
+/* A small painting in its own colours (PaintedIcon.jsx). One its parent draws comes up as light
+   does, in place, so reduced motion changes nothing. */
+.painted-icon {
+  display: block;
+}
+
+.painted-icon--paint {
+  opacity: 0;
+  transition: opacity var(--dur-slow) var(--ease-tone);
+}
+
+.painted-icon--paint.is-drawn {
+  opacity: 1;
+}

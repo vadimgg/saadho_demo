@@ -4,7 +4,7 @@ import { ViewerZoneContext } from '#lib/viewerZone.js';
 import { OWN_ZONE, pageGroups, sectionMenus } from './choiceGroups.js';
 import { DesignGuard } from './DesignGuard.jsx';
 import { PICKED, STUDIES } from './designs.js';
-import { nightIcons } from './night/nightIcons.jsx';
+import { redrawn } from './night/icons.js';
 import { repainted } from './paintings.js';
 import { priced } from './process/prices.js';
 import { SectionMenu } from './SectionMenu.jsx';
@@ -53,7 +53,8 @@ export default function StudySection({ kind, picked, design, content, page }) {
 
   const { theme, marks, shrine, daybreak, price, tz } = looks;
   const painted = repainted(kind, content, { theme: theme.current, shrine: shrine.current, daybreak: daybreak.current });
-  const drawn = kind === 'process' ? priced(painted, price.current) : painted;
+  const redrew = redrawn(kind, painted, menus[0].groups);
+  const drawn = kind === 'process' ? priced(redrew, price.current) : redrew;
   const name = names.join(', ');
   return (
     <>
@@ -63,7 +64,7 @@ export default function StudySection({ kind, picked, design, content, page }) {
           {/* Drawn anew with each design, as the page would draw it; of a section in parts, only the
               part that changes, so what was chosen and opened on it stays */}
           <DesignGuard key={inParts ? kind : name} name={name}>
-            <Design {...drawn} {...look} {...nightIcons(kind, looks)} />
+            <Design {...drawn} {...look} />
           </DesignGuard>
         </ViewerZoneContext.Provider>
       </MarkSetContext.Provider>
