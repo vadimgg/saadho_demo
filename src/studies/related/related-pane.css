@@ -84,6 +84,7 @@
 }
 
 .related-pane__photo {
+  --photo-paper: var(--paper-sheet);
   position: absolute;
   inset: 0;
 }

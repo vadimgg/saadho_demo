@@ -21,9 +21,8 @@
   margin-bottom: var(--section-title-gap);
 }
 
-/* Printed on the paper (BloomPhoto: the paper's cream shows through its whites, so nothing
-   here may isolate it), square on a phone and never taller than most of a tablet's screen,
-   its foot dissolving into the paper the words stand on */
+/* Printed on the paper (BloomPhoto: its whites are the paper's cream), square on a phone and never
+   taller than most of a tablet's screen, its foot dissolving into the paper the words stand on */
 .related-portrait__photo {
   position: relative;
   /* As wide as the screen, so on a tablet its height gives way rather than its width */

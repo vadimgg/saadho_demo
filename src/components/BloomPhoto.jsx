@@ -18,7 +18,7 @@ import './bloom-photo.css';
  *          showing it again is instant. The parent asks a little ahead of showing it
  *          (when you first reach for the header, or open the phone menu).
  * The parent places and feathers it (className) and may set its pace (see the CSS).
- * Printing needs paper beneath it: a parent with a background, in the same stacking context.
+ * It is printed on the page's paper; on another, the parent names it (--photo-paper).
  */
 export function BloomPhoto({ photo, shown, inView = false, load = true, decorative = false, className, fetchPriority }) {
   const ref = useRef(null);

@@ -99,6 +99,7 @@
 /* The page's photograph in a circle, a hairline round it so its light edge never melts into
    the row (BloomPhoto sizes itself by its own box) */
 .related-notice__portrait {
+  --photo-paper: var(--paper-sheet);
   grid-area: photo;
   position: relative;
   width: 64px;

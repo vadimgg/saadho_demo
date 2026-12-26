@@ -6,8 +6,7 @@
    One quiet list under the logo; the section's photo rests on the right like a
    landscape, printed onto the paper. Each link owns its panel (so Tab moves from a
    link into its pages); all panels sit in the same place inside the sheet.
-   The panel itself never fades (an ancestor's opacity would isolate the photo's
-   blend); its photo and rows fade on their own. Height follows the list. */
+   The panel itself never fades; its photo and rows fade on their own. Height follows the list. */
 .nav__panel {
   position: absolute;
   top: 100%;
@@ -43,6 +42,7 @@
    Printed onto the sheet's cream; short feathered edges let it meet the cream without
    a line. Its box begins where the list ends, so the photo never sits under text. */
 .nav__panel-media {
+  --photo-paper: var(--paper-sheet);
   --content-left: max(var(--gutter), (100% - var(--container)) / 2);
   position: absolute;
   top: 0;

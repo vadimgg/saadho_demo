@@ -45,6 +45,7 @@
 /* The photograph's leaf: printed to the card's edges, as tall as the words beside it and
    never less than a picture's worth (BloomPhoto sizes itself by its own box) */
 .related-diptych__photo {
+  --photo-paper: var(--paper-sheet);
   grid-area: photo;
   position: relative;
   min-height: 11rem;
