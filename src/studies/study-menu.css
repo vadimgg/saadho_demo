@@ -1,11 +1,13 @@
 /* The studies' menu (StudyMenu.jsx): a tool, not part of the page, so it looks the same wherever
    it stands: smoky glass, cream words. The Studies button beside it is the same glass (study-bar.css) */
 .study-menu {
+  /* The button; and the rows of the list, a little taller */
+  --button: 28px;
   --step: 34px;
   --tallest: 60dvh;
   /* What the list keeps clear of: the header, and at the foot the Studies button and the bottom bar */
   --clear-top: calc(var(--nav-h) + 8px);
-  --clear-bottom: calc(var(--gutter) + var(--tabbar-room, 0px) + var(--step) + 8px);
+  --clear-bottom: calc(4px + var(--tabbar-room, 0px) + var(--button) + 8px);
   position: relative;
   min-width: 0;
   max-width: 100%;
@@ -15,8 +17,10 @@
 /* A finger's targets; and a phone's list leaves some of the section to see */
 @media (pointer: coarse) {
   .study-menu {
+    --button: 44px;
     --step: 44px;
     --tallest: 46dvh;
+    --clear-bottom: calc(var(--gutter) + var(--tabbar-room, 0px) + var(--button) + 8px);
   }
 }
 
@@ -26,54 +30,43 @@
   border-radius: var(--r-pill);
 }
 
-.study-menu__pill,
+.study-menu__open,
 .study-menu__list {
   background: color-mix(in srgb, var(--glass-smoky) 80%, transparent);
   backdrop-filter: var(--glass-smoky-filter);
   border: 1px solid var(--line-dark);
 }
 
-.study-menu__pill {
-  display: flex;
-  align-items: stretch;
-  width: fit-content;
-  max-width: 100%;
-  border-radius: var(--r-pill);
-  white-space: nowrap;
-}
-
-.study-menu__step {
-  width: var(--step);
-  height: var(--step);
-}
-
 .study-menu__open {
   display: flex;
   align-items: center;
   gap: 6px;
-  min-width: 0;
-  min-height: var(--step);
+  width: fit-content;
+  max-width: 100%;
+  min-height: var(--button);
+  padding-inline: 14px 10px;
+  border-radius: var(--r-pill);
+  white-space: nowrap;
 }
 
-/* Without steps beside it, the name keeps the pill's room itself, and an arrow says it opens */
-.study-menu__open:only-child {
-  padding-inline: 16px;
+/* A small plain chevron: a tool's, not the brush's; it turns over while the list is open */
+.study-menu__chevron {
+  flex: none;
+  width: 6px;
+  height: 6px;
+  margin: -3px 0 0 2px;
+  border: solid currentcolor;
+  border-width: 0 1.5px 1.5px 0;
+  rotate: 45deg;
+  transition: rotate var(--dur-quick) var(--ease-tone);
 }
 
-.study-menu__down {
-  margin-left: 4px;
-  rotate: 90deg;
-}
-
-@media (hover: hover) {
-  .study-menu__open:hover .study-menu__of {
-    color: inherit;
-  }
+.study-menu__open[aria-expanded='true'] .study-menu__chevron {
+  margin-top: 3px;
+  rotate: 225deg;
 }
 
 .study-menu__of,
-.study-menu__dot,
-.study-menu__none,
 .study-menu__note,
 .study-menu__label {
   color: var(--on-dark-2);
@@ -82,20 +75,6 @@
 .study-menu__name {
   overflow: hidden;
   text-overflow: ellipsis;
-}
-
-/* Nothing else to choose yet: fainter, and only words */
-.study-menu__pill--only {
-  align-items: center;
-  gap: 6px;
-  min-height: var(--step);
-  padding-inline: 16px;
-  background: color-mix(in srgb, var(--glass-smoky) 72%, transparent);
-  border-color: transparent;
-}
-
-.study-menu__none {
-  margin-left: 6px;
 }
 
 .study-menu__list {

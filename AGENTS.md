@@ -120,10 +120,11 @@ from `images.yaml`; decoration has none.
 A page's look is what its MDX says. Other designs are tried on its study page, `/study/<its address>`.
 While you work (`make dev`) a Studies button stands bottom left on every page, and leads there.
 
-- **The menus:** each section has one at its top right: `‹ gallery · window-mala ›` steps through the
-  designs, and the name opens the list, with whatever else can be tried there (a painting, the
-  daybreak, a time zone). Beside the Studies button is the whole page's (theme, marks, bar card), with the
-  way back to the page's own looks. The button hides and shows them all; what is chosen stays.
+- **The menus:** each section has one at its top right, a plain drop-down button, `gallery: cards-paper ⌄`
+  (a tool, so a plain chevron and no brush), that opens the list of designs, with whatever else can be tried
+  there (a painting, the daybreak, a time zone). A section with nothing to choose has none. Beside the
+  Studies button is the whole page's, `theme: nightfall ⌄`, with Marks and the bar's card under their own
+  headings and the way back to the page's own looks. The button hides and shows them all; what is chosen stays.
 - **The address says what is chosen**, so a link shows it: `?faq=ask`, `?theme=valley`. Where a page has two
   sections of a kind, `?faq.<id>=ask` is one of them. `src/studies/choiceGroups.js` lists what there is.
 - **For a screenshot,** `?studies=0` leaves the button and the menus out, on any page.
