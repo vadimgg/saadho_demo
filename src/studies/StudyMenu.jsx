@@ -66,7 +66,7 @@ export function StudyMenu({ name, groups, onChoose, children }) {
         <span className="study-menu__chevron" aria-hidden="true" />
       </button>
       {open && (
-        <div className="study-menu__list" id={id} ref={list}>
+        <div className="study-menu__list" id={id} ref={list} data-short={listed.some((g) => g.low) || undefined}>
           <div className="study-menu__groups">
             {listed.map((group) => (
               <div key={group.key} className="study-menu__group" role="radiogroup" aria-labelledby={`${id}-${group.label}`}>

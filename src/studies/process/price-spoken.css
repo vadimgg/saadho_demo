@@ -1,0 +1,20 @@
+/* A step's figure as one phrase (PriceSpoken.jsx), following the step's alignment. */
+
+.price-spoken {
+  margin: 0;
+  /* Deeper than the accent, to hold over the painting's darker ridges */
+  color: var(--clay-700);
+}
+
+.price-spoken:not(:first-child) {
+  margin-top: var(--section-text-gap);
+}
+
+.price-spoken__amount {
+  white-space: nowrap;
+}
+
+/* Goes to the next line whole, and breaks inside only where it is longer than the line */
+.price-spoken__per {
+  display: inline-block;
+}

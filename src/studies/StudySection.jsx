@@ -6,6 +6,7 @@ import { DesignGuard } from './DesignGuard.jsx';
 import { PICKED, STUDIES } from './designs.js';
 import { useMenusShown } from './menusShown.js';
 import { repainted } from './paintings.js';
+import { priced } from './process/prices.js';
 import { choose, join, useChoices, useSections } from './study.js';
 import { StudyMenu } from './StudyMenu.jsx';
 import { useGoneUnderHeader } from './useGoneUnderHeader.js';
@@ -38,8 +39,9 @@ export default function StudySection({ kind, picked, design, content, page }) {
   const [Design, look] = studied[name] ?? [PICKED[kind], picked[name]];
   const stay = useStayInSection(rail, name);
 
-  const { theme, marks, shrine, daybreak, tz } = looks;
-  const drawn = repainted(kind, content, { theme: theme.current, shrine: shrine.current, daybreak: daybreak.current });
+  const { theme, marks, shrine, daybreak, price, tz } = looks;
+  const painted = repainted(kind, content, { theme: theme.current, shrine: shrine.current, daybreak: daybreak.current });
+  const drawn = kind === 'process' ? priced(painted, price.current) : painted;
   return (
     <>
       {shown && groups.some((g) => g.options.length > 1) && (

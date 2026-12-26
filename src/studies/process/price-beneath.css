@@ -1,0 +1,24 @@
+/* A step's figure in two lines (PriceBeneath.jsx), following the step's alignment. */
+
+.price-beneath {
+  margin: 0;
+}
+
+.price-beneath:not(:first-child) {
+  margin-top: var(--section-text-gap);
+}
+
+.price-beneath__amount,
+.price-beneath__per {
+  display: block;
+}
+
+.price-beneath__amount {
+  /* Deeper than the accent, to hold over the painting's darker ridges */
+  color: var(--clay-700);
+  white-space: nowrap;
+}
+
+.price-beneath__per {
+  color: var(--section-ink-2);
+}

@@ -6,6 +6,7 @@ import { Section } from '#sections/parts/Section.jsx';
 import { SectionHead } from '#sections/parts/SectionHead.jsx';
 import { SectionCta } from '#sections/parts/SectionCta.jsx';
 import { useRowFits } from '#sections/Process/useRowFits.js';
+import { ProcessFigure } from '#sections/Process/ProcessFigure.jsx';
 import './process-sentence.css';
 
 /**
@@ -24,9 +25,10 @@ import './process-sentence.css';
  * unseen, or reached in a leap, is simply there (data-arrived). The words are always there to be
  * read. Same props as the kind's content (src/sections/Process/process.js, `read`); it keeps no place
  * for a step's label or icon.
- * Reduced motion: nothing travels; the arrows fade in where they would be drawn.
+ * Reduced motion: nothing travels; the arrows fade in where they would be drawn. `Figure` is what
+ * sets a step's figure (prices.js).
  */
-export function ProcessSentence({ id, eyebrow, title, titleEm, intro, steps, cta, note }) {
+export function ProcessSentence({ id, eyebrow, title, titleEm, intro, steps, cta, note, Figure = ProcessFigure }) {
   const list = useRef(null);
   const items = useRef([]);
   const row = useRowFits(list);
@@ -44,7 +46,12 @@ export function ProcessSentence({ id, eyebrow, title, titleEm, intro, steps, cta
             style={{ '--i': i }}
           >
             <h3 className="process-sentence__title t-statement-m">{s.title}</h3>
-            {s.text && <p className="process-sentence__text t-body-s">{s.text}</p>}
+            {(s.text || s.figure) && (
+              <div className="process-sentence__text">
+                {s.text && <p className="t-body-s">{s.text}</p>}
+                {s.figure && <Figure figure={s.figure} />}
+              </div>
+            )}
             {/* On to the next step, drawn as that step is reached */}
             {i < last && (
               <span
