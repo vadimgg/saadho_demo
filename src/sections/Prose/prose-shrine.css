@@ -52,12 +52,6 @@
   display: block;
 }
 
-/* The stroke under the title, in the lamp's gold */
-.prose-shrine__rule {
-  margin-inline: auto;
-  color: var(--ochre);
-}
-
 .prose-shrine__body {
   max-width: var(--letter-w);
   margin-inline: auto;

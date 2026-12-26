@@ -1,8 +1,8 @@
 import { island } from '#lib/island.jsx';
 import { cx } from '#lib/cx.js';
-import { Ornament } from '#components/icons/Ornament.jsx';
 import { Section } from '#sections/parts/Section.jsx';
 import { SectionHead } from '#sections/parts/SectionHead.jsx';
+import { TitleMark } from '#sections/parts/TitleMark.jsx';
 import { NightPainting } from '#sections/parts/NightPainting.jsx';
 import { LampVoice } from './LampVoice.jsx';
 import './prose-shrine.css';
@@ -32,7 +32,7 @@ export function ProseShrine({ id, eyebrow, title, titleEm, titleSize, body, wide
         titleEm={titleEm}
         titleSize={titleSize}
         align="center"
-        mark={<Ornament className="prose-shrine__rule" name="rule-m" />}
+        mark={<TitleMark name="rule-m" />}
       />
       {body.length > 0 && (
         <div className="prose-shrine__body">

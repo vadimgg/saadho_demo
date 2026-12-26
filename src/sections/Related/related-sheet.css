@@ -2,10 +2,8 @@
    stroke, then one soft sheet, the photograph on one side and the words on the other. Under
    each other on a phone, the photograph first; side by side with room. */
 
-/* The stroke under the title, in the lamp's gold, centred; the head's own gaps above and below */
-.related-sheet__rule {
-  display: flex;
-  justify-content: center;
+/* The stroke under the title, in the lamp's gold */
+.related-sheet__stroke {
   color: var(--ochre);
 }
 

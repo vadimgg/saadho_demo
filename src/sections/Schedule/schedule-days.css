@@ -5,7 +5,7 @@
 .schedule-days {
   /* The room between the parts of a session (its day, days, time, name, words), the same each (geometry) */
   --session-gap: 0.5rem;
-  /* The colour of the stroke under the title and the times */
+  /* The colour of the days' labels and the times */
   --schedule-mark: var(--section-accent);
   /* The rows are a little wider than reading text, so the longest run of days keeps to a line
      or two (geometry) */
@@ -15,11 +15,6 @@
   --days-rule-w: 20rem;
   --days-rule-h: 2px;
   --days-rule: color-mix(in srgb, var(--section-line) 70%, transparent);
-}
-
-.schedule-days__rule {
-  margin-inline: auto;
-  color: var(--schedule-mark);
 }
 
 .schedule-days__head {
