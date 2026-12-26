@@ -90,6 +90,11 @@
   transition: opacity var(--dur-quick) var(--ease-tone);
 }
 
+/* What it changes stands low in the section, and is to be seen while it is chosen */
+.study-menu__list[data-short] {
+  --tallest: 20rem;
+}
+
 .study-menu__list[data-up] {
   top: auto;
   bottom: calc(100% + 6px + var(--lift));

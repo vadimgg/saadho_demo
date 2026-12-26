@@ -5,6 +5,7 @@ import { Ornament } from '#components/icons/Ornament.jsx';
 import { Section } from '#sections/parts/Section.jsx';
 import { SectionHead } from '#sections/parts/SectionHead.jsx';
 import { SectionCta } from '#sections/parts/SectionCta.jsx';
+import { ProcessFigure } from '#sections/Process/ProcessFigure.jsx';
 import './process-rows.css';
 
 /**
@@ -21,9 +22,10 @@ import './process-rows.css';
  * words are always there to be read. Same props as the kind's content
  * (src/sections/Process/process.js, `read`); a step's `icon` stands over its label, in the place the
  * flame keeps.
- * Reduced motion: nothing travels; the strokes fade in where they would be ruled.
+ * Reduced motion: nothing travels; the strokes fade in where they would be ruled. `Figure` is what
+ * sets a step's figure (prices.js).
  */
-export function ProcessRows({ id, eyebrow, title, titleEm, intro, steps, cta, note }) {
+export function ProcessRows({ id, eyebrow, title, titleEm, intro, steps, cta, note, Figure = ProcessFigure }) {
   const items = useRef([]);
   const walk = useArrivals(items);
   const last = steps.length - 1;
@@ -61,7 +63,12 @@ export function ProcessRows({ id, eyebrow, title, titleEm, intro, steps, cta, no
                     {s.title}
                   </h3>
                 </div>
-                {s.text && <p className="process-rows__text t-body">{s.text}</p>}
+                {(s.text || s.figure) && (
+                  <div className="process-rows__text">
+                    {s.text && <p className="t-body">{s.text}</p>}
+                    {s.figure && <Figure figure={s.figure} />}
+                  </div>
+                )}
               </li>
             );
           })}
