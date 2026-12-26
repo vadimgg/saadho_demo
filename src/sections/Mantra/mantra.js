@@ -13,6 +13,7 @@ export const mantra = {
     om: z.string().optional(),
     omScript: z.string().optional(),
   },
+  holds: { opening: Infinity, body: true, parts: { Syllable: Infinity } },
   // Words before the syllables open the section; those after them are its body
   read({ opening, body, parts }, { om, omScript }) {
     const syllables = parts.filter((p) => p.is === 'Syllable');

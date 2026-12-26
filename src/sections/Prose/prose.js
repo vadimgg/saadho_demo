@@ -1,4 +1,5 @@
 import { z } from 'astro/zod';
+import { EMBLEMS } from '#components/icons/emblems.js';
 import { paintingNamed } from '#lib/images.js';
 import { texts } from '#lib/readSection.js';
 
@@ -12,7 +13,7 @@ export const prose = {
   attrs: {
     painting: z.string().optional(),
     // The brush emblem over the quote (src/components/icons/emblems.js)
-    emblem: z.string().optional(),
+    emblem: z.enum(Object.keys(EMBLEMS)).optional(),
     // 'highlight' sets the quote as a paragraph's highlight, for a long one
     quoteSize: z.enum(['s', 'm', 'l', 'highlight']).optional(),
     // 'small' for a title that is a long line on a laptop
@@ -20,9 +21,9 @@ export const prose = {
     // The paragraphs run on the quote's wider measure
     wide: z.boolean().optional(),
   },
+  holds: { opening: Infinity, quote: true },
   async read({ quote, opening }, { painting, emblem, quoteSize, titleSize, wide }) {
     if (!quote && !opening.length) throw new Error('needs a paragraph or a quote');
-    if (quote && !quote.name) throw new Error('has a quote that needs whose words they are: a last line like "> — Gurudev"');
     return {
       titleSize,
       quote: quote && { ...quote, size: quoteSize },

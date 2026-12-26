@@ -1,4 +1,4 @@
-import { PART_TAGS } from '#lib/readSection.js';
+import { PART_TAGS } from '#lib/smallTags.js';
 import Closing from './Closing/Closing.astro';
 import Faq from './Faq/Faq.astro';
 import Flow from './Flow/Flow.astro';

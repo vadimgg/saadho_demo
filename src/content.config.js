@@ -3,16 +3,29 @@ import { file, glob } from 'astro/loaders';
 import { z } from 'astro/zod';
 import { MARK_SETS } from '#components/icons/markSets.js';
 import { formWords } from '#forms/words.js';
+import { checkTags } from '#lib/pageTags.js';
 
 /* What content/ and assets/images.yaml may hold. A file that doesn't fit stops the build and is
    named, with what is wrong in it. What a page's sections may hold is with each section
    (src/sections/<Kind>/<kind>.js). */
 
+/** The pages' files, their tags checked before anything is made of them (lib/pageTags.js). */
+function pageFiles() {
+  const files = glob({ base: './content/pages', pattern: '**/*.mdx', generateId: ({ entry }) => entry.replace(/\.mdx$/, '') });
+  return {
+    ...files,
+    async load(context) {
+      await files.load(context);
+      for (const page of context.store.values()) await checkTags(page);
+    },
+  };
+}
+
 const link = z.strictObject({ label: z.string(), href: z.string() });
 
 /** A page: content/pages/programs/mahashivratri.mdx is /programs/mahashivratri. */
 const pages = defineCollection({
-  loader: glob({ base: './content/pages', pattern: '**/*.mdx', generateId: ({ entry }) => entry.replace(/\.mdx$/, '') }),
+  loader: pageFiles(),
   schema: z.strictObject({
     title: z.string(),
     // For search engines and shared links

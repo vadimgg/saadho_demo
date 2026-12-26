@@ -10,6 +10,7 @@ export const list = {
     'gold-lit': {},
   },
   attrs: {},
+  holds: { opening: Infinity, items: 1, itemParts: { Icon: 1 }, parts: { Outro: 1, Cta: 1 } },
   async read({ opening, items, parts }, attrs, page) {
     if (!items.length) throw new Error('needs an item: a line that starts with ###');
     const outro = parts.find((p) => p.is === 'Outro');

@@ -1,4 +1,6 @@
 import { z } from 'astro/zod';
+import { GOLD_MARKS } from '#components/icons/goldMarks.js';
+import { ORNAMENTS } from '#components/icons/ornaments.js';
 import { photoNamed } from '#lib/images.js';
 
 /** The page's opening: its title (the page's own), a line under it, a photograph and its facts. */
@@ -14,11 +16,12 @@ export const hero = {
   attrs: {
     photo: z.string(),
     // A brush mark painted on over the title (Ornament's names)
-    mark: z.string().optional(),
+    mark: z.enum([...Object.keys(ORNAMENTS), ...Object.keys(GOLD_MARKS)]).optional(),
     byline: z.string().optional(),
     // A phone's shorter line, so the words stand clear of the face
     ledeNarrow: z.string().optional(),
   },
+  holds: { opening: 1, title: false },
   async read({ opening }, { photo, mark, byline, ledeNarrow }, page) {
     const [lede] = opening;
     return {

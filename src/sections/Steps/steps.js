@@ -10,6 +10,7 @@ export const steps = {
     vibhuti: {},
   },
   attrs: {},
+  holds: { opening: Infinity, items: 1, itemParts: { Painting: 1 }, parts: { Cta: 1, Note: 1 } },
   async read({ opening, items, parts }, attrs, page) {
     if (!items.length) throw new Error('needs a step: a line that starts with ###');
     return {
