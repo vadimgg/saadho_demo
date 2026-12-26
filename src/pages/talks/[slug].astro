@@ -9,7 +9,7 @@ export async function getStaticPaths() {
   const entries = await getCollection('talks');
   const texts = new Map(textForSearch(entries).map((text) => [text.id, text]));
   const { tags } = (await getEntry('taxonomy', 'taxonomy')).data;
-  const { card, list, talk: own } = (await getEntry('talksPage', 'talks')).data;
+  const { features, card, list, talk: own } = (await getEntry('talksPage', 'talks')).data;
   const { theme, marks, section } = (await getEntry('pages', 'talks')).data;
   return talksForPage(entries).map((talk) => ({
     params: { slug: talk.id },
@@ -17,7 +17,7 @@ export async function getStaticPaths() {
       page: { title: talk.title, description: texts.get(talk.id)?.summary, theme, marks, section, draft: true },
       talk: { ...talk, ...texts.get(talk.id) },
       tags: talk.tags.map((key) => ({ key, name: tags.find((t) => t.key === key).name })),
-      words: { card, list, talk: own },
+      words: { features, card, list, talk: own },
     },
   }));
 }

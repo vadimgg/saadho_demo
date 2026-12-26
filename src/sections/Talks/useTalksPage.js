@@ -1,9 +1,10 @@
 import { useCallback, useEffect, useMemo, useState, useSyncExternalStore } from 'react';
+import { useMediaQuery } from '#lib/hooks.js';
 import { isPlainClick } from '#lib/links.js';
 import { NOTHING, addressOf, readAddress, subjectOf } from '#lib/talks/address.js';
 import { countChoices, passes } from '#lib/talks/filters.js';
 import { say } from '#lib/talks/tell.js';
-import { useAllTalks } from './useTalksData.js';
+import { useAllTalks, useTexts } from './useTalksData.js';
 
 /* The page's address changes under it, by this hook or by the browser's Back */
 const listeners = new Set();
@@ -20,7 +21,7 @@ function write(address, push, topic) {
   listeners.forEach((tell) => tell());
 }
 
-/** How many talks "Show more talks" adds. */
+/** How many talks are shown at first, and how many "Show more talks" adds. */
 const STEP = 12;
 
 /**
@@ -28,10 +29,11 @@ const STEP = 12;
  * so a link shows it and Back undoes it. The page is built with its first talks (`built`); the rest
  * are fetched as it wakes, and from then on everything is worked out here.
  *
+ * Cards: the list's design, which may say how many are enough at a time and that it needs the texts
  * Returns { head, list, context }: what the head is given (find/README.md), what the list is, and
  * what their pieces share (TalksContext).
  */
-export function useTalksPage({ base, title, subject: builtOn, topics, tags, first, words, built }) {
+export function useTalksPage({ base, title, subject: builtOn, topics, tags, first, words, built }, Cards) {
   const where = useSyncExternalStore(
     follow,
     () => window.location.pathname + window.location.search,
@@ -57,8 +59,12 @@ export function useTalksPage({ base, title, subject: builtOn, topics, tags, firs
   const [opened, setOpened] = useState({ of, more: 0 });
   const more = opened.of === of ? opened.more : 0;
   const narrowed = Boolean(chosen || language || length);
-  // One more where the newest is large, so the rows under it are whole
-  const shown = STEP + (narrowed ? 0 : 1) + more;
+  const oneColumn = useMediaQuery('(max-width: 699px)');
+  const step = (oneColumn && Cards.phoneStep) || STEP;
+  // One more where the newest takes a line of two, so the rows under it are whole
+  const shown = step + (narrowed || oneColumn ? 0 : 1) + more;
+  const listed = (on ?? built.talks).slice(0, shown);
+  const texts = useTexts(built.talks, Cards.needsTexts && listed);
 
   useEffect(() => {
     const now = chosen ? say(words.titleOn, { subject: names[chosen] }) : title;
@@ -133,11 +139,11 @@ export function useTalksPage({ base, title, subject: builtOn, topics, tags, firs
       search: { q, type: (typed) => choose({ q: typed || null }), close: () => choose({ q: null }) },
     },
     list: {
-      talks: (on ?? built.talks).slice(0, shown),
+      talks: listed.map((talk) => texts.get(talk.id) ?? talk),
       total,
       narrowed,
       clear: () => choose({ topic: null, tag: null, language: null, length: null }),
-      showMore: () => setOpened({ of, more: more + STEP }),
+      showMore: () => setOpened({ of, more: more + step }),
     },
   };
 }

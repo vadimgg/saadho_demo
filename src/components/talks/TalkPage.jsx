@@ -1,10 +1,12 @@
+import { useMemo } from 'react';
 import { Chip } from '#components/Chip.jsx';
 import { ArrowIcon } from '#components/icons/BrushIcons.jsx';
 import { Ornament } from '#components/icons/Ornament.jsx';
 import { island } from '#lib/island.jsx';
 import { dayOf, langOf, lengthInWords } from '#lib/talks/tell.js';
 import { Film } from './Film.jsx';
-import { useFilm } from './useFilm.js';
+import { TalksContext } from './TalksContext.js';
+import { useTalkFilm } from './useTalkFilm.js';
 import './talk-page.css';
 
 /**
@@ -12,15 +14,25 @@ import './talk-page.css';
  * talk:  as lib/talks/load.js gives it, with its summary and questions
  * tags:  its subjects: [{ key, name }];  base: the address of the talks
  */
-export function TalkPage({ talk, tags, base, words }) {
-  const film = useFilm({ talk });
+export function TalkPage(props) {
+  const { words } = props;
+  const context = useMemo(() => ({ words, features: words.features }), [words]);
+  return (
+    <TalksContext.Provider value={context}>
+      <Talk {...props} />
+    </TalksContext.Provider>
+  );
+}
+
+function Talk({ talk, tags, base, words }) {
+  const film = useTalkFilm(talk);
   return (
     <article className="talk-page container">
       <a className="talk-page__back t-meta" href={base}>
         <ArrowIcon /> {words.talk.back}
       </a>
       <div className="talk-page__main">
-        <Film talk={talk} film={film} label={words.card.play} soon />
+        <Film {...film} soon />
         <h1 className="talk-page__title t-title-s" lang={langOf(talk.title)}>{talk.title}</h1>
         {talk.subtitle && <p className="talk-page__subtitle" lang={langOf(talk.subtitle)}>{talk.subtitle}</p>}
         <p className="talk-page__meta t-meta">

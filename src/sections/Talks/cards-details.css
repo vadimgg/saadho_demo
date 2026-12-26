@@ -1,0 +1,330 @@
+/* The talks as cards of two faces (CardsDetails.jsx): the film, and what it is about */
+.cards-details {
+  gap: 44px;
+  margin-top: 14px;
+}
+
+@media (min-width: 700px) {
+  .cards-details {
+    gap: 52px 36px;
+    align-items: start;
+  }
+
+  .card-details--large {
+    grid-column: 1 / -1;
+  }
+}
+
+.card-details {
+  position: relative;
+  min-width: 0;
+  container-type: inline-size;
+}
+
+.card-details__in {
+  /* The film once it is drawn back into its corner, as wide as a row's picture */
+  --small: 104px;
+  /* How far the paper reaches past the words, so they keep the page's edge */
+  --out: 14px;
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.card-details__title a {
+  overflow-wrap: anywhere;
+  transition: color var(--dur) var(--ease);
+}
+
+.card-details__title a:lang(hi) {
+  line-height: 1.5;
+}
+
+@media (hover: hover) {
+  .card-details__title a:hover {
+    color: var(--clay-600);
+  }
+}
+
+/* ---------- The paper under the words ----------
+   Coming back, the film covers the words before they go: they fade a moment after it sets out */
+.card-details__sheet {
+  position: absolute;
+  inset: calc(var(--out) * -1);
+  border-radius: var(--r-lg);
+  background: var(--paper-grain), var(--paper-sheet);
+  box-shadow: 0 0 0 1px var(--edge-soft), var(--shadow-sm);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--dur-fold) var(--ease-tone) var(--dur-press);
+}
+
+/* ---------- The film's face ---------- */
+.card-details__film {
+  z-index: 2;
+  overflow: hidden;
+  border-radius: var(--r-md);
+  transform-origin: 0 0;
+  transition:
+    transform var(--dur-slow) var(--ease-unfold),
+    border-radius var(--dur-slow) var(--ease-unfold);
+}
+
+.card-details__name {
+  margin-top: 15px;
+  transition: opacity var(--dur) var(--ease-tone) var(--dur-release);
+}
+
+.card-details__meta {
+  position: relative;
+  z-index: 1;
+  margin-top: 19px;
+  /* The turn's place */
+  padding-right: 104px;
+  color: var(--ink-3);
+  transition: opacity var(--dur) var(--ease-tone);
+}
+
+.card-details__language {
+  opacity: 0;
+  transition: opacity var(--dur) var(--ease-tone);
+}
+
+/* ---------- The details' face ---------- */
+.card-details__about {
+  position: absolute;
+  inset: 0 0 calc(var(--type-meta-size) * var(--type-meta-lh));
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+  opacity: 0;
+  transition: opacity var(--dur) var(--ease-tone) var(--dur-quick);
+}
+
+.card-details__about .talk-subjects {
+  margin-top: 5px;
+}
+
+.card-details__words {
+  flex: 1;
+  width: 100%;
+  min-height: 0;
+  margin: 7px 0 4px;
+  overflow: hidden;
+  color: var(--ink-2);
+}
+
+.card-details__words [hidden] {
+  display: none;
+}
+
+.card-details__asked .talk-question {
+  margin-top: 10px;
+}
+
+.card-details__asked:first-child .talk-question:first-child {
+  margin-top: 0;
+}
+
+/* Closer than a finger's height to the words over it, which its touch reaches past */
+.card-details__about .talk-onward {
+  position: relative;
+  min-height: 35px;
+}
+
+.card-details__about .talk-onward::after {
+  content: '';
+  position: absolute;
+  inset: -5px 0 -4px;
+}
+
+.card-details__when {
+  display: none;
+  color: var(--ink-3);
+}
+
+/* ---------- The one control ----------
+   The word at rest; once the film has come to lie there, the film itself */
+.card-details__turn {
+  --pen: 18px;
+  position: absolute;
+  z-index: 3;
+  right: 0;
+  bottom: -10px;
+  display: grid;
+  align-items: center;
+  justify-items: end;
+  min-width: 96px;
+  height: 44px;
+  color: var(--clay-600);
+  -webkit-tap-highlight-color: transparent;
+}
+
+.card-details__to,
+.card-details__back {
+  grid-area: 1 / 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  transition: opacity var(--dur) var(--ease-tone);
+}
+
+.card-details__to {
+  transition-delay: var(--dur-fold);
+}
+
+.card-details__back {
+  --pen: 13px;
+  gap: 5px;
+  margin: 5px;
+  padding: 1px 8px 1px 6px;
+  border-radius: var(--r-pill);
+  background: color-mix(in srgb, var(--shade) 66%, transparent);
+  color: var(--cream-light);
+  opacity: 0;
+}
+
+@media (hover: hover) {
+  .card-details__turn:hover {
+    color: var(--clay-700);
+  }
+}
+
+@media (scripting: none) {
+  .card-details__turn {
+    display: none;
+  }
+}
+
+/* ---------- Turned to the details ---------- */
+.card-details.is-open {
+  z-index: 1;
+}
+
+.is-open .card-details__sheet {
+  opacity: 1;
+  transition: opacity var(--dur-unfold) var(--ease-tone);
+}
+
+.is-open .card-details__film {
+  border-radius: calc(var(--r-sm) / var(--k));
+  transform: translate(var(--x), var(--y)) scale(var(--k));
+  transition-duration: var(--dur-unfold);
+}
+
+.is-open .card-details__film .film__sign {
+  opacity: 0;
+}
+
+.is-open .card-details__name {
+  opacity: 0;
+  transition-delay: 0s;
+}
+
+.is-open .card-details__about {
+  opacity: 1;
+  transition: opacity var(--dur-fold) var(--ease-tone) var(--dur-press);
+}
+
+.is-open .card-details__language {
+  opacity: 1;
+  transition-delay: var(--dur-quick);
+}
+
+.is-open .card-details__turn {
+  bottom: 0;
+  place-items: end;
+  width: var(--small);
+  height: calc(var(--small) * 9 / 16);
+  border-radius: var(--r-sm);
+}
+
+.is-open .card-details__to {
+  opacity: 0;
+  transition-delay: 0s;
+}
+
+.is-open .card-details__back {
+  opacity: 1;
+  transition-delay: var(--dur-fold);
+}
+
+/* ---------- The newest, where there is width for it ----------
+   The film on the left, its title beside it. Turned, the words have the whole width, and the
+   questions a column of their own */
+@container (min-width: 600px) {
+  .card-details--large .card-details__in {
+    --small: 128px;
+    grid-template-columns: 1.25fr 1fr;
+    grid-template-rows: 1fr auto auto 1fr;
+    column-gap: 28px;
+  }
+
+  .card-details--large .card-details__film {
+    grid-area: 1 / 1 / 5 / 2;
+    align-self: start;
+  }
+
+  .card-details--large .card-details__name {
+    grid-area: 2 / 2;
+    margin-top: 0;
+  }
+
+  .card-details--large .card-details__meta {
+    grid-area: 3 / 2;
+    margin-top: 8px;
+    padding: 0;
+  }
+
+  .card-details--large.is-open .card-details__meta {
+    opacity: 0;
+  }
+
+  .card-details--large .card-details__about {
+    bottom: 0;
+  }
+
+  .card-details--large .card-details__when {
+    display: block;
+  }
+
+  .card-details--large .card-details__words {
+    display: grid;
+    grid-template-columns: 1fr 1.25fr;
+    gap: 28px;
+    align-items: start;
+    margin: 14px 0 16px;
+  }
+
+  .card-details--large .card-details__words > :only-child {
+    grid-column: 1 / -1;
+    max-width: var(--measure);
+  }
+
+  .card-details--large .card-details__asked .talk-question:first-child {
+    margin-top: 0;
+  }
+}
+
+/* A small phone's film is lower, and so is the room its words will have: a little more air at the
+   foot gives them one more line */
+@container (max-width: 330px) {
+  .card-details__meta {
+    margin-top: 23px;
+  }
+}
+
+/* Reduced motion: the film doesn't travel. It dims where it is, and comes up in its other place */
+@media (prefers-reduced-motion: reduce) {
+  .card-details__film,
+  .is-open .card-details__film {
+    transition:
+      opacity var(--dur) var(--ease-tone),
+      transform 0s linear var(--dur),
+      border-radius 0s linear var(--dur);
+  }
+
+  .card-details[data-turning] .card-details__film {
+    opacity: 0;
+  }
+}

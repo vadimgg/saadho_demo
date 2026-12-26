@@ -18,8 +18,8 @@ export const talks = {
     },
     // How a talk stands in the list
     card: {
-      // Its picture, its title, and a line
-      plain: {},
+      // Two faces: its film, played where it stands, and what it is about
+      details: {},
     },
   },
   attrs: {},
