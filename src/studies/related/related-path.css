@@ -67,6 +67,7 @@
 
 /* The print (BloomPhoto sizes itself by its parent's box), its corners following the card's */
 .related-path__photo {
+  --photo-paper: var(--paper-sheet);
   position: relative;
   aspect-ratio: 3 / 2;
   border-radius: calc(var(--r-lg) - var(--card-pad));

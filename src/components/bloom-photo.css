@@ -2,7 +2,11 @@
    Bloom photo (BloomPhoto.jsx): printed onto the paper, opening in black and white,
    slightly close; it settles back as colour blooms outward from the face.
 
-   Multiply makes the photo's whites become the paper's cream, so it sits on the page.
+   Its whites become the paper's cream, so it sits on the page: the paper's colour is multiplied
+   over it (::after), inside its own layer. So what it lies on must be that paper, flat:
+   --photo-paper, the page's own unless its parent says another. Never blended with the page itself:
+   a blend makes one group of everything round it, and in Chrome the header's glass then had only
+   the header to blur, not the page.
    The colour copy shows through a soft circle at --focus whose radius (--bloom,
    registered in styles/motion.css) widens past the corners.
 
@@ -21,12 +25,19 @@
 
 .bloom-photo {
   overflow: hidden;
-  mix-blend-mode: multiply;
   opacity: 0;
   transition: opacity var(--photo-out, 200ms var(--ease-tone));
-  /* Keep this blended layer steady from first frame to last, so the browser never
-     hands it off mid-way (that hand-off is what made the colours blink at the end) */
+  /* Keep this layer steady from first frame to last, so the browser never hands it off mid-way
+     (that hand-off is what made the colours blink at the end); it also holds the blend in */
   will-change: opacity;
+}
+
+.bloom-photo::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--photo-paper, var(--paper));
+  mix-blend-mode: multiply;
 }
 
 .bloom-photo.is-shown {

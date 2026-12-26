@@ -62,9 +62,8 @@
   margin-bottom: var(--section-title-gap);
 }
 
-/* The photograph on the page's own paper (BloomPhoto multiplies it into what lies beneath, so
-   nothing here may isolate it): its edges dissolve into the paper over a margin of the print,
-   as ink thins at the edge of a block, so no edge is ever cut (geometry) */
+/* The photograph on the page's own paper (BloomPhoto): its edges dissolve into the paper
+   over a margin of the print, as ink thins at the edge of a block, so no edge is ever cut (geometry) */
 .related-print__photo {
   --print-feather: 14%;
   position: relative;
