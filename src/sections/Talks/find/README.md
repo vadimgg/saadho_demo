@@ -44,6 +44,10 @@ nothing has the page as it is.
 | `tagLinks` | in the list of every subject at the page's foot each tag is a link of its own |
 | `keepsCell` | it gives the list a `cell`: as many talks are shown as make whole rows with it |
 
+A head may also set a few things of the list by custom properties on its own root: no place for the cell just now, no
+room over the talks, the newest from edge to edge on a phone, or as large as ever in a list that has closed up beside
+something. `src/components/talks/talk-list.css` names them; `FindCorner` uses them all.
+
 **Parts for heads being tried**, in `src/studies/talks/`, none of which says how a head looks:
 
 - `usePlaces(props)`: the subjects in the five places of `places` in talks.yaml. Given a head's props it returns

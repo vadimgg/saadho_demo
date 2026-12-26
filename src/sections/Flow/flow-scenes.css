@@ -253,7 +253,7 @@
   --ember-reach: calc(var(--coin) / 2 - 4px);
 }
 
-/* The bar's painted lotus (BarIcon) in a ring, the night's own dark within it so the thread
+/* The moment's drawing (BarIcon, PaintedIcon) in a ring, the night's own dark within it so the thread
    passes behind; it comes in as the ember does */
 .flow-scenes__coin {
   display: grid;
@@ -278,6 +278,11 @@
 
 .flow-scenes__coin-icon {
   --bar-icon-w: calc(var(--coin) * 0.8);
+}
+
+/* A square painting's corners are bare, so it nearly fills the ring */
+.flow-scenes__coin-painting {
+  width: 78%;
 }
 
 .flow-scenes__moment--culmination .flow-scenes__mark {

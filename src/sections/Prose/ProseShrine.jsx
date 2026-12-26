@@ -15,7 +15,7 @@ import './prose-shrine.css';
  * is lit as it arrives and dissolves into the night at its edges, under the words around it
  * (NightPainting). Without a backdrop it is the letter alone. `wide`: our words run on his wider measure.
  */
-export function ProseShrine({ id, eyebrow, title, titleEm, titleSize, body, wide, quote, emblem, backdrop, Diya }) {
+export function ProseShrine({ id, eyebrow, title, titleEm, titleSize, body, wide, quote, emblem, backdrop }) {
   return (
     <Section
       id={id}
@@ -44,7 +44,7 @@ export function ProseShrine({ id, eyebrow, title, titleEm, titleSize, body, wide
         </div>
       )}
       {backdrop && <NightPainting className="prose-shrine__painting" backdrop={backdrop} />}
-      {quote && <LampVoice className="prose-shrine__voice" quote={quote} emblem={emblem} Diya={Diya} />}
+      {quote && <LampVoice className="prose-shrine__voice" quote={quote} emblem={emblem} />}
     </Section>
   );
 }

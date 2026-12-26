@@ -1,7 +1,9 @@
-/* The talks as cards of two faces (CardsDetails.jsx): the film, and what it is about */
+/* The talks as cards of two faces (CardsDetails.jsx): the film, and what it is about. */
 .cards-details {
+  /* How much nearer what a head keeps among the talks may come to those under it */
+  --cell-near: 20px;
   gap: 44px;
-  margin-top: 14px;
+  margin-top: var(--list-top, 14px);
 }
 
 @media (min-width: 700px) {
@@ -310,8 +312,27 @@
   }
 }
 
+/* On a phone a head may have its film reach the screen's edges (talk-list.css) */
+@media (max-width: 699px) {
+  .card-details--large .card-details__film {
+    margin-inline: calc(var(--lead-bleed, 0px) * -1);
+  }
+
+  .card-details--large:not(.is-open) :is(.card-details__film, .film) {
+    border-radius: var(--lead-round, var(--r-md));
+  }
+}
+
 /* Where the list has the page's whole width: the film over two of the three columns, its words in the third */
 @media (min-width: 1024px) {
+  [data-wide] .card-details--large {
+    margin-right: var(--lead-out, 0px);
+  }
+
+  .card-details--large :is(.card-details__name, .card-details__meta, .card-details__open, .card-details__turn) {
+    visibility: var(--lead-words, visible);
+  }
+
   [data-wide] .card-details--large .card-details__in {
     grid-template-columns: calc((200% - 36px) / 3) minmax(0, 1fr);
     column-gap: 36px;

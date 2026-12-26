@@ -1,7 +1,7 @@
 import { isZone } from '#lib/viewerZone.js';
 import { SITE_TRAY } from '#nav/tabbar/trayDesign.js';
 import { MARK_SET_NAMES } from './marks.js';
-import { DIYAS, FLAMES, LOTUSES } from './night/icons.js';
+import { drawingsFor, placesOf } from './night/icons.js';
 import { DAYBREAKS, SHRINES, isShrine } from './paintings.js';
 import { PRICES, hasFigure } from './process/prices.js';
 import { chosen } from './study.js';
@@ -56,7 +56,6 @@ const ZONES = {
  */
 export function pageGroups(choices, page) {
   const one = (key, label, names, own, more) => group(choices, { label, keys: [key], names, own, ...more });
-  const drawing = (key, label, previews) => one(key, label, ['original', ...Object.keys(previews)], 'original', { previews, note: null });
   const zone = choices.get('tz');
   return {
     theme: page.theme ? one('theme', 'Theme', THEMES, page.theme) : one('theme', 'Theme', [NO_THEME, ...THEMES], NO_THEME),
@@ -64,9 +63,6 @@ export function pageGroups(choices, page) {
     tray: one('tray', 'Bar card', TRAYS, SITE_TRAY.name),
     // The passage over Ardhanarishvara, over the Shivalinga instead
     shrine: one('shrine', 'Painting', SHRINES, SHRINES[0]),
-    diya: drawing('diya', 'Diya', DIYAS),
-    lotus: drawing('lotus', 'Lotus', LOTUSES),
-    flame: drawing('flame', 'Flame', FLAMES),
     // How the night's flow ends
     daybreak: one('daybreak', 'Daybreak', DAYBREAKS, DAYBREAKS[0]),
     // How a step's figure, the contribution's amount, is set
@@ -89,6 +85,8 @@ export function sectionMenus(choices, section, page, sections) {
   }));
 }
 
+const DRAWN = { diya: 'Diya', lotus: 'Lotus', flame: 'Flame' };
+
 /**
  * What can be tried on one section: its designs first, then whatever else shows in it.
  * section:  as the page's sections are kept (study.js)
@@ -102,9 +100,8 @@ function sectionGroups(choices, section, page, sections) {
   return [
     group(choices, { label: 'Design', keys: [mine, kind], key: alone || !id ? kind : mine, names: designs, own: design }),
     isShrine(content) && page.shrine,
-    kind === 'prose' && content.emblem && content.quote && page.diya,
-    kind === 'flow' && content.icon && content.moments.length > 1 && page.lotus,
-    kind === 'flow' && content.icon && page.flame,
+    // The small drawings on the night: the section's content says which are its own
+    ...placesOf(kind, content).map((place) => group(choices, { label: DRAWN[place], keys: [place], ...drawingsFor(place, content) })),
     kind === 'flow' && content.backdrop && page.daybreak,
     kind === 'process' && hasFigure(content) && page.price,
     kind === 'schedule' && page.tz,
