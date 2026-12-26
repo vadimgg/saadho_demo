@@ -1,0 +1,70 @@
+/* Every year, and the months of the one being read (YearsPanel.jsx): a leaf of the sheet's paper laid
+   over the talks. It stands under what opened it, which places it */
+.years-panel {
+  padding: 10px 12px 14px;
+  /* Clear of the phone's bottom bar */
+  scroll-margin-bottom: calc(var(--tabbar-room, 0px) + 12px);
+  border-radius: var(--r-lg);
+  background: var(--paper-grain), var(--paper-sheet);
+  box-shadow: var(--shadow-pop);
+}
+
+.years-panel__years {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(70px, 1fr));
+}
+
+.years-panel__year {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  min-height: 68px;
+  border-radius: var(--r-md);
+}
+
+.years-panel__count {
+  color: var(--ink-3);
+}
+
+/* Which year's the months are */
+.years-panel__of {
+  margin-top: 8px;
+  padding: 14px 10px 2px;
+  border-top: 1px solid var(--line);
+  color: var(--ink-3);
+}
+
+.years-panel__months {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(48px, 1fr));
+}
+
+.years-panel__month {
+  display: grid;
+  place-items: center;
+  min-height: 44px;
+  border-radius: var(--r-md);
+  color: var(--ink-2);
+}
+
+.years-panel :is(.years-panel__year, .years-panel__month) {
+  transition:
+    background-color var(--dur-slow) var(--ease-tone),
+    color var(--dur-slow) var(--ease-tone);
+}
+
+.years-panel [aria-current],
+.years-panel [aria-current] .years-panel__count {
+  color: var(--clay-600);
+}
+
+.years-panel [aria-current] {
+  background-color: color-mix(in srgb, var(--clay-600) 8%, transparent);
+}
+
+@media (hover: hover) {
+  .years-panel a:hover {
+    color: var(--clay-600);
+  }
+}

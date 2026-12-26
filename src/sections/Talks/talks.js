@@ -23,6 +23,11 @@ export const talks = {
       // Two faces: its film, played where it stands, and what it is about
       details: {},
     },
+    // How one goes on through the list
+    more: {
+      // A button at its foot that adds the next, and how many of all are on show
+      button: {},
+    },
   },
   attrs: {},
   holds: { title: false },

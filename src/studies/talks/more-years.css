@@ -1,0 +1,105 @@
+/* The list in chapters, a year each (MoreYears.jsx) */
+.more-years__year + .more-years__year {
+  margin-top: 56px;
+}
+
+.more-years__name {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  min-height: 56px;
+}
+
+.more-years__open {
+  --pen: 15px;
+}
+
+.more-years__open > button {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  white-space: nowrap;
+}
+
+.more-years__open > button .pen-icon {
+  color: var(--clay-600);
+  transition: rotate var(--dur-release) var(--ease);
+}
+
+.more-years__open > button[aria-expanded='true'] .pen-icon {
+  rotate: 180deg;
+}
+
+@media (hover: hover) {
+  .more-years__open > button:hover {
+    color: var(--clay-600);
+  }
+}
+
+/* The brush's line from the name to the count */
+.more-years__rule {
+  flex: 1;
+  min-width: 0;
+  color: color-mix(in srgb, var(--ochre) 70%, transparent);
+}
+
+.more-years__rule .ornament {
+  width: 100%;
+  height: 8px;
+}
+
+.more-years__count {
+  color: var(--ink-3);
+}
+
+/* What it opens lies over the talks, under the name */
+.more-years__name .years-panel {
+  position: absolute;
+  z-index: 2;
+  top: 100%;
+  right: 0;
+  left: 0;
+}
+
+/* ---------- The year in the bar under the header ---------- */
+.more-years__here {
+  --pen: 14px;
+  padding-inline: 10px;
+}
+
+.staying-bar .years-panel {
+  position: absolute;
+  top: calc(100% + 6px);
+  right: 12px;
+  left: 12px;
+  max-width: 560px;
+  margin-left: auto;
+}
+
+/* ---------- No such bar: the name stays, and the talks go under it into the paper ---------- */
+[data-stays='names'] .more-years__name {
+  position: sticky;
+  z-index: 3;
+  top: var(--nav-h);
+}
+
+/* Over the next year's name, which comes up under it */
+[data-stays='names'] .more-years__name:has([aria-expanded='true']) {
+  z-index: 4;
+}
+
+[data-stays='names'] .more-years__name::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 0 -12px -14px;
+  background: linear-gradient(var(--paper) 76%, transparent);
+}
+
+@media (max-width: 379px) {
+  .staying-bar .more-years__here .pen-icon {
+    display: none;
+  }
+}
