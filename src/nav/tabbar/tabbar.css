@@ -62,15 +62,19 @@
 }
 
 /* Its dark glass is more saturated and dimmer than the header's, so a colour beneath reads as that
-   colour, deepened: the clay band a deep rust, the night near black, for the gold to read on */
+   colour, deepened: the clay band a deep rust, the night near black, for the gold to read on.
+   What dims it is the tint, not the filter: 30% black with 22% of the smoke over it, as one colour.
+   Safari carries a colour the saturation has pushed past full on into the filter's next step, so a
+   brightness(0.7) there left a sunrise burning red; the tint falls on what is shown, in every
+   browser. (The filter's brightness(1) is only for the light tone's to ease to) */
 .tabbar--dark {
   --brush-dark: 1;
   --brush-ink: color-mix(in srgb, var(--pigment-apricot) 50%, var(--pigment-ash));
   --brush-current: color-mix(in srgb, var(--cream-light) 45%, var(--pigment-ash));
   --brush-rim: color-mix(in srgb, var(--pigment-gold) 34%, transparent);
   --brush-live: var(--clay-300);
-  --brush-glass-filter: blur(22px) saturate(2.8) brightness(0.7);
-  --brush-glass: color-mix(in srgb, var(--glass-smoky) 22%, transparent);
+  --brush-glass-filter: blur(22px) saturate(2.8) brightness(1);
+  --brush-glass: color-mix(in srgb, color-mix(in srgb, var(--glass-smoky) 48.5%, black) 45.4%, transparent);
   --brush-glass-foot: transparent;
 }
 
