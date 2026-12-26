@@ -1,6 +1,6 @@
 /* The gallery as a row of cards on the night (GalleryCards.jsx): a photograph in a thin
-   outline, no space between them, the centre card full size, its neighbours smaller, drawn in to
-   it and cut by the screen's edges, a dot under the row for each. */
+   outline, the centre card full size, the rest smaller, the same gap between every two, the row cut
+   by the screen's edges, a dot under it for each. */
 
 .gallery-cards {
   /* The section is the measure of the cards and of the row's reach to the screen's edges */
@@ -25,14 +25,15 @@
 .gallery-cards__gallery {
   /* A card's width: three fifths of an upright screen, so a sliver of each neighbour shows */
   --card-w: 62cqw;
-  --card-gap: 0px;
-  /* From one card's centre to the next's: how far the row moves between two rests */
-  --card-pitch: calc(var(--card-w) + var(--card-gap));
+  --card-gap: calc(var(--section-title-gap) * 0.6);
   /* A neighbour's size; not under reduced motion */
   --card-far: calc(1 - 0.3 * var(--motion));
-  /* How far a smaller neighbour is drawn in to the centre card, so they stand against each other
-     as it shrinks about its middle */
-  --card-pull: calc(var(--card-w) * (1 - var(--card-far)) / 2);
+  /* What a smaller card gives up on each side, shrinking about its middle. To keep the gaps the
+     same, a card is drawn in by its own share and by both sides of every card between it and the
+     centre: 1, 3, 5 … shares */
+  --card-share: calc(var(--card-w) * (1 - var(--card-far)) / 2);
+  /* From one card's centre to the next's: how far the row moves between two rests */
+  --card-pitch: calc(var(--card-w) + var(--card-gap));
   --card-bleed: max(var(--gutter), (100cqw - var(--container)) / 2);
 }
 
@@ -40,6 +41,7 @@
   @container (min-width: 40rem) {
     .gallery-cards__gallery {
       --card-w: min(30cqw, 28rem);
+      --card-gap: var(--section-title-gap);
     }
   }
 }
@@ -74,9 +76,11 @@
   width: var(--card-w);
   scroll-snap-align: center;
   scroll-snap-stop: always;
+  /* Its card answers to the hand, wherever it is drawn: its place may lie under another */
+  pointer-events: none;
 }
 
-.gallery-cards__item:not(.is-centre) {
+.gallery-cards__item:not(.is-centre) .gallery-cards__card {
   cursor: pointer;
 }
 
@@ -84,11 +88,11 @@
 
 .gallery-cards__card {
   margin: 0;
+  pointer-events: auto;
   overflow: hidden;
   border-radius: var(--r-md);
   background: var(--night-deep);
-  /* A light hairline: the photographs are dark, so a dark one would vanish into them, and
-     where two cards touch it is the line between them */
+  /* A light hairline: the photographs are dark, so a dark one would vanish into them */
   border: 1px solid color-mix(in srgb, var(--paper) 55%, transparent);
   /* Grows from its middle, so the cards stand on one line as they grow */
   transform-origin: 50% 50%;
@@ -102,8 +106,10 @@
 }
 
 /* The size along the row: each card grows as it nears the centre and shrinks as it leaves, by
-   the row's own scroll (each item's view of it): smaller from a card's width and a gap either
-   side of the centre, where a neighbour rests */
+   the row's own scroll (each item's view of it): smallest from one place either
+   side of the centre, where a neighbour rests. Between two rests what one card gives up the
+   other takes, so the gaps never change. The range is ten places each way, more than any screen
+   shows, so its keyframes fall at tenths: one place from the centre is at 45% and 55% */
 @supports (animation-timeline: view()) {
   .gallery-cards__item {
     view-timeline: --card-item inline;
@@ -112,7 +118,7 @@
   .gallery-cards__card {
     animation: gallery-cards-size 1ms linear both;
     animation-timeline: --card-item;
-    animation-range: cover calc(50% - var(--card-pitch)) cover calc(50% + var(--card-pitch));
+    animation-range: cover calc(50% - 10 * var(--card-pitch)) cover calc(50% + 10 * var(--card-pitch));
   }
 }
 
@@ -120,7 +126,12 @@
   /* Right of the centre: smaller, drawn in to the left */
   0% {
     scale: var(--card-far);
-    translate: calc(-1 * var(--card-pull)) 0;
+    translate: calc(-19 * var(--card-share)) 0;
+  }
+
+  45% {
+    scale: var(--card-far);
+    translate: calc(-1 * var(--card-share)) 0;
   }
 
   50% {
@@ -129,22 +140,35 @@
   }
 
   /* Left of it: drawn in to the right */
+  55% {
+    scale: var(--card-far);
+    translate: var(--card-share) 0;
+  }
+
   100% {
     scale: var(--card-far);
-    translate: var(--card-pull) 0;
+    translate: calc(19 * var(--card-share)) 0;
   }
 }
 
 /* Where the browser can't follow the scroll: the card at the centre is full size, the rest
-   smaller, changing as one crosses the centre */
+   smaller, changing as one crosses the centre (--away: how many places from it, GalleryCards) */
 @supports not (animation-timeline: view()) {
   .gallery-cards__card {
     scale: var(--card-far);
-    transition: scale var(--dur-slow) var(--ease);
+    translate: calc((-2 * var(--away) - 1) * var(--card-share)) 0;
+    transition:
+      scale var(--dur-slow) var(--ease),
+      translate var(--dur-slow) var(--ease);
   }
 
   .gallery-cards__item.is-centre .gallery-cards__card {
     scale: 1;
+    translate: 0 0;
+  }
+
+  .gallery-cards__item.is-centre ~ .gallery-cards__item .gallery-cards__card {
+    translate: calc((-2 * var(--away) + 1) * var(--card-share)) 0;
   }
 }
 
