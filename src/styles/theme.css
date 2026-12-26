@@ -94,6 +94,8 @@
   --on-dark-2: #cdbba9;
   --cream-light: #fff8f0;         /* the brightest cream */
   --on-clay: var(--cream-light);  /* text on a clay fill */
+  /* The clay's glaze: a sheen over a clay fill, from its top edge (a button, the chosen tab) */
+  --clay-glaze: linear-gradient(180deg, rgba(255, 236, 220, 0.1), rgba(255, 236, 220, 0) 55%);
 
   /* Lines */
   --line: #e7dccc;

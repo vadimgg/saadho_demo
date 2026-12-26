@@ -146,8 +146,5 @@
   --tabs-ink-hover: var(--schedule-mark);
   --tabs-current: var(--on-clay);
   --tabs-current-fill: var(--clay-600);
-}
-
-.schedule-days .tabs__tab[aria-selected='true'] {
-  background-image: linear-gradient(180deg, rgba(255, 236, 220, 0.1), rgba(255, 236, 220, 0) 55%);
+  --tabs-current-glaze: var(--clay-glaze);
 }
