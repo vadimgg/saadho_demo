@@ -5,10 +5,10 @@
    shown, a small piece for each talk. A better search, on a server for example, would replace this file
    alone: makeSaid(…) → said(query) → { talks: [{ id, more }], isGuess, read(id) → { at, text, marks } }. */
 
-import { FIT, fitting, known } from './match.js';
-import { slips } from './near.js';
+import { FIT, known } from './match.js';
+import { takenFor } from './near.js';
 import { LINES_IN_PIECE, readPlaces } from './saidPieces.js';
-import { isHindi, isSmall, wordsOf } from './words.js';
+import { askedIn, wordsOf } from './words.js';
 
 /**
  * fetchPiece(name) → a promise of what the piece holds. said(query) → a promise of { talks, isGuess, read }:
@@ -41,12 +41,10 @@ export function makeSaid(fetchPiece) {
     const names = new Set(known(word).sounds.map(({ bones }) => `${version}-w${Math.max(0, from.findLastIndex((first) => first <= bones))}`));
     // A word with two sounds is in two pieces, and may be in both: once is enough
     const vocabulary = [...new Map((await Promise.all([...names].map(vocabularyOf))).flat().map((one) => [one.word, one])).values()];
-    let fits = fitting(word, vocabulary);
-    const isGuess = !fits.size;
-    if (isGuess) fits = slips(word, vocabulary);
+    const { fits: near, isGuess } = takenFor(word, vocabulary);
     // A word as it was typed always comes before one in the other letters, which only sounds like it
     const { hindi } = known(word);
-    fits = new Map([...fits].map(([i, fit]) => [i, vocabulary[i].hindi === hindi ? fit + OWN : fit]));
+    const fits = new Map([...near].map(([i, fit]) => [i, vocabulary[i].hindi === hindi ? fit + OWN : fit]));
     const talks = new Map(), taken = new Set();
     for (const [i, fit] of [...fits].sort((a, b) => b[1] - a[1])) {
       taken.add(vocabulary[i].word);
@@ -60,7 +58,7 @@ export function makeSaid(fetchPiece) {
   }
 
   return async function said(query) {
-    const asked = [...new Set(wordsOf(query).map(({ word }) => word))].filter((word) => !isSmall(word) && (word.length > 1 || isHindi(word)));
+    const asked = askedIn(query);
     if (!asked.length) return NOWHERE;
     const index = await get('index');
     if (!index.talks.length) return NOWHERE;
