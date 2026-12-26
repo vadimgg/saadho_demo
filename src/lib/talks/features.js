@@ -36,6 +36,7 @@ export const talksPage = strictObject('The talks page', {
   sentence: words('The sentence', 'talksOn everything talksYou saved hi en short medium long change takeOff'),
   subjects: words('The subjects', 'every everything saved language length any hi en short medium long show showOne close'),
   list: words('The list', 'count one none goOn everything more shown closeTo allOf inHindi seconds minutes hours'),
+  more: words('The way through the list', 'newer toNewest newest shown goTo years months talks talksFrom from here'),
   search: words(
     'The search',
     'label placeholder within open stop leave begin subjects talks saidNote everyTalk beyond nothing nothingIn tryOne elsewhere elsewhereOne meant orBegin failed',
@@ -54,6 +55,7 @@ export const talksPage = strictObject('The talks page', {
     .array(strictObject('A place', { name: line, hint: line, subjects: z.array(z.string()).min(1, 'is empty: these are the subjects that stand in the place') }))
     .min(2, 'has too few places'),
   lands: strictObject('The lands', { paintings: z.array(line).min(2, 'has too few: each place has a painting') }),
+  marks: strictObject('The marks', { signs: z.array(line).min(2, 'has too few: each place has a sign') }),
   hours: strictObject('The hours', { paintings: z.array(line).min(2, 'has too few: each place has its hour') }),
   poem: strictObject('The poem', {
     own: line,

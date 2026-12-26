@@ -64,6 +64,26 @@ land-union:
   focus: '28% 50%'
   night: '#1a242a'
 
+# The five signs of the talks' head `marks`, brushed in gold leaf: small copies of the site's own drawings
+# (gold-harmony, gold-restful-sleep, gold-focus, gold-inner-peace in assets/images.yaml), on one canvas,
+# 240 × 176, with their feet on one line. Each is scaled until the five weigh the same, and the two finest,
+# the moon and the seated figure, have their strokes a little thickened. The flame is the site's
+# flame-two-tongues (assets/marks), set on the wave the ring stands on
+sign-stones:
+  file: paintings/sign-stones.webp
+
+sign-moon:
+  file: paintings/sign-moon.webp
+
+sign-ring:
+  file: paintings/sign-ring.webp
+
+sign-seated:
+  file: paintings/sign-seated.webp
+
+sign-flame:
+  file: paintings/sign-flame.webp
+
 # The five hours of the talks' head `hours`: the footer's valley (assets/paintings/footer-painting.svg)
 # whole, in five lights, each ending in its own brush strokes on clear paper, so they lie exactly on
 # one another.

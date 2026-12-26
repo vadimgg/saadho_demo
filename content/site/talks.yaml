@@ -86,6 +86,24 @@ list:
   minutes: min
   hours: h
 
+# Going far through the list, for the ways being tried (src/studies/talks/More…)
+more:
+  newer: Show newer talks
+  toNewest: To the newest
+  # Under the first of the years
+  newest: newest
+  # Which of all are on show, once the list begins further on
+  shown: "{first}–{last} of {all}"
+  goTo: Go to {time}
+  talks: "{n} talks"
+  # Over the months of the year one is in
+  months: The months of {year}
+  # Read aloud
+  years: Go to another year
+  talksFrom: Talks from {time}
+  from: You are in {time}
+  here: You are here
+
 search:
   label: Search the talks
   placeholder: Search in English or हिन्दी
@@ -201,6 +219,10 @@ places:
 # The head `lands`: a painting for each of the places, in their order (src/studies/assets/images.yaml)
 lands:
   paintings: [land-valley, land-mountains, land-daybreak, land-linga, land-union]
+
+# The head `marks`: a gold-leaf sign for each of the places, in their order (src/studies/assets/images.yaml)
+marks:
+  signs: [sign-stones, sign-moon, sign-ring, sign-seated, sign-flame]
 
 # The head `hours`: one painting in five hours of its day, one for each of the places, in their order.
 # The first is the one at rest

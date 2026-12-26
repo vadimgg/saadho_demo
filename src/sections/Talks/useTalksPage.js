@@ -6,6 +6,7 @@ import { isPlainClick } from '#lib/links.js';
 import { NOTHING, addressOf, readAddress, subjectOf } from '#lib/talks/address.js';
 import { countChoices, passes } from '#lib/talks/filters.js';
 import { say } from '#lib/talks/tell.js';
+import { partOf, startAt, timesOf } from '#lib/talks/times.js';
 import { useReturn } from './useReturn.js';
 import { fetched, useAllTalks, useTexts } from './useTalksData.js';
 
@@ -19,7 +20,7 @@ const follow = (tell) => {
     window.removeEventListener('popstate', tell);
   };
 };
-/** push: a step of its own, which Back undoes;  state: { topic, searching, more }, kept with the step */
+/** push: a step of its own, which Back undoes;  state: { topic, searching, more, newer, y }, kept with the step */
 function write(address, push, state) {
   if (push) window.history.pushState(state, '', address);
   else window.history.replaceState({ ...window.history.state, ...state }, '', address);
@@ -35,6 +36,9 @@ export const importFound = () => import('./found/Found.jsx');
 /** How many talks are shown at first, and how many "Show more talks" adds. */
 const STEP = 12;
 
+/** A list as long as this is gone through by hand: longer ones offer their years to go to. */
+const SHORT_LIST = 24;
+
 /**
  * What is chosen on the talks page and what follows from it. The choice is the address (address.js),
  * so a link shows it and Back undoes it. The page is built with its first talks (`built`); the rest
@@ -42,18 +46,21 @@ const STEP = 12;
  *
  * Cards: the list's design, which may say how many are enough at a time (phoneStep), that it needs the
  *        texts (needsTexts), and that the newest stands as the others do (allAlike)
+ * More:  the design of the way through it, which may say that it goes to a time (more/README.md)
  * Returns { head, list, found, context }: what the head is given (find/README.md), what the list is,
  * what the search is given (found/Found.jsx; null while nothing is searched for), and
  * what their pieces share (TalksContext).
  */
-export function useTalksPage({ base, title, subject: builtOn, topics, tags, first, words, built }, Cards) {
+export function useTalksPage({ base, title, subject: builtOn, topics, tags, first, words, built }, { Cards, More }) {
   const where = useSyncExternalStore(
     follow,
     () => window.location.pathname + window.location.search,
     () => `${base}${builtOn ? `/on/${builtOn}` : ''}`,
   );
-  // How many "Show more talks" has added: kept with the step, so coming back finds them there
+  // How many "Show more talks" has added, and "Show newer talks": kept with the step, so coming back
+  // finds them there
   const more = useSyncExternalStore(follow, () => window.history.state?.more ?? 0, () => 0);
+  const newer = useSyncExternalStore(follow, () => window.history.state?.newer ?? 0, () => 0);
   useReturn();
   const written = useMemo(() => {
     const [pathname, search = ''] = where.split('?');
@@ -93,9 +100,13 @@ export function useTalksPage({ base, title, subject: builtOn, topics, tags, firs
   const narrowed = Boolean(chosen || among || saved || language || length);
   const oneColumn = useMediaQuery('(max-width: 699px)');
   const step = (oneColumn && Cards.phoneStep) || STEP;
+  const from = More.jumps ? choice.from : null;
+  const at = on ? startAt(on, from) : 0;
+  const total = on ? on.length : built.total;
   // One more where the newest takes a line of two, so the rows under it are whole
-  const shown = step + (narrowed || oneColumn || Cards.allAlike ? 0 : 1) + more;
-  const listed = (on ?? built.talks).slice(0, shown);
+  const part = partOf(total, { at, step, lead: narrowed || oneColumn || Cards.allAlike ? 0 : 1, newer, older: more });
+  const listed = (on ?? built.talks).slice(part.first, part.end);
+  const times = useMemo(() => (More.jumps && on?.length > SHORT_LIST ? timesOf(on) : []), [More, on]);
   const texts = useTexts(built.talks, Cards.needsTexts && listed);
 
   useEffect(() => {
@@ -110,10 +121,21 @@ export function useTalksPage({ base, title, subject: builtOn, topics, tags, firs
       const moves = ['topic', 'tag', 'among', 'saved'].some((key) => key in change);
       const next = moves ? { ...NOTHING, language, length, ...change } : { ...choice, ...change };
       setTyped(null);
-      write(addressOf(next, base, window.location.search), moves, { topic: next.topic, more: 0 });
+      write(addressOf(next, base, window.location.search), moves, { topic: next.topic, more: 0, newer: 0 });
       if (moves) window.scrollTo({ top: 0, behavior: 'instant' });
     },
     [choice, base, language, length],
+  );
+
+  /** Begins the list at a time (times.js), a step that Back undoes; with none, at its newest. */
+  const begin = useCallback(
+    (time) => {
+      const address = addressOf({ ...choice, from: time }, base, window.location.search);
+      const goes = address !== window.location.pathname + window.location.search;
+      if (goes) window.history.replaceState({ ...window.history.state, y: Math.round(window.scrollY) }, '');
+      write(address, goes, { topic, more: 0, newer: 0 });
+    },
+    [choice, base, topic],
   );
 
   /** A choice as a true link: it opens in a new tab too, and works before the script does. */
@@ -138,7 +160,9 @@ export function useTalksPage({ base, title, subject: builtOn, topics, tags, firs
     },
     [topics, names, counts, chosen, topic, link],
   );
-  const context = useMemo(() => ({ words, features: words.features, subject }), [words, subject]);
+  // Where the staying bar has room for the way through the list (StayingBar)
+  const [bar, setBar] = useState(null);
+  const context = useMemo(() => ({ words, features: words.features, subject, bar, setBar }), [words, subject, bar]);
 
   const way = (key, options, now) => {
     const all = Object.values(options).reduce((a, b) => a + b, 0);
@@ -168,7 +192,6 @@ export function useTalksPage({ base, title, subject: builtOn, topics, tags, firs
   const type = (q) => (q || window.matchMedia(NAV_COMPACT).matches ? setTyped({ q }) : close());
   // Opened as a step, it closes as Back would
   const close = () => (window.history.state?.searching ? window.history.back() : choose({ q: null }));
-  const total = on ? on.length : built.total;
 
   return {
     context,
@@ -216,7 +239,16 @@ export function useTalksPage({ base, title, subject: builtOn, topics, tags, firs
       total,
       narrowed,
       clear: () => choose({ topic: null, tag: null, language: null, length: null }),
-      showMore: () => write(where, false, { more: more + step }),
+      first: part.first,
+      // It stands large where nothing is chosen, at the head of the whole list
+      lead: !narrowed && !part.first,
+      waiting: Boolean(from && !talks),
+      showMore: part.end < total ? () => write(where, false, { more: more + step }) : null,
+      showNewer: part.first ? () => write(where, false, { newer: newer + step }) : null,
+      times: times.length > 1 ? times : [],
+      began: at > 0 ? { at: at - part.first, time: from } : null,
+      begin,
+      addressAt: (time) => addressOf({ ...choice, from: time }, base, where.split('?')[1]),
       goOn: left && { talk: left, from: placeIn(kept, left).from },
     },
   };

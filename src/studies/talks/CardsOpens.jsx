@@ -23,7 +23,7 @@ import './cards-opens.css';
  */
 export function CardsOpens({ talks }) {
   const list = useRef(null);
-  const { open, turn } = useOpenTalks();
+  const { open, turn } = useOpenTalks(talks);
   useColumns(list);
   return (
     <div className="cards-opens">

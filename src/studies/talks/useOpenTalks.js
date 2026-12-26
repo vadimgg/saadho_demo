@@ -4,8 +4,9 @@ import { useCallback, useEffect, useLayoutEffect, useState } from 'react';
  * Which talks are open: { open: a Set of their ids, turn(id) }. Kept with the page's step in the browser's
  * history as it is left, so coming back from a talk finds them open, at the height the reader's place
  * was measured by (useReturn); a visit begins with none.
+ * talks: those of this list; there may be others beside it (a year's each), which say their own
  */
-export function useOpenTalks() {
+export function useOpenTalks(talks) {
   const [open, setOpen] = useState(() => new Set());
 
   useLayoutEffect(() => {
@@ -15,10 +16,14 @@ export function useOpenTalks() {
   }, []);
 
   useEffect(() => {
-    const leave = () => window.history.replaceState({ ...window.history.state, opened: [...open] }, '');
+    const leave = () => {
+      const { opened = [], ...state } = window.history.state ?? {};
+      const own = new Set(talks.map(({ id }) => id));
+      window.history.replaceState({ ...state, opened: [...opened.filter((id) => !own.has(id)), ...[...open].filter((id) => own.has(id))] }, '');
+    };
     window.addEventListener('pagehide', leave);
     return () => window.removeEventListener('pagehide', leave);
-  }, [open]);
+  }, [open, talks]);
 
   const turn = useCallback((id) => {
     setOpen((was) => {

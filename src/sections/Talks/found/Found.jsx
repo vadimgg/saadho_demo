@@ -8,7 +8,7 @@ import { useMediaQuery } from '#lib/hooks.js';
 import { KINDS } from '#lib/talks/places.js';
 import { langOf, say } from '#lib/talks/tell.js';
 import { Ways } from '../find/Ways.jsx';
-import { useFirstNew } from '../useFirstNew.js';
+import { useListGrown } from '../more/useListGrown.js';
 import { FoundTalk } from './FoundTalk.jsx';
 import { useFound } from './useFound.js';
 import './found.css';
@@ -59,7 +59,7 @@ function Results({ asked, kind, talks, chosen, within, topics, first, ask, choos
   const quoted = useMediaQuery('(min-width: 700px)') ? QUOTED.wide : QUOTED.narrow;
 
   const list = useRef(null);
-  const more = useFirstNew(list, answer?.list?.length ?? 0);
+  const { older: more } = useListGrown(list, answer?.list?.length ?? 0);
 
   if (!answer) return null;
   if (answer.failed) return <p className="found__note" role="status">{words.search.failed}</p>;
