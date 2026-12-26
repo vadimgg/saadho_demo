@@ -154,7 +154,8 @@
   }
 }
 
-/* ---------- Two columns, where the list has the width for them; each flows on its own (useColumns.js) ---------- */
+/* ---------- Two columns, where the list has the width for them; each flows on its own (useColumns.js).
+   Three where it has the page's whole width: no narrower than two are beside a margin ---------- */
 @container (min-width: 640px) {
   .cards-opens__list {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -162,12 +163,18 @@
   }
 
   [data-flows] .card-opens {
-    grid-area: 1 / 1;
+    grid-area: 1 / var(--column);
     margin-top: var(--top);
   }
 
-  [data-flows] .card-opens:nth-child(even) {
-    grid-column: 2;
+  [data-flows] .talk-list__cell {
+    grid-row: 1;
+  }
+}
+
+@container (min-width: 1140px) {
+  [data-wide] .cards-opens__list {
+    grid-template-columns: repeat(var(--talk-columns), minmax(0, 1fr));
   }
 }
 

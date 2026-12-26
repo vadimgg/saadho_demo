@@ -310,6 +310,28 @@
   }
 }
 
+/* Where the list has the page's whole width: the film over two of the three columns, its words in the third */
+@media (min-width: 1024px) {
+  [data-wide] .card-details--large .card-details__in {
+    grid-template-columns: calc((200% - 36px) / 3) minmax(0, 1fr);
+    column-gap: 36px;
+  }
+
+  /* The head has the top of the third column: the words stand at its foot, and never under the head.
+     Turned, they keep to the other two */
+  .talk-list--cell .card-details--large {
+    grid-row: 1;
+  }
+
+  .talk-list--cell .card-details--large .card-details__in {
+    grid-template-rows: minmax(calc(var(--cell-h, 0px) + 32px), 1fr) auto auto auto auto;
+  }
+
+  .talk-list--cell .card-details--large .card-details__about {
+    right: calc((100% - 72px) / 3 + 36px);
+  }
+}
+
 /* Reduced motion: the film doesn't travel. It dims where it is, and comes up in its other place */
 @media (prefers-reduced-motion: reduce) {
   .card-details__film,

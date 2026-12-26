@@ -17,11 +17,11 @@ import './cards-details.css';
  * where it had been; the small film is the way back. A film that plays is held while the details are
  * read, and goes on from the same second. The way to the talk's page stands across from "Details", and
  * in the same place once the card is turned.
- * talks, lead: as every list of cards takes them (TalksPage)
+ * talks, lead, cell: as every list of cards takes them (TalksPage)
  */
-export function CardsDetails({ talks, lead }) {
+export function CardsDetails({ talks, lead, cell }) {
   return (
-    <TalkList className="cards-details">
+    <TalkList className="cards-details" lead={lead} cell={cell}>
       {talks.map((talk, i) => (
         <CardDetails key={talk.id} talk={talk} large={lead && !i} soon={!i} />
       ))}

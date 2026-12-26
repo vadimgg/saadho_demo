@@ -1,4 +1,12 @@
 /* The talks' page (TalksPage.jsx): what stands under its head. The head brings its own room */
+
+/* Where the list has the page's whole width */
+@media (min-width: 1024px) {
+  .talks[data-wide] {
+    --talk-columns: 3;
+  }
+}
+
 .talks__count {
   display: flex;
   align-items: center;
@@ -68,8 +76,8 @@
   }
 }
 
-/* On a laptop the subjects are always there, in the head's margin */
-@media (min-width: 1024px) {
+/* On a laptop the subjects are at hand in the head, which needs the script for it */
+@media (min-width: 1024px) and (scripting: enabled) {
   .talks__every {
     display: none;
   }

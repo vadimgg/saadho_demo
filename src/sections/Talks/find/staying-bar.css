@@ -70,3 +70,45 @@
   height: 44px;
   margin-right: -12px;
 }
+
+/* The word that changes it, at the right, and the search said beside it where there is room */
+.staying-bar__every {
+  --pen: 13px;
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  margin-inline: 14px;
+  color: var(--ink-2);
+}
+
+.staying-bar__search--said {
+  color: var(--ink-2);
+}
+
+.staying-bar__word {
+  display: none;
+}
+
+@media (hover: hover) {
+  .staying-bar__every:hover,
+  .staying-bar__search--said:hover {
+    color: var(--clay-600);
+  }
+}
+
+@media (min-width: 1024px) {
+  .staying-bar__search--said {
+    --pen: 19px;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    width: auto;
+    margin-right: 0;
+  }
+
+  .staying-bar__word {
+    display: inline;
+  }
+}

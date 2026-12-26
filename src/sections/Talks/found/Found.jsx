@@ -16,7 +16,7 @@ import './found.css';
 // Only where the feature "ask" is on
 const FormButton = lazy(() => import('#forms/FormButton.jsx').then((m) => ({ default: m.FormButton })));
 
-/** How many are shown at first, and how many "Show more talks" adds. */
+/** How many are shown at first (one more where they stand in threes), and how many "Show more talks" adds. */
 const FIRST = 8;
 const MORE = 12;
 /** About how many letters are quoted of a text the words were found in: on a narrow screen three lines. */
@@ -49,11 +49,12 @@ export default function Found({ q, ...rest }) {
 }
 
 function Results({ asked, kind, talks, chosen, within, topics, first, ask, choose, type, everywhere }) {
-  const { words, features, subject } = useTalksContext();
+  const { words, features, subject, wide } = useTalksContext();
+  const few = wide ? FIRST + 1 : FIRST;
   // Other words, or another kind, begin again with the first few
   const of = `${kind}|${asked}`;
-  const [opened, setOpened] = useState({ of, most: FIRST });
-  const most = opened.of === of ? opened.most : FIRST;
+  const [opened, setOpened] = useState({ of, most: few });
+  const most = opened.of === of ? opened.most : few;
   const answer = useFound(asked, { talks, topics, chosen, narrowed: Boolean(within), kind, most, inFilms: features.said });
   const byId = useMemo(() => new Map(talks?.map((talk) => [talk.id, talk])), [talks]);
   const quoted = useMediaQuery('(min-width: 700px)') ? QUOTED.wide : QUOTED.narrow;
