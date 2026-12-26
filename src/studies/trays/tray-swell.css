@@ -3,7 +3,7 @@
 
    While its card is open the bar is paper (bar-answers.css, joinsBar), and
    only above the pressed tab its top edge swells up: a neck about as wide as the tab's place,
-   the current tab's coin seated in it, widening through soft inward-curving shoulders into the
+   the middle tab's coin seated in its own, widening through soft inward-curving shoulders into the
    card of pages. The bar, the neck and the card read as one surface: the same paper and grain,
    no seam, one soft shadow around the raised shape and none between its parts. After iOS 26's
    Liquid Glass (a glass button morphing into its menu), the "folder-tab" and "speech-bubble"
@@ -93,7 +93,7 @@
 
 .tab-tray--swell {
   /* Over the bar's glass and under its places, so the neck lies behind the tab's drawing and
-     words, and behind the current tab's coin */
+     words, and behind the middle tab's coin */
   z-index: -1;
 
   /* Geometry. The card's foot stands --swell-foot over the bar's top (tab-tray.css places it

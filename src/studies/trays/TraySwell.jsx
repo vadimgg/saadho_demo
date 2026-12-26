@@ -6,7 +6,7 @@ import './tray-swell.css';
  * swell: the bar swells up above its tab into the card. While it is open the bar is paper
  * (joinsBar), and above the pressed tab its top edge rises through a neck, soft shoulders
  * curving in where it leaves the bar and where it meets the card, into the card of pages: one
- * paper, one shadow (tray-swell.css). The current tab's coin sits in the neck.
+ * paper, one shadow (tray-swell.css). The middle tab's coin sits in its neck.
  *
  * The shape is a layer of its own (the paper's pieces, cut from one sheet, under one shadow),
  * which says whether it is reshaping from another tab's swell (data-switch: from) or giving way

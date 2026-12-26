@@ -104,6 +104,11 @@
   opacity: 0.35;
 }
 
+/* The coin steps back whole here, so its words don't once more on their own */
+.tabbar[data-tray='mala'].is-tray-open .tabbar__item--coin:not([aria-expanded='true']) .tabbar__label {
+  opacity: 1;
+}
+
 /* ---------- The bar as the card's own paper (tide, swell: joinsBar) ----------
    While the card is open and until it has gone, the bar is one surface with it, solid, with no rim
    or shadow between them (as the client's panels sketch has it: "the bar and the panel are one

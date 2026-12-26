@@ -51,7 +51,7 @@
 
 .tab-tray--grow {
   /* Over the bar's glass and under its places, so the pill forms behind the tab's drawing and
-     words (the current tab's coin among them) */
+     words (the middle tab's coin among them) */
   z-index: -1;
   /* Geometry: the pill, a little narrower than the tab's place so it never meets a neighbour's,
      rounded nearly to a capsule; it forms from a size smaller on every side (iOS: 0.8, from

@@ -27,23 +27,31 @@
   opacity: var(--brush-dark);
 }
 
-/* An open card lights its tab in clay on paper and apricot on dark glass.
-   The coin always carries the apricot drawing. */
-[aria-expanded='true'] > .tab-icon:not([data-icon='menu'])::before {
+/* The current place and an open card's are lit: in clay on paper, and the card's in apricot on
+   dark glass. */
+.tabbar__item:not(.tabbar__item--coin):is([aria-current='page'], .tabbar__item--pages[aria-expanded='true']) > .tab-icon::before {
   background: var(--brush-lit);
   mask: var(--icon-umber) center / contain no-repeat;
 }
 
-[aria-expanded='true'] > .tab-icon:not([data-icon='menu'])::after,
-[aria-current='page'] > .tab-icon::after {
+.tabbar__item--pages[aria-expanded='true']:not(.tabbar__item--coin) > .tab-icon::after {
   background-image: var(--icon-apricot);
 }
 
-[aria-current='page'] > .tab-icon::before {
+/* Over dark the apricot is too near the others' gold to say where you are: there the current
+   place's drawing is painted in its words' own colour. */
+.tabbar__item[aria-current='page']:not(.tabbar__item--coin) > .tab-icon::after {
+  background: currentColor;
+  mask: var(--icon-umber) center / contain no-repeat;
+}
+
+/* On the coin (tab-coin.css), always the apricot drawing, whatever the bar's tone or the page. */
+.tabbar__item--coin > .tab-icon::before {
   content: none;
 }
 
-[aria-current='page'] > .tab-icon::after {
+.tabbar__item--coin > .tab-icon::after {
+  background-image: var(--icon-apricot);
   opacity: 1;
 }
 
