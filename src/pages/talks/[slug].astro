@@ -1,7 +1,8 @@
 ---
 import { getCollection, getEntry } from 'astro:content';
 import SiteLayout from '#layouts/SiteLayout.astro';
-import { talksForPage, textForSearch } from '#lib/talks/load.js';
+import { talksForPage, textForSearch, transcriptsToRead } from '#lib/talks/load.js';
+import { SaidLines } from '#components/talks/SaidLines.jsx';
 import TalkPage from '#components/talks/TalkPage.jsx';
 
 /** A page for each talk, at the name of its file in content/talks. */
@@ -9,7 +10,8 @@ export async function getStaticPaths() {
   const entries = await getCollection('talks');
   const texts = new Map(textForSearch(entries).map((text) => [text.id, text]));
   const { tags } = (await getEntry('taxonomy', 'taxonomy')).data;
-  const { features, card, list, talk: own } = (await getEntry('talksPage', 'talks')).data;
+  const { features, card, list, talk: own, read, subjects } = (await getEntry('talksPage', 'talks')).data;
+  const transcripts = new Map(features.read ? (await getCollection('transcripts')).map(({ id, data }) => [id, data]) : []);
   const { theme, marks, section } = (await getEntry('pages', 'talks')).data;
   return talksForPage(entries).map((talk) => ({
     params: { slug: talk.id },
@@ -17,17 +19,22 @@ export async function getStaticPaths() {
       page: { title: talk.title, description: texts.get(talk.id)?.summary, theme, marks, section, draft: true },
       talk: { ...talk, ...texts.get(talk.id) },
       tags: talk.tags.map((key) => ({ key, name: tags.find((t) => t.key === key).name })),
-      words: { features, card, list, talk: own },
+      said: transcriptsToRead(talk, transcripts, features.two),
+      words: { features, card, list, talk: own, read, subjects: { hi: subjects.hi, en: subjects.en } },
     },
   }));
 }
 
-const { page, talk, tags, words } = Astro.props;
+const { page, talk, tags, said, words } = Astro.props;
 ---
 
 <SiteLayout page={page} address="/talks">
   <main id="main">
-    <TalkPage client:load talk={talk} tags={tags} base="/talks" words={words} marks={page.marks} />
+    <TalkPage client:load talk={talk} tags={tags} said={said.map(({ language, isRaw }) => ({ language, isRaw }))} base="/talks" words={words} marks={page.marks}>
+      {/* What is said is in the page once, here in its HTML, and never in what is handed to the script:
+          it is there for a search engine and without script, and Said.jsx reads it from the page */}
+      {said.map(({ language, lines }) => <SaidLines slot="lines" language={language} lines={lines} />)}
+    </TalkPage>
     {/* The film plays in the page only with script */}
     <noscript>
       <p class="container"><a href={`https://www.youtube.com/watch?v=${talk.youtube}`}>{words.card.play}: {talk.title}</a></p>

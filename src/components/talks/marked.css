@@ -6,3 +6,9 @@
   box-shadow: 0 0 0 1px var(--found-wash);
   color: var(--clay-600);
 }
+
+/* The one of them being looked at */
+.marked.is-at {
+  --found-wash: var(--clay-600);
+  color: var(--on-clay);
+}

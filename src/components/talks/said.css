@@ -1,0 +1,248 @@
+/* Reading what is said in a talk (Said.jsx): a sheet of paper that opens under its title. Whether it lies open
+   is `is-open` or `is-shut`; `is-free`, before anyone has chosen, it is shut under the film and open beside it.
+   The page it stands on says what stays over it: --said-top, how far down the screen the head comes to rest */
+.said {
+  --head-h: 64px;
+  --pad: 20px;
+  --open: 0;
+  --rows: 0fr;
+  position: relative;
+  border-radius: var(--r-lg);
+  background: var(--paper-grain), var(--paper-sheet);
+  box-shadow:
+    0 0 0 1px var(--edge-soft),
+    var(--shadow-sm);
+}
+
+.said.is-open {
+  --open: 1;
+  --rows: 1fr;
+}
+
+.said__head {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  container-type: inline-size;
+  min-height: var(--head-h);
+  padding: 6px 12px;
+  border-radius: var(--r-lg);
+  background: inherit;
+}
+
+.said__title {
+  flex: 1;
+  min-width: 0;
+}
+
+.said__fold {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  width: 100%;
+  min-height: 48px;
+  padding: 0 8px;
+  text-align: start;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.said__sign {
+  --pen: 17px;
+  color: var(--clay-600);
+  rotate: calc(var(--open) * 180deg);
+  transition: rotate var(--dur-unfold) var(--ease-unfold);
+}
+
+.said__find {
+  --pen: 17px;
+  position: absolute;
+  right: 46px;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 44px;
+  padding: 0 8px;
+  color: var(--clay-600);
+  opacity: var(--open);
+  transition: opacity var(--dur) var(--ease-tone);
+}
+
+/* Where the title leaves no room for the words, the sign says it alone */
+@container (max-width: 339px) {
+  .said__find span {
+    position: absolute;
+    clip-path: inset(50%);
+  }
+}
+
+@media (hover: hover) {
+  .said__fold:hover,
+  .said__find:hover {
+    color: var(--clay-700);
+  }
+}
+
+/* The paper's length unfolds; its words are only covered while it is shut */
+.said__paper {
+  display: grid;
+  grid-template-rows: var(--rows);
+  visibility: hidden;
+  transition:
+    grid-template-rows var(--fold),
+    visibility 0s var(--dur-fold);
+}
+
+.said.is-open .said__paper {
+  visibility: visible;
+  transition: grid-template-rows var(--unfold);
+}
+
+.said__text {
+  min-height: 0;
+  overflow: clip;
+  padding: 0 calc(var(--pad) - 12px);
+}
+
+.said__text::after {
+  content: '';
+  display: block;
+  height: 20px;
+}
+
+.said__note {
+  padding: 2px 12px 12px;
+  color: var(--ink-3);
+}
+
+/* The second language waits for its press */
+.said__built .said-lines ~ .said-lines {
+  display: none;
+}
+
+.said__languages {
+  --tabs-gap: 12px;
+}
+
+.said__languages .tabs__list {
+  margin-inline: 12px;
+}
+
+/* The way back to what is being said, over the foot of what is read */
+.said__back {
+  position: sticky;
+  bottom: calc(var(--said-foot, 0px) + 14px);
+  z-index: 2;
+  display: block;
+  width: fit-content;
+  min-height: 44px;
+  margin: 0 auto 14px;
+  padding: 0 20px;
+  border: 1px solid var(--clay-outline);
+  border-radius: var(--r-pill);
+  background: var(--surface);
+  box-shadow: var(--shadow-md);
+  color: var(--clay-600);
+}
+
+/* Under the film: its head stays under the film as the page goes by */
+@media (max-width: 859px) {
+  .said.is-open .said__head {
+    position: sticky;
+    top: var(--said-head-top, var(--nav-h));
+  }
+}
+
+@media (min-width: 700px) and (max-width: 859px) {
+  /* A wide line, read with the page's own letters */
+  .said {
+    --pad: 28px;
+    --said-time: 56px;
+    --type-body-s-size: var(--type-body-size);
+  }
+
+  .said__head {
+    padding-inline: 20px;
+  }
+
+  .said__find {
+    right: 54px;
+  }
+}
+
+/* Beside the film: as tall as the screen has room for, and it scrolls by itself */
+@media (min-width: 860px) {
+  .said.is-free {
+    --open: 1;
+    --rows: 1fr;
+  }
+
+  .said {
+    display: flex;
+    flex-direction: column;
+    max-height: var(--said-h, 640px);
+  }
+
+  .said__head {
+    flex: none;
+  }
+
+  .said__paper {
+    flex: 0 1 auto;
+    min-height: 0;
+  }
+
+  .said.is-free .said__paper {
+    visibility: visible;
+  }
+
+  .said__text {
+    overflow: hidden auto;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+    scrollbar-color: var(--line-strong) transparent;
+    mask-image: linear-gradient(#000 calc(100% - 44px), transparent);
+  }
+
+  .said__back {
+    position: absolute;
+    bottom: 14px;
+    left: 0;
+    right: 0;
+    margin: 0 auto;
+  }
+}
+
+/* Reduced motion: the paper doesn't unfold, it is there or not */
+@media (prefers-reduced-motion: reduce) {
+  .said__paper,
+  .said.is-open .said__paper,
+  .said__sign {
+    transition: none;
+  }
+}
+
+/* Without script all of it lies open, in every language there is */
+@media (scripting: none) {
+  .said {
+    --open: 1;
+    --rows: 1fr;
+  }
+
+  .said__paper {
+    visibility: visible;
+  }
+
+  .said__find,
+  .said__sign,
+  .said__note {
+    display: none;
+  }
+
+  .said__built .said-lines ~ .said-lines {
+    display: block;
+    margin-top: 20px;
+  }
+}

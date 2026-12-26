@@ -53,3 +53,6 @@ const SMALL = `a an the of to in is are was do does did i im my me we our us you
   roken roke paye payen karen kare karna karu karun hota hoti hua hui hue`;
 const small = new Set(SMALL.split(/\s+/).map(plain));
 export const isSmall = (word) => small.has(word);
+
+/** The words of a query that say what is asked for, plain, each once. */
+export const askedIn = (query) => [...new Set(wordsOf(query).map(({ word }) => word))].filter((word) => !isSmall(word) && (word.length > 1 || isHindi(word)));
