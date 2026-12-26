@@ -7,7 +7,6 @@
    few lines of text; on a laptop the screen's, so it fills the band behind the words. */
 
 .prose-shrine {
-  --section-accent: var(--ochre);
   /* The painting's width, and its shape (geometry of the paintings, 1671 × 941) */
   --shrine-w: clamp(700px, 100vw, 1400px);
   --shrine-shape: calc(941 / 1671);

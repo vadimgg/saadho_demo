@@ -42,7 +42,6 @@
   --ask-ground: var(--bark);
   --ask-sheet: var(--bark-2);
   --ask-edge: var(--section-line);
-  --ask-held-ink: var(--ochre);
   --ask-held-line: color-mix(in srgb, var(--ochre) 50%, transparent);
   --ask-held-fill: color-mix(in srgb, var(--ochre) 14%, transparent);
   --ask-rule: var(--section-line);
@@ -212,17 +211,17 @@
   color: var(--section-ink-2);
 }
 
-/* The question on the card: held in clay (in gold on the night, --ask-held-ink) */
+/* The question on the card: held in clay (in gold on the night), the section's accent */
 .faq-ask__chip[aria-current='true'] {
   border-color: var(--ask-held-line);
   background-color: var(--ask-held-fill);
-  color: var(--ask-held-ink, var(--section-accent));
+  color: var(--section-accent);
 }
 
 @media (hover: hover) {
   .faq-ask__chip:hover {
     border-color: var(--ask-held-line);
-    color: var(--ask-held-ink, var(--section-accent));
+    color: var(--section-accent);
   }
 }
 

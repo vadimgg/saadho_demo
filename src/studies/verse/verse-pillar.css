@@ -3,8 +3,6 @@
    to it. */
 
 .verse-pillar {
-  /* On the night, the accents are the lamp's gold, as the night sections' are */
-  --section-accent: var(--ochre);
   /* The light: the gold of the night's lettering, glowing a little round its stroke; the
      shaft behind the poem far fainter, so the words over it keep their contrast */
   --pillar-ink: var(--ochre);

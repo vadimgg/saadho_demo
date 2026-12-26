@@ -36,7 +36,8 @@
 .program-section--night {
   --section-ink: var(--on-dark);
   --section-ink-2: var(--on-dark-2);
-  --section-accent: var(--clay-300);
+  /* The lamp's gold, which reads there as the clay does on the light grounds */
+  --section-accent: var(--ochre);
   --section-line: var(--line-dark);
   background: var(--bark);
 }

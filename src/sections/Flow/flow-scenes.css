@@ -19,7 +19,6 @@
   /* The marks' light, as in the concept: the thread and the embers are painted in their own
      copper and gold (assets/marks), and give off the orange the lit gold icons give off; the flame
      and a content's own marker are inked in the embers' apricot touched with it */
-  --section-accent: var(--ochre);
   --ember: color-mix(in srgb, var(--pigment-apricot), var(--pigment-ember) 35%);
   --ember-glow: color-mix(in srgb, var(--pigment-ember) 55%, transparent);
 
