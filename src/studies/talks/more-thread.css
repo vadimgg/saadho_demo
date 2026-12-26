@@ -1,9 +1,10 @@
 /* The years on a thread down the list's edge (MoreThread.jsx) */
 .more-thread {
-  /* As wide as a finger needs; on a phone most of it is the page's own margin */
+  /* As wide as a finger needs. On a phone most of it is the page's own margin, the years midway between
+     the films and the screen's edge */
   --lane: 44px;
-  --apart: 10px;
-  --out: calc(var(--gutter) - 2px);
+  --apart: 5px;
+  --out: 17px;
   /* A year's own height on the thread; what is left of the screen lies between the years */
   --name: 30px;
   --bead: 12px;
@@ -109,6 +110,14 @@
 .more-thread__bead .ornament {
   width: var(--bead);
   margin-inline: auto;
+}
+
+/* Where there is room, inside the margin: the figures end under the header's last word and the search */
+@media (min-width: 700px) {
+  .more-thread {
+    --apart: 12px;
+    --out: 0px;
+  }
 }
 
 @media (min-width: 1024px) {
