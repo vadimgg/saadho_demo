@@ -3,14 +3,12 @@ import { paintingNamed } from '#lib/images.js';
 import { toLines } from '#lib/readSection.js';
 import { callIn, noteIn } from '../call.js';
 
-/** An amount the step asks for, <Figure value="₹13000/sadhak" label="…" />: the amount, and from
-    its first slash on, whom or what it is for, which is set smaller. A value with no slash is all
-    amount. */
+/** An amount the step asks for, <Figure label="Contribution" value="₹13,000" unit="per sadhak" />:
+    what it is, the amount, and whom or what it is for. */
 function figureOf(part) {
   if (!part) return undefined;
-  const { value, label } = part.attrs;
-  const [, amount, per] = value.match(/^([^/]*)(.*)$/s);
-  return { amount, per, label };
+  const { value: amount, unit, label } = part.attrs;
+  return { amount, unit, label };
 }
 
 /** Steps taken in order towards an outcome: each ### a step, "### Step 1 | Submit Your Intent". */

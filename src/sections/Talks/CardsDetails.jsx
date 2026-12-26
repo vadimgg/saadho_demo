@@ -15,7 +15,8 @@ import './cards-details.css';
  * The list of talks, each a card of two faces: its film, played where it stands, and its details.
  * "Details" draws the film back into the corner where the word was, and what the talk is about lies
  * where it had been; the small film is the way back. A film that plays is held while the details are
- * read, and goes on from the same second.
+ * read, and goes on from the same second. The way to the talk's page stands across from "Details", and
+ * in the same place once the card is turned.
  * talks, lead: as every list of cards takes them (TalksPage)
  */
 export function CardsDetails({ talks, lead }) {
@@ -122,16 +123,18 @@ function CardDetails({ talk, large, soon }) {
               </div>
             )}
           </div>
-          <TalkOnward talk={talk} label={onward} />
           <p className="card-details__when t-meta">
             {meta}
             {language}
           </p>
+          <TalkOnward talk={talk} label={onward} />
         </div>
-        <p className="card-details__meta t-meta">
+        <p className="card-details__meta t-meta" inert={open}>
           {meta}
-          <span className="card-details__language" aria-hidden={!open || undefined}>{language}</span>
         </p>
+        <div className="card-details__open" inert={open}>
+          <TalkOnward talk={talk} label={words.card.open} second />
+        </div>
         <button type="button" className="card-details__turn t-meta" ref={turn} aria-controls={about} onClick={() => show(!open)}>
           <span className="card-details__to" aria-hidden="true">
             <PenIcon name="lines" />

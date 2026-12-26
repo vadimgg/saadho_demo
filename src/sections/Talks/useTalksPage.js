@@ -44,7 +44,8 @@ const SHORT_LIST = 24;
  * so a link shows it and Back undoes it. The page is built with its first talks (`built`); the rest
  * are fetched as it wakes, and from then on everything is worked out here.
  *
- * Cards: the list's design, which may say how many are enough at a time and that it needs the texts
+ * Cards: the list's design, which may say how many are enough at a time (phoneStep), that it needs the
+ *        texts (needsTexts), and that the newest stands as the others do (allAlike)
  * More:  the design of the way through it, which may say that it goes to a time (more/README.md)
  * Returns { head, list, found, context }: what the head is given (find/README.md), what the list is,
  * what the search is given (found/Found.jsx; null while nothing is searched for), and
@@ -87,7 +88,7 @@ export function useTalksPage({ base, title, subject: builtOn, topics, tags, firs
   const names = useMemo(() => Object.fromEntries([...topics, ...tags].map(({ key, name }) => [key, name])), [topics, tags]);
 
   const kept = useKept();
-  const { topic, tag, among, language, length, q } = choice;
+  const { topic, tag, among, language, length, q, place } = choice;
   const saved = words.features.save && choice.saved;
   const only = useMemo(() => (saved ? new Set(kept.saved) : undefined), [saved, kept.saved]);
   const chosen = tag ?? topic;
@@ -103,7 +104,7 @@ export function useTalksPage({ base, title, subject: builtOn, topics, tags, firs
   const at = on ? startAt(on, from) : 0;
   const total = on ? on.length : built.total;
   // One more where the newest takes a line of two, so the rows under it are whole
-  const part = partOf(total, { at, step, lead: narrowed || oneColumn ? 0 : 1, newer, older: more });
+  const part = partOf(total, { at, step, lead: narrowed || oneColumn || Cards.allAlike ? 0 : 1, newer, older: more });
   const listed = (on ?? built.talks).slice(part.first, part.end);
   const times = useMemo(() => (More.jumps && on?.length > SHORT_LIST ? timesOf(on) : []), [More, on]);
   const texts = useTexts(built.talks, Cards.needsTexts && listed);
@@ -228,8 +229,10 @@ export function useTalksPage({ base, title, subject: builtOn, topics, tags, firs
       within: told.join(', ') || null,
       topics,
       first: offered,
+      kind: place,
+      choose,
       type,
-      everywhere: () => choose({ ...NOTHING, q }),
+      everywhere: () => choose({ ...NOTHING, q, place }),
     },
     list: {
       talks: listed.map((talk) => texts.get(talk.id) ?? talk),

@@ -1,4 +1,5 @@
 import { LENGTHS } from './filters.js';
+import { KINDS } from './places.js';
 import { timeIn } from './times.js';
 
 /*
@@ -12,6 +13,7 @@ import { timeIn } from './times.js';
     ?saved                     the reader's own list
     ?from=2021 (or 2021-03)    where the list begins: with the talks of that time, older ones after them
     ?q=anger                   what is searched for
+    &in=said                   only where it is found there (places.js)
 
   Only these are read and written here. Whatever else the address holds (a study's ?card=, ?theme=)
   is left as it stands.
@@ -21,7 +23,7 @@ const LANGUAGES = ['hi', 'en'];
 const one = (params, key, of) => (of.includes(params.get(key)) ? params.get(key) : null);
 
 /** Nothing chosen. */
-export const NOTHING = { topic: null, tag: null, among: null, language: null, length: null, saved: false, from: null, q: null };
+export const NOTHING = { topic: null, tag: null, among: null, language: null, length: null, saved: false, from: null, q: null, place: null };
 
 /** The topic a tag is met under: the one the reader came from, if it has the tag, else its first. */
 export function topicOfTag(topics, tag, from) {
@@ -53,11 +55,12 @@ export function readAddress({ pathname, search }, { base, topics }, from) {
     saved: params.has('saved'),
     from: timeIn(params.get('from')),
     q: params.get('q'),
+    place: params.get('q') ? one(params, 'in', KINDS) : null,
   };
 }
 
 /** The address of a choice, on the same page: `search` is the present one, whose other words are kept. */
-export function addressOf({ topic, tag, among, language, length, saved, from, q }, base, search = '') {
+export function addressOf({ topic, tag, among, language, length, saved, from, q, place }, base, search = '') {
   const params = new URLSearchParams(search);
   const put = (key, value) => (value === null || value === undefined || value === false ? params.delete(key) : params.set(key, value === true ? '' : value));
   put('among', topic || tag ? null : among?.join(','));
@@ -66,6 +69,7 @@ export function addressOf({ topic, tag, among, language, length, saved, from, q 
   put('saved', saved);
   put('from', from);
   put('q', q);
+  put('in', q ? place : null);
   const said = params.toString().replace(/=(?=&|$)/g, '').replaceAll('%2C', ',');
   const subject = tag ?? topic;
   return `${base}${subject ? `/on/${subject}` : ''}${said && `?${said}`}`;
