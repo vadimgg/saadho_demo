@@ -72,8 +72,8 @@ function unfolding(a, b, pace, bow) {
  *   touch?        pressed with a finger, so no field is focused and no keyboard comes up unasked
  */
 export class UnfoldMotion {
-  constructor(parts, { travel, bare, onStateChange, onWidth, onClosed, swapWords }) {
-    Object.assign(this, parts, { travel, bare, onStateChange, onWidth, onClosed, swapWords });
+  constructor(parts, { travel, bare, wide, onStateChange, onWidth, onClosed, swapWords }) {
+    Object.assign(this, parts, { travel, bare, wide, onStateChange, onWidth, onClosed, swapWords });
     this.state = 'closed';
     this.playing = [];
     this.run = 0;
@@ -178,6 +178,9 @@ export class UnfoldMotion {
     if (steady && !this.stacked.matches) {
       x = this.sheet.x;
       y = Math.min(this.sheet.y, Math.max(free.y + top, y));
+    } else if (this.wide && !this.stacked.matches) {
+      // Right under the header, or as much higher as it needs
+      y = clamp(y, free.y + top, free.y + parseFloat(css.getPropertyValue('--nav-h')) + 8);
     } else if (!this.stacked.matches) {
       // Over the words the button closes, its own button as near as it can be to the one you pressed
       const { button, column } = this.anchor;

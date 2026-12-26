@@ -132,11 +132,6 @@
   display: none;
 }
 
-.subject-sheet__foot {
-  display: grid;
-  gap: 8px;
-}
-
 /* ---------- A laptop: in the page's margin, the subjects always there ---------- */
 @media (min-width: 1024px) {
   .find-sentence {

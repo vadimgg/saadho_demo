@@ -51,6 +51,7 @@ import { CardsWords } from './talks/CardsWords.jsx';
 import { FindDaybreak } from './talks/FindDaybreak.jsx';
 import { FindHours } from './talks/FindHours.jsx';
 import { FindLands } from './talks/FindLands.jsx';
+import { FindLeaf } from './talks/FindLeaf.jsx';
 import { FindMarks } from './talks/FindMarks.jsx';
 import { FindPoem } from './talks/FindPoem.jsx';
 import { MoreThread } from './talks/MoreThread.jsx';
@@ -102,6 +103,8 @@ export const STUDIES = {
       lands: { Find: FindLands },
       // Five signs in gold leaf in one row, the subjects of the chosen one under it
       marks: { Find: FindMarks },
+      // A title, a word and the search in one row over the films; the word opens every subject on a wide sheet
+      leaf: { Find: FindLeaf },
       // What people come with, in a few lines, and one for one's own words; no picture
       poem: { Find: FindPoem },
       // One sky from night to morning: the search in the night, the places in the mist; one goes in
