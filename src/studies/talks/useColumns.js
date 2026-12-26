@@ -11,13 +11,15 @@ import { useCallback, useLayoutEffect, useRef } from 'react';
  * don't move as it opens.
  *
  * list: a ref to the list, its children the items; `is-open` on one that is open. A cell of the head's
- *       (TalkList) keeps its place: the last of the first row, or a row of its own over them
+ *       (TalkList) keeps its place, while it has one: the last of the first row, or a row of its own over them
  */
 export function useColumns(list) {
   // By item: { height, width }, as it last was folded
   const folded = useRef(new WeakMap());
 
   const flow = useCallback(() => {
+    // An item left in a column that is no longer there would still be counted as one
+    list.current.removeAttribute('data-flows');
     const columns = getComputedStyle(list.current).gridTemplateColumns.split(' ').length;
     const items = [...list.current.children].map((el) => {
       const { height, width } = el.getBoundingClientRect();
@@ -30,8 +32,9 @@ export function useColumns(list) {
     const cell = items.findIndex(({ el }) => el.classList.contains('talk-list__cell'));
     if (cell >= 0) {
       const [own] = items.splice(cell, 1);
-      if (getComputedStyle(own.el).gridColumnStart === '1') over = own.height;
-      else items.splice(columns - 1, 0, own);
+      const { display, gridColumnStart } = getComputedStyle(own.el);
+      if (gridColumnStart === '1') over = own.height;
+      else if (display !== 'none') items.splice(columns - 1, 0, own);
     }
     const down = Array(columns).fill(over);
     items.forEach(({ el, open, height }, i) => {

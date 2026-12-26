@@ -1,0 +1,287 @@
+/* The head of the talks as a cell among them (FindCorner.jsx) */
+.find-corner {
+  position: relative;
+  padding-top: calc(var(--nav-h) + 12px);
+  padding-bottom: var(--section-y);
+}
+
+/* The × follows the name's last word */
+.find-corner__name {
+  min-width: 0;
+  text-wrap: balance;
+}
+
+.find-corner__title {
+  display: inline;
+  outline: none;
+}
+
+.find-corner__back {
+  --pen: 15px;
+  display: inline-grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  /* The line it is on gets no higher */
+  margin-block: -10px;
+  vertical-align: middle;
+  color: var(--ink-3);
+}
+
+/* ---------- The two words ---------- */
+.find-corner__words {
+  display: flex;
+  color: var(--ink-2);
+}
+
+.find-corner__word {
+  --pen: 13px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  white-space: nowrap;
+  transition: color var(--dur) var(--ease);
+}
+
+.find-corner__every .pen-icon {
+  transition: rotate var(--dur-release) var(--ease);
+}
+
+.find-corner__every[aria-expanded='true'] .pen-icon {
+  rotate: 180deg;
+}
+
+.find-corner__search {
+  --pen: 20px;
+  justify-content: center;
+}
+
+@media (hover: hover) {
+  .find-corner__word:hover,
+  .find-corner__back:hover,
+  .find-corner__tag:hover {
+    color: var(--clay-600);
+  }
+}
+
+/* ---------- What else is set, and where one can go on ---------- */
+.find-corner__more {
+  color: var(--ink-2);
+}
+
+.find-corner__set {
+  --pen: 11px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  margin-right: 18px;
+  color: var(--clay-600);
+}
+
+.find-corner__near {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 20px;
+}
+
+.find-corner__tag {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--row, 44px);
+  transition: color var(--dur) var(--ease);
+}
+
+/* ---------- Searching: the field draws itself along the words' line ---------- */
+.find-corner__field {
+  clip-path: inset(0 0 0 0);
+  transition:
+    opacity var(--dur-slow) var(--ease-tone),
+    clip-path var(--dur-slow) var(--ease);
+}
+
+@starting-style {
+  .find-corner__field {
+    opacity: 0;
+    clip-path: inset(0 calc(60% * var(--motion)) 0 0);
+  }
+}
+
+/* The paper says what is on show, and has the search */
+.find-corner .find-corner__bar--off {
+  opacity: 0;
+  visibility: hidden;
+}
+
+@media (scripting: none) {
+  .find-corner__search {
+    display: none;
+  }
+}
+
+/* ---------- A narrow screen: the newest, and after it the name and the two words in one row. Once something is
+   chosen no film stands large, and the row is at the page's top ---------- */
+@media (max-width: 1023px) {
+  .find-corner__row,
+  .find-corner:not(.is-finding) .find-corner__top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    min-height: 48px;
+  }
+
+  .find-corner__row {
+    margin-bottom: calc(var(--cell-near, 0px) * -1);
+  }
+
+  .find-corner__words {
+    gap: 14px;
+    margin-inline: auto -12px;
+  }
+
+  .find-corner__search {
+    min-width: 44px;
+  }
+
+  .find-corner__said {
+    display: none;
+  }
+
+  .find-corner__more {
+    margin-top: -6px;
+  }
+
+  .find-corner.is-finding .find-corner__name {
+    position: absolute;
+    clip-path: inset(50%);
+  }
+
+  .find-corner:is(.is-narrowed, .is-finding) {
+    --cell-show: none;
+  }
+
+  .find-corner:not(.is-narrowed, .is-finding) .find-corner__top {
+    position: absolute;
+    clip-path: inset(50%);
+    visibility: hidden;
+  }
+
+  .find-corner:not(.is-narrowed, .is-finding) .find-corner__title {
+    visibility: visible;
+  }
+}
+
+@media (max-width: 699px) {
+  /* The newest from edge to edge, right under the header */
+  .find-corner:not(.is-narrowed, .is-finding) {
+    --list-top: 0px;
+    --lead-bleed: var(--gutter);
+    --lead-round: 0px;
+    padding-top: var(--nav-h);
+  }
+}
+
+/* ---------- A laptop: the third column's top ---------- */
+@media (min-width: 1024px) {
+  .find-corner {
+    --corner-gap: 36px;
+    /* How far under the header the films begin, and the head */
+    --corner-top: 14px;
+    --list-top: 0px;
+    padding-top: calc(var(--nav-h) + var(--corner-top));
+  }
+
+  .find-corner__side {
+    position: absolute;
+    z-index: 2;
+    top: var(--side-t, calc(var(--nav-h) + var(--corner-top)));
+    bottom: var(--section-y);
+    right: calc(var(--gutter) + var(--side-r, 0px));
+    width: var(--side-w, calc((100% - 2 * var(--gutter) - 2 * var(--corner-gap)) / 3));
+    pointer-events: none;
+  }
+
+  .find-corner__head {
+    isolation: isolate;
+    position: relative;
+  }
+
+  /* The studies' menus lie at the column's right, over nothing */
+  .find-corner:is(.has-paper, .is-finding) .find-corner__head {
+    position: sticky;
+    top: calc(var(--nav-h) + var(--corner-top));
+  }
+
+  .find-corner__top :is(a, button, form),
+  .find-corner__more {
+    pointer-events: auto;
+  }
+
+  .find-corner__words {
+    gap: 26px;
+    margin-top: 4px;
+  }
+
+  .find-corner__search {
+    --pen: 18px;
+  }
+
+  .find-corner__field {
+    margin-top: 0;
+    min-height: 48px;
+  }
+
+  .find-corner__more {
+    margin-top: 6px;
+  }
+
+  .find-corner__place {
+    height: var(--head-h, 96px);
+  }
+
+  .find-corner__row {
+    display: none;
+  }
+
+  .find-corner__back,
+  .find-corner__more {
+    transition:
+      opacity var(--dur) var(--ease-tone),
+      visibility 0s;
+  }
+
+  /* On the paper its own × closes it, and all that is set is marked there */
+  .has-paper :is(.find-corner__back, .find-corner__more) {
+    opacity: 0;
+    visibility: hidden;
+    transition-delay: 0s, var(--dur);
+  }
+
+  .has-paper .find-corner__name {
+    padding-right: 30px;
+  }
+
+  .has-paper .find-corner__back {
+    display: none;
+  }
+
+  /* The films in the other two columns. The newest keeps its size, its words are under the paper */
+  .find-corner:is(.is-beside, .is-finding) {
+    --talk-columns: 2;
+    --cell-show: none;
+    --lead-out: calc(-50% - var(--corner-gap) / 2);
+    --lead-words: hidden;
+    min-height: 100svh;
+  }
+
+  .find-corner:is(.is-beside, .is-finding) .find-corner__list {
+    padding-right: calc(var(--side-w, calc((100% - 2 * var(--corner-gap)) / 3)) + var(--corner-gap));
+  }
+}
+
+@media (min-width: 1024px) and (pointer: fine) {
+  .find-corner {
+    --row: 34px;
+  }
+}
