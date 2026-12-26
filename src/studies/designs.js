@@ -49,6 +49,7 @@ import { RelatedSankalpa } from './related/RelatedSankalpa.jsx';
 import { CardsOpens } from './talks/CardsOpens.jsx';
 import { CardsPlain } from './talks/CardsPlain.jsx';
 import { CardsWords } from './talks/CardsWords.jsx';
+import { FindLands } from './talks/FindLands.jsx';
 import { VerseHymn } from './verse/VerseHymn.jsx';
 import { VersePillar } from './verse/VersePillar.jsx';
 import { VersePrayer } from './verse/VersePrayer.jsx';
@@ -91,7 +92,10 @@ export const PICKED = {
 export const STUDIES = {
   talks: {
     // How a talk is found: { Find }, given what src/sections/Talks/find/README.md says
-    find: {},
+    find: {
+      // Five painted places, from the valley's day to the night, the subjects standing in them
+      lands: { Find: FindLands },
+    },
     // How a talk stands in the list: { Cards }
     card: {
       // A picture, a title and a line, which lead to the talk's page
