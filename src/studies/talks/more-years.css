@@ -85,6 +85,11 @@
   top: var(--nav-h);
 }
 
+/* Over the next year's name, which comes up under it */
+[data-stays='names'] .more-years__name:has([aria-expanded='true']) {
+  z-index: 4;
+}
+
 [data-stays='names'] .more-years__name::before {
   content: '';
   position: absolute;

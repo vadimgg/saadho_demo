@@ -2,6 +2,8 @@
    over the talks. It stands under what opened it, which places it */
 .years-panel {
   padding: 10px 12px 14px;
+  /* Clear of the phone's bottom bar */
+  scroll-margin-bottom: calc(var(--tabbar-room, 0px) + 12px);
   border-radius: var(--r-lg);
   background: var(--paper-grain), var(--paper-sheet);
   box-shadow: var(--shadow-pop);
@@ -9,7 +11,7 @@
 
 .years-panel__years {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(76px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(70px, 1fr));
 }
 
 .years-panel__year {
