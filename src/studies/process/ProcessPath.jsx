@@ -88,8 +88,9 @@ const THREADS = { thread: threadInk, gold: threadGoldInk, dry: threadDryInk, fad
  *          'fine': about half, laid the same way (path-misty-fine).
  *          'full': as heavy as it is painted, as the way was first drawn in it
  *            (path-misty-full).
+ * Figure:  what sets a step's figure (prices.js).
  */
-export function ProcessPath({ id, eyebrow, title, titleEm, intro, steps, cta, note, backdrop, arrival = 'summit', marks = 'dots', ground = false, stroke = 'thread', weight = 'thin' }) {
+export function ProcessPath({ id, eyebrow, title, titleEm, intro, steps, cta, note, backdrop, arrival = 'summit', marks = 'dots', ground = false, stroke = 'thread', weight = 'thin', Figure = ProcessFigure }) {
   const list = useRef(null);
   const points = useRef([]);
   const legs = usePathLegs(list, points, pinAt(steps.length - 1) + 1);
@@ -170,7 +171,7 @@ export function ProcessPath({ id, eyebrow, title, titleEm, intro, steps, cta, no
                 {(s.text || s.figure) && (
                   <div className="process-path__text">
                     {s.text && <p className="t-body">{s.text}</p>}
-                    {s.figure && <ProcessFigure figure={s.figure} />}
+                    {s.figure && <Figure figure={s.figure} />}
                   </div>
                 )}
               </li>

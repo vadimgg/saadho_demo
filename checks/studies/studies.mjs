@@ -2,13 +2,13 @@
 // failed requests, broken images, sideways overflow, and a section that drew nothing.
 //
 //   node checks/studies/studies.mjs --list                       the choices each page has, by kind
-//   node checks/studies/studies.mjs gallery faq                  only those kinds (theme, marks, shrine, daybreak, hero, flow…)
+//   node checks/studies/studies.mjs gallery faq                  only those kinds (theme, marks, shrine, daybreak, price, hero, flow…)
 //   node checks/studies/studies.mjs --page programs/panchakshari --base http://localhost:5174 --at-once 2
 //   node checks/studies/studies.mjs --menus --widths 1265,390 gallery   also press every menu and every row of its list
 //
 // Needs the site running (make dev). The choices come from the code: each kind's designs from its
 // folder in src/sections (the ones a page may name) and src/studies/designs.js (the ones under study),
-// the themes, marks, shrines and daybreaks from src/studies, and which kinds a page has from its
+// the themes, marks, shrines, daybreaks and prices from src/studies, and which kinds a page has from its
 // MDX; so a new study is checked without editing this file. Each choice is opened by its address
 // (?<kind>=<name>), three pages at a time, so one kind takes about a minute: run the kinds in turns.
 // With --menus the section menus stay in, and each is pressed: at its button, and at each visible row of its
@@ -25,7 +25,7 @@ const kinds = argv.filter((a, i) => !a.startsWith('--') && !['--base', '--page',
 const menus = argv.includes('--menus');
 const WIDTHS = (option('widths')[0] ?? '1440,390').split(',').map(Number);
 // What is chosen for the whole page, not on one section's menu
-const PAGE_WIDE = new Set(['theme', 'marks', 'shrine', 'daybreak']);
+const PAGE_WIDE = new Set(['theme', 'marks', 'shrine', 'daybreak', 'price']);
 const AT_ONCE = Number(option('at-once')[0] ?? 3);
 
 const browser = await chromium.launch();
@@ -61,12 +61,13 @@ async function rowsOf(pageName) {
   const lists = await page.evaluate(async () => {
     const [designs, groups, marks, paintings] = await Promise.all([import('/src/studies/designs.js'), import('/src/studies/choiceGroups.js'), import('/src/studies/marks.js'), import('/src/studies/paintings.js')]);
     const page = groups.pageGroups(new URLSearchParams(), { theme: 'dusk', marks: 'brush' });
-    return { studied: Object.fromEntries(Object.entries(designs.STUDIES).map(([kind, set]) => [kind, Object.keys(set)])), themes: page.theme.options.map((o) => o.name), marks: marks.MARK_SET_NAMES, shrines: paintings.SHRINES, daybreaks: paintings.DAYBREAKS };
+    return { studied: Object.fromEntries(Object.entries(designs.STUDIES).map(([kind, set]) => [kind, Object.keys(set)])), themes: page.theme.options.map((o) => o.name), marks: marks.MARK_SET_NAMES, shrines: paintings.SHRINES, daybreaks: paintings.DAYBREAKS, prices: page.price.options.map((o) => o.name) };
   });
   await context.close();
   const rows = [{ key: 'theme', names: lists.themes }, { key: 'marks', names: lists.marks }];
   if (/painting="ardhanarishvara"/.test(mdx)) rows.push({ key: 'shrine', names: lists.shrines });
   if (/<Flow [^>]*painting=/.test(mdx)) rows.push({ key: 'daybreak', names: lists.daybreaks });
+  if (/<Process [\s\S]*<Figure /.test(mdx)) rows.push({ key: 'price', names: lists.prices });
   for (const tag of [...tags, 'Hero', 'Closing'].filter((t, i, all) => all.indexOf(t) === i)) {
     const kind = tag.toLowerCase();
     const names = [...new Set([...pickedOf(tag), ...(lists.studied[kind] ?? [])])];

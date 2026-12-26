@@ -5,6 +5,7 @@ import { Section } from '#sections/parts/Section.jsx';
 import { SectionHead } from '#sections/parts/SectionHead.jsx';
 import { SectionCta } from '#sections/parts/SectionCta.jsx';
 import { useWalk } from '#sections/Steps/useWalk.js';
+import { ProcessFigure } from '#sections/Process/ProcessFigure.jsx';
 import './process-ledger.css';
 
 /** A step's number as a fine book sets its chapters', two figures to a place: 01, 02 */
@@ -19,9 +20,10 @@ const numeralOf = (i) => String(i + 1).padStart(2, '0');
  * number inks in from a faint impression, so the ledger is ruled and numbered as it is read.
  * The last row, the outcome, is set in the accent, between rules of its colour. Three
  * columns on a laptop, the words under the title on a tablet, and on a phone each row stacks
- * its number over its words. Same props as the kind's content (src/sections/Process/process.js, `read`).
+ * its number over its words. Same props as the kind's content (src/sections/Process/process.js, `read`). `Figure` is what
+ * sets a step's figure (prices.js).
  */
-export function ProcessLedger({ id, eyebrow, title, titleEm, intro, steps, cta, note }) {
+export function ProcessLedger({ id, eyebrow, title, titleEm, intro, steps, cta, note, Figure = ProcessFigure }) {
   const rows = useRef([]);
   const { reached, from } = useWalk(rows);
   const last = steps.length - 1;
@@ -51,7 +53,12 @@ export function ProcessLedger({ id, eyebrow, title, titleEm, intro, steps, cta, 
                   {s.label && <p className="process-ledger__label t-label">{s.label}</p>}
                   <h3 className="process-ledger__title t-heading">{s.title}</h3>
                 </div>
-                {s.text && <p className="process-ledger__text t-body">{s.text}</p>}
+                {(s.text || s.figure) && (
+                  <div className="process-ledger__text">
+                    {s.text && <p className="t-body">{s.text}</p>}
+                    {s.figure && <Figure figure={s.figure} />}
+                  </div>
+                )}
               </li>
             );
           })}

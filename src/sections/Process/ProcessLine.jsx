@@ -34,9 +34,10 @@ import './process-line.css';
  * ground: lays the section's `backdrop` (the content's: a very pale painting, the misty Himalaya)
  *          behind the whole section from edge to edge, on the paper it is painted on, the steps
  *          over its sky and peaks (line-misty). Without a backdrop there is none.
+ * Figure: what sets a step's figure (the study pages try others: studies/process/prices.js).
  * Reduced motion: nothing travels; the strokes fade in where they would be drawn.
  */
-export function ProcessLine({ id, eyebrow, title, titleEm, intro, steps, cta, note, backdrop, ground = false, stacked = 'line' }) {
+export function ProcessLine({ id, eyebrow, title, titleEm, intro, steps, cta, note, backdrop, ground = false, stacked = 'line', Figure = ProcessFigure }) {
   const list = useRef(null);
   const items = useRef([]);
   const row = useRowFits(list);
@@ -95,7 +96,7 @@ export function ProcessLine({ id, eyebrow, title, titleEm, intro, steps, cta, no
               {(s.text || s.figure) && (
                 <div className="process-line__text">
                   {s.text && <p className="t-body">{s.text}</p>}
-                  {s.figure && <ProcessFigure figure={s.figure} />}
+                  {s.figure && <Figure figure={s.figure} />}
                 </div>
               )}
             </li>
