@@ -62,4 +62,9 @@ export const talksPage = strictObject('The talks page', {
     own: line,
     lines: z.array(z.record(line, z.string()), { error: 'is a list of lines, like { anger: anger, fear: fear-depression }' }).min(1, 'is empty'),
   }),
+  line: strictObject('The line', {
+    all: line,
+    more: line,
+    words: z.array(z.string(), { error: 'is a list of subjects, like [meditation, love]' }).min(1, 'is empty').max(8, 'has too many: eight is all that stands in one line'),
+  }),
 });
