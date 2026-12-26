@@ -4,6 +4,7 @@ import { ArrowList } from '#components/ArrowList.jsx';
 import { SignOutButton } from '#components/SignOutButton.jsx';
 import { useNavContent } from '#nav/navContent.js';
 import { DropCard } from './DropCard.jsx';
+import { NavEnd } from './NavEnd.jsx';
 import './pair-pill.css';
 import './account-menu.css';
 
@@ -16,21 +17,14 @@ import './account-menu.css';
  * first page is your space's home).
  *
  * menus: useNavMenus(); swap: useAccountSwap() (Sign out folds the card first).
- * away: the phone menu is open, whose own foot holds your space, so this steps away
- *   (fades, out of reach).
+ * away: the phone menu is open, whose own foot holds your space (NavEnd).
  */
 export function AccountMenu({ user, menus, swap, onSignOut, away = false }) {
   const { account } = useNavContent();
   const who = whoLabel(user);
   const open = menus.openKey === 'account';
   return (
-    <div
-      ref={swap.itemRef}
-      inert={away}
-      {...menus.itemProps('account', {
-        className: cx('nav__item--account', swap.arriving && 'is-arriving', swap.leaving && 'is-leaving', away && 'is-away'),
-      })}
-    >
+    <NavEnd name="account" menus={menus} swap={swap} away={away}>
       <Avatar
         as="a"
         pressable
@@ -57,6 +51,6 @@ export function AccountMenu({ user, menus, swap, onSignOut, away = false }) {
           {account.signOut}
         </SignOutButton>
       </DropCard>
-    </div>
+    </NavEnd>
   );
 }

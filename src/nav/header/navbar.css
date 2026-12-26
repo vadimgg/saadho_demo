@@ -10,7 +10,7 @@
    .nav--switching   moved straight from one panel to the next
 
    The parts each style themselves: nav-word.css, nav-links.css, section-panel.css, donate.css,
-   account-menu.css, signin-menu.css, drop-card.css, menu-button.css.
+   pair-pill.css, nav-end.css, account-menu.css, signin-menu.css, drop-card.css, menu-button.css.
    (--bloom, the colour bloom's radius, is registered in styles/motion.css)
    ========================================================= */
 

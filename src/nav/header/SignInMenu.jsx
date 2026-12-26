@@ -1,9 +1,9 @@
 import { useRef } from 'react';
-import { cx } from '#lib/cx.js';
 import { useNavContent } from '#nav/navContent.js';
 import { SignInForm } from '#forms/SignInForm.jsx';
 import { SignInIntro } from '#forms/SignInIntro.jsx';
 import { DropCard } from './DropCard.jsx';
+import { NavEnd } from './NavEnd.jsx';
 import { NavWord } from './NavWord.jsx';
 import './signin-menu.css';
 
@@ -15,23 +15,14 @@ import './signin-menu.css';
  * The card stays while someone types in it, and through the "You're signed in." moment
  * (it folds away by itself once read; SignInForm reports its step).
  * menus: useNavMenus(); swap: useAccountSwap() (signing in folds the card first).
- * away: the phone menu is open, whose own foot holds the way in, so this steps away
- *   (fades, out of reach).
+ * away: the phone menu is open, whose own foot holds the way in (NavEnd).
  */
 export function SignInMenu({ menus, swap, onSignIn, away = false }) {
   const { signIn } = useNavContent();
   const done = useRef(false);
   const open = menus.openKey === 'signin';
   return (
-    <div
-      ref={swap.itemRef}
-      inert={away}
-      {...menus.itemProps('signin', {
-        className: cx('nav__item--signin', swap.arriving && 'is-arriving', swap.leaving && 'is-leaving', away && 'is-away'),
-        form: true,
-        holdOpen: () => done.current,
-      })}
-    >
+    <NavEnd name="signin" menus={menus} swap={swap} away={away} form holdOpen={() => done.current}>
       <NavWord as="button" className="nav__signin" aria-controls="drop-signin" {...menus.triggerProps('signin')}>
         {signIn.label}
       </NavWord>
@@ -47,6 +38,6 @@ export function SignInMenu({ menus, swap, onSignIn, away = false }) {
           onSignedIn={(contact) => swap.afterFold(() => onSignIn?.(contact))}
         />
       </DropCard>
-    </div>
+    </NavEnd>
   );
 }
