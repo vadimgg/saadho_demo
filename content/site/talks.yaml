@@ -246,3 +246,11 @@ poem:
     - { a restless mind: restlessness }
     - { karma: karma, desire: desire, death: death }
     - { meditation: meditation, Shiva: shiva }
+
+# The head `line`: the few words over the films, after "All", in their order: keys of taxonomy.yaml.
+# Eight at most, short, from different topics, each with some talks; on a phone about the first three
+# are seen, the rest are behind "More"
+line:
+  all: All
+  more: More
+  words: [meditation, love, anger, karma, mind, purpose, shiva, death]

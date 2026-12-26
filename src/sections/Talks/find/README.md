@@ -60,6 +60,9 @@ nothing has the page as it is.
   goes to the name of what was opened, and back to the word that opened it (`data-opens`).
 - For a head whose words stay where they are: `useFocusKept(head, view)`, which moves the keyboard only when what had
   it is gone, and `useMadeRoom(ref, view)`, for the list that makes room under them.
+- `WordLine`: a few plain words in one line, as many as fit; what is on show and isn't one of them takes the last place.
+  `SubjectIndex`: every subject on the bare paper, in columns, the language and the length at its foot.
+  `useUnfoldInPage(place, over)`: something unfolds in the page, and what stands under it glides down.
 
 **The rules a head keeps**
 
@@ -72,5 +75,5 @@ nothing has the page as it is.
   back up; `every`: with a word at its right for every subject); in `src/components`, `Chip`, `PenIcon`, `talks/SubjectList`. `SubjectSheet` and `SubjectList` take `tagLinks`: under
   each topic its tags, each to press. `SubjectSheet` with `wide` lies across a laptop's page in three columns, all
   names in one look, with everything at its head and the language and the length in one quiet row. Columns are the `columns` of the class given to the list, and `--subject-rule: 0`
-  takes the lines between the topics away.
+  takes the lines between the topics away; `--subject-words` is the colour of the tags to press.
 - Without script a laptop shows the list of every subject at the page's foot too (`#every-subject`): there the head can lead.

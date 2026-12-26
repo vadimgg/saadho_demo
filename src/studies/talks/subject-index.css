@@ -1,0 +1,67 @@
+/* Every subject on the bare paper (SubjectIndex.jsx): columns, which only room parts */
+.subject-index {
+  padding-bottom: 14px;
+}
+
+.subject-index__names {
+  --subject-rule: 0px;
+  /* Lighter than the topics, and dark enough to be read on the bare paper (4.8:1) */
+  --subject-words: color-mix(in srgb, var(--ink-2) 40%, var(--ink-3));
+  /* No larger than the films' own titles, which are what the page is for */
+  --type-highlight-size: var(--type-statement-s-size);
+  columns: 2;
+  column-gap: 40px;
+}
+
+.subject-index__names .subject-list__row {
+  padding-top: 8px;
+}
+
+.subject-index__names .subject-list__words {
+  padding-right: 0;
+}
+
+@media (pointer: fine) {
+  .subject-index__names .subject-list__words {
+    --word: 26px;
+    padding-bottom: 8px;
+  }
+}
+
+.subject-index__foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 26px;
+  margin-top: 6px;
+}
+
+.subject-index__end {
+  align-items: center;
+  min-height: 44px;
+  margin-left: auto;
+}
+
+.subject-index__saved {
+  display: inline-flex;
+  color: var(--ink-2);
+}
+
+@media (hover: hover) {
+  .subject-index__saved:hover {
+    color: var(--clay-600);
+  }
+}
+
+@media (min-width: 760px) {
+  .subject-index__names {
+    columns: 3;
+  }
+}
+
+@media (min-width: 1180px) {
+  .subject-index__names {
+    columns: 4;
+    column-gap: 44px;
+  }
+}

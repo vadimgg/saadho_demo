@@ -5,7 +5,7 @@ const seen = (el) => el.getBoundingClientRect();
 const part = (card, name) => card.querySelector(`[data-settle="${name}"]`);
 
 /** Everything on the page that stands under `el`, and so is moved when it grows. */
-function under(el) {
+export function under(el) {
   const all = [];
   for (let at = el; at && at !== document.body; at = at.parentElement) {
     for (let next = at.nextElementSibling; next; next = next.nextElementSibling) {

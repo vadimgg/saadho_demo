@@ -1,0 +1,221 @@
+/* The head of the talks as one small line of words (FindLine.jsx) */
+.find-line {
+  padding-top: calc(var(--nav-h) + 8px);
+  padding-bottom: var(--section-y);
+}
+
+.find-line__row {
+  display: flex;
+  align-items: center;
+  min-height: 52px;
+}
+
+.find-line__title {
+  outline: none;
+}
+
+.find-line__search {
+  --pen: 20px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-width: 44px;
+  min-height: 44px;
+  margin-inline: auto -12px;
+  color: var(--ink-2);
+  transition: color var(--dur) var(--ease);
+}
+
+.find-line__said {
+  display: none;
+}
+
+/* ---------- The language and the length, once they are set: said after the title ---------- */
+.find-line__set {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 16px;
+  margin: 6px 0 0 14px;
+}
+
+.find-line__way {
+  --pen: 11px;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 44px;
+  color: var(--clay-600);
+}
+
+/* On a phone both together have a line of their own */
+@media (max-width: 599px) {
+  .find-line__row:has(.find-line__way + .find-line__way) {
+    flex-wrap: wrap;
+  }
+
+  .find-line__set:has(.find-line__way + .find-line__way) {
+    order: 1;
+    flex-basis: 100%;
+    margin: -8px 0 -4px;
+  }
+}
+
+/* ---------- Searching: the field draws itself along the row ---------- */
+.find-line__field {
+  flex: 1;
+  margin-bottom: 14px;
+  clip-path: inset(0);
+  transition:
+    opacity var(--dur-slow) var(--ease-tone),
+    clip-path var(--dur-slow) var(--ease);
+}
+
+@starting-style {
+  .find-line__field {
+    opacity: 0;
+    clip-path: inset(0 0 0 calc(60% * var(--motion)));
+  }
+}
+
+/* ---------- The line ---------- */
+.find-line__line {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  margin-bottom: 12px;
+}
+
+.find-line__words {
+  flex: 1;
+}
+
+/* Its two words lie in one place, so the line keeps its room when one turns into the other */
+.find-line__every {
+  --pen: 13px;
+  display: grid;
+  justify-items: end;
+  align-items: center;
+  min-height: 44px;
+  color: var(--ink-2);
+  transition: color var(--dur) var(--ease);
+}
+
+.find-line__every-word {
+  grid-area: 1 / 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  white-space: nowrap;
+  transition:
+    opacity var(--dur) var(--ease-tone),
+    visibility var(--dur);
+}
+
+.find-line__every[aria-expanded='true'] .find-line__every-word:not(.find-line__every-word--close),
+.find-line__every:not([aria-expanded='true']) .find-line__every-word--close {
+  opacity: 0;
+  visibility: hidden;
+}
+
+.find-line__every .pen-icon {
+  transition: translate var(--dur-release) var(--ease);
+}
+
+@media (hover: hover) {
+  .find-line__every:hover,
+  .find-line__search:hover {
+    color: var(--clay-600);
+  }
+
+  .find-line__way:hover {
+    color: var(--clay-700);
+  }
+
+  .find-line__every:not([aria-expanded='true']):hover .pen-icon {
+    translate: 0 calc(3px * var(--motion));
+  }
+}
+
+@media (max-width: 599px) {
+  .find-line__every-word:first-child {
+    display: none;
+  }
+}
+
+@media (min-width: 600px) {
+  .find-line__every-word--short {
+    display: none;
+  }
+}
+
+/* ---------- Every subject, in the page ---------- */
+.find-line__index {
+  --unfold-open: 780ms var(--ease-unfold);
+  --unfold-close: 560ms var(--ease-fold);
+  position: relative;
+}
+
+.find-line__index[data-fold='closed'] {
+  display: none;
+}
+
+/* Folding away it takes no room: the films are on their way back over it */
+.find-line__index[data-fold='closing'] .find-line__paper {
+  position: absolute;
+  inset-inline: 0;
+}
+
+/* ---------- The studies' menus: a line of their own ---------- */
+.find-line__tools {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.find-line__tools:empty {
+  display: none;
+}
+
+@media (min-width: 700px) {
+  .find-line__head {
+    position: relative;
+  }
+
+  /* In the middle of the title's row, where nothing else stands */
+  .find-line:not(.is-finding) .find-line__tools {
+    position: absolute;
+    top: 12px;
+    right: 130px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .find-line {
+    padding-top: calc(var(--nav-h) + 26px);
+  }
+
+  .find-line__line {
+    margin-bottom: 18px;
+  }
+
+  /* On the title's own line */
+  .find-line__set {
+    margin-top: 13px;
+  }
+
+  .find-line__search {
+    --pen: 18px;
+    margin-right: 0;
+  }
+
+  .find-line__said {
+    display: inline;
+  }
+}
+
+@media (scripting: none) {
+  .find-line__search {
+    display: none;
+  }
+}
