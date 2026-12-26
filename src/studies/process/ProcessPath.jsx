@@ -169,8 +169,8 @@ export function ProcessPath({ id, eyebrow, title, intro, steps, cta, note, backd
                 <h3 className="process-path__title t-heading">{s.title}</h3>
                 {(s.text || s.figure) && (
                   <div className="process-path__text">
-                    {s.figure && <ProcessFigure figure={s.figure} />}
                     {s.text && <p className="t-body">{s.text}</p>}
+                    {s.figure && <ProcessFigure figure={s.figure} />}
                   </div>
                 )}
               </li>
