@@ -1,0 +1,20 @@
+/* A step's figure on one line (PriceJoined.jsx), following the step's alignment. */
+
+.price-joined {
+  margin: 0;
+}
+
+.price-joined:not(:first-child) {
+  margin-top: var(--section-text-gap);
+}
+
+.price-joined__amount {
+  color: var(--section-accent);
+  white-space: nowrap;
+}
+
+/* Goes to the next line whole, and breaks inside only where it is longer than the line */
+.price-joined__unit {
+  display: inline-block;
+  color: var(--section-ink-2);
+}
