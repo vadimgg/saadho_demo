@@ -121,7 +121,7 @@
   }
 
   .find-hours__bar {
-    margin-block: calc(var(--nav-h) + 12px) 8px;
+    margin-block: calc(var(--nav-h) + 10px) 16px;
   }
 }
 
