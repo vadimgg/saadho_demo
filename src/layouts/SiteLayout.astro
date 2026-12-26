@@ -44,6 +44,14 @@ const address = `/${Astro.params.slug ?? ''}`;
     <script is:inline define:vars={{ NAV_COMPACT }}>
       document.documentElement.dataset.navLayout = matchMedia(NAV_COMPACT).matches ? 'compact' : 'full';
     </script>
+    {/* A page opened at one of its sections goes straight there. A smooth scroll sets out for where
+        the section is before the fonts come, and stops short of it (base.css) */}
+    <script is:inline>
+      if (location.hash) {
+        document.documentElement.style.scrollBehavior = 'auto';
+        addEventListener('load', () => document.documentElement.style.removeProperty('scroll-behavior'), { once: true });
+      }
+    </script>
   </head>
   <body>
     <div class="site">
