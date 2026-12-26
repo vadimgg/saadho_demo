@@ -38,8 +38,10 @@ Imports use `#sections/…`, `#components/…`, `#lib/…`, `#assets/…` (packa
 - A section is a tag. Its attributes are settings; everything inside is Markdown. `src/lib/readSection.js`
   turns that into plain data, and the section's own `<kind>.js` says which words are which. So a
   React design is given props and never knows about Markdown.
-- What a tag may hold is checked as the site builds. Anything wrong stops the build and names the
-  page and the section. Say what is wrong in words an editor understands.
+- What a tag may hold is checked as the site builds: `attrs` and `holds` in the section's `<kind>.js`,
+  and `src/lib/smallTags.js` for the small tags. Anything wrong stops the build and names the page and
+  the section. Say what is wrong in words an editor understands, and add the mistake to
+  `checks/content/mistakes.test.js` (`npm test`).
 - No component asks which page it is on, or tests for a particular key or label. If it needs to know
   something, the content says it.
 - A page names its own look: `theme` and `marks` in its front matter, `design` on each section.
