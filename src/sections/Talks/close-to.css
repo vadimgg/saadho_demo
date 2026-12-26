@@ -1,0 +1,11 @@
+/* "Close to anger" (CloseTo.jsx) */
+.close-to {
+  margin-top: 44px;
+}
+
+.close-to__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 8px;
+  margin-top: 16px;
+}

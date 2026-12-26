@@ -1,0 +1,30 @@
+/* Save, on a talk's page (SaveTalk.jsx) */
+.save-talk {
+  --pen: 18px;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 44px;
+  color: var(--clay-600);
+}
+
+.save-talk .pen-icon {
+  fill: transparent;
+  transition: fill var(--dur) var(--ease-tone);
+}
+
+.save-talk[aria-pressed='true'] .pen-icon {
+  fill: currentColor;
+}
+
+@media (hover: hover) {
+  .save-talk:hover {
+    color: var(--clay-700);
+  }
+}
+
+@media (scripting: none) {
+  .save-talk {
+    display: none;
+  }
+}

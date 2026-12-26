@@ -1,10 +1,12 @@
 import { useCallback, useEffect, useMemo, useState, useSyncExternalStore } from 'react';
+import { placeIn, useKept } from '#components/talks/kept.js';
 import { NAV_COMPACT } from '#lib/breakpoints.js';
 import { useMediaQuery } from '#lib/hooks.js';
 import { isPlainClick } from '#lib/links.js';
 import { NOTHING, addressOf, readAddress, subjectOf } from '#lib/talks/address.js';
 import { countChoices, passes } from '#lib/talks/filters.js';
 import { say } from '#lib/talks/tell.js';
+import { useReturn } from './useReturn.js';
 import { fetched, useAllTalks, useTexts } from './useTalksData.js';
 
 /* The page's address changes under it, by this hook or by the browser's Back */
@@ -17,7 +19,7 @@ const follow = (tell) => {
     window.removeEventListener('popstate', tell);
   };
 };
-/** push: a step of its own, which Back undoes;  state: { topic, searching }, kept with the step */
+/** push: a step of its own, which Back undoes;  state: { topic, searching, more }, kept with the step */
 function write(address, push, state) {
   if (push) window.history.pushState(state, '', address);
   else window.history.replaceState({ ...window.history.state, ...state }, '', address);
@@ -49,6 +51,9 @@ export function useTalksPage({ base, title, subject: builtOn, topics, tags, firs
     () => window.location.pathname + window.location.search,
     () => `${base}${builtOn ? `/on/${builtOn}` : ''}`,
   );
+  // How many "Show more talks" has added: kept with the step, so coming back finds them there
+  const more = useSyncExternalStore(follow, () => window.history.state?.more ?? 0, () => 0);
+  useReturn();
   const written = useMemo(() => {
     const [pathname, search = ''] = where.split('?');
     // A tag may be filed under two topics: the one it was met under is kept with the step
@@ -74,18 +79,17 @@ export function useTalksPage({ base, title, subject: builtOn, topics, tags, firs
   const talks = useAllTalks();
   const names = useMemo(() => Object.fromEntries([...topics, ...tags].map(({ key, name }) => [key, name])), [topics, tags]);
 
+  const kept = useKept();
   const { topic, tag, among, language, length, q } = choice;
+  const saved = words.features.save && choice.saved;
+  const only = useMemo(() => (saved ? new Set(kept.saved) : undefined), [saved, kept.saved]);
   const chosen = tag ?? topic;
-  const within = useMemo(() => ({ topic, tag, among, language, length }), [topic, tag, among, language, length]);
-  const counts = useMemo(() => (talks ? countChoices(talks, topics, tags, choice) : built.counts), [talks, topics, tags, choice, built]);
-  const on = useMemo(() => talks?.filter((talk) => passes(talk, choice)), [talks, choice]);
+  const within = useMemo(() => ({ topic, tag, among, only, language, length }), [topic, tag, among, only, language, length]);
+  const counts = useMemo(() => (talks ? countChoices(talks, topics, tags, within) : built.counts), [talks, topics, tags, within, built]);
+  const on = useMemo(() => talks?.filter((talk) => passes(talk, within)), [talks, within]);
   const everything = useMemo(() => (talks ? talks.filter((talk) => passes(talk, { language, length })).length : built.all), [talks, language, length, built]);
 
-  // How many are shown of this choice; another begins again
-  const of = `${chosen}|${among}|${language}|${length}`;
-  const [opened, setOpened] = useState({ of, more: 0 });
-  const more = opened.of === of ? opened.more : 0;
-  const narrowed = Boolean(chosen || among || language || length);
+  const narrowed = Boolean(chosen || among || saved || language || length);
   const oneColumn = useMediaQuery('(max-width: 699px)');
   const step = (oneColumn && Cards.phoneStep) || STEP;
   // One more where the newest takes a line of two, so the rows under it are whole
@@ -102,10 +106,10 @@ export function useTalksPage({ base, title, subject: builtOn, topics, tags, firs
   /** Makes a choice. Another subject is a step that Back undoes, and starts at the top. */
   const choose = useCallback(
     (change) => {
-      const moves = ['topic', 'tag', 'among'].some((key) => key in change);
+      const moves = ['topic', 'tag', 'among', 'saved'].some((key) => key in change);
       const next = moves ? { ...NOTHING, language, length, ...change } : { ...choice, ...change };
       setTyped(null);
-      write(addressOf(next, base, window.location.search), moves, { topic: next.topic });
+      write(addressOf(next, base, window.location.search), moves, { topic: next.topic, more: 0 });
       if (moves) window.scrollTo({ top: 0, behavior: 'instant' });
     },
     [choice, base, language, length],
@@ -148,11 +152,15 @@ export function useTalksPage({ base, title, subject: builtOn, topics, tags, firs
       said: now ? words.sentence[now] : null,
     };
   };
+  const isAll = !chosen && !among && !saved;
+  // The talk that was left part way, while nothing is chosen
+  const left = words.features.resume && !narrowed && kept.at[kept.last] ? talks?.find(({ id }) => id === kept.last) : null;
   const { hi = 0, en = 0 } = counts.languages;
   const ways = [words.features.lang && way('language', { hi, en }, language), words.features.length && way('length', counts.lengths, length)].filter(Boolean);
   const offered = first.map((key) => subject(key)).filter(({ count }) => count);
   // What a search stays in, told: "Anger, English, Under 10"
   const told = [
+    ...(saved ? [words.subjects.saved] : []),
     ...(chosen ? [chosen] : (among ?? [])).map((key) => names[key]),
     ...ways.filter(({ value }) => value).map(({ value, options }) => options.find((option) => option.value === value).label),
   ];
@@ -166,7 +174,8 @@ export function useTalksPage({ base, title, subject: builtOn, topics, tags, firs
     head: {
       words,
       subject: chosen ? { ...subject(chosen), isTag: Boolean(tag) } : null,
-      everything: { name: words.subjects.everything, count: everything, on: !chosen && !among, link: link({ topic: null, tag: null }, !chosen && !among) },
+      everything: { name: words.subjects.everything, count: everything, on: isAll, link: link({ topic: null, tag: null }, isAll) },
+      saved: words.features.save && (kept.saved.length || saved) ? { name: words.subjects.saved, count: kept.saved.length, on: saved, link: link({ saved: true }, saved) } : null,
       among,
       topics: topics
         .filter((t) => counts.topics[t.key])
@@ -204,7 +213,8 @@ export function useTalksPage({ base, title, subject: builtOn, topics, tags, firs
       total,
       narrowed,
       clear: () => choose({ topic: null, tag: null, language: null, length: null }),
-      showMore: () => setOpened({ of, more: more + step }),
+      showMore: () => write(where, false, { more: more + step }),
+      goOn: left && { talk: left, from: placeIn(kept, left).from },
     },
   };
 }

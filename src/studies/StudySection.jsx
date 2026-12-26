@@ -5,6 +5,7 @@ import { OWN_ZONE, pageGroups, sectionMenus } from './choiceGroups.js';
 import { DesignGuard } from './DesignGuard.jsx';
 import { PICKED, STUDIES } from './designs.js';
 import { repainted } from './paintings.js';
+import { priced } from './process/prices.js';
 import { SectionMenu } from './SectionMenu.jsx';
 import { join, useChoices, useSections } from './study.js';
 
@@ -49,8 +50,9 @@ export default function StudySection({ kind, picked, design, content, page }) {
     [Design, look] = studied[names[0]] ?? [Design, picked[names[0]]];
   }
 
-  const { theme, marks, shrine, daybreak, tz } = looks;
-  const drawn = repainted(kind, content, { theme: theme.current, shrine: shrine.current, daybreak: daybreak.current });
+  const { theme, marks, shrine, daybreak, price, tz } = looks;
+  const painted = repainted(kind, content, { theme: theme.current, shrine: shrine.current, daybreak: daybreak.current });
+  const drawn = kind === 'process' ? priced(painted, price.current) : painted;
   const name = names.join(', ');
   return (
     <>

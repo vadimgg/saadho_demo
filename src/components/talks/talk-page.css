@@ -32,9 +32,28 @@
   color: var(--ink-2);
 }
 
+/* Where the film will begin, over its other corner */
+.talk-page__from {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  padding: 3px 10px;
+  border-radius: var(--r-pill);
+  background: color-mix(in srgb, var(--shade) 66%, transparent);
+  color: var(--cream-light);
+  font-variant-numeric: tabular-nums;
+  pointer-events: none;
+}
+
 .talk-page__meta {
-  margin-top: 10px;
-  color: var(--ink-3);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0 16px;
+  min-height: 44px;
+  margin-top: 4px;
+  color: var(--ink-2);
 }
 
 .talk-page__summary {

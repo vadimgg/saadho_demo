@@ -4,8 +4,10 @@ import { SubjectList } from '#components/talks/SubjectList.jsx';
 import { TalksContext, useTalksContext } from '#components/talks/TalksContext.js';
 import { island } from '#lib/island.jsx';
 import { say } from '#lib/talks/tell.js';
+import { CloseTo } from './CloseTo.jsx';
 import { CardsDetails } from './CardsDetails.jsx';
 import { FindSentence } from './find/FindSentence.jsx';
+import { GoOn } from './GoOn.jsx';
 import { useFirstNew } from './useFirstNew.js';
 import { importFound, useTalksPage } from './useTalksPage.js';
 import './talks-page.css';
@@ -42,7 +44,8 @@ export function TalksPage({ Find = FindSentence, Cards = CardsDetails, tools, ..
   ) : (
     <>
       <div className="talks__count t-body-s">
-        <span role="status">{total === 1 ? words.list.one : total ? say(words.list.count, { n: total }) : words.list.none}</span>
+        {list.goOn && <GoOn {...list.goOn} />}
+        <span role="status" className={list.goOn ? 'visually-hidden' : undefined}>{total === 1 ? words.list.one : total ? say(words.list.count, { n: total }) : words.list.none}</span>
         <span className="talks__end">
           {narrowed && (
             <button type="button" className="talks__clear" onClick={list.clear}>
@@ -70,6 +73,7 @@ export function TalksPage({ Find = FindSentence, Cards = CardsDetails, tools, ..
           <span className="talks__shown t-meta">{say(words.list.shown, { n: talks.length, all: total })}</span>
         </div>
       )}
+      {head.subject?.isTag && total <= talks.length && <CloseTo subject={head.subject} topic={head.topics.find((t) => t.open)} />}
     </>
   );
 

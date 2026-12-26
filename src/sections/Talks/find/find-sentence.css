@@ -20,7 +20,7 @@
 
 .find-sentence__say > div {
   min-height: 0;
-  padding-bottom: 20px;
+  padding-bottom: 24px;
   overflow: clip;
   overflow-clip-margin: 8px;
 }
@@ -74,6 +74,10 @@
 }
 
 @media (max-width: 1023px) {
+  .find-sentence__search {
+    margin-bottom: 14px;
+  }
+
   .is-searching .find-sentence__say {
     grid-template-rows: 0fr;
     opacity: 0;
@@ -112,7 +116,7 @@
 .find-sentence__rail {
   display: flex;
   gap: 8px;
-  margin: 14px calc(var(--gutter) * -1);
+  margin: 0 calc(var(--gutter) * -1) 14px;
   padding: 3px var(--gutter);
   overflow-x: auto;
   scrollbar-width: none;

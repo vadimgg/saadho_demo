@@ -2,6 +2,7 @@ import { isZone } from '#lib/viewerZone.js';
 import { SITE_TRAY } from '#nav/tabbar/trayDesign.js';
 import { MARK_SET_NAMES } from './marks.js';
 import { DAYBREAKS, SHRINES, isShrine } from './paintings.js';
+import { PRICES, hasFigure } from './process/prices.js';
 import { chosen } from './study.js';
 import { TRAYS } from './trays/trays.js';
 
@@ -13,6 +14,7 @@ import { TRAYS } from './trays/trays.js';
     current   the name on show;  own: the page's own
     keys      where the address may say it, the narrowest first
     key       where a choice is written;  unsaid: the name on show without it there
+    low       it changes what stands low in its section, so the list is kept short, clear of it
 */
 
 const OWN = 'page’s own';
@@ -62,6 +64,8 @@ export function pageGroups(choices, page) {
     shrine: one('shrine', 'Painting', SHRINES, SHRINES[0]),
     // How the night's flow ends
     daybreak: one('daybreak', 'Daybreak', DAYBREAKS, DAYBREAKS[0]),
+    // How a step's figure, the contribution's amount, is set
+    price: { ...one('price', 'Price', PRICES, PRICES[0]), low: true },
     tz: one('tz', 'Time zone', [...new Set([...Object.keys(ZONES), ...(isZone(zone) ? [zone] : [])])], OWN_ZONE, { labels: ZONES, note: null }),
   };
 }
@@ -94,6 +98,7 @@ function sectionGroups(choices, section, page, sections) {
     group(choices, { label: 'Design', keys: [mine, kind], key: alone || !id ? kind : mine, names: designs, own: design }),
     isShrine(content) && page.shrine,
     kind === 'flow' && content.backdrop && page.daybreak,
+    kind === 'process' && hasFigure(content) && page.price,
     kind === 'schedule' && page.tz,
   ].filter(Boolean);
 }

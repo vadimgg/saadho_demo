@@ -15,6 +15,7 @@ It is then in the menu at the head of `/study/talks`, and `?find=doors` shows it
 | `words` | `content/site/talks.yaml`: `words.sentence`, `.subjects`, `.list`, `.search`; `words.features` are the switches. New words go in that file, and their names in `src/lib/talks/features.js` |
 | `subject` | what is chosen, `null` for everything: a subject (below), and `isTag` |
 | `everything` | the choice of no subject: `{ name, count, on, link }` |
+| `saved` | the reader's own list, kept on their device: `{ name, count, on, link }`; `null` while there is none, and without the feature `save`. `subject` is `null` when it is on show |
 | `topics` | the topics that have talks: subjects, each with `open` (it, or a tag met in it, is chosen) and `tags`, its own subjects |
 | `among` | the topics chosen together, their keys in the taxonomy's order, or `null`. `subject` is `null` then |
 | `first` | the subjects to offer first (`first:` in talks.yaml) |
