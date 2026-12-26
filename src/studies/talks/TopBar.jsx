@@ -8,7 +8,7 @@ import './top-bar.css';
  * words: the head's own;  to: the name of what a press leads back to
  * back:  the props of that press: a subject's link, or { onClick }
  * onSearch: the press on the search, and onNear just before it
- * children: the name of what is open, where it stands in the bar, in its true middle. Below 900px the
+ * children: the name of what is open, where it stands in the bar, in its true middle. Below 760px the
  *           way back is then its arrow alone, its words read aloud
  */
 export function TopBar({ words, to, back, onNear, onSearch, className, children }) {

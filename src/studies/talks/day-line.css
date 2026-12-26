@@ -123,7 +123,15 @@
   }
 
   .is-within .day-line__place {
-    display: contents;
+    display: block;
+    min-height: 0;
+    outline: 0;
+  }
+
+  .is-within .day-line__place:focus-visible .day-line__dot {
+    outline: 2px solid var(--clay-500);
+    outline-offset: -2px;
+    border-radius: 6px;
   }
 
   .is-within .day-line__last {
@@ -181,5 +189,9 @@
 
   .day-line .subject-words {
     justify-content: center;
+  }
+
+  .day-line .day-line__name {
+    color: var(--clay-600);
   }
 }

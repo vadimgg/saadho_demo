@@ -54,10 +54,11 @@
   }
 }
 
-@media (min-width: 900px) {
+/* Wide enough to show both its ends: in the middle of the page */
+@media (min-width: 712px) {
   .hours-painting {
-    --whole: min(94vw, 1060px);
+    --whole: min(97vw, 1060px);
     --middle: 50%;
-    --room: 250px;
+    --room: min(var(--whole) * 0.262, 250px);
   }
 }

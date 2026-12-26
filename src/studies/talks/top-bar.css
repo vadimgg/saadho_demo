@@ -47,7 +47,7 @@
   justify-self: end;
 }
 
-@media (max-width: 899px) {
+@media (max-width: 759px) {
   .talks-top-bar--named .talks-top-bar__back {
     min-width: 44px;
   }
