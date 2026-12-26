@@ -19,6 +19,12 @@ export function lettersApart(a, b, most) {
   return row[b.length];
 }
 
+function bitsIn(bits) {
+  let n = 0;
+  for (; bits; bits &= bits - 1) n++;
+  return n;
+}
+
 /** Consonants as they are often confused: "duk" for दुख, "bairagya" for वैराग्य. */
 const loose = (bones) => bones.toLowerCase().replaceAll('v', 'b');
 
@@ -27,12 +33,12 @@ export function slips(asked, vocabulary, most = asked.length < 8 ? 1 : 2) {
   const found = new Map();
   if (asked.length < 4) return found;
   let nearest = most;
-  const { hindi, sounds: [sound] } = known(asked), bones = loose(sound.bones);
-  vocabulary.forEach(({ word, hindi: itsHindi, sounds: [other] }, i) => {
+  const { hindi, letters, sounds: [sound] } = known(asked), bones = loose(sound.bones);
+  vocabulary.forEach(({ word, hindi: itsHindi, letters: its, sounds: [other] }, i) => {
     let apart = most + 1;
     if (itsHindi === hindi) {
-      // The first letter is seldom the wrong one
-      if (word.length > 3 && (word[0] === asked[0] || asked.length > 5)) apart = lettersApart(asked, word, nearest);
+      // The first letter is seldom the wrong one. A letter changed is at most two that only one of them has
+      if (word.length > 3 && (word[0] === asked[0] || asked.length > 5) && bitsIn(letters ^ its) <= 2 * nearest) apart = lettersApart(asked, word, nearest);
     } else if (bones.length > 1 && other.bones.length === bones.length && loose(other.bones) === bones && difference(sound, other) < 0.6) apart = 1;
     if (apart > nearest) return;
     if (apart < nearest) { found.clear(); nearest = apart; }

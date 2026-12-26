@@ -12,6 +12,7 @@ import { isHindi, isSmall, wordsOf } from './words.js';
 
 /** What finding a word there is worth: the title before the tag, and so on. */
 const WORTH = { title: 100, subtitle: 90, tag: 68, topic: 60, question: 48, summary: 32 };
+const isTold = (where) => where === 'question' || where === 'summary';
 /** A talk that is also filed under what is asked for comes before one that only names it. */
 const FILED = 4;
 /** The words of the question side by side in the title: "who am i". */
@@ -63,7 +64,7 @@ export function makeSearch({ talks, topics, tags }) {
   function commonWords() {
     const talksWith = new Map();
     for (const { texts } of entries) {
-      const told = new Set(texts.filter(({ where }) => where === 'question' || where === 'summary').flatMap(({ words }) => words.map(({ at }) => at)));
+      const told = new Set(texts.filter(({ where }) => isTold(where)).flatMap(({ words }) => words.map(({ at }) => at)));
       for (const at of told) talksWith.set(at, (talksWith.get(at) ?? 0) + 1);
     }
     return new Set([...talksWith].filter(([, n]) => n > entries.length * COMMON && entries.length > 20).map(([at]) => at));
@@ -71,50 +72,62 @@ export function makeSearch({ talks, topics, tags }) {
 
   addText(talks.filter((talk) => talk.summary || talk.questions?.length));
 
-  /** The words that fit one asked for. Kept, since only the last word changes while someone types. */
+  /**
+   * How well each word there is fits one that is asked for: `fit[place]`, 0 for not at all; `any` when
+   * some do; `everywhere` when it is a word most talks have. Kept, since only the last word changes
+   * while someone types.
+   */
   function lookUp(word) {
     if (!looked.has(word)) {
-      const found = fitting(word, vocabulary);
-      looked.set(word, found.size || isSmall(word) ? found : slips(word, vocabulary));
+      let found = fitting(word, vocabulary);
+      if (!found.size && !isSmall(word)) found = slips(word, vocabulary);
+      looked.set(word, { word, ...table(found), everywhere: [...found].some(([at, fit]) => fit >= FIT.sound - 0.05 && common.has(at)) });
     }
     return looked.get(word);
   }
 
+  function table(found) {
+    const fit = new Float32Array(vocabulary.length);
+    for (const [at, how] of found) fit[at] = how;
+    return { fit, any: fit.some(Boolean) };
+  }
+
   /** What is asked: every word in order, and those that must be found. */
   function read(query) {
-    const all = wordsOf(query).map(({ word }) => ({ word })).filter(({ word }) => word.length > 1 || isHindi(word) || /\d|^i$/.test(word));
-    for (const asked of all) asked.fits = lookUp(asked.word);
-    const tells = ({ word, fits }) => !isSmall(word) && ![...fits].some(([at, fit]) => fit >= FIT.sound - 0.05 && common.has(at));
-    const telling = all.filter(tells);
-    return { all, must: telling.length ? telling : all };
+    const all = wordsOf(query).map(({ word }) => word).filter((word) => word.length > 1 || isHindi(word) || /\d|^i$/.test(word)).map(lookUp);
+    const telling = all.filter(({ word, everywhere }) => !isSmall(word) && !everywhere);
+    return { all, must: telling.length ? telling : all, tells: telling.length > 0 };
   }
 
   /** The best each word asked for does in one text, and where the words stand that it fits. */
   function readText({ where, words }, must) {
-    const told = where === 'question' || where === 'summary';
+    const told = isTold(where);
     const each = must.map(() => 0), marks = [];
     for (const { at, from, to } of words) {
       if (told && common.has(at)) continue;
       let hit = false;
-      must.forEach(({ fits }, i) => {
-        const fit = fits.get(at);
+      for (let i = 0; i < must.length; i++) {
+        const fit = must[i].fit[at];
         if (fit) { hit = true; each[i] = Math.max(each[i], fit * WORTH[where]); }
-      });
+      }
       if (hit) marks.push([from, to]);
     }
     return { each, marks, has: each.filter(Boolean).length };
   }
 
+  /** "Death" isn't what every talk on "Karma, Dharma & Death" is about; "mind" is for those on "Mind". */
+  const isAbout = ({ where, words }, { has, marks }) => has > 0 && (where !== 'topic' || marks.length === words.length);
+
   /** How many of the words asked for follow each other in the title as they do in the question: 0–1. */
   function together({ words }, all) {
     if (all.length < 2) return 0;
     let pairs = 0;
-    for (let i = 1; i < all.length; i++) if (words.some(({ at }, j) => j && all[i].fits.has(at) && all[i - 1].fits.has(words[j - 1].at))) pairs++;
+    for (let i = 1; i < all.length; i++) if (words.some(({ at }, j) => j && all[i].fit[at] && all[i - 1].fit[words[j - 1].at])) pairs++;
     return pairs / (all.length - 1);
   }
 
-  function findIn(pool, { all, must }, readings = new Map()) {
-    const found = [];
+  function findIn(pool, { all, must }) {
+    const found = [], readings = new Map();
     for (const { talk, texts } of pool) {
       const best = must.map(() => 0);
       let shown = null, isFiled = false;
@@ -122,8 +135,7 @@ export function makeSearch({ talks, topics, tags }) {
         // A tag's words are the same for every talk that carries it
         let reading = readings.get(one);
         if (!reading) { reading = readText(one, must); if (one.where === 'tag' || one.where === 'topic') readings.set(one, reading); }
-        // "Death" isn't what every talk on "Karma, Dharma & Death" is about; "mind" is for "Mind"
-        if (!reading.has || (one.where === 'topic' && reading.marks.length < one.words.length)) continue;
+        if (!isAbout(one, reading)) continue;
         reading.each.forEach((worth, i) => { best[i] = Math.max(best[i], worth); });
         if (one.where === 'tag') isFiled = true;
         if (!shown || reading.has > shown.has) shown = { where: one.where, which: one.which, marks: reading.marks, has: reading.has };
@@ -150,14 +162,18 @@ export function makeSearch({ talks, topics, tags }) {
       .map(({ kind, key, count }) => ({ kind, key, count }));
   }
 
+  /** For each talk, whether one word is found in it. */
+  const whereFound = ({ fit }) => entries.map(({ texts }) => texts.some(({ where, words }) => where !== 'topic' && words.some(({ at }) => fit[at] && !(common.has(at) && isTold(where)))));
+
   /** What to try when nothing is found: the words put right, or as many of them as lead somewhere. */
   function nearest({ must }) {
     const right = must.flatMap((asked) => {
-      if (asked.fits.size) return [asked];
+      if (asked.any) return [asked];
       const [at] = [...slips(asked.word, vocabulary, Math.floor((asked.word.length - 1) / 3))].sort(([a], [b]) => vocabulary[b].count - vocabulary[a].count)[0] ?? [];
-      return at === undefined ? [] : [{ word: vocabulary[at].word, fits: new Map([[at, FIT.whole]]) }];
+      return at === undefined ? [] : [{ word: vocabulary[at].word, ...table([[at, FIT.whole]]) }];
     });
-    const leadsTo = (some) => findIn(entries, { all: some, must: some }).length;
+    const inTalks = new Map(right.map((asked) => [asked, whereFound(asked)]));
+    const leadsTo = (some) => entries.reduce((n, _, i) => n + (some.every((asked) => inTalks.get(asked)[i]) ? 1 : 0), 0);
     const named = (some) => [...filed.tag.values()].filter((tag) => readText(tag, some).has).length;
     // Words are left out one by one. Those that name a tag stay longest, then those of the fewest talks
     let left = right;
@@ -172,8 +188,8 @@ export function makeSearch({ talks, topics, tags }) {
     find(query, chosen = {}) {
       const asked = read(query);
       if (!asked.must.length) return { subjects: [], talks: [], near: null };
-      const found = findIn(entries.filter(({ talk }) => passes(talk, chosen)), asked);
-      const nothing = !found.length && !findIn(entries, asked).length;
+      const pool = entries.filter(({ talk }) => passes(talk, chosen)), found = findIn(pool, asked);
+      const nothing = !found.length && asked.tells && (pool.length === entries.length || !findIn(entries, asked).length);
       return { subjects: subjects(asked, chosen), talks: found, near: nothing ? nearest(asked) : null };
     },
     filter: (chosen = {}) => newest.filter((talk) => passes(talk, chosen)).map(({ id }) => id),

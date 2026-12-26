@@ -23,7 +23,14 @@ const latinStem = (word) => (Object.hasOwn(IN_HINDI, word) ? word : word.replace
 /** A word (plain) with all that is worked out of it once. A list of these is a vocabulary. */
 export function known(word) {
   const hindi = isHindi(word), bare = stem(word), heard = hindi ? bare : latinStem(word);
-  return { word, hindi, stem: bare, sounds: soundsOf(word), shorter: heard !== word, stemSound: soundsOf(heard)[0] };
+  return { word, hindi, stem: bare, sounds: soundsOf(word), shorter: heard !== word, stemSound: soundsOf(heard)[0], letters: lettersIn(word) };
+}
+
+/** Which letters a word has, a bit for each: a quick way to see that two words are far apart (near.js). */
+function lettersIn(word) {
+  let bits = 0;
+  for (let i = 0; i < word.length; i++) bits |= 1 << (word.charCodeAt(i) & 31);
+  return bits;
 }
 
 /* How far vowels may be apart, by the number of consonants: short words must agree better. */
@@ -53,14 +60,17 @@ function sameLetters(asked, one) {
     // ि for ी, or "dhyaan" for "dhyan"; but "feel" is not "fill"
     if (asked.hindi ? apart <= 0.2 : apart <= surely(a.bones) && (a.bones.length > 2 || /aa/.test(asked.word + one.word))) return FIT.sound;
   }
+  // "yoga" and "yog", "shiva" and "shiv"
+  if (!asked.hindi && Math.min(asked.word.length, one.word.length) > 2 && (asked.word === `${one.word}a` || one.word === `${asked.word}a`)) return FIT.sound;
   if (asked.stem === one.stem) return FIT.family;
   return asked.word.length > 1 && one.word.startsWith(asked.word) ? FIT.beginning : 0;
 }
 
 function otherLetters(asked, one) {
-  let whole = 0;
-  for (const a of asked.sounds) for (const b of one.sounds) whole = Math.max(whole, heardAs(a, b));
-  if (whole) return whole;
+  let whole = 0, alike = false;
+  for (const a of asked.sounds) for (const b of one.sounds) if (a.bones[0] === b.bones[0]) { alike = true; whole = Math.max(whole, heardAs(a, b)); }
+  // Most words begin with another sound, and are done with here
+  if (whole || !alike) return whole;
   const a = asked.stemSound, b = one.stemSound;
   if ((asked.shorter || one.shorter) && a.bones.length > 1 && heardAs(a, b) > (a.bones.length < 3 ? 0.94 : SOUNDS_RIGHT)) return FIT.ending;
   if (asked.word.length >= (asked.hindi ? 3 : 4)) for (const a of asked.sounds) for (const b of one.sounds) if (begins(a, b)) return FIT.bridge;

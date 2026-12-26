@@ -39,6 +39,11 @@ describe('the order', () => {
     expect(order(among('Silence', 'Silence again', 'More silence'), 'silence')).toEqual(['t2', 't1', 't0']);
   });
 
+  it('takes "yoga" and "yog" for one', () => {
+    expect(order(among('Yoga', 'The highest yog', 'Yogurt'), 'yog')).toEqual(['t1', 't0']);
+    expect(order(among('Yoga', 'The highest yog', 'Yogurt'), 'yoga')).toEqual(['t0', 't1']);
+  });
+
   it('asks for every word', () => {
     const made = among('Silence', 'Silence and mountains', { title: 'Mountains', summary: 'Of silence.' });
     expect(order(made, 'silence mountains')).toEqual(['t1', 't2']);
