@@ -5,14 +5,14 @@ import { cx } from '#lib/cx.js';
 import { useHydrated, useMediaQuery } from '#lib/hooks.js';
 import { SubjectSheet } from '#sections/Talks/find/SubjectSheet.jsx';
 import { paintingOf } from '../paintings.js';
-import { QuietWays } from './QuietWays.jsx';
+import { QuietWays } from '#sections/Talks/find/QuietWays.jsx';
 import { SearchField } from '#sections/Talks/find/SearchField.jsx';
 import { StayingBar } from '#sections/Talks/find/StayingBar.jsx';
-import { SubjectWords } from './SubjectWords.jsx';
-import { TopBar } from './TopBar.jsx';
-import { useFocusAlong } from './useFocusAlong.js';
-import { usePlaces } from './usePlaces.js';
-import { useSeek } from './useSeek.js';
+import { SubjectWords } from '#sections/Talks/find/SubjectWords.jsx';
+import { TopBar } from '#sections/Talks/find/TopBar.jsx';
+import { useFocusAlong } from '#sections/Talks/find/useFocusAlong.js';
+import { usePlaces } from '#sections/Talks/find/usePlaces.js';
+import { useSeek } from '#sections/Talks/find/useSeek.js';
 import './find-lands.css';
 
 /**

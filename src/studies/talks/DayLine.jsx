@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { cx } from '#lib/cx.js';
 import { useMediaQuery } from '#lib/hooks.js';
-import { SubjectWords } from './SubjectWords.jsx';
+import { SubjectWords } from '#sections/Talks/find/SubjectWords.jsx';
 import './day-line.css';
 
 /**

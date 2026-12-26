@@ -6,7 +6,10 @@ import { island } from '#lib/island.jsx';
 import { say } from '#lib/talks/tell.js';
 import { CloseTo } from './CloseTo.jsx';
 import { CardsDetails } from './CardsDetails.jsx';
-import { FindSentence } from './find/FindSentence.jsx';
+import { FiltersSheet } from './find/FiltersSheet.jsx';
+import { FindDaybreak } from './find/FindDaybreak.jsx';
+import { SearchNight } from './find/SearchNight.jsx';
+import { TagsPlaces } from './find/TagsPlaces.jsx';
 import { GoOn } from './GoOn.jsx';
 import { MoreButton } from './more/MoreButton.jsx';
 import { useWay } from './more/useWay.js';
@@ -22,15 +25,19 @@ const Lost = () => <p role="status">{useTalksContext().words.search.failed}</p>;
  * beside it (`Cards`), and at the foot every subject.
  * Find:  the head's design, given the list to stand where it likes. It may say of itself what it asks of
  *        the page around it (find/README.md)
+ * Tags, Search, Filters: the parts of a head that is made of them (find/README.md, "Its parts")
  * Cards: how the talks stand in the list: { talks, lead, cell }, `lead` when the first is the newest of
  *        all and stands large, `cell` something of the head's own to stand among them (both are for
  *        TalkList). It may say of itself that it needs the summaries and questions
  *        (Cards.needsTexts), and how many are enough at a time on a phone (Cards.phoneStep)
  * More:  how one goes on through the list, given the talks to draw where it likes (more/README.md)
- * tools: { find, card, more }: what a study lays over each of them, its menus
+ * tools: { find, tags, search, filters, card, more }: what a study lays over each of them, its menus
  * The rest is the content (talks.js).
  */
-export function TalksPage({ Find = FindSentence, Cards = CardsDetails, More = MoreButton, tools, ...content }) {
+export function TalksPage({
+  Find = FindDaybreak, Tags = TagsPlaces, Search = SearchNight, Filters = FiltersSheet,
+  Cards = CardsDetails, More = MoreButton, tools, ...content
+}) {
   const { context, head, list, found } = useTalksPage(content, { Find, Cards, More });
   const { words } = context;
   const { total, narrowed } = list;
@@ -87,7 +94,7 @@ export function TalksPage({ Find = FindSentence, Cards = CardsDetails, More = Mo
   return (
     <TalksContext.Provider value={context}>
       <div className="talks" data-wide={Find.wide || undefined}>
-        <Find {...head} tools={Find.saysCount ? <>{tools?.find}{tools?.card}</> : tools?.find} list={drawn}>
+        <Find {...head} parts={{ Tags, Search, Filters }} menus={tools} tools={Find.saysCount ? <>{tools?.find}{tools?.card}</> : tools?.find} list={drawn}>
           {drawn()}
         </Find>
         {!narrowed && !found && (

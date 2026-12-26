@@ -1,8 +1,8 @@
 # The head of the talks: what a design is given
 
 The talks page is a head that finds a talk, and a list. The head is the part `find` of the section
-(`<Talks find="sentence" />`); each design of it is one React component that takes the props below and
-nothing else. `FindSentence.jsx` is the one the page has.
+(`<Talks find="daybreak" />`); each design of it is one React component that takes the props below and
+nothing else. `FindDaybreak.jsx` is the one the page has; three parts of it are designs of their own ("Its parts", below).
 
 **Try another:** a file in `src/studies/talks/`, and a line in `src/studies/designs.js`:
 
@@ -44,20 +44,27 @@ nothing has the page as it is.
 | `tagLinks` | in the list of every subject at the page's foot each tag is a link of its own |
 | `keepsCell` | it gives the list a `cell`: as many talks are shown as make whole rows with it |
 
-**Parts for heads being tried**, in `src/studies/talks/`, none of which says how a head looks:
+A head may also set a few things of the list by custom properties on its own root: no place for the cell just now, no
+room over the talks, the newest from edge to edge on a phone, or as large as ever in a list that has closed up beside
+something. `src/components/talks/talk-list.css` names them; `FindCorner` uses them all.
+
+**Pieces of a head**, none of which says how it looks. Here, beside the page's own:
 
 - `usePlaces(props)`: the subjects in the five places of `places` in talks.yaml. Given a head's props it returns
   `places` (each `{ name, hint, keys, topics, isOpen, open() }`), `here` (the open one), `name` (what is on show),
   `inside` (the subjects to go on to) and `back` (`{ to, link }`: a tag to its topic, a topic to its place, a place to
   everything). A topic that no place names stands in the first.
 - `TopBar`: the way back and the search, over what is open; given children, its name between them.
-  `SubjectWords`: subjects as words in a picture.
+  `SubjectWords`: subjects as words in a picture. `EveryWord`: "Every subject", to be pressed.
 - `QuietWays`, given to `list(…)`: "Language, length", and the reader's saved talks, on the count's line. Its rows lie
   over the list, as wide as the nearest positioned element.
-- `DayLine`, `HoursPainting`: the places along a brushed line with the sun at the one that is on, and one painting in as
-  many hours, which turns from one to the next (`hours`). `useGlide(head, view)`: what a press moves goes softly.
 - `useSeek(search, field)`: begins a search in the same press as the focus. `useFocusAlong(head, view)`: the keyboard
   goes to the name of what was opened, and back to the word that opened it (`data-opens`).
+
+In `src/studies/talks/`, for heads being tried:
+
+- `DayLine`, `HoursPainting`: the places along a brushed line with the sun at the one that is on, and one painting in as
+  many hours, which turns from one to the next (`hours`). `useGlide(head, view)`: what a press moves goes softly.
 - For a head whose words stay where they are: `useFocusKept(head, view)`, which moves the keyboard only when what had
   it is gone, and `useMadeRoom(ref, view)`, for the list that makes room under them.
 - `WordLine`: a few plain words in one line, as many as fit; what is on show and isn't one of them takes the last place.
@@ -77,3 +84,74 @@ nothing has the page as it is.
   names in one look, with everything at its head and the language and the length in one quiet row. Columns are the `columns` of the class given to the list, and `--subject-rule: 0`
   takes the lines between the topics away; `--subject-words` is the colour of the tags to press.
 - Without script a laptop shows the list of every subject at the page's foot too (`#every-subject`): there the head can lead.
+
+## Its parts: `tags`, `search`, `filters`
+
+The head `daybreak` is a sky with a title in its night. What else stands in it are three parts, each chosen by itself
+(`<Talks find="daybreak" tags="places" search="night" filters="sheet" />`), so any goes with any.
+
+| Part | What it is | The page's own |
+|---|---|---|
+| `tags` | how one comes to subjects quickly | `TagsPlaces`: five places in the mist |
+| `search` | the search at rest, and how it changes as it is pressed and written in | `SearchNight`: a field in the night |
+| `filters` | how every subject, language and length open | `FiltersSheet`: a sheet unfolding from what was pressed. Studied: `FiltersLeaf`, the wide one |
+
+**Try another:** a file in `src/studies/talks/` (`TagsRail.jsx`, `SearchRise.jsx`, `FiltersFold.jsx`) with its stylesheet, and
+a line in `src/studies/designs.js`. Nothing else is touched, `FindDaybreak` least of all.
+
+    STUDIES.talks.search = { rise: { Search: SearchRise } }
+
+Its menu is then at its place on `/study/talks`, and `?search=rise` shows it, beside `?tags=rail&filters=leaf`. A part with one
+design has no menu.
+
+**Each is given** all that the head is given (the table at the top: `words`, `topics`, `first`, `ways`, `choose`, `search` …), and:
+
+| Prop | What it is |
+|---|---|
+| `one` | what is on show, `{ name, … }`: the reader's own list, a subject or a place; `null` for everything |
+| `places` | the five places, each `{ name, hint, topics, isOpen, open() }` (`usePlaces.js`) |
+| `openAll(e)` | opens the filters, given the event of the press |
+| `finding` | something is searched for: the field is in use, what is found stands under the head, and the tags are gone |
+| `held`, `hold(true)` | the field is in use before anything is searched for: a design says so with `hold(true)`, where it grows or shows something at the press. It ends as a search begins or a subject is chosen |
+| `field` | the ref for the search's `<input>` |
+| `seek()` | begins a search from anywhere, in one press: the page goes to its top as a step that Back undoes, and the focus into `field` |
+| `begin()` | for a press on the field: on a phone it seeks, elsewhere it does nothing |
+| `close()` | ends the search, and `held` |
+
+**What each must do**
+
+- **`Tags`**: one element, whose top is the first line of words (the sun stands `--rise` over it). A subject is
+  `<a {...subject.link}>`, a place `<button onClick={place.open} data-opens={place.name}>`, so the focus finds its way back.
+  Choosing is all it does: the head then goes in by itself, whatever was pressed. What stands in the mist there is
+  `Tags.Inside`, if the design has one of its own: given `subjects`, `counts` (say how many), `backTo` (the link of the
+  chosen one, pressed again) and `className`, as `SubjectWords`, which it is otherwise. If a phone has "Every subject" among
+  the tags (`EveryWord`), it says so, `Tags.saysEvery = true`, and the count's line leaves it out there.
+- **`Search`**: always has its `<input ref={field}>` while `finding`, from the first drawing, or a phone keeps its keyboard
+  down. Typing is `search.type(words)`; `search.wake()` on focus; Esc and its × are `close()`. `SearchField` does all this,
+  and takes its colours from `--field-*`. If it shows something while `held`, a press elsewhere and Esc call `close()`
+  (`useDismiss`, `lib/hooks.js`). A design whose field goes away gives the focus back to what opened it.
+- **`Filters`**: is always there, once, at the top of the list and as wide as it, and draws nothing until it is opened: give
+  `controllerRef.current` an `open({ button, touch })` and a `close()`. A sheet goes into `document.body`; what unfolds in the
+  page may stand where it is. The words that open it, at the end of the count's line, are `FiltersLine`, or its own
+  `Filters.Line`: given all of the above, and `everySaid` (a phone has "Every subject" among the tags). That line is 44px
+  high, and gone while something is searched for.
+
+**What the head promises**
+
+- The search has a row of its own, `--field-h` high, as wide as the page's column and `position: relative`, so a design can be
+  laid over anything by measures. Over it is the title, `--title-h` high, `--gap` between them; over that `--lead`, and the
+  header, `--nav-h`. So `top: calc(-1 * (var(--title-h) + var(--gap)))` is the title's top, and `calc(-1 * var(--search))` the
+  head's. The words in the mist begin `--open` under its foot. What it lays out while it is in use lies over the films.
+- `Search.over = 'title tags'` (or one of them): these fade while it is in use, and keep their room.
+- To stand in the header's line it asks for it, `useNavGives(held || finding ? 'all' : null)`: the header steps away, or with
+  `'middle'` its links and Donate alone, `'end'` Sign in (`src/nav/useNavGives.js`).
+- `is-held`, `is-finding` and `is-within` stand on the head's root, for a design's own rules (`.is-held .search-rise__panel`).
+- The sky moves by itself: down as something is chosen, as far as the words in the mist ask (measured, so they may be as many
+  lines as they like), and a little up while something is found. Night is behind the search, morning behind the tags:
+  `--on-dark` over the one, `--ink` over the other.
+- The head is as high as its tags ask, and never gets shorter as one goes in. The first film should begin above 640px at
+  1265 × 800, and most of it be seen at 390.
+- **A part can change its measures:** `TagsRail.root = 'tags-rail'` puts that class on the head's root, and the design's own
+  stylesheet sets there, for each width, what it needs: `--lead`, `--gap`, `--field-h`, `--open` (from the search to the words in
+  the mist), `--rise` (how high the sun stands over them), `--dusk` (how much night lies behind title and search), `--under` (how
+  far the sky goes on under the tags), `--found` (the room under the field while something is found). The sky follows them all.

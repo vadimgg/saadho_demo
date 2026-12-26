@@ -1,29 +1,38 @@
-/* The head of the talks as one sky from night to morning (FindDaybreak.jsx, which sets --night) */
-.find-daybreak {
+/* The head of the talks as one sky from night to morning (FindDaybreak.jsx, which sets --night).
+   Its measures give way to a class of any of its parts (README.md, "Its parts"): so :where */
+:where(.find-daybreak) {
   /* From the header to the title, the title to the search, and the open sky under it */
   --lead: 8px;
   --gap: 12px;
   --open: 88px;
   /* How high the sun stands over the words in the mist */
   --rise: 48px;
-  /* The painting's height, three times as wide; its sun is at 65% 49% */
-  --tall: 360px;
+  /* The painting's height, three times as wide; its sun is at 49.5% 64% */
+  --tall: 350px;
   /* How much lower than the words ask the night comes as a place opens */
   --deeper: 0px;
   /* How much of the night lies behind the title and the search */
-  --dusk: 60%;
+  --dusk: 45%;
   /* How far the sky goes on under the count's line, fading into the page */
   --under: 40px;
 
+  /* The room under the field while something is searched for */
+  --found: 34px;
+
   --field-h: 52px;
-  --words: calc(var(--nav-h) + var(--lead) + var(--type-display-size) * var(--type-display-lh) + var(--gap) + var(--field-h) + var(--open));
+  --title-h: calc(var(--type-display-size) * var(--type-display-lh));
+  /* From the head's top to the search, and to the words in the mist */
+  --search: calc(var(--nav-h) + var(--lead) + var(--title-h) + var(--gap));
+  --words: calc(var(--search) + var(--field-h) + var(--open));
   --sun: calc(var(--words) - var(--rise));
+}
+
+.find-daybreak {
   padding-bottom: var(--section-y);
 }
 
 .find-daybreak__head {
   position: relative;
-  isolation: isolate;
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   overflow-x: clip;
@@ -35,18 +44,18 @@
 /* ---------- The sky ---------- */
 .find-daybreak__sky {
   position: absolute;
-  z-index: -1;
   inset: 0;
   overflow: hidden;
   background: var(--night);
   mask-image: linear-gradient(#000 calc(100% - 90px), transparent);
 }
 
-/* The painting, softened, and the mist before it: they move as one */
+/* The painting and the mist before it: they move as one */
 .find-daybreak__dawn {
   position: absolute;
   inset: 0 0 -400px;
-  background: linear-gradient(var(--night) calc(var(--sun) - 0.3 * var(--tall)), var(--paper-dawn) calc(var(--sun) + 40px));
+  /* What goes on over the painting, and under it */
+  background: linear-gradient(var(--night) var(--sun), var(--paper) 0);
   transition: translate var(--dur-settle) var(--ease-unfold);
 }
 
@@ -55,18 +64,15 @@
   translate: 0 calc((var(--down, 24px) + var(--deeper)) * var(--motion));
 }
 
-/* Its full orange was louder than the films under it */
 .find-daybreak__dawn img {
   position: absolute;
-  top: calc(var(--sun) - 0.49 * var(--tall));
+  top: calc(var(--sun) - 0.64 * var(--tall));
   left: 50%;
   width: calc(3 * var(--tall));
   max-width: none;
   height: var(--tall);
-  translate: -65% 0;
-  opacity: 0.85;
-  filter: saturate(0.62) brightness(1.04);
-  mask-image: linear-gradient(transparent, #000 60px);
+  translate: -49.5% 0;
+  mask-image: linear-gradient(transparent, #000 40px);
 }
 
 .find-daybreak__dawn::after {
@@ -85,10 +91,10 @@
       transparent calc(var(--dimmed) + 60px)
     ),
     linear-gradient(
-      transparent calc(var(--sun) + 4px),
-      color-mix(in srgb, var(--paper) 74%, transparent) var(--words),
-      color-mix(in srgb, var(--paper) 94%, transparent) calc(var(--words) + 50px),
-      var(--paper) calc(var(--words) + 100px)
+      transparent calc(var(--sun) + 10px),
+      color-mix(in srgb, var(--paper) 50%, transparent) var(--words),
+      color-mix(in srgb, var(--paper) 88%, transparent) calc(var(--words) + 40px),
+      var(--paper) calc(var(--words) + 0.1 * var(--tall))
     );
 }
 
@@ -112,6 +118,7 @@
 .find-daybreak__whole,
 .find-daybreak__room {
   grid-area: 1 / 1;
+  position: relative;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -137,6 +144,11 @@
   inset: 0 0 var(--under);
 }
 
+/* What the search lays out while it is used lies over the films too */
+:is(.is-held, .is-finding) .find-daybreak__whole {
+  z-index: var(--z-page-bar);
+}
+
 @starting-style {
   .is-within .find-daybreak__room {
     opacity: 0;
@@ -159,82 +171,35 @@
   display: grid;
   align-content: center;
   width: fit-content;
-  min-height: calc(var(--type-display-size) * var(--type-display-lh));
+  min-height: var(--title-h);
   outline-offset: 4px;
 }
 
-.find-daybreak__field {
-  --field-edge: color-mix(in srgb, var(--cream-light) 36%, transparent);
-  --field-fill: color-mix(in srgb, var(--night) 58%, transparent);
-  --field-ink: var(--on-dark);
-  --field-quiet: var(--on-dark);
-  --field-sign: var(--on-dark);
+/* The title and what is in the mist give way to a search that asks for their room (Search.over) */
+.find-daybreak__title,
+.find-daybreak__tags {
+  transition: opacity var(--dur) var(--ease-tone);
+}
+
+[data-over~='title'] .find-daybreak__whole .find-daybreak__title,
+[data-over~='tags'] .find-daybreak__tags {
+  opacity: 0;
+}
+
+.find-daybreak__search {
+  position: relative;
   width: 100%;
-  max-width: 460px;
+  min-height: var(--field-h);
   margin-top: var(--gap);
 }
 
-.find-daybreak__field:focus-within {
-  border-color: var(--on-dark);
-}
-
-/* ---------- The places, in the mist ---------- */
-.find-daybreak__places {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 0 24px;
+.find-daybreak__tags {
   padding-top: var(--open);
-}
-
-.find-daybreak__place {
-  display: inline-flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  min-height: 44px;
-}
-
-.find-daybreak__name {
-  padding-bottom: 4px;
-  background: var(--clay-stroke) 0 100% / 0 5px no-repeat;
-  transition: background-size var(--dur-draw) var(--ease-calm);
-}
-
-@media (hover: hover) {
-  .find-daybreak__place:hover .find-daybreak__name {
-    background-size: 100% 5px;
-  }
-}
-
-.find-daybreak__hint {
-  display: none;
-  color: var(--ink-2);
-}
-
-.find-daybreak__every {
-  --pen: 13px;
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  min-height: 44px;
-  color: var(--ink-2);
-}
-
-@media (hover: hover) {
-  .find-daybreak__every:hover {
-    color: var(--clay-700);
-  }
-}
-
-/* On a phone it stands with the places */
-.find-daybreak__list .find-daybreak__every {
-  display: none;
 }
 
 /* Searching, the morning comes right under the field, and what is found on the page */
 .is-finding .find-daybreak__head {
-  padding-bottom: calc(var(--under) + 34px);
+  padding-bottom: calc(var(--under) + var(--found));
 }
 
 .is-finding .find-daybreak__dawn {
@@ -263,57 +228,27 @@
 }
 
 .find-daybreak__spelled {
+  position: relative;
   display: none;
 }
 
-/* Two, two and one, on the smallest phones too */
-@media (max-width: 379px) {
-  .find-daybreak__places {
-    gap: 0 14px;
-  }
-}
-
 @media (min-width: 600px) {
-  .find-daybreak {
+  :where(.find-daybreak) {
     --open: 104px;
     --rise: 54px;
-    --tall: 420px;
-  }
-
-  /* Three and two */
-  .find-daybreak__places {
-    gap: 0 36px;
-    max-width: 700px;
-  }
-
-  .find-daybreak__last {
-    display: none;
-  }
-
-  .find-daybreak__list .find-daybreak__every {
-    display: inline-flex;
+    --tall: 400px;
   }
 }
 
 @media (min-width: 1024px) {
-  .find-daybreak {
+  :where(.find-daybreak) {
     --lead: 14px;
     --gap: 14px;
     --open: 132px;
     --rise: 62px;
-    --tall: max(560px, 48vw);
+    /* As wide as the screen on both sides of its sun */
+    --tall: max(480px, 34.5vw);
     --deeper: 18px;
-  }
-
-  .find-daybreak__places {
-    display: grid;
-    grid-template-columns: repeat(5, minmax(0, 1fr));
-    gap: 0;
-    max-width: var(--container);
-  }
-
-  .find-daybreak__hint {
-    display: block;
   }
 
   /* The way back, the name and the search in one line: the name where the title stood */
@@ -328,16 +263,16 @@
 
 /* The painting is larger there, and its light reaches higher */
 @media (min-width: 1500px) {
-  .find-daybreak {
-    --dusk: 92%;
+  :where(.find-daybreak) {
+    --dusk: 70%;
   }
 }
 
 /* ---------- Without script ----------
    Each place with its subjects under it, in the mist and on the paper below it */
 @media (scripting: none) {
-  .find-daybreak .find-daybreak__every,
-  .find-daybreak .find-daybreak__places {
+  .find-daybreak__search,
+  .find-daybreak__tags {
     display: none;
   }
 

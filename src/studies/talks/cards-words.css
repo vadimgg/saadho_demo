@@ -1,7 +1,7 @@
 /* The talks with their words first (CardsWords.jsx). The film is whole, and melts into the paper only
    at the edge its words stand by: its foot where they are under it, its left where they are beside it */
 .cards-words {
-  margin-top: 8px;
+  margin-top: var(--list-top, 8px);
 }
 
 .card-words {
@@ -144,7 +144,12 @@
   }
 
   .card-words--large {
+    --film-round: var(--lead-round, var(--r-md)) var(--lead-round, var(--r-md)) 0 0;
     padding-top: 0;
+  }
+
+  .card-words--large .card-words__film {
+    margin-inline: calc(var(--lead-bleed, 0px) * -1);
   }
 
   .card-words--row:not(.has-film) {
@@ -269,6 +274,7 @@
   }
 
   [data-wide] .card-words--large {
+    margin-right: var(--lead-out, 0px);
     --melt: 18%;
     --melt-from: to left;
     --film-round: var(--r-md) 0 0 var(--r-md);
@@ -287,6 +293,10 @@
   .talk-list--cell .card-words--large {
     grid-row: 1;
     align-items: end;
+  }
+
+  .card-words--large .card-words__text {
+    visibility: var(--lead-words, visible);
   }
 
   .talk-list--cell .card-words--large .card-words__text {

@@ -6,12 +6,12 @@ import { PenIcon } from '#components/icons/PenIcon.jsx';
 import { NAV_COMPACT } from '#lib/breakpoints.js';
 import { useHydrated, useMediaQuery } from '#lib/hooks.js';
 import { SubjectSheet } from '#sections/Talks/find/SubjectSheet.jsx';
-import { QuietWays } from './QuietWays.jsx';
+import { QuietWays } from '#sections/Talks/find/QuietWays.jsx';
 import { SearchField } from '#sections/Talks/find/SearchField.jsx';
 import { StayingBar } from '#sections/Talks/find/StayingBar.jsx';
-import { TopBar } from './TopBar.jsx';
-import { useFocusAlong } from './useFocusAlong.js';
-import { useSeek } from './useSeek.js';
+import { TopBar } from '#sections/Talks/find/TopBar.jsx';
+import { useFocusAlong } from '#sections/Talks/find/useFocusAlong.js';
+import { useSeek } from '#sections/Talks/find/useSeek.js';
 import './find-poem.css';
 
 /**

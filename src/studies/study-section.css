@@ -30,10 +30,21 @@
   padding: 0;
 }
 
+/* …and none with the menus hidden */
+[data-part-in='line']:empty {
+  display: none;
+}
+
 [data-part-in='line'] .study-section__menu {
   position: relative;
   z-index: var(--z-studies);
   top: auto;
+}
+
+/* Under a part as slim as a line, which it would cover: a field */
+[data-part-in='under'] > .study-section {
+  inset: 100% auto auto 0;
+  padding: 6px 0;
 }
 
 /* Over a field that covers what goes by above it */

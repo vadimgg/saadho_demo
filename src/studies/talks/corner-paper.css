@@ -1,0 +1,136 @@
+/* The paper the head's cell unfolds into (CornerPaper.jsx) */
+.corner-paper {
+  --ink-3: var(--quiet);
+  /* How far it reaches past the names on it, which keep the column's edge */
+  --out: 26px;
+  /* Over the head's name, and off the window's foot */
+  --over: 8px;
+  --foot: calc(18px + var(--tabbar-room, 0px));
+  /* What of its height is there as it sets out: about the head's own */
+  --begins: 0.2;
+  position: absolute;
+  z-index: -1;
+  top: calc(var(--over) * -1);
+  right: calc(var(--out) * -1);
+  left: calc(var(--out) * -1);
+  /* The list may have a line of its own over the films: then it begins that much lower */
+  --lower: max(0px, calc(var(--side-t, 0px) - var(--nav-h) - var(--corner-top)));
+  height: calc(100svh - var(--nav-h) - var(--corner-top) - var(--lower) + var(--over) - var(--foot));
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity var(--dur) var(--ease-tone) calc(var(--dur-fold) - var(--dur)),
+    visibility 0s var(--dur-fold);
+}
+
+.corner-paper[data-open] {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transition: opacity var(--dur-quick) var(--ease-tone);
+}
+
+.corner-paper__shadow,
+.corner-paper__sheet {
+  position: absolute;
+  inset: 0;
+  border-radius: 28px;
+}
+
+/* The paper is cut, its shadow drawn along: neither the words on it nor its corners are stretched */
+.corner-paper__shadow {
+  box-shadow: 0 0 0 1px var(--edge-soft), var(--shadow-md);
+  transform: scaleY(var(--begins));
+  transform-origin: 0 0;
+  transition: transform var(--fold);
+}
+
+.corner-paper__sheet {
+  display: flex;
+  flex-direction: column;
+  padding-top: calc(var(--over) + var(--top-h));
+  background: var(--paper-grain), var(--paper-sheet);
+  clip-path: inset(0 0 calc((1 - var(--begins)) * 100%) round 28px);
+  transition: clip-path var(--fold);
+}
+
+[data-open] .corner-paper__shadow {
+  transform: none;
+  transition: transform var(--unfold);
+}
+
+[data-open] .corner-paper__sheet {
+  clip-path: inset(0 0 0 round 28px);
+  transition: clip-path var(--unfold);
+}
+
+/* Reduced motion: it is there by light alone */
+@media (prefers-reduced-motion: reduce) {
+  .corner-paper {
+    --begins: 1;
+  }
+}
+
+.corner-paper__close {
+  --pen: 18px;
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  color: var(--ink-2);
+  transition:
+    background-color var(--dur) var(--ease),
+    color var(--dur) var(--ease);
+}
+
+@media (hover: hover) {
+  .corner-paper__close:hover {
+    background: color-mix(in srgb, var(--ink) 5%, transparent);
+    color: var(--ink);
+  }
+}
+
+/* Its lines fade out as they pass its edges */
+.corner-paper__scroll {
+  flex: 1;
+  min-height: 0;
+  padding: 8px var(--out) 18px;
+  overflow: hidden auto;
+  overscroll-behavior: contain;
+  scrollbar-width: none;
+  mask-image: linear-gradient(transparent, #000 12px, #000 calc(100% - 26px), transparent);
+}
+
+.corner-paper__scroll::-webkit-scrollbar {
+  display: none;
+}
+
+.corner-paper__subjects {
+  --subject-rule: 0px;
+}
+
+.corner-paper__subjects .subject-list__row {
+  padding-top: 8px;
+}
+
+.corner-paper__subjects .subject-list__words {
+  padding-right: 0;
+}
+
+@media (pointer: fine) {
+  .corner-paper__subjects .subject-list__words {
+    --word: 26px;
+    padding-bottom: 8px;
+  }
+}
+
+/* The minutes keep to one line, however narrow the column */
+.corner-paper__foot {
+  --way-room: clamp(4px, 4px + (100vw - 1024px) * 0.04, 9px);
+  flex: none;
+  padding: 4px var(--out) 12px;
+}
