@@ -4,7 +4,7 @@ import { cx } from '#lib/cx.js';
 import { useInView } from '#lib/hooks.js';
 import { withAccent } from '#lib/withAccent.jsx';
 import { Emblem } from '#components/icons/Emblem.jsx';
-import { StepButton } from '#components/StepButton.jsx';
+import { CarouselControls } from '#sections/parts/CarouselControls.jsx';
 import { Lamplight } from '#sections/parts/Lamplight.jsx';
 import { GoldDust } from '#sections/parts/GoldDust.jsx';
 import { Section } from '#sections/parts/Section.jsx';
@@ -12,6 +12,7 @@ import { Lines } from '#sections/parts/Lines.jsx';
 import { SectionHead, headingId } from '#sections/parts/SectionHead.jsx';
 import { SectionCta } from '#sections/parts/SectionCta.jsx';
 import { useDeck } from '#sections/parts/useDeck.js';
+import '#sections/parts/deck.css';
 import './list-carousel.css';
 
 /**
@@ -55,7 +56,7 @@ export function ListCarousel({ id, eyebrow, title, titleEm, intro, items, outro,
       <SectionHead className="list-carousel__head" id={id} eyebrow={eyebrow} title={title} titleEm={titleEm} intro={intro} align="center" />
       <div className="list-carousel__stage">
         {glowing && <div className="list-carousel__mist" aria-hidden="true" />}
-        <ol ref={row} className={cx('list-carousel__row', seen && 'is-seen')} tabIndex={0} aria-labelledby={headingId(id)}>
+        <ol ref={row} className={cx('deck list-carousel__row', seen && 'is-seen')} tabIndex={0} aria-labelledby={headingId(id)}>
           {items.map((item, i) => {
             const lit = seen && Boolean(shown[i]);
             const painting = figure === 'painting' || gold ? item[figure] : undefined;
@@ -84,25 +85,17 @@ export function ListCarousel({ id, eyebrow, title, titleEm, intro, items, outro,
           })}
         </ol>
       </div>
-      {/* Held in its place, unseen, until the sheets have been seen once, so it never pushes the
-          page down when it comes (the reader may already be below it) */}
       {(!ready || !(atStart && atEnd)) && (
-        <div className={cx('list-carousel__controls', !ready && 'is-pending')} aria-hidden={ready ? undefined : 'true'}>
-          <StepButton dir={-1} label="Previous" onClick={() => step(-1)} disabled={atStart} />
-          <div className="list-carousel__dots">
-            {items.map((item, i) => (
-              <button
-                key={i}
-                type="button"
-                className={cx('list-carousel__dot', shown[i] && 'is-current')}
-                aria-current={shown[i] ? 'true' : undefined}
-                aria-label={item.name ?? item.text}
-                onClick={() => goTo(i)}
-              />
-            ))}
-          </div>
-          <StepButton dir={1} label="Next" onClick={() => step(1)} disabled={atEnd} />
-        </div>
+        <CarouselControls
+          className="list-carousel__controls"
+          labels={items.map((item) => item.name ?? item.text)}
+          isOn={(i) => shown[i]}
+          onStep={step}
+          onGo={goTo}
+          atStart={atStart}
+          atEnd={atEnd}
+          pending={!ready}
+        />
       )}
       {outro && <p className="list-carousel__outro t-highlight"><Lines value={outro} /></p>}
       {cta && <SectionCta cta={cta} />}

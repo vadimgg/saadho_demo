@@ -2,7 +2,7 @@ import { useRef } from 'react';
 import { island } from '#lib/island.jsx';
 import { cx } from '#lib/cx.js';
 import { Photo } from '#components/Photo.jsx';
-import { StepButton } from '#components/StepButton.jsx';
+import { CarouselControls } from '#sections/parts/CarouselControls.jsx';
 import { Section } from '#sections/parts/Section.jsx';
 import { SectionHead, headingId } from '#sections/parts/SectionHead.jsx';
 import { GalleryStatus } from './GalleryStatus.jsx';
@@ -70,22 +70,16 @@ export function GalleryCards({ id, eyebrow, title, intro, photos, backdrop, surf
           ))}
         </ol>
         {!alone && (
-          <div className="gallery-cards__controls">
-            <StepButton dir={-1} label="Previous" onClick={() => step(-1)} disabled={atStart} />
-            <div className="gallery-cards__dots">
-              {photos.map((photo, i) => (
-                <button
-                  key={i}
-                  type="button"
-                  className={cx('gallery-cards__dot', i === at && 'is-current')}
-                  aria-label={`Photo ${i + 1} of ${photos.length}`}
-                  aria-current={i === at ? 'true' : undefined}
-                  onClick={() => goTo(i)}
-                />
-              ))}
-            </div>
-            <StepButton dir={1} label="Next" onClick={() => step(1)} disabled={atEnd} />
-          </div>
+          <CarouselControls
+            className="gallery-cards__controls"
+            dots="solid"
+            labels={photos.map((photo, i) => `Photo ${i + 1} of ${photos.length}`)}
+            isOn={(i) => i === at}
+            onStep={step}
+            onGo={goTo}
+            atStart={atStart}
+            atEnd={atEnd}
+          />
         )}
       </div>
       <GalleryStatus photos={photos} told={told} />

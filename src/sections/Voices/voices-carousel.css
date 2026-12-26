@@ -7,34 +7,13 @@
   /* A card's width: on a phone most of the column, the next one showing past it; wider
      screens (below) show whole cards and half of the next */
   --voice-w: 84%;
-  --dot: 10px;
-  --dot-long: 22px;
-  /* The page's margin, worked out from the screen's width: the row runs out across it */
-  --bleed: max(var(--gutter), (100vw - var(--container)) / 2);
   /* The row runs past the page's edges and is cut at the screen's, without a scrollbar */
   overflow-x: clip;
 }
 
-/* The row: as wide as the screen, its first card on the page's margin (the padding and the
-   snap both keep that margin) and the next showing past the column's edge, in half or
-   more; it snaps to each card and fades across the margins instead of being cut */
+/* On a phone the next card shows past the column's edge, in half or more */
 .voices-carousel__row {
-  display: flex;
-  gap: var(--voices-gap);
-  margin: 0 calc(var(--bleed) * -1);
-  padding: 0 var(--bleed);
-  list-style: none;
-  scroll-padding-inline: var(--bleed);
-  -webkit-mask-image: linear-gradient(90deg, transparent, #000 var(--bleed), #000 calc(100% - var(--bleed)), transparent);
-  mask-image: linear-gradient(90deg, transparent, #000 var(--bleed), #000 calc(100% - var(--bleed)), transparent);
-  overflow-x: auto;
-  overscroll-behavior-x: contain;
-  scroll-snap-type: x mandatory;
-  scrollbar-width: none;
-}
-
-.voices-carousel__row::-webkit-scrollbar {
-  display: none;
+  --deck-gap: var(--voices-gap);
 }
 
 .voices-carousel__row:focus-visible {
@@ -121,83 +100,8 @@
   background: var(--section-accent);
 }
 
-/* ---------- The controls: the dots between two arrows ---------- */
-
+/* ---------- The controls (CarouselControls) ---------- */
 .voices-carousel__controls {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  margin-top: var(--section-item-gap);
-  color: var(--section-accent);
-}
-
-/* Not yet known whether the row needs them: the room is kept, nothing shows */
-.voices-carousel__controls.is-pending {
-  visibility: hidden;
-}
-
-/* A comfortable target for a finger or a mouse around a small arrow (geometry) */
-.voices-carousel__step {
-  display: grid;
-  place-items: center;
-  flex: none;
-  width: 44px;
-  height: 44px;
-  border: 0;
-  background: none;
-  color: inherit;
-  cursor: pointer;
-  transition: opacity var(--dur) var(--ease-tone);
-}
-
-.voices-carousel__step:disabled {
-  opacity: 0.3;
-  cursor: default;
-}
-
-.voices-carousel__step--back svg {
-  transform: scaleX(-1);
-}
-
-.voices-carousel__dots {
-  display: flex;
-  align-items: center;
-  min-width: 0;
-}
-
-/* Each dot as tall as a finger's reach though drawn small; a ring at rest, those in view solid
-   and drawn out into a short stroke */
-.voices-carousel__dot {
-  position: relative;
-  width: calc(var(--dot) + 16px);
-  height: 44px;
-  padding: 0;
-  border: 0;
-  background: transparent;
-  cursor: pointer;
-  -webkit-tap-highlight-color: transparent;
-}
-
-.voices-carousel__dot::before {
-  content: '';
-  position: absolute;
-  inset-block: calc(50% - var(--dot) / 2);
-  inset-inline: calc(50% - var(--dot) / 2);
-  border-radius: var(--dot);
-  border: 1.5px solid color-mix(in srgb, var(--section-accent) 70%, transparent);
-  background: transparent;
-  transition:
-    inset-inline var(--dur) var(--ease),
-    background-color var(--dur) var(--ease-tone),
-    border-color var(--dur) var(--ease-tone);
-}
-
-.voices-carousel__dot:hover::before {
-  border-color: var(--section-accent);
-}
-
-.voices-carousel__dot.is-current::before {
-  inset-inline: calc(50% - var(--dot-long) / 2);
-  border-color: var(--section-accent);
-  background: var(--section-accent);
+  --dot: 10px;
+  --dot-long: 22px;
 }

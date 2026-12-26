@@ -16,15 +16,9 @@
      it, the next one waiting just past the screen's edge; two side by side on a tablet,
      three on a laptop (below) */
   --slide-w: 100%;
-  /* A dot, and the length one in view is drawn out to, short enough that a few in view
-     side by side still read as dots (geometry) */
-  --dot: 8px;
-  --dot-long: 18px;
   /* The gold of the light, the names and the controls: reads on the night, where the clay
      would sink */
   --carousel-gold: var(--ochre);
-  /* The page's margin, worked out from the screen's width: the row runs out across it */
-  --bleed: max(var(--gutter), (100vw - var(--container)) / 2);
   /* The row runs past the page's edges and is cut at the screen's, without a scrollbar */
   overflow-x: clip;
 }
@@ -48,28 +42,13 @@
   timeline-scope: --carousel-row;
 }
 
-/* The row: as wide as the screen, its first one on the page's margin (the padding and the
-   snap both keep that margin, worked out from the screen's width). It keeps a little air above, where its scrolling would
-   otherwise cut the lamps' light (below them are only words) */
+/* The row (deck.css) keeps a little air above, where its scrolling would otherwise cut the lamps'
+   light (below them are only words) */
 .list-carousel__row {
-  display: flex;
-  gap: var(--carousel-gap);
-  margin: -3rem calc(var(--bleed) * -1) 0;
-  padding: 3rem var(--bleed) 0;
-  list-style: none;
-  scroll-padding-inline: var(--bleed);
-  overflow-x: auto;
-  overscroll-behavior-x: contain;
-  scroll-snap-type: x mandatory;
-  scrollbar-width: none;
+  --deck-gap: var(--carousel-gap);
+  margin-top: -3rem;
+  padding-top: 3rem;
   scroll-timeline: --carousel-row x;
-  /* Across the margins, so one passing through them fades rather than being cut */
-  -webkit-mask-image: linear-gradient(90deg, transparent, #000 var(--bleed), #000 calc(100% - var(--bleed)), transparent);
-  mask-image: linear-gradient(90deg, transparent, #000 var(--bleed), #000 calc(100% - var(--bleed)), transparent);
-}
-
-.list-carousel__row::-webkit-scrollbar {
-  display: none;
 }
 
 /* Focused, the row is outlined inside its edges: they lie off the screen */
@@ -397,59 +376,10 @@
   }
 }
 
-/* ---------- The controls: the dots between two arrows ---------- */
-
+/* ---------- The controls (CarouselControls) ---------- */
 .list-carousel__controls {
-  display: flex;
-  align-items: center;
-  justify-content: center;
   margin-top: calc(var(--section-item-gap) * 1.2);
   color: var(--carousel-gold);
-}
-
-/* The dots: one row, and each as tall as a finger's reach though drawn small, so a few of
-   them lie close without a miss. The row gives up room evenly on a narrow phone */
-.list-carousel__dots {
-  display: flex;
-  align-items: center;
-  min-width: 0;
-}
-
-.list-carousel__dot {
-  position: relative;
-  width: calc(var(--dot) + 16px);
-  height: 44px;
-  padding: 0;
-  border: 0;
-  background: transparent;
-  cursor: pointer;
-  -webkit-tap-highlight-color: transparent;
-}
-
-/* The drawn dot: a ring of gold at rest, and those in view solid, drawn out into a short
-   stroke. Width is geometry on a small shape, so it is the one that animates, quickly */
-.list-carousel__dot::before {
-  content: '';
-  position: absolute;
-  inset-block: calc(50% - var(--dot) / 2);
-  inset-inline: calc(50% - var(--dot) / 2);
-  border-radius: var(--dot);
-  border: 1.5px solid color-mix(in srgb, var(--carousel-gold) 70%, transparent);
-  background: transparent;
-  transition:
-    inset-inline var(--dur) var(--ease),
-    background-color var(--dur) var(--ease-tone),
-    border-color var(--dur) var(--ease-tone);
-}
-
-.list-carousel__dot:hover::before {
-  border-color: var(--carousel-gold);
-}
-
-.list-carousel__dot.is-current::before {
-  inset-inline: calc(50% - var(--dot-long) / 2);
-  border-color: var(--carousel-gold);
-  background: var(--carousel-gold);
 }
 
 /* ---------- The close ---------- */
@@ -487,9 +417,4 @@
   .list-carousel__name {
     white-space: nowrap;
   }
-}
-
-/* Not yet known whether the row needs them: the room is kept, nothing shows */
-.list-carousel__controls.is-pending {
-  visibility: hidden;
 }

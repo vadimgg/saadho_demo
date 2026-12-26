@@ -1,11 +1,11 @@
 import { useRef } from 'react';
 import { island } from '#lib/island.jsx';
-import { cx } from '#lib/cx.js';
-import { ArrowIcon } from '#components/icons/BrushIcons.jsx';
 import { QuoteIcon } from '#components/icons/QuoteIcon.jsx';
+import { CarouselControls } from '#sections/parts/CarouselControls.jsx';
 import { Section } from '#sections/parts/Section.jsx';
 import { SectionHead } from '#sections/parts/SectionHead.jsx';
 import { useDeck } from '#sections/parts/useDeck.js';
+import '#sections/parts/deck.css';
 import './voices-carousel.css';
 
 /**
@@ -25,7 +25,7 @@ export function VoicesCarousel({ id, eyebrow, title, titleEm, items }) {
   return (
     <Section id={id} surface="sand" column={false} className="voices-carousel">
       <SectionHead id={id} eyebrow={eyebrow} title={title} titleEm={titleEm} align="center" />
-      <ol ref={row} className="voices-carousel__row" tabIndex={0} aria-label={title}>
+      <ol ref={row} className="deck voices-carousel__row" tabIndex={0} aria-label={title}>
         {items.map((v, i) => (
           <li key={i} ref={(el) => (cards.current[i] = el)} className="voices-carousel__card">
             <figure>
@@ -38,28 +38,17 @@ export function VoicesCarousel({ id, eyebrow, title, titleEm, items }) {
           </li>
         ))}
       </ol>
-      {/* Held in its place, unseen, until the cards have been seen once, so it never pushes the page down */}
       {(!ready || !(atStart && atEnd)) && (
-        <div className={cx('voices-carousel__controls', !ready && 'is-pending')} aria-hidden={ready ? undefined : 'true'}>
-          <button type="button" className="voices-carousel__step voices-carousel__step--back" onClick={() => step(-1)} disabled={atStart} aria-label="Previous">
-            <ArrowIcon />
-          </button>
-          <div className="voices-carousel__dots">
-            {items.map((v, i) => (
-              <button
-                key={i}
-                type="button"
-                className={cx('voices-carousel__dot', shown[i] && 'is-current')}
-                aria-current={shown[i] ? 'true' : undefined}
-                aria-label={v.name}
-                onClick={() => goTo(i)}
-              />
-            ))}
-          </div>
-          <button type="button" className="voices-carousel__step" onClick={() => step(1)} disabled={atEnd} aria-label="Next">
-            <ArrowIcon />
-          </button>
-        </div>
+        <CarouselControls
+          className="voices-carousel__controls"
+          labels={items.map((v) => v.name)}
+          isOn={(i) => shown[i]}
+          onStep={step}
+          onGo={goTo}
+          atStart={atStart}
+          atEnd={atEnd}
+          pending={!ready}
+        />
       )}
     </Section>
   );

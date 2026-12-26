@@ -148,49 +148,8 @@
   }
 }
 
-/* ---------- The controls: the dots between two arrows ---------- */
-
+/* ---------- The controls (CarouselControls) ---------- */
 .gallery-cards__controls {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.5rem;
-  margin-top: var(--section-item-gap);
-  /* The arrows take the colour around them */
-  color: var(--section-accent);
-}
-
-.gallery-cards__dots {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: center;
-  gap: 0.5rem;
-  min-width: 0;
-}
-
-/* A dot, with a hit area of a finger's size round it (geometry) */
-.gallery-cards__dot {
-  position: relative;
-  width: 0.5rem;
-  height: 0.5rem;
-  padding: 0;
-  border: 0;
-  border-radius: 999px;
-  background: color-mix(in srgb, var(--section-ink) 30%, transparent);
-  cursor: pointer;
-  transition:
-    width var(--dur) var(--ease),
-    background-color var(--dur) var(--ease-tone);
-}
-
-.gallery-cards__dot::after {
-  content: '';
-  position: absolute;
-  inset: -0.75rem -0.25rem;
-}
-
-.gallery-cards__dot.is-current {
-  width: 1.75rem;
-  background: var(--ochre);
+  --dot: 0.5rem;
+  --dot-long: 1.75rem;
 }
