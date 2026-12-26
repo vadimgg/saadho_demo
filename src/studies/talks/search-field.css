@@ -1,0 +1,85 @@
+/* The field that searches the talks (SearchField.jsx). On a dark ground the head sets --field-*. */
+.search-field {
+  --field-edge: var(--line-strong);
+  --field-fill: var(--surface);
+  --field-ink: var(--ink);
+  --field-quiet: var(--ink-3);
+  --field-sign: var(--clay-600);
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 52px;
+  padding: 3px 6px 3px 20px;
+  border: 1px solid var(--field-edge);
+  border-radius: var(--r-pill);
+  background: var(--field-fill);
+  color: var(--field-ink);
+  transition:
+    border-color var(--dur) var(--ease-tone),
+    box-shadow var(--dur) var(--ease-tone);
+}
+
+.search-field:focus-within {
+  border-color: var(--clay-500);
+  box-shadow: var(--ring-focus);
+}
+
+.search-field label {
+  color: var(--field-sign);
+}
+
+.search-field__words {
+  flex: 1;
+  min-width: 0;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  outline: 0;
+  background: none;
+  color: inherit;
+  appearance: none;
+}
+
+.search-field__words::placeholder {
+  color: var(--field-quiet);
+  opacity: 1;
+}
+
+.search-field__words::-webkit-search-cancel-button {
+  display: none;
+}
+
+.search-field__within {
+  --pen: 12px;
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  max-width: 50%;
+  min-height: 44px;
+  padding: 0 4px;
+  color: var(--field-sign);
+  text-align: start;
+}
+
+.search-field__stop {
+  --pen: 16px;
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+}
+
+/* The brush's line alone, on the paper */
+.search-field--line {
+  padding-inline: 4px 0;
+  border: 0;
+  border-radius: 0;
+  background: var(--clay-stroke) 0 100% / 100% 6px no-repeat;
+}
+
+.search-field--line:focus-within {
+  box-shadow: none;
+}

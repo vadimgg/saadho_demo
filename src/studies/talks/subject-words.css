@@ -1,0 +1,30 @@
+/* Subjects as words standing in a picture (SubjectWords.jsx), in the colour around them */
+.subject-words {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 26px;
+}
+
+.subject-words__word {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 7px;
+  min-height: 44px;
+  padding-block: 7px;
+}
+
+.subject-words__word > :first-child {
+  padding-bottom: 5px;
+  background: var(--clay-stroke) 0 100% / 0 5px no-repeat;
+  transition: background-size var(--dur-draw) var(--ease-calm);
+}
+
+.subject-words__word.is-on > :first-child {
+  background-size: 100% 5px;
+}
+
+@media (hover: hover) {
+  .subject-words__word:hover > :first-child {
+    background-size: 100% 5px;
+  }
+}
