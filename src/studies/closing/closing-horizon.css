@@ -95,3 +95,8 @@
     margin-top: 0;
   }
 }
+
+/* A note of several lines reads as one paragraph of this design's line height, as the page's own closing sets it (closing-call.css) */
+.closing-horizon__note .lines__line + .lines__line {
+  margin-top: 0;
+}

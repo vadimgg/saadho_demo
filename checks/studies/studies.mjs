@@ -3,7 +3,7 @@
 //
 //   node checks/studies/studies.mjs --list                       the choices each page has, by kind
 //   node checks/studies/studies.mjs gallery faq                  only those kinds (theme, marks, shrine, daybreak, hero, flow…)
-//   node checks/studies/studies.mjs --page programs/panchakshari --base http://localhost:5174
+//   node checks/studies/studies.mjs --page programs/panchakshari --base http://localhost:5174 --at-once 2
 //
 // Needs the site running (make dev). The choices come from the code: each kind's designs from its
 // folder in src/sections (the ones a page may name) and src/studies/designs.js (the ones under study),
@@ -20,10 +20,11 @@ const base = (option('base')[0] ?? 'http://localhost:5174').replace(/\/$/, '');
 const pages = option('page').length ? option('page') : ['programs/mahashivratri', 'programs/panchakshari'];
 const kinds = argv.filter((a, i) => !a.startsWith('--') && !argv[i - 1]?.startsWith('--'));
 const WIDTHS = [1440, 390];
-const AT_ONCE = 3;
+const AT_ONCE = Number(option('at-once')[0] ?? 3);
 
 const browser = await chromium.launch();
-const address = (page, key, name) => `${base}/study/${page}${key ? `?${key}=${encodeURIComponent(name)}` : ''}`;
+// studies=0 leaves the section menus out, so only the page is looked at
+const address = (page, key, name) => `${base}/study/${page}?studies=0${key ? `&${key}=${encodeURIComponent(name)}` : ''}`;
 
 async function open(url, width) {
   const context = await browser.newContext({ viewport: { width, height: width > 600 ? 900 : 844 }, reducedMotion: 'reduce' });
@@ -52,8 +53,9 @@ async function rowsOf(pageName) {
   const { page, context } = await open(address(pageName), 1440);
   // The modules as the dev server serves them: the lists the study pages themselves use
   const lists = await page.evaluate(async () => {
-    const [designs, study, paintings] = await Promise.all([import('/src/studies/designs.js'), import('/src/studies/study.js'), import('/src/studies/paintings.js')]);
-    return { studied: Object.fromEntries(Object.entries(designs.STUDIES).map(([kind, set]) => [kind, Object.keys(set)])), themes: study.THEMES, marks: study.MARK_SET_NAMES, shrines: paintings.SHRINES, daybreaks: paintings.DAYBREAKS };
+    const [designs, groups, marks, paintings] = await Promise.all([import('/src/studies/designs.js'), import('/src/studies/choiceGroups.js'), import('/src/studies/marks.js'), import('/src/studies/paintings.js')]);
+    const page = groups.pageGroups(new URLSearchParams(), { theme: 'dusk', marks: 'brush' });
+    return { studied: Object.fromEntries(Object.entries(designs.STUDIES).map(([kind, set]) => [kind, Object.keys(set)])), themes: page.theme.options.map((o) => o.name), marks: marks.MARK_SET_NAMES, shrines: paintings.SHRINES, daybreaks: paintings.DAYBREAKS };
   });
   await context.close();
   const rows = [{ key: 'theme', names: lists.themes }, { key: 'marks', names: lists.marks }];
@@ -76,7 +78,7 @@ async function inspect({ page, problems }) {
   }
   await page.waitForTimeout(400);
   const found = await page.evaluate(() => ({
-    broken: [...document.images].filter((i) => i.complete && !i.naturalWidth).map((i) => i.currentSrc.split('/').pop().slice(0, 60)),
+    broken: [...document.images].filter((i) => i.getAttribute('src') && i.complete && !i.naturalWidth).map((i) => i.currentSrc.split('/').pop().slice(0, 60)),
     sideways: document.documentElement.scrollWidth - innerWidth,
     unhydrated: document.querySelectorAll('astro-island[ssr]').length,
     // A section stands in a .page-part; one with no height or nothing in it drew nothing

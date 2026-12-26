@@ -75,3 +75,8 @@
   max-width: 34rem;
   --quote-rule: var(--clay-600);
 }
+
+/* A note of several lines reads as one paragraph of this design's line height, as the page's own closing sets it (closing-call.css) */
+.closing-card__note .lines__line + .lines__line {
+  margin-top: 0;
+}

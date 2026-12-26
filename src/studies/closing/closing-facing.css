@@ -168,3 +168,8 @@
     opacity var(--dur-bloom) var(--ease-bloom) var(--dur-quick),
     transform var(--dur-settle) var(--ease-settle) var(--dur-quick);
 }
+
+/* A note of several lines reads as one paragraph of this design's line height, as the page's own closing sets it (closing-call.css) */
+.closing-facing__note .lines__line + .lines__line {
+  margin-top: 0;
+}
