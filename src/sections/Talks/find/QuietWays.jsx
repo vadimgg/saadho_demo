@@ -2,7 +2,7 @@ import { useCallback, useId, useRef, useState } from 'react';
 import { PenIcon } from '#components/icons/PenIcon.jsx';
 import { cx } from '#lib/cx.js';
 import { useDismiss } from '#lib/hooks.js';
-import { Ways } from '#sections/Talks/find/Ways.jsx';
+import { Ways } from './Ways.jsx';
 import './quiet-ways.css';
 
 /**
@@ -10,7 +10,7 @@ import './quiet-ways.css';
  * A press lays them over the list, under the line, as wide as what is around it (the nearest
  * positioned element). Once something is set, that is the word.
  * Before it, the reader's own list, once there is one.
- * words, saved, ways, choose: the head's own (src/sections/Talks/find/README.md)
+ * words, saved, ways, choose: the head's own (README.md)
  */
 export function QuietWays({ words, saved, ways, choose }) {
   const [open, setOpen] = useState(false);

@@ -1,0 +1,14 @@
+/* The field in the night (SearchNight.jsx) */
+.search-night {
+  --field-edge: color-mix(in srgb, var(--cream-light) 36%, transparent);
+  --field-fill: color-mix(in srgb, var(--night) 58%, transparent);
+  --field-ink: var(--on-dark);
+  --field-quiet: var(--on-dark);
+  --field-sign: var(--on-dark);
+  max-width: 460px;
+  margin-inline: auto;
+}
+
+.search-night:focus-within {
+  border-color: var(--on-dark);
+}

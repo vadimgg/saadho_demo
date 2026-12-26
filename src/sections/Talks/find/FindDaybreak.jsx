@@ -1,14 +1,9 @@
-import { useEffect, useLayoutEffect, useRef } from 'react';
-import { createPortal } from 'react-dom';
-import { PenIcon } from '#components/icons/PenIcon.jsx';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { NAV_COMPACT } from '#lib/breakpoints.js';
 import { cx } from '#lib/cx.js';
 import { useHydrated, useMediaQuery } from '#lib/hooks.js';
-import { SearchField } from '#sections/Talks/find/SearchField.jsx';
-import { StayingBar } from '#sections/Talks/find/StayingBar.jsx';
-import { SubjectSheet } from '#sections/Talks/find/SubjectSheet.jsx';
-import { paintingOf } from '../paintings.js';
-import { QuietWays } from './QuietWays.jsx';
+import { FiltersLine } from './FiltersLine.jsx';
+import { StayingBar } from './StayingBar.jsx';
 import { SubjectWords } from './SubjectWords.jsx';
 import { TopBar } from './TopBar.jsx';
 import { useFocusAlong } from './useFocusAlong.js';
@@ -18,44 +13,65 @@ import './find-daybreak.css';
 
 /**
  * The head of the talks as one sky from night to morning: the title and the search in the night, the
- * five places in the mist, which becomes the page. Pressing a place is going in: the night comes
- * down, the place's name stands in it and its subjects in the mist; then come the tags of the one
- * chosen. The head never gets shorter than it was, so no film comes under the finger that pressed.
- * The places, and what stands in each: usePlaces.js.
- * What it is given: src/sections/Talks/find/README.md.
+ * ways to subjects in the mist, which becomes the page. Choosing one is going in: the night comes
+ * down, its name stands in it and the subjects near it in the mist. The head never gets shorter than it
+ * was, so no film comes under the finger that pressed.
+ * Three parts of it are designs of their own: Tags, Search, Filters (`parts`; `menus`, what a study lays
+ * over each). What they are given, and what the head promises them: README.md, "Its parts".
+ * The rest it is given: README.md.
  */
-export function FindDaybreak({ list, tools, ...given }) {
-  const { words, subject, everything, saved, topics, ways, choose, count, search } = given;
+export function FindDaybreak({ list, tools, parts, menus, ...given }) {
+  const { Tags, Search, Filters } = parts;
+  const { words, subject, saved, search } = given;
   const { places, here, name, inside, back } = usePlaces(given);
   const hydrated = useHydrated();
   const head = useRef(null);
   const field = useRef(null);
-  const sheet = useRef(null);
+  const filters = useRef(null);
+  const [pressed, hold] = useState(false);
   const finding = search.q !== null;
   const compact = useMediaQuery(NAV_COMPACT);
   const seek = useSeek(search, field);
-  // A press on the field takes a phone's page; elsewhere nothing changes until a letter is typed
-  const begin = () => compact && !finding && seek();
   const within = !finding && Boolean(here);
+  const held = pressed && !finding && !within;
+  const over = held || finding ? Search.over : undefined;
   const room = useLeaving(within ? { name, inside, back, counts: Boolean(subject) } : null);
   useFocusAlong(head, within ? `${here.name}|${subject?.key ?? ''}` : '');
   useNightfall(head, within && name);
 
-  const openSheet = (e) => sheet.current.open({ button: e.currentTarget, touch: e.nativeEvent.pointerType === 'touch' });
-  const every = (
-    <button type="button" className="find-daybreak__every t-body-s" aria-haspopup="dialog" onClick={openSheet}>
-      {words.subjects.every}
-      <PenIcon name="down" />
-    </button>
-  );
+  const openAll = (e) => filters.current?.open({ button: e.currentTarget, touch: e.nativeEvent.pointerType === 'touch' });
+  const one = saved?.on ? saved : (subject ?? here);
+  const at = {
+    ...given,
+    places,
+    one,
+    openAll,
+    field,
+    finding,
+    held,
+    hold,
+    seek,
+    // A press on the field takes a phone's page; elsewhere nothing changes until a letter is typed
+    begin: () => compact && !finding && seek(),
+    close: () => {
+      hold(false);
+      if (finding) search.close();
+    },
+  };
+  const Inside = Tags.Inside ?? SubjectWords;
+  const Line = Filters.Line ?? FiltersLine;
 
   return (
-    <div className={cx('find-daybreak', within && 'is-within', finding && 'is-finding')} style={{ '--night': words.daybreak.night }}>
+    <div
+      className={cx('find-daybreak', within && 'is-within', held && 'is-held', finding && 'is-finding', Tags.root, Search.root, Filters.root)}
+      data-over={over}
+      style={{ '--night': words.daybreak.night }}
+    >
       <div className="find-daybreak__head" data-part="find" ref={head}>
         {tools}
         <div className="find-daybreak__sky" aria-hidden="true">
           <div className="find-daybreak__dawn">
-            <img src={paintingOf(words.daybreak.painting).src} alt="" decoding="async" />
+            <img src={words.daybreak.painting.src} alt="" decoding="async" fetchPriority="high" />
           </div>
           <div className="find-daybreak__night" data-nav="dark" />
         </div>
@@ -63,20 +79,16 @@ export function FindDaybreak({ list, tools, ...given }) {
         <div className="find-daybreak__whole" inert={within}>
           <div className="find-daybreak__top container">
             <Title is={!within} className="find-daybreak__title">{saved?.on ? saved.name : words.heads.title}</Title>
-            <SearchField ref={field} {...{ words, search, choose }} subject={saved?.on ? saved : (subject ?? here)} open={finding} onOpen={begin} onClose={search.close} className="find-daybreak__field" />
+            <div className="find-daybreak__search" data-part="search" data-part-in="under">
+              <Search {...at} />
+              {menus?.search}
+            </div>
           </div>
           {!finding && (
-            <ul className="find-daybreak__places container" data-mist>
-              {places.map((place) => (
-                <li key={place.name}>
-                  <button type="button" className="find-daybreak__place" onClick={place.open} data-opens={place.name}>
-                    <span className="find-daybreak__name t-statement-m">{place.name}</span>
-                    <span className="find-daybreak__hint t-body-s">{place.hint}</span>
-                  </button>
-                </li>
-              ))}
-              <li className="find-daybreak__last">{every}</li>
-            </ul>
+            <div className="find-daybreak__tags container" data-part="tags" data-mist inert={over?.includes('tags')}>
+              <Tags {...at} />
+              {menus?.tags}
+            </div>
           )}
         </div>
 
@@ -87,7 +99,7 @@ export function FindDaybreak({ list, tools, ...given }) {
               <Title is className="find-daybreak__title arrive" key={room.name}>{room.name}</Title>
             </div>
             <div className="find-daybreak__inside container" data-mist>
-              <SubjectWords key={room.name} subjects={room.inside} counts={room.counts} backTo={room.back.link} className="arrive" />
+              <Inside key={room.name} subjects={room.inside} counts={room.counts} backTo={room.back.link} className="arrive" />
             </div>
           </div>
         )}
@@ -105,23 +117,23 @@ export function FindDaybreak({ list, tools, ...given }) {
         )}
       </div>
       <div className="find-daybreak__list container">
+        <Filters {...at} controllerRef={filters} />
         {list(
           <>
-            {every}
-            <QuietWays {...{ words, saved, ways, choose }} />
+            {menus?.filters && <span data-part="filters" data-part-in="line">{menus.filters}</span>}
+            <Line {...at} everySaid={Boolean(Tags.saysEvery)} />
           </>,
         )}
       </div>
       <StayingBar
         head={head}
-        now={saved?.on ? saved.name : (name ?? words.heads.allTalks)}
+        now={one?.name ?? words.heads.allTalks}
         change={words.sentence.change}
         search={words.search.open}
-        onChange={openSheet}
+        onChange={openAll}
         onNear={search.wake}
         onSearch={seek}
       />
-      {hydrated && createPortal(<SubjectSheet controllerRef={sheet} {...{ words, everything, saved, topics, ways, choose, count }} />, document.body)}
     </div>
   );
 }
@@ -143,17 +155,17 @@ function useLeaving(now) {
 }
 
 /**
- * Brings the night down as a place opens: the sky follows the words in its mist, so the sun stands
- * as far above the subjects as it stood above the places. Written on the head as `--down`.
+ * Brings the night down as something is chosen: the sky follows the words in its mist, so the sun stands
+ * as far above the subjects as it stood above the tags. Written on the head as `--down`.
  * inside: what is open, or false at the whole
  */
 function useNightfall(head, inside) {
   useLayoutEffect(() => {
-    const [places, subjects] = head.current.querySelectorAll('[data-mist]');
+    const [tags, subjects] = head.current.querySelectorAll('[data-mist]');
     head.current.style.removeProperty('--down');
     if (!inside || !subjects) return;
     const top = (el) => el.firstElementChild.getBoundingClientRect().top;
-    const follow = () => head.current.style.setProperty('--down', `${Math.max(0, Math.round(top(subjects) - top(places)))}px`);
+    const follow = () => head.current.style.setProperty('--down', `${Math.max(0, Math.round(top(subjects) - top(tags)))}px`);
     const watch = new ResizeObserver(follow);
     follow();
     [head.current, subjects].forEach((el) => watch.observe(el));

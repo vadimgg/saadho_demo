@@ -1,0 +1,20 @@
+.every-word {
+  --pen: 13px;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 44px;
+  color: var(--ink-2);
+}
+
+@media (hover: hover) {
+  .every-word:hover {
+    color: var(--clay-700);
+  }
+}
+
+@media (scripting: none) {
+  .every-word {
+    display: none;
+  }
+}

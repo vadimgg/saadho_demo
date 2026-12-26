@@ -48,7 +48,9 @@
      the links lag far behind the rest; that was the slow change while scrolling.) */
   --fg: var(--ink);
   color: var(--fg);
-  transition: color var(--tone-t);
+  transition:
+    color var(--tone-t),
+    opacity var(--tone-t);
 }
 
 .nav--panel,
@@ -340,6 +342,27 @@
 
 :root[data-nav-layout='compact'] .nav__inner:not([data-measuring]) > .nav__logo {
   width: 92px;
+}
+
+/* ---------- A page's own part asks for its place (useNavGives.js) ----------
+   All of it, its middle, its end. It stays while the keyboard is in it or a menu of its own is open */
+:root[data-nav-gives~='all'] .nav:not(.nav--panel, .nav--menu, :has(:focus-visible)),
+:root[data-nav-gives~='middle'] .nav:not(.nav--panel, .nav--menu, :has(:focus-visible)) :is(.nav__links, .nav__item--donate),
+:root[data-nav-gives~='end'] .nav:not(.nav--panel, .nav--menu, :has(:focus-visible)) :is(.nav__item--signin, .nav__item--account) {
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity var(--tone-t),
+    visibility 0s var(--tone);
+}
+
+/* Presses in its middle are for what stands there */
+:root[data-nav-gives~='middle'] .nav:not(.nav--panel, .nav--menu) {
+  pointer-events: none;
+}
+
+:root[data-nav-gives~='middle'] .nav :is(.nav__logo, .nav__item) {
+  pointer-events: auto;
 }
 
 /* Reduced motion: the sheet fades in and out with the bar instead of unfolding

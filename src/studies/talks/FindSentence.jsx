@@ -6,10 +6,10 @@ import { SubjectList } from '#components/talks/SubjectList.jsx';
 import { NAV_COMPACT } from '#lib/breakpoints.js';
 import { cx } from '#lib/cx.js';
 import { useHydrated, useMediaQuery } from '#lib/hooks.js';
-import { SearchField } from './SearchField.jsx';
-import { StayingBar } from './StayingBar.jsx';
-import { SubjectSheet } from './SubjectSheet.jsx';
-import { Ways } from './Ways.jsx';
+import { SearchField } from '#sections/Talks/find/SearchField.jsx';
+import { StayingBar } from '#sections/Talks/find/StayingBar.jsx';
+import { SubjectSheet } from '#sections/Talks/find/SubjectSheet.jsx';
+import { Ways } from '#sections/Talks/find/Ways.jsx';
 import './find-sentence.css';
 
 /**
@@ -18,7 +18,7 @@ import './find-sentence.css';
  * the tags of the topic; once it has gone by, a thin bar under the header says it still. Searching, it
  * folds away and the field stays. On a laptop it stands in the page's margin, with the subjects always
  * there.
- * What it is given: README.md.
+ * What it is given: src/sections/Talks/find/README.md.
  */
 export function FindSentence({ words, subject, everything, saved, topics, among, first, ways, choose, count, search, tools, children }) {
   const { sentence } = words;

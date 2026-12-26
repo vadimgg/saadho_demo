@@ -1,0 +1,65 @@
+/* Five places in the mist (TagsPlaces.jsx) */
+.tags-places {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0 24px;
+}
+
+.tags-places__place {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+}
+
+.tags-places__name {
+  padding-bottom: 4px;
+  background: var(--clay-stroke) 0 100% / 0 5px no-repeat;
+  transition: background-size var(--dur-draw) var(--ease-calm);
+}
+
+@media (hover: hover) {
+  .tags-places__place:hover .tags-places__name {
+    background-size: 100% 5px;
+  }
+}
+
+.tags-places__hint {
+  display: none;
+  color: var(--ink-2);
+}
+
+/* Two, two and one, on the smallest phones too */
+@media (max-width: 379px) {
+  .tags-places {
+    gap: 0 14px;
+  }
+}
+
+/* Three and two */
+@media (min-width: 600px) {
+  .tags-places {
+    gap: 0 36px;
+    max-width: calc(700px - 2 * var(--gutter));
+    margin-inline: auto;
+  }
+
+  .tags-places__last {
+    display: none;
+  }
+}
+
+@media (min-width: 1024px) {
+  .tags-places {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 0;
+    max-width: calc(var(--container) - 2 * var(--gutter));
+  }
+
+  .tags-places__hint {
+    display: block;
+  }
+}

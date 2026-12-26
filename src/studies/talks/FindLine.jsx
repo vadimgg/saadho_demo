@@ -10,7 +10,7 @@ import { StayingBar } from '#sections/Talks/find/StayingBar.jsx';
 import { SubjectSheet } from '#sections/Talks/find/SubjectSheet.jsx';
 import { SubjectIndex } from './SubjectIndex.jsx';
 import { WordLine } from './WordLine.jsx';
-import { useSeek } from './useSeek.js';
+import { useSeek } from '#sections/Talks/find/useSeek.js';
 import { useUnfoldInPage } from './useUnfoldInPage.js';
 import './find-line.css';
 

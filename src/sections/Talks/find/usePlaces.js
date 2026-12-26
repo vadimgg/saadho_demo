@@ -1,7 +1,7 @@
 /**
  * The subjects as a few places, each a door to several of them (`places` in content/site/talks.yaml),
  * for any head that shows them so. It says nothing of how a place looks.
- * head: what a head is given (src/sections/Talks/find/README.md)
+ * head: what a head is given (README.md)
  * Returns
  *   places: [{ name, hint, keys, topics, isOpen, open() }], in the content's order. `keys` are its
  *           topics, `topics` those with talks just now. A topic no place names stands in the first.
