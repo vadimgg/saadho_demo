@@ -1,17 +1,24 @@
-/* A talk's picture (TalkStill.jsx) */
+/* A talk's picture (TalkStill.jsx). What a card may set, on itself or on the picture:
+     --still-at      the part of it that stays in sight where it is cut (object-position)
+     --still-w       how much of its place it fills, from the right
+     --still-mask    how it melts into what is under it
+     --still-ground  what is under it, until it has come */
 .talk-still {
   position: relative;
   display: block;
   overflow: hidden;
   aspect-ratio: 16 / 9;
   border-radius: var(--r-md);
-  background: var(--paper-3);
+  background: var(--still-ground, var(--paper-3));
 }
 
 .talk-still img {
-  width: 100%;
+  width: var(--still-w, 100%);
   height: 100%;
+  margin-left: auto;
   object-fit: cover;
+  object-position: var(--still-at, 50% 50%);
+  mask-image: var(--still-mask, none);
   transition: scale var(--dur-settle) var(--ease-settle);
 }
 

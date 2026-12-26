@@ -1,0 +1,164 @@
+/* The talks as rows, one of them open (CardsOpens.jsx) */
+.card-opens {
+  --row: 104px;
+  /* What of the film's width a row doesn't show */
+  --cut: calc(var(--row) * 7 / 9);
+  position: relative;
+  display: grid;
+  grid-template-columns: var(--row) minmax(0, 1fr);
+  gap: 0 16px;
+  order: var(--at);
+  min-width: 0;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--line);
+  /* How near the edges of the screen it may come as it opens: clear of the bars (settle.js) */
+  scroll-margin-block: calc(var(--nav-h) + var(--bar-h, 0px) + 16px) 84px;
+  overflow-anchor: none;
+}
+
+/* In a row the film already has its whole shape, with only a square of it showing round the face, so
+   it can grow with its picture the same */
+.card-opens__film {
+  --sign-light: 0;
+  z-index: 1;
+  width: calc(var(--row) * 16 / 9);
+  margin-left: calc(var(--cut) * var(--face) * -1);
+  clip-path: inset(0px calc(var(--cut) * (1 - var(--face))) 0px calc(var(--cut) * var(--face)) round 10px);
+}
+
+.card-opens__film .film {
+  border-radius: 0;
+}
+
+.card-opens__text {
+  display: grid;
+  align-content: start;
+  gap: 5px;
+  min-width: 0;
+}
+
+.card-opens__head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 10px;
+}
+
+.card-opens__head a {
+  overflow-wrap: anywhere;
+  transition: color var(--dur) var(--ease);
+}
+
+.card-opens__head a:lang(hi) {
+  line-height: 1.5;
+}
+
+/* A row is pressed anywhere */
+.card-opens:not(.is-open) .card-opens__head a::after {
+  content: '';
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+}
+
+.card-opens__turn {
+  --pen: 16px;
+  position: relative;
+  z-index: 3;
+  align-self: start;
+  margin-top: 0.2em;
+  color: var(--clay-600);
+}
+
+/* A finger's room round it */
+.card-opens__turn::after {
+  content: '';
+  position: absolute;
+  inset: -14px;
+}
+
+.card-opens__turn .pen-icon {
+  transition: rotate var(--unfold);
+}
+
+@media (hover: hover) {
+  .card-opens:not(.is-open):hover .card-opens__head a,
+  .card-opens__head a:hover {
+    color: var(--clay-600);
+  }
+}
+
+@media (scripting: none) {
+  .card-opens__turn {
+    display: none;
+  }
+}
+
+.card-opens__meta {
+  color: var(--ink-3);
+}
+
+.card-opens__more:not([hidden]) {
+  display: grid;
+  gap: 12px;
+  justify-items: start;
+  margin-top: 8px;
+}
+
+.card-opens__summary {
+  max-width: var(--measure);
+  color: var(--ink-2);
+}
+
+.card-opens__more .talk-onward {
+  margin-top: -6px;
+}
+
+/* ---------- Open ---------- */
+.card-opens.is-open {
+  grid-template-columns: minmax(0, 1fr);
+  padding-bottom: 18px;
+}
+
+.is-open .card-opens__film {
+  --sign-light: 1;
+  width: 100%;
+  margin-left: 0;
+  clip-path: inset(0px 0px 0px 0px round 16px);
+}
+
+.is-open .card-opens__text {
+  margin-top: 16px;
+}
+
+.is-open .card-opens__turn .pen-icon {
+  rotate: 180deg;
+}
+
+@media (min-width: 700px) {
+  .cards-opens {
+    gap: 6px 32px;
+    align-items: start;
+  }
+
+  .card-opens {
+    order: var(--at-wide);
+  }
+
+  .card-opens.is-open {
+    grid-column: 1 / -1;
+    grid-template-columns: 1.25fr 1fr;
+    column-gap: 28px;
+    align-items: start;
+    padding-bottom: 24px;
+  }
+
+  .is-open .card-opens__text {
+    margin-top: 0;
+  }
+}
+
+@media (min-width: 1024px) {
+  .card-opens {
+    scroll-margin-block: calc(var(--nav-h) + 16px) 24px;
+  }
+}

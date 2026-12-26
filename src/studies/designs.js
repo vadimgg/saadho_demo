@@ -46,7 +46,9 @@ import { RelatedPath } from './related/RelatedPath.jsx';
 import { RelatedPortrait } from './related/RelatedPortrait.jsx';
 import { RelatedPrint } from './related/RelatedPrint.jsx';
 import { RelatedSankalpa } from './related/RelatedSankalpa.jsx';
+import { CardsOpens } from './talks/CardsOpens.jsx';
 import { CardsPlain } from './talks/CardsPlain.jsx';
+import { CardsWords } from './talks/CardsWords.jsx';
 import { VerseHymn } from './verse/VerseHymn.jsx';
 import { VersePillar } from './verse/VersePillar.jsx';
 import { VersePrayer } from './verse/VersePrayer.jsx';
@@ -94,6 +96,10 @@ export const STUDIES = {
     card: {
       // A picture, a title and a line, which lead to the talk's page
       plain: { Cards: CardsPlain },
+      // Rows, one of which opens where it stands: its film and all that is told of it
+      opens: { Cards: CardsOpens },
+      // What it is about leads, and the picture melts into the paper
+      words: { Cards: CardsWords },
     },
   },
   flow: {
