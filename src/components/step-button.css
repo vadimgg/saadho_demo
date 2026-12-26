@@ -16,9 +16,15 @@
   transition: opacity var(--dur) var(--ease-tone);
 }
 
-.step-button:hover,
 .step-button:focus-visible {
   --lean: 1;
+}
+
+/* Where there is a pointer: a tap would leave the arrow leaning after the finger has gone */
+@media (hover: hover) {
+  .step-button:hover {
+    --lean: 1;
+  }
 }
 
 .step-button:active {

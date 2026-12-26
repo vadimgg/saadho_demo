@@ -1,6 +1,6 @@
-import { Fragment, useEffect, useRef, useState } from 'react';
-import { ArrowLeft, ArrowRight } from 'lucide-react';
+import { useEffect, useRef, useState } from 'react';
 import { Button } from '#components/Button.jsx';
+import { RichText } from '#components/RichText.jsx';
 import { ArrowIcon } from '#components/icons/BrushIcons.jsx';
 import { useHydrated } from '#lib/hooks.js';
 import { afterTransitions } from '#lib/motion.js';
@@ -240,7 +240,7 @@ export function SignInForm({ idPrefix = 'si', onSignedIn, onStepChange }) {
         </Button>
         <div className="signin__links">
           <button type="button" className="signin__link t-meta t-strong" onClick={() => goStep('start')}>
-            <ArrowLeft aria-hidden="true" /> {via === 'mobile' ? words.changeMobile : words.changeEmail}
+            <ArrowIcon className="icon-arrow--sm signin__back" /> {via === 'mobile' ? words.changeMobile : words.changeEmail}
           </button>
           <button type="button" className="signin__link t-meta t-strong">
             {words.resend}
@@ -313,7 +313,7 @@ export function SignInForm({ idPrefix = 'si', onSignedIn, onStepChange }) {
           className="signin__link signin__switch t-meta t-strong"
           onClick={() => choose(via === 'mobile' ? 'email' : 'mobile', { focus: true })}
         >
-          {via === 'mobile' ? words.useEmail : words.useMobile} <ArrowRight aria-hidden="true" />
+          {via === 'mobile' ? words.useEmail : words.useMobile} <ArrowIcon className="icon-arrow--sm" />
         </button>
       </div>
 
@@ -323,12 +323,10 @@ export function SignInForm({ idPrefix = 'si', onSignedIn, onStepChange }) {
       {signIn.links.length > 0 && (
         <p className="signin__legal t-meta">
           {signIn.agree}{' '}
-          {signIn.links.map((l, i) => (
-            <Fragment key={l.href}>
-              {i > 0 && (i === signIn.links.length - 1 ? ' and ' : ', ')}
-              <a href={l.href}>{l.label}</a>
-            </Fragment>
-          ))}
+          <RichText value={signIn.links.flatMap((l, i) => [
+            i === 0 ? '' : i === signIn.links.length - 1 ? ' and ' : ', ',
+            { text: l.label, href: l.href },
+          ])} />
           .
         </p>
       )}

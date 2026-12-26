@@ -2,6 +2,7 @@ import { useRef } from 'react';
 import { island } from '#lib/island.jsx';
 import { cx } from '#lib/cx.js';
 import { useArrivals } from '#lib/hooks.js';
+import { StrokesAround } from '#components/StrokesAround.jsx';
 import { Ornament } from '#components/icons/Ornament.jsx';
 import { Section } from '#sections/parts/Section.jsx';
 import { SectionHead } from '#sections/parts/SectionHead.jsx';
@@ -79,11 +80,9 @@ export function ProcessLine({ id, eyebrow, title, titleEm, intro, steps, cta, no
               </span>
               {/* Stacked and centred, the brush's divider stands in the marks' place between steps */}
               {centred && i > 0 && (
-                <span className="process-line__divider" aria-hidden="true">
-                  <Ornament className="process-line__rule" name="rule-left" drawn={i < walk.reached} />
+                <StrokesAround className="process-line__divider" drawn={i < walk.reached} aria-hidden="true">
                   <Ornament className={cx('process-line__dab', arrival && 'process-line__dab--arrival')} name={arrival ? 'flame' : 'dot'} drawn={i < walk.reached} />
-                  <Ornament className="process-line__rule" name="rule-right" drawn={i < walk.reached} />
-                </span>
+                </StrokesAround>
               )}
               {/* The stroke on to the next step's mark, drawn as that step is reached */}
               {!arrival && (

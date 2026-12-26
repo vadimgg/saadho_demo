@@ -1,25 +1,11 @@
-import { useRef } from 'react';
 import { island } from '#lib/island.jsx';
-import { useInView } from '#lib/hooks.js';
 import { BloomPhoto } from '#components/BloomPhoto.jsx';
 import { MoreLink } from '#components/MoreLink.jsx';
-import { Ornament } from '#components/icons/Ornament.jsx';
 import { Lines } from '#sections/parts/Lines.jsx';
 import { Section } from '#sections/parts/Section.jsx';
 import { SectionHead } from '#sections/parts/SectionHead.jsx';
+import { TitleMark } from '#sections/parts/TitleMark.jsx';
 import './related-sheet.css';
-
-/** The gold stroke under the title, as Why this Night's (ProseShrine), drawn once it is fully in
-    view. Decorative. */
-function Rule() {
-  const ref = useRef(null);
-  const drawn = useInView(ref, 1);
-  return (
-    <div ref={ref} className="related-sheet__rule" aria-hidden="true">
-      <Ornament name="rule-m" drawn={drawn} />
-    </div>
-  );
-}
 
 /**
  * Related, the page it points to as a sheet laid on the page (as the retreat's preparation is
@@ -33,7 +19,7 @@ function Rule() {
 export function RelatedSheet({ id, eyebrow, title, lede, body, note, page }) {
   return (
     <Section id={id} column={false} className="related-sheet">
-      <SectionHead id={id} eyebrow={eyebrow} title={title} titleSize="small" align="center" mark={<Rule />} className="related-sheet__head" />
+      <SectionHead id={id} eyebrow={eyebrow} title={title} titleSize="small" align="center" mark={<TitleMark className="related-sheet__stroke" name="rule-m" />} className="related-sheet__head" />
       <div className="related-sheet__frame">
         <div className="related-sheet__sheet">
           {page.photo && (

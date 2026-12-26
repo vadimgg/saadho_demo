@@ -36,21 +36,12 @@
 
 /* Stroke, dab, stroke: drawn out from the dab as the verse under it is reached */
 .steps-verses__divider {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 10px;
+  --strokes-delay: calc(var(--wait) + var(--dur-quick));
   margin-bottom: var(--verse-gap);
-  color: var(--section-accent);
 }
 
 .steps-verses__dot {
   --delay: var(--wait);
-}
-
-.steps-verses__rule {
-  --delay: calc(var(--wait) + var(--dur-quick));
-  color: color-mix(in srgb, var(--section-ink-2) 60%, transparent);
 }
 
 .steps-verses__lamp {
@@ -167,6 +158,12 @@
 
 /* The painting, its light and the fade at the foot share the band's layer behind its words */
 .steps-verses__lamp--painted {
+  --painting-w: var(--mist-w);
+  /* It dissolves into the night toward each edge, not round its subject. Eased fades (a
+     half-way stop), so their ends don't show as a line */
+  --painting-mask:
+    linear-gradient(to right, transparent, rgb(0 0 0 / 0.5) 9%, #000 20%, #000 80%, rgb(0 0 0 / 0.5) 91%, transparent),
+    linear-gradient(transparent, rgb(0 0 0 / 0.5) 6%, #000 13%, #000 66%, rgb(0 0 0 / 0.5) 82%, transparent);
   isolation: auto;
   height: var(--mist-subject);
   /* Its light: a small pool over the tripundra's own glow, added to it, that breathes */
@@ -174,35 +171,6 @@
   --lamp-glow: 22%;
   --lamp-glow-mid: 6%;
   --lamp-shape: 2.4;
-}
-
-/* Its focus on the lamp's place; it dissolves into the night toward each edge, so no edge of
-   the picture is ever seen. It comes up slowly as it is reached, as a lamp is lit: a change
-   of light, so reduced motion keeps it */
-.steps-verses__painting {
-  position: absolute;
-  z-index: -1;
-  left: 50%;
-  top: 50%;
-  width: var(--mist-w);
-  max-width: none;
-  height: auto;
-  translate: calc(-1 * var(--focus-x, 50%)) calc(-1 * var(--focus-y, 50%));
-  /* Eased fades (a half-way stop), so their ends don't show as a line */
-  --mist-sides: linear-gradient(to right, transparent, rgb(0 0 0 / 0.5) 9%, #000 20%, #000 80%, rgb(0 0 0 / 0.5) 91%, transparent);
-  --mist-ends: linear-gradient(transparent, rgb(0 0 0 / 0.5) 6%, #000 13%, #000 66%, rgb(0 0 0 / 0.5) 82%, transparent);
-  -webkit-mask-image: var(--mist-sides), var(--mist-ends);
-  -webkit-mask-composite: source-in;
-  mask-image: var(--mist-sides), var(--mist-ends);
-  mask-composite: intersect;
-  pointer-events: none;
-  opacity: 0;
-  transition: opacity var(--dur-slow) var(--ease-tone);
-}
-
-.steps-verses__painting.is-lit {
-  opacity: 1;
-  transition: opacity var(--dur-settle) var(--ease-bloom);
 }
 
 .steps-verses__step--painted::after {
@@ -281,9 +249,6 @@
     left: calc(var(--verse-col-gap) / -2);
     translate: -50% -50%;
     margin: 0;
-  }
-
-  .steps-verses__rule {
-    display: none;
+    --strokes-display: none;
   }
 }

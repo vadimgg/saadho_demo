@@ -8,6 +8,8 @@
   /* The clay that passes contrast on cream (ochre does not) */
   --section-accent: var(--clay-600);
   --section-line: var(--line);
+  /* A quiet card on the section: its line round it, and this tint of its ink */
+  --section-tint: color-mix(in srgb, var(--section-ink) 4%, transparent);
   padding-block: var(--section-y);
   color: var(--section-ink);
   /* Anchors and "scroll to" land below the header */
@@ -34,7 +36,8 @@
 .program-section--night {
   --section-ink: var(--on-dark);
   --section-ink-2: var(--on-dark-2);
-  --section-accent: var(--clay-300);
+  /* The lamp's gold, which reads there as the clay does on the light grounds */
+  --section-accent: var(--ochre);
   --section-line: var(--line-dark);
   background: var(--bark);
 }

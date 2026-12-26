@@ -5,7 +5,7 @@
 .schedule-days {
   /* The room between the parts of a session (its day, days, time, name, words), the same each (geometry) */
   --session-gap: 0.5rem;
-  /* The colour of the stroke under the title and the times */
+  /* The colour of the days' labels and the times */
   --schedule-mark: var(--section-accent);
   /* The rows are a little wider than reading text, so the longest run of days keeps to a line
      or two (geometry) */
@@ -15,11 +15,6 @@
   --days-rule-w: 20rem;
   --days-rule-h: 2px;
   --days-rule: color-mix(in srgb, var(--section-line) 70%, transparent);
-}
-
-.schedule-days__rule {
-  margin-inline: auto;
-  color: var(--schedule-mark);
 }
 
 .schedule-days__head {
@@ -68,7 +63,7 @@
   margin-top: var(--session-gap);
 }
 
-/* An eyebrow over its days, in the span's colour, at the gap a section's label keeps */
+/* An eyebrow over its days, in the span's colour, at the gap a session's parts keep */
 .schedule-days__day {
   margin-bottom: var(--session-gap);
   color: var(--schedule-mark);
@@ -113,8 +108,9 @@
     grid-template-rows: subgrid;
     justify-items: center;
     align-content: start;
-    /* The room between items either side of the rule, so a session names itself on one line */
-    padding: var(--section-item-gap);
+    /* The room between items either side of the rule, so a session names itself on one line;
+       above, every one is a first row, and the toggle's gap is its room */
+    padding: 0 var(--section-item-gap) var(--section-item-gap);
   }
 
   .schedule-days__day { grid-row: 1; }
@@ -146,8 +142,5 @@
   --tabs-ink-hover: var(--schedule-mark);
   --tabs-current: var(--on-clay);
   --tabs-current-fill: var(--clay-600);
-}
-
-.schedule-days .tabs__tab[aria-selected='true'] {
-  background-image: linear-gradient(180deg, rgba(255, 236, 220, 0.1), rgba(255, 236, 220, 0) 55%);
+  --tabs-current-glaze: var(--clay-glaze);
 }
