@@ -33,7 +33,7 @@ import { pulseFrom, reachAt } from './ripple.js';
  *         null as the menu opens, or after a change made from outside (the app, not a tap here),
  *         which keep the menu's plain arrival. pulse: { x, y, r } the ripples' centre
  *         and reach, in the menu's own coordinates once it is scrolled to the top (the
- *         screen's, then); pace { ms, curve }, clayAt, paperAt: when each starts (ms);
+ *         screen's, then); pace (lib/pace.js), clayAt, paperAt: when each starts (ms);
  *         edge: how soft their edges are (px);
  *         headAt: when the paper reaches the level's name (ms)
  *   plan(from, to, opener): call just before changing the view; opener: what was tapped

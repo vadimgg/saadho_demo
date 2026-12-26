@@ -1,5 +1,6 @@
 import { STACKED } from '#lib/breakpoints.js';
 import { afterAnimations, afterTransitions, prefersReducedMotion as still } from '#lib/motion.js';
+import { paceOf } from '#lib/pace.js';
 
 // The sheet stays full-screen behind a moving outline. Its travellers share the outline's
 // timeline, so the motion can reverse from any frame without a change in position.
@@ -13,28 +14,6 @@ export const rectOf = (el) => {
 // How far a drag has to go, or how fast (px/ms), to mean "close"
 const PULL_FAR = 96;
 const PULL_FAST = 0.55;
-
-/* ------------------------------------------------------------------ paces */
-
-/** A pace written in the CSS ('780ms cubic-bezier(…)'): { ms, css, at(t) } */
-function readPace(value) {
-  const ms = parseFloat(value.match(/([\d.]+)ms/)?.[1] ?? 0);
-  const css = value.match(/cubic-bezier\([^)]+\)/)?.[0] ?? 'linear';
-  const [x1, y1, x2, y2] = css === 'linear' ? [0, 0, 1, 1] : css.match(/-?[\d.]+/g).map(Number);
-  const bez = (s, a, b) => 3 * (1 - s) ** 2 * s * a + 3 * (1 - s) * s ** 2 * b + s ** 3;
-  const at = (t) => {
-    if (t <= 0 || t >= 1) return clamp(t, 0, 1);
-    let lo = 0;
-    let hi = 1;
-    for (let k = 0; k < 22; k++) {
-      const mid = (lo + hi) / 2;
-      if (bez(mid, x1, x2) < t) lo = mid;
-      else hi = mid;
-    }
-    return bez((lo + hi) / 2, y1, y2);
-  };
-  return { ms, css, at };
-}
 
 /* ------------------------------------------------------------------ the paper's outline */
 
@@ -158,7 +137,7 @@ export class UnfoldMotion {
   }
 
   pace(name) {
-    return readPace(getComputedStyle(this.dialog).getPropertyValue(`--hp-${name}`));
+    return paceOf(this.dialog, `--hp-${name}`);
   }
 
   get radius() {
@@ -297,7 +276,7 @@ export class UnfoldMotion {
 
   rising(lines, at) {
     const pace = this.pace('rise');
-    const gap = parseFloat(getComputedStyle(this.dialog).getPropertyValue('--hp-rise-gap'));
+    const gap = this.pace('rise-gap').ms;
     return lines.flatMap((el, i) => {
       const from = at + i * gap;
       const drawn = [...el.querySelectorAll('.l-base'), ...(el.matches('[data-sheet-rule]') ? [el] : [])];
@@ -363,7 +342,7 @@ export class UnfoldMotion {
       return;
     }
     const pace = this.pace('open');
-    const at = parseFloat(getComputedStyle(this.dialog).getPropertyValue('--hp-rise-at'));
+    const at = this.pace('rise-at').ms;
     this.moving(true);
     const parts = [
       ...this.paper(this.origin, this.sheet, pace),
