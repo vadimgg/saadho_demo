@@ -1,0 +1,67 @@
+/* A talk's film (Film.jsx), over its still */
+.film__play {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.film__sign {
+  position: absolute;
+  bottom: 12px;
+  left: 12px;
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border: 1px solid var(--frost-edge);
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--shade) 58%, transparent);
+  backdrop-filter: var(--frost-filter);
+  color: var(--cream-light);
+  transition:
+    background-color var(--dur) var(--ease-tone),
+    scale var(--dur-release) var(--ease),
+    opacity var(--dur) var(--ease-tone);
+}
+
+.film__sign .play-icon {
+  width: 15px;
+  margin-left: 3px;
+}
+
+@media (hover: hover) {
+  .film__play:hover .film__sign {
+    background: var(--clay-600);
+  }
+}
+
+.film__play:active .film__sign {
+  scale: calc(1 - 0.05 * var(--motion));
+  transition-duration: var(--dur-press);
+}
+
+.film__play:focus-visible {
+  outline-offset: -4px;
+  border-radius: inherit;
+}
+
+.film.is-on .film__play {
+  visibility: hidden;
+}
+
+.film__frame {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  background: var(--shade);
+  transition: opacity var(--dur-slow) var(--ease-tone);
+}
+
+@starting-style {
+  .film__frame {
+    opacity: 0;
+  }
+}

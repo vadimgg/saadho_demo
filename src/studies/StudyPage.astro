@@ -1,5 +1,6 @@
 ---
-import { getCollection, render } from 'astro:content';
+import { render } from 'astro:content';
+import { sitePages } from '#lib/pages.js';
 import SiteLayout from '#layouts/SiteLayout.astro';
 import { TAGS } from '#sections/tags.js';
 import Study from './Study.jsx';
@@ -10,19 +11,16 @@ import StudySection from './StudySection.astro';
  * the design the address asks for, under a menu of its designs. At /study/ and the page's own
  * address; not part of the generated site (astro.config.mjs). What can be tried: choiceGroups.js.
  */
-export async function getStaticPaths() {
-  const pages = await getCollection('pages');
-  return pages.map((page) => ({ params: { slug: page.id }, props: { page } }));
-}
+export const getStaticPaths = sitePages;
 
-const { page } = Astro.props;
+const { page, data, subject } = Astro.props;
 const { Content } = await render(page);
-const { theme, marks } = page.data;
-Astro.locals.page = { id: page.id, ...page.data };
+const { theme, marks } = data;
+Astro.locals.page = { id: page.id, ...data, subject };
 Astro.locals.study = StudySection;
 ---
 
-<SiteLayout page={{ ...page.data, title: `Study: ${page.data.title}`, draft: true }}>
+<SiteLayout page={{ ...data, title: `Study: ${data.title}`, draft: true }} address={`/${page.id}`}>
   <main id="main">
     <Content components={TAGS} />
   </main>

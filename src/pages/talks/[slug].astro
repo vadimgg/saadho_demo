@@ -1,0 +1,32 @@
+---
+import { getCollection, getEntry } from 'astro:content';
+import SiteLayout from '#layouts/SiteLayout.astro';
+import { talksForPage, textForSearch } from '#lib/talks/load.js';
+import TalkPage from '#components/talks/TalkPage.jsx';
+
+/** A page for each talk, at the name of its file in content/talks. */
+export async function getStaticPaths() {
+  const entries = await getCollection('talks');
+  const texts = new Map(textForSearch(entries).map((text) => [text.id, text]));
+  const { tags } = (await getEntry('taxonomy', 'taxonomy')).data;
+  const { card, list, talk: own } = (await getEntry('talksPage', 'talks')).data;
+  const { theme, marks, section } = (await getEntry('pages', 'talks')).data;
+  return talksForPage(entries).map((talk) => ({
+    params: { slug: talk.id },
+    props: {
+      page: { title: talk.title, description: texts.get(talk.id)?.summary, theme, marks, section, draft: true },
+      talk: { ...talk, ...texts.get(talk.id) },
+      tags: talk.tags.map((key) => ({ key, name: tags.find((t) => t.key === key).name })),
+      words: { card, list, talk: own },
+    },
+  }));
+}
+
+const { page, talk, tags, words } = Astro.props;
+---
+
+<SiteLayout page={page} address="/talks">
+  <main id="main">
+    <TalkPage client:load talk={talk} tags={tags} base="/talks" words={words} marks={page.marks} />
+  </main>
+</SiteLayout>

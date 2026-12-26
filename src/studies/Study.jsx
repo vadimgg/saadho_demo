@@ -1,5 +1,5 @@
 import { useEffect, useLayoutEffect } from 'react';
-import { NO_THEME, pageGroups, sectionGroups } from './choiceGroups.js';
+import { NO_THEME, pageGroups, sectionMenus } from './choiceGroups.js';
 import { offersStudies, showMenus, useMenusShown } from './menusShown.js';
 import { findPlace, markPlace, otherAddress } from './place.js';
 import { choose, takeBack, useChoices, useSections } from './study.js';
@@ -38,7 +38,7 @@ export default function Study({ page }) {
   }, []);
 
   if (!offersStudies()) return null;
-  const all = [...new Set([...Object.values(looks), ...sections.flatMap((s) => sectionGroups(choices, s, looks, sections))])];
+  const all = [...new Set([...Object.values(looks), ...sections.flatMap((s) => sectionMenus(choices, s, looks, sections)).flatMap((m) => m.groups)])];
   const changed = all.some((g) => g.current !== g.own);
   const finished = otherAddress(all.flatMap((g) => g.keys));
   return (

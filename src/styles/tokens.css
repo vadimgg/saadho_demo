@@ -47,8 +47,9 @@
                       small titles, the time over an item's heading       sans */
 
   /* The faces. Changing typeface: --font-serif with its axes here, and the roles' weights
-     below. */
-  --font-serif: 'Literata', 'Iowan Old Style', Georgia, serif;
+     below. Hindi words among English ones (a talk's title) are in the serif made for them, last
+     before the generic one, so it is asked only for the letters the others lack. */
+  --font-serif: 'Literata', 'Iowan Old Style', Georgia, 'Noto Serif Devanagari', serif;
   /* Italics: always Newsreader's, wherever the page sets one (the closing's accent line) */
   --font-italic: 'Newsreader', var(--font-serif);
   /* The serif's own variation axes, so changing typeface is one edit (with --font-serif).
@@ -227,6 +228,7 @@
   --photo-unlit: brightness(0.5) saturate(0.55);
 
   /* Layers: everything that floats, in one order */
+  --z-page-bar: 30; /* a page's own bar under the header (the talks') */
   --z-studies: 40;  /* the studies' menus, over whatever a design lifts (src/studies) */
   --z-menu: 45;     /* phone menu (its ripple's rim sits just below) */
   --z-header: 50;

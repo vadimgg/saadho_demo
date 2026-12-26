@@ -302,29 +302,35 @@ const id = z.string().regex(/^[a-z][a-z0-9-]*$/, 'is small letters, digits and d
  * kind:  the section's definition: { name, designs, attrs, holds, read }
  *   designs  its looks by name, each the props that make it; a page picks one with design="…",
  *            and the first is what it is without
+ *   parts    in place of designs, for a section of several parts that each have their looks: designs by
+ *            part. A page picks one of each by the part's name (<Talks card="details" find="sentence" />)
  *   attrs    what its tag may be given, as a zod shape (id, eyebrow and design are always there)
  *   holds    what may stand inside it (onlyHolds); left out, paragraphs alone
  *   read     (words, attrs, page) → its component's props; may be async, and throws with what is wrong
  *   titled   false when it names itself in another way than a ## (the hero, the closing)
- * Returns { design, props, content }: props is everything the page's own design takes; content, the
+ * Returns { design, props, content }: design is the look's name, or with parts, each part's by its name;
+ * props is everything the page's own design takes; content, the
  * same without what makes its look, for the studies, which try other looks on it. Anything wrong
  * stops the build, naming the page and the section.
  */
 export async function readSection(Astro, kind) {
   const page = Astro.locals.page;
   const titled = kind.titled !== false;
-  const looks = Object.keys(kind.designs);
-  const shape = { design: z.enum(looks).default(looks[0]), ...(titled && { id, eyebrow: z.string().optional() }), ...kind.attrs };
+  const looks = kind.parts ?? { design: kind.designs };
+  const named = Object.fromEntries(Object.entries(looks).map(([part, designs]) => [part, z.enum(Object.keys(designs)).default(Object.keys(designs)[0])]));
+  const shape = { ...named, ...(titled && { id, eyebrow: z.string().optional() }), ...kind.attrs };
   const holds = kind.holds ?? { opening: Infinity, title: titled };
   try {
-    const { design, ...attrs } = given(shape, Astro.props);
+    const attrs = given(shape, Astro.props);
+    const picked = Object.fromEntries(Object.keys(looks).map((part) => [part, attrs[part]]));
+    const look = Object.assign({}, ...Object.entries(picked).map(([part, name]) => looks[part][name]));
     const words = readWords((await Astro.slots.render('default')) ?? '', holds);
     if (titled && !words.title) throw new Error('needs a title: a line that starts with ##');
     for (const href of linksIn(words)) await leadsTo(href, page);
     const own = await kind.read(words, attrs, page);
     const head = titled && { id: attrs.id, eyebrow: attrs.eyebrow, title: words.title, titleEm: words.titleEm };
     const content = { ...head, ...own };
-    return { design, content, props: { ...content, ...kind.designs[design], marks: page.marks } };
+    return { design: kind.parts ? picked : picked.design, content, props: { ...content, ...look, marks: page.marks } };
   } catch (e) {
     throw new Error(`content/pages/${page.id}.mdx, <${kind.name}${Astro.props.id ? ` id="${Astro.props.id}"` : ''}>: ${e.message}`, { cause: e });
   }

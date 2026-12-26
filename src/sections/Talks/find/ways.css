@@ -1,0 +1,73 @@
+/* The language and the length (Ways.jsx): words in one calm row, as the Tabs', a size smaller */
+.ways {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.ways__name {
+  flex: none;
+  width: 68px;
+  color: var(--ink-3);
+  white-space: nowrap;
+}
+
+.ways__row {
+  flex: 1;
+  display: grid;
+  grid-auto-flow: column;
+  min-width: 0;
+  padding: 3px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-pill);
+}
+
+.ways__one {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: 38px;
+  padding: 4px 6px;
+  border-radius: var(--r-pill);
+  color: var(--ink-2);
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background-color var(--dur-slow) var(--ease-tone),
+    color var(--dur-slow) var(--ease-tone);
+}
+
+.ways__radio {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  opacity: 0;
+  cursor: inherit;
+}
+
+.ways__one:has(:checked) {
+  background: color-mix(in srgb, var(--clay-600) 10%, transparent);
+  color: var(--clay-600);
+}
+
+.ways__one:has(:disabled) {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.ways__one:has(:focus-visible) {
+  outline: 2px solid var(--clay-500);
+}
+
+@media (hover: hover) {
+  .ways__one:not(:has(:disabled)):hover {
+    color: var(--clay-600);
+  }
+}
+
+@media (max-width: 380px) {
+  .ways__one {
+    padding-inline: 3px;
+  }
+}

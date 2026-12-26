@@ -1,0 +1,77 @@
+/* The subjects as rows (SubjectList.jsx) */
+.subject-list__item {
+  break-inside: avoid;
+}
+
+.subject-list__item + .subject-list__item {
+  border-top: 1px solid var(--line);
+}
+
+.subject-list__row {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 2px 14px;
+  align-items: baseline;
+  padding: 14px 0;
+}
+
+.subject-list__name {
+  transition: color var(--dur) var(--ease);
+}
+
+.subject-list__count,
+.subject-list__holds {
+  color: var(--ink-3);
+}
+
+.subject-list__holds {
+  grid-column: 1;
+}
+
+.subject-list__row.is-open :is(.subject-list__name, .subject-list__count),
+.subject-list__row[aria-current] :is(.subject-list__name, .subject-list__count),
+.subject-list__tag[aria-current],
+.subject-list__tag[aria-current] .subject-list__count {
+  color: var(--clay-600);
+}
+
+/* The one on show: a dot in the margin before it */
+.subject-list__row:is(.is-open, [aria-current])::before {
+  content: '';
+  position: absolute;
+  top: 1.5em;
+  left: -14px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--clay-600);
+}
+
+@media (hover: hover) {
+  .subject-list__row:hover .subject-list__name,
+  .subject-list__tag:hover {
+    color: var(--clay-600);
+  }
+}
+
+.subject-list--small .subject-list__row {
+  padding-block: 9px;
+}
+
+.subject-list--small .subject-list__row::before {
+  top: 1.35em;
+}
+
+.subject-list__tags {
+  padding: 2px 0 12px 18px;
+}
+
+.subject-list__tag {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  min-height: 34px;
+  color: var(--ink-2);
+}

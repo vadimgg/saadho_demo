@@ -5,7 +5,8 @@ import { useCallback, useEffect, useRef } from 'react';
  * the new design is so much shorter that they would be left in the section after it: then the
  * section comes back under the header.
  *
- * ref:    what holds the section's menu, over the whole of its .page-part (StudySection)
+ * ref:    what holds the section's menu, over the whole of its .page-part, or of the part it is for
+ *         (SectionMenu)
  * design: the design on show
  * Returns what to call just before another is chosen.
  */
@@ -25,7 +26,7 @@ export function useStayInSection(ref, design) {
         const middle = window.innerHeight / 2;
         // One that ended in the screen's upper half already is left there while its menu has room
         const least = ended >= middle ? middle : parseFloat(getComputedStyle(menu).top) + menu.offsetHeight;
-        if (ref.current.getBoundingClientRect().bottom < least) ref.current.closest('.page-part').scrollIntoView();
+        if (ref.current.getBoundingClientRect().bottom < least) ref.current.closest('[data-part], .page-part').scrollIntoView();
       });
     });
     return () => cancelAnimationFrame(frame);

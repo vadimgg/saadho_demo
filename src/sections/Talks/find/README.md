@@ -1,0 +1,38 @@
+# The head of the talks: what a design is given
+
+The talks page is a head that finds a talk, and a list. The head is the part `find` of the section
+(`<Talks find="sentence" />`); each design of it is one React component that takes the props below and
+nothing else. `FindSentence.jsx` is the one the page has.
+
+**Try another:** a file in `src/studies/talks/`, and a line in `src/studies/designs.js`:
+
+    STUDIES.talks.find = { doors: { Find: FindDoors } }
+
+It is then in the menu at the head of `/study/talks`, and `?find=doors` shows it.
+
+| Prop | What it is |
+|---|---|
+| `words` | `content/site/talks.yaml`: `words.sentence`, `.subjects`, `.list`, `.search`; `words.features` are the switches. New words go in that file, and their names in `src/lib/talks/features.js` |
+| `subject` | what is chosen, `null` for everything: a subject (below), and `isTag` |
+| `everything` | the choice of no subject: `{ name, count, on, link }` |
+| `topics` | the topics that have talks: subjects, each with `open` (it, or a tag met in it, is chosen) and `tags`, its own subjects |
+| `first` | the subjects to offer first (`first:` in talks.yaml) |
+| `ways` | the language and the length, those switched on: `[{ key, name, value, said, options: [{ value, label, lang, count }] }]`. `value` is `null` for any; `said` is how a sentence says it ("in Hindi") |
+| `choose(change)` | makes a choice: `{ language: 'hi' }`, `{ length: null }`, `{ topic: null, tag: null }` |
+| `count` | how many talks are on show |
+| `search` | `{ q, type(words), close() }`: `q` is `null` while nothing is searched for |
+| `tools` | a study's menu. Draw it as it is, first in the element it belongs to, which is `position: relative` or sticky and has `data-part="find"` |
+| `children` | the count, the list and "Show more talks": the head decides where they stand |
+
+A **subject** is `{ key, name, count, on, link }`. `link` goes on an `<a>` as it is, `<a {...subject.link}>`:
+its address, `aria-current`, and what a plain press does. So it opens in a new tab, and works without script.
+`count` is how many talks there would be if it were chosen now, the language and length staying.
+
+**The rules a head keeps**
+
+- It has the page's `<h1>`, its own room at the top (`--nav-h` and more), `.container` or its own width,
+  and `--section-y` at its foot. A dark one says `data-nav="dark"` on the dark part, and the header turns light.
+- It must draw the same in the built page and as the browser takes over: what depends on the screen's
+  width (`useMediaQuery`) is not there in the first drawing.
+- What is shared stands beside it: `SubjectSheet` (every subject, on the forms' sheet), `Ways` (language and
+  length); in `src/components`, `Chip`, `PenIcon`, `talks/SubjectList`.

@@ -42,6 +42,8 @@ export function checkTaxonomy({ topics, tags }) {
       seen.add(key);
     }
   }
+  // Each has its own page, /talks/on/<key>
+  for (const { key } of topics) if (tagKeys.includes(key)) said(`the topic and the tag "${key}" have the same key, and would have the same page, /talks/on/${key}. Give one of them another`);
   for (const topic of topics) {
     for (const tag of topic.tags) {
       if (!tagKeys.includes(tag)) said(`the topic "${topic.key}" lists the tag "${tag}", which is not under tags.${didYouMean(tag, tagKeys)}`);

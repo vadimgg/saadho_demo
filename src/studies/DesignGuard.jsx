@@ -3,13 +3,17 @@ import { Component } from 'react';
 /**
  * Holds a design that fails, so its section's menu is still there to choose another by: a design
  * made for one page may not be ready for another's words. What went wrong is in the console.
- * Keyed by the design, so the next one starts afresh.
+ * The next design (`name`) starts afresh.
  */
 export class DesignGuard extends Component {
   state = { failed: false };
 
   static getDerivedStateFromError() {
     return { failed: true };
+  }
+
+  componentDidUpdate(was) {
+    if (this.state.failed && was.name !== this.props.name) this.setState({ failed: false });
   }
 
   render() {
