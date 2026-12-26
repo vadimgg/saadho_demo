@@ -1,0 +1,143 @@
+import { useCallback, useEffect, useMemo, useState, useSyncExternalStore } from 'react';
+import { isPlainClick } from '#lib/links.js';
+import { NOTHING, addressOf, readAddress, subjectOf } from '#lib/talks/address.js';
+import { countChoices, passes } from '#lib/talks/filters.js';
+import { say } from '#lib/talks/tell.js';
+import { useAllTalks } from './useTalksData.js';
+
+/* The page's address changes under it, by this hook or by the browser's Back */
+const listeners = new Set();
+const follow = (tell) => {
+  listeners.add(tell);
+  window.addEventListener('popstate', tell);
+  return () => {
+    listeners.delete(tell);
+    window.removeEventListener('popstate', tell);
+  };
+};
+function write(address, push, topic) {
+  window.history[push ? 'pushState' : 'replaceState']({ ...window.history.state, topic }, '', address);
+  listeners.forEach((tell) => tell());
+}
+
+/** How many talks "Show more talks" adds. */
+const STEP = 12;
+
+/**
+ * What is chosen on the talks page and what follows from it. The choice is the address (address.js),
+ * so a link shows it and Back undoes it. The page is built with its first talks (`built`); the rest
+ * are fetched as it wakes, and from then on everything is worked out here.
+ *
+ * Returns { head, list, context }: what the head is given (find/README.md), what the list is, and
+ * what their pieces share (TalksContext).
+ */
+export function useTalksPage({ base, title, subject: builtOn, topics, tags, first, words, built }) {
+  const where = useSyncExternalStore(
+    follow,
+    () => window.location.pathname + window.location.search,
+    () => `${base}${builtOn ? `/on/${builtOn}` : ''}`,
+  );
+  const choice = useMemo(() => {
+    const [pathname, search = ''] = where.split('?');
+    // A tag may be filed under two topics: the one it was met under is kept with the step
+    const from = typeof window === 'undefined' ? null : window.history.state?.topic;
+    return readAddress({ pathname, search }, { base, topics }, from);
+  }, [where, base, topics]);
+  const talks = useAllTalks();
+  const names = useMemo(() => Object.fromEntries([...topics, ...tags].map(({ key, name }) => [key, name])), [topics, tags]);
+
+  const { topic, tag, language, length, q } = choice;
+  const chosen = tag ?? topic;
+  const counts = useMemo(() => (talks ? countChoices(talks, topics, tags, choice) : built.counts), [talks, topics, tags, choice, built]);
+  const on = useMemo(() => talks?.filter((talk) => passes(talk, choice)), [talks, choice]);
+  const everything = useMemo(() => (talks ? talks.filter((talk) => passes(talk, { language, length })).length : built.all), [talks, language, length, built]);
+
+  // How many are shown of this choice; another begins again
+  const of = `${chosen}|${language}|${length}`;
+  const [opened, setOpened] = useState({ of, more: 0 });
+  const more = opened.of === of ? opened.more : 0;
+  const narrowed = Boolean(chosen || language || length);
+  // One more where the newest is large, so the rows under it are whole
+  const shown = STEP + (narrowed ? 0 : 1) + more;
+
+  useEffect(() => {
+    const now = chosen ? say(words.titleOn, { subject: names[chosen] }) : title;
+    const [, study = '', site = ''] = document.title.match(/^(Study: )?.*?( · [^·]*)$/) ?? [];
+    document.title = `${study}${now}${site}`;
+  }, [chosen, names, words, title]);
+
+  /** Makes a choice. Another subject is a step that Back undoes, and starts at the top. */
+  const choose = useCallback(
+    (change) => {
+      const moves = 'topic' in change || 'tag' in change;
+      const next = moves ? { ...NOTHING, language, length, ...change } : { ...choice, ...change };
+      write(addressOf(next, base, window.location.search), moves, next.topic);
+      if (moves) window.scrollTo({ top: 0, behavior: 'instant' });
+    },
+    [choice, base, language, length],
+  );
+
+  /** A choice as a true link: it opens in a new tab too, and works before the script does. */
+  const link = useCallback(
+    (change, isOn) => ({
+      href: addressOf({ ...NOTHING, language, length, ...change }, base, where.split('?')[1]),
+      'aria-current': isOn ? 'true' : undefined,
+      onClick: (e) => {
+        if (!isPlainClick(e)) return;
+        e.preventDefault();
+        choose(change);
+      },
+    }),
+    [choose, base, where, language, length],
+  );
+
+  const subject = useCallback(
+    (key, under = topic) => {
+      const change = subjectOf(topics, key, under);
+      const isOn = key === chosen;
+      return { key, name: names[key], count: (change.tag ? counts.tags : counts.topics)[key], on: isOn, link: link(change, isOn) };
+    },
+    [topics, names, counts, chosen, topic, link],
+  );
+  const context = useMemo(() => ({ words, features: words.features, subject }), [words, subject]);
+
+  const way = (key, options, now) => {
+    const all = Object.values(options).reduce((a, b) => a + b, 0);
+    return {
+      key,
+      name: words.subjects[key],
+      value: now,
+      options: [
+        { value: null, label: words.subjects.any, count: all },
+        ...Object.entries(options).map(([value, count]) => ({ value, label: words.subjects[value], lang: value === 'hi' ? 'hi' : undefined, count })),
+      ],
+      said: now ? words.sentence[now] : null,
+    };
+  };
+  const { hi = 0, en = 0 } = counts.languages;
+  const total = on ? on.length : built.total;
+
+  return {
+    context,
+    head: {
+      words,
+      subject: chosen ? { ...subject(chosen), isTag: Boolean(tag) } : null,
+      everything: { name: words.subjects.everything, count: everything, on: !chosen, link: link({ topic: null, tag: null }, !chosen) },
+      topics: topics
+        .filter((t) => counts.topics[t.key])
+        .map((t) => ({ ...subject(t.key), open: t.key === topic, tags: t.tags.filter((key) => counts.tags[key]).map((key) => subject(key, t.key)) })),
+      first: first.map((key) => subject(key)).filter(({ count }) => count),
+      ways: [words.features.lang && way('language', { hi, en }, language), words.features.length && way('length', counts.lengths, length)].filter(Boolean),
+      choose,
+      count: total,
+      search: { q, type: (typed) => choose({ q: typed || null }), close: () => choose({ q: null }) },
+    },
+    list: {
+      talks: (on ?? built.talks).slice(0, shown),
+      total,
+      narrowed,
+      clear: () => choose({ topic: null, tag: null, language: null, length: null }),
+      showMore: () => setOpened({ of, more: more + STEP }),
+    },
+  };
+}

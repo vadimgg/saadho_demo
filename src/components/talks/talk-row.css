@@ -1,0 +1,85 @@
+/* A talk in a list (TalkRow.jsx) */
+.talk-row {
+  --row-still: 104px;
+  position: relative;
+  display: grid;
+  grid-template-columns: var(--row-still) minmax(0, 1fr);
+  gap: 16px;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.talk-row__text {
+  display: grid;
+  align-content: start;
+  gap: 5px;
+  overflow-wrap: anywhere;
+}
+
+/* The link is the whole row */
+.talk-row__link {
+  transition: color var(--dur) var(--ease);
+}
+
+.talk-row__link::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+
+.talk-row__link:focus-visible {
+  outline: none;
+}
+
+.talk-row:has(.talk-row__link:focus-visible) {
+  outline: 2px solid var(--clay-500);
+  outline-offset: 3px;
+  border-radius: var(--r-sm);
+}
+
+/* Hindi's letters reach higher and lower than the serif's */
+.talk-row__link:lang(hi) {
+  line-height: 1.5;
+}
+
+.talk-row__meta {
+  color: var(--ink-3);
+}
+
+@media (hover: hover) {
+  .talk-row:hover .talk-row__link {
+    color: var(--clay-600);
+  }
+  .talk-row:hover .talk-still img {
+    scale: calc(1 + 0.03 * var(--motion));
+  }
+}
+
+.talk-row--large {
+  grid-template-columns: minmax(0, 1fr);
+  padding: 0 0 20px;
+}
+
+.talk-row--large .talk-row__text {
+  gap: 6px;
+}
+
+@media (min-width: 700px) {
+  .talk-row--large {
+    grid-column: 1 / -1;
+    grid-template-columns: 1.25fr 1fr;
+    gap: 28px;
+    align-items: center;
+    padding-bottom: 32px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .talk-row:not(.talk-row--large) {
+    grid-template-columns: minmax(0, 1fr);
+    align-content: start;
+    gap: 14px;
+    padding: 0;
+    border-bottom: 0;
+  }
+}

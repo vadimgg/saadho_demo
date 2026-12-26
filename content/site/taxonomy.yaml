@@ -1,0 +1,278 @@
+# The subjects the talks (and soon the articles) are filed under.
+#
+# A topic is a broad subject; a talk has one or two. A tag is a narrower one, and belongs to the
+# topics listed under it (one may stand under two). A talk has one to three tags, and they may come
+# from other topics than its own.
+#
+# key:   how a file names it: small letters and dashes. Changing one means changing every file that has it
+# name:  what a reader sees
+# also:  everyday words, in Hindi, in Hindi written in English letters, and in English, that lead a
+#        search to this tag. A draft: it wants reading by someone at home in both languages
+
+topics:
+  - key: guru-discipleship
+    name: Guru & Discipleship
+    tags: [discipleship, grace, initiation, mantra, satsang]
+  - key: meditation-sadhana
+    name: Meditation & Sadhana
+    tags: [discipline, experiences, meditation, restlessness, yoga]
+  - key: shiva-shakti
+    name: Shiva & Shakti
+    tags: [festivals-pilgrimage, kundalini-prana, shakti, shiva]
+  - key: mind
+    name: Mind
+    tags: [attention, habits, intellect, thoughts, willpower]
+  - key: emotions
+    name: Emotions
+    tags: [anger, fear-depression, feelings, heart-love, peace]
+  - key: purpose-fulfilment
+    name: Purpose & Fulfilment
+    tags: [emptiness, growth, meaning, purpose, success]
+  - key: suffering-loss
+    name: Suffering & Loss
+    tags: [compassion, grief, loneliness, society, suffering]
+  - key: self-identity
+    name: Self & Identity
+    tags: [authenticity, awareness, ego, humility, identity]
+  - key: awakening-liberation
+    name: Awakening & Liberation
+    tags: [desire, enlightenment, impermanence, vairagya]
+  - key: karma-dharma-death
+    name: Karma, Dharma & Death
+    tags: [death, desire, dharma, karma, karmayoga, seva]
+  - key: surrender-devotion
+    name: Surrender & Devotion
+    tags: [bhakti, divine, effort, faith, surrender]
+  - key: family-relationships
+    name: Family & Relationships
+    tags: [attachment, family, love, parenting, relationships]
+  - key: work-daily-life
+    name: Work & Daily Life
+    tags: [balance, career, householder, money, stress]
+  - key: body-habits-wellbeing
+    name: Body, Habits & Wellbeing
+    tags: [addiction, food, health, nature, sleep]
+  - key: conscious-leadership
+    name: Conscious Leadership
+    tags: [leading-from-the-heart, nation-new-yuga, science-spirituality, wealth-with-wisdom, workplace-resilience]
+
+tags:
+  - key: addiction
+    name: Addiction
+    also: [नशा, nasha, लत, lat, alcohol, smoking, porn, शराब, sharab]
+  - key: anger
+    name: Anger
+    also: [क्रोध, krodh, गुस्सा, gussa, angry, rage, irritation]
+  - key: attachment
+    name: Attachment
+    also: [आसक्ति, aasakti, मोह, moh, letting, attached]
+  - key: attention
+    name: Attention
+    also: [ध्यान, एकाग्रता, ekagrata, focus, concentration, distraction, phone]
+  - key: authenticity
+    name: Authenticity
+    also: [सत्य, satya, truth, mask, मुखौटा, mukhauta, real]
+  - key: awareness
+    name: Awareness
+    also: [जागरूकता, witness, साक्षी, sakshi, observe]
+  - key: balance
+    name: Balance
+    also: [संतुलन, santulan]
+  - key: bhakti
+    name: Bhakti
+    also: [भक्ति, devotion]
+  - key: career
+    name: Career
+    also: [नौकरी, naukri, job]
+  - key: compassion
+    name: Compassion
+    also: [करुणा, karuna, kindness, दया, daya, forgive, forgiveness]
+  - key: death
+    name: Death
+    also: [मृत्यु, mrityu, मौत, maut, die, dying, died]
+  - key: desire
+    name: Desire
+    also: [इच्छा, ichha, कामना, kamna, lust, वासना, vasna]
+  - key: dharma
+    name: Dharma
+    also: [धर्म, dharm, duty, कर्तव्य]
+  - key: discipleship
+    name: Discipleship
+    also: [disciple, student, guru, teacher, शिष्य, गुरु, shishya]
+  - key: discipline
+    name: Discipline
+    also: [अनुशासन, anushasan, routine, practice, नियम, niyam]
+  - key: divine
+    name: Divine
+    also: [ईश्वर, ishwar, भगवान, bhagwan, god, परमात्मा, parmatma, prayer, प्रार्थना, prarthana]
+  - key: effort
+    name: Effort
+    also: [प्रयास, prayas, try]
+  - key: ego
+    name: Ego
+    also: [अहंकार, ahankar, अहं, pride]
+  - key: emptiness
+    name: Emptiness
+    also: [खालीपन, khalipan, शून्य, shunya, empty, void, खाली, khali]
+  - key: enlightenment
+    name: Enlightenment
+    also: [आत्मज्ञान, atmagyan, bodh, बोध, moksha, मोक्ष, mukti, मुक्ति]
+  - key: experiences
+    name: Experiences
+    also: [अनुभव, anubhav, vision]
+  - key: faith
+    name: Faith
+    also: [श्रद्धा, shraddha, विश्वास, vishwas, trust, doubt]
+  - key: family
+    name: Family
+    also: [परिवार, parivar, mother, father, parents, माता, पिता]
+  - key: fear-depression
+    name: Fear & Depression
+    also: [डर, dar, भय, bhay, fear, afraid, anxiety, anxious, चिंता, chinta, depression, depressed, sad, उदासी, udasi, panic, worry]
+  - key: feelings
+    name: Feelings
+    also: [भावना, bhavna, feeling, feelings]
+  - key: festivals-pilgrimage
+    name: Festivals & Pilgrimage
+    also: [त्योहार, पर्व, यात्रा, yatra, navratri, नवरात्रि, shivratri, शिवरात्रि, holi, होली, diwali, दिवाली, kailash, कैलाश]
+  - key: food
+    name: Food
+    also: [भोजन, bhojan, खाना, khana, eat, eating, diet, आहार, ahar]
+  - key: grace
+    name: Grace
+    also: [कृपा, kripa, blessing, आशीर्वाद, ashirwad]
+  - key: grief
+    name: Grief
+    also: [शोक, shok, दुख, dukh, loss, mourning, died, lost, losing]
+  - key: growth
+    name: Growth
+    also: [विकास, progress]
+  - key: habits
+    name: Habits
+    also: [आदत, aadat, habit]
+  - key: health
+    name: Health
+    also: [स्वास्थ्य, swasthya, illness, disease, बीमारी, bimari, sick]
+  - key: heart-love
+    name: Heart & Love
+    also: [हृदय, hriday, दिल, dil, heart]
+  - key: householder
+    name: Householder
+    also: [गृहस्थ, grihastha, home]
+  - key: humility
+    name: Humility
+    also: [विनम्रता, vinamrata, humble]
+  - key: identity
+    name: Identity
+    also: [पहचान, pehchan, who, मैं, self, who am i, मैं कौन हूँ, main kaun hoon]
+  - key: impermanence
+    name: Impermanence
+    also: [अनित्य, anitya, change, बदलाव]
+  - key: initiation
+    name: Initiation
+    also: [दीक्षा, diksha, deeksha]
+  - key: intellect
+    name: Intellect
+    also: [बुद्धि, buddhi, logic]
+  - key: karma
+    name: Karma
+    also: [कर्म, karm, fate, भाग्य, bhagya, past, किस्मत, kismat, destiny]
+  - key: karmayoga
+    name: Karmayoga
+    also: [कर्मयोग, karmyog]
+  - key: kundalini-prana
+    name: Kundalini & Prana
+    also: [कुंडलिनी, प्राण, chakra, चक्र, energy, ऊर्जा, breath]
+  - key: leading-from-the-heart
+    name: Leading from the Heart
+    also: [leader, leadership, नेतृत्व]
+  - key: loneliness
+    name: Loneliness
+    also: [अकेलापन, akelapan, lonely, alone, अकेला, akela]
+  - key: love
+    name: Love
+    also: [प्रेम, prem, प्यार, pyar, pyaar]
+  - key: mantra
+    name: Mantra
+    also: [मंत्र, जप, jap, japa, chanting, naad, नाद, om]
+  - key: meaning
+    name: Meaning
+    also: [अर्थ, arth]
+  - key: meditation
+    name: Meditation
+    also: [ध्यान, dhyan, dhyaan, sadhana, साधना, meditate]
+  - key: money
+    name: Money
+    also: [पैसा, paisa, धन, dhan]
+  - key: nation-new-yuga
+    name: Nation & New Yuga
+    also: [राष्ट्र, भारत, bharat, india, युग, yug]
+  - key: nature
+    name: Nature
+    also: [प्रकृति, prakriti, trees, earth]
+  - key: parenting
+    name: Parenting
+    also: [बच्चे, bachche, child, children, kids]
+  - key: peace
+    name: Peace
+    also: [शांति, shanti, calm]
+  - key: purpose
+    name: Purpose
+    also: [उद्देश्य, uddeshya, goal, लक्ष्य, lakshya, why]
+  - key: relationships
+    name: Relationships
+    also: [रिश्ते, rishte, rishta, पति, पत्नी, pati, patni, marriage, शादी, shaadi, husband, wife, partner, breakup, friend]
+  - key: restlessness
+    name: Restlessness
+    also: [बेचैनी, bechaini, restless, अशांत, ashant, monkey, चंचल, chanchal, bored, boredom]
+  - key: satsang
+    name: Satsang
+    also: [सत्संग]
+  - key: science-spirituality
+    name: Science & Spirituality
+    also: [विज्ञान, vigyan, ai, technology]
+  - key: seva
+    name: Seva
+    also: [सेवा, sewa, service, volunteer]
+  - key: shakti
+    name: Shakti
+    also: [शक्ति, देवी, devi, maa, माँ, kali, काली]
+  - key: shiva
+    name: Shiva
+    also: [शिव, shiv, mahadev, महादेव]
+  - key: sleep
+    name: Sleep
+    also: [नींद, neend, nind, insomnia, tired]
+  - key: society
+    name: Society
+    also: [समाज, samaj]
+  - key: stress
+    name: Stress
+    also: [तनाव, tanav, tension, burnout, pressure]
+  - key: success
+    name: Success
+    also: [सफलता, safalta, failure, असफलता]
+  - key: suffering
+    name: Suffering
+    also: [दुख, dukh, दुःख, pain, दर्द, dard, कष्ट, kasht]
+  - key: surrender
+    name: Surrender
+    also: [समर्पण, samarpan, let]
+  - key: thoughts
+    name: Thoughts
+    also: [विचार, vichar, overthinking, thinking, mind, मन, man]
+  - key: vairagya
+    name: Vairagya
+    also: [वैराग्य, detachment, renounce, सन्यास, sanyas]
+  - key: wealth-with-wisdom
+    name: Wealth with Wisdom
+    also: [business, धन, wealth]
+  - key: willpower
+    name: Willpower
+    also: [संकल्प, sankalp, will, resolve]
+  - key: workplace-resilience
+    name: Workplace & Resilience
+    also: [office, work, काम, kaam, boss]
+  - key: yoga
+    name: Yoga
+    also: [योग, yog]

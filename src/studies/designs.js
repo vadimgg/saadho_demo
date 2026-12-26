@@ -11,6 +11,7 @@ import { RelatedSheet } from '#sections/Related/RelatedSheet.jsx';
 import { SatsangHero } from '#sections/SatsangHero/SatsangHero.jsx';
 import { ScheduleDays } from '#sections/Schedule/ScheduleDays.jsx';
 import { StepsVerses } from '#sections/Steps/StepsVerses.jsx';
+import { TalksPage } from '#sections/Talks/TalksPage.jsx';
 import { VerseChant } from '#sections/Verse/VerseChant.jsx';
 import { VoicesCarousel } from '#sections/Voices/VoicesCarousel.jsx';
 import { ClosingCard } from './closing/ClosingCard.jsx';
@@ -79,10 +80,18 @@ export const PICKED = {
   schedule: ScheduleDays,
   closing: ProgramClosing,
   satsanghero: SatsangHero,
+  talks: TalksPage,
 };
 
-/** The designs under study, by kind and name: [what draws it, the props that make its look]. */
+/** The designs under study, by kind and name: [what draws it, the props that make its look]. Of a
+    section of several parts, by part and name: the props that make its look. */
 export const STUDIES = {
+  talks: {
+    // How a talk is found: { Find }, given what src/sections/Talks/find/README.md says
+    find: {},
+    // How a talk stands in the list: { Cards }
+    card: {},
+  },
   flow: {
     // The night in its painted scenes, a painting glowing by each moment; its dawn a sunrise to
     // scroll through (rising); or that with every scene on one side, right of its words (beside)

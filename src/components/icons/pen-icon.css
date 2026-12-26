@@ -1,0 +1,11 @@
+/* A sign drawn with a pen's one line (PenIcon.jsx) */
+.pen-icon {
+  flex: none;
+  width: var(--pen, 20px);
+  height: var(--pen, 20px);
+  fill: none;
+  stroke: currentcolor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}

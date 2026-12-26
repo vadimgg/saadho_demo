@@ -1,0 +1,57 @@
+import { getCollection, getEntry } from 'astro:content';
+import { subjectOf } from '#lib/talks/address.js';
+import { countChoices, passes } from '#lib/talks/filters.js';
+import { talksForPage, textForSearch } from '#lib/talks/load.js';
+
+/** How many talks the page is built with: the newest large, and twelve. The rest are fetched. */
+const FIRST = 13;
+
+/** The talks: the page that finds them (its words are in content/site/talks.yaml, not in the page). */
+export const talks = {
+  name: 'Talks',
+  titled: false,
+  parts: {
+    // How a talk is found: the head of the page
+    find: {
+      // The title is a sentence, "Talks on anger", and the way to change what it says
+      sentence: {},
+    },
+    // How a talk stands in the list
+    card: {
+      // Its picture, its title, and a line
+      plain: {},
+    },
+  },
+  attrs: {},
+  holds: { title: false },
+  async read(_, __, page) {
+    const { first, ...words } = (await getEntry('talksPage', 'talks')).data;
+    const { topics, tags } = (await getEntry('taxonomy', 'taxonomy')).data;
+    const unknown = first.filter((key) => ![...topics, ...tags].some((t) => t.key === key));
+    if (unknown.length) throw new Error(`offers ${unknown.map((key) => `"${key}"`).join(', ')} first (content/site/talks.yaml), which is no subject in taxonomy.yaml`);
+
+    const entries = await getCollection('talks');
+    const all = talksForPage(entries);
+    const texts = new Map(textForSearch(entries).map((text) => [text.id, text]));
+    const chosen = subjectOf(topics, page.subject);
+    const on = all.filter((talk) => passes(talk, chosen));
+    return {
+      base: `/${page.id}`,
+      // With a subject its title is the subject's
+      title: page.ownTitle,
+      subject: page.subject ?? null,
+      topics,
+      tags: tags.map(({ key, name }) => ({ key, name })),
+      first,
+      words,
+      built: {
+        talks: on.slice(0, FIRST).map((talk) => ({ ...talk, ...texts.get(talk.id) })),
+        total: on.length,
+        all: all.length,
+        counts: countChoices(all, topics, tags, chosen),
+      },
+      // Without script there is no "Show more talks": the rest of a subject's as plain links
+      rest: page.subject ? on.slice(FIRST).map(({ id, title }) => ({ id, title })) : [],
+    };
+  },
+};

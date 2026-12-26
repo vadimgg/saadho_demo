@@ -1,0 +1,53 @@
+/* A word to choose, on a pill of the sheet's colour, tall enough for a finger (Chip.jsx). Its state
+   changes as light does, unhurried */
+.chip {
+  --pen: 14px;
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  max-width: 100%;
+  min-height: 44px;
+  padding: 8px 18px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-lg);
+  background-color: var(--paper-sheet);
+  color: var(--ink-2);
+  text-align: start;
+  transition:
+    background-color var(--dur-slow) var(--ease-tone),
+    border-color var(--dur-slow) var(--ease-tone),
+    color var(--dur-slow) var(--ease-tone),
+    scale var(--dur-release) var(--ease);
+  -webkit-tap-highlight-color: transparent;
+}
+
+.chip__count {
+  color: var(--ink-3);
+}
+
+.chip.is-on {
+  border-color: var(--clay-outline);
+  background-color: var(--clay-50);
+  color: var(--clay-600);
+}
+
+.chip.is-on .chip__count {
+  color: inherit;
+}
+
+@media (hover: hover) {
+  .chip:hover {
+    border-color: var(--clay-outline);
+    color: var(--clay-600);
+  }
+}
+
+.chip:active {
+  scale: calc(1 - 0.03 * var(--motion));
+  transition: scale var(--dur-press) var(--ease);
+}
+
+.chip:focus-visible {
+  border-radius: var(--r-lg);
+}

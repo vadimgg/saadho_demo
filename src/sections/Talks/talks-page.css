@@ -1,0 +1,59 @@
+/* The talks' page (TalksPage.jsx): what stands under its head. The head brings its own room */
+.talks__count {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 44px;
+  color: var(--ink-3);
+}
+
+.talks__clear {
+  min-height: 44px;
+  color: var(--clay-600);
+}
+
+@media (hover: hover) {
+  .talks__clear:hover {
+    color: var(--clay-700);
+  }
+}
+
+.talks__cards {
+  position: relative;
+}
+
+.talks__more {
+  display: grid;
+  justify-items: center;
+  gap: 12px;
+  padding-top: 30px;
+}
+
+.talks__shown {
+  color: var(--ink-3);
+}
+
+/* Every subject, on the sand */
+.talks__every {
+  padding-block: var(--section-y);
+  background: var(--paper-2);
+}
+
+.talks__subjects {
+  margin-top: var(--section-title-gap);
+}
+
+@media (min-width: 700px) {
+  .talks__subjects {
+    columns: 2;
+    column-gap: 40px;
+  }
+}
+
+/* On a laptop the subjects are always there, in the head's margin */
+@media (min-width: 1024px) {
+  .talks__every {
+    display: none;
+  }
+}

@@ -1,0 +1,24 @@
+---
+import { readSection } from '#lib/readSection.js';
+import { talks } from './talks.js';
+import TalksPage from './TalksPage.jsx';
+
+const { design, content, props } = await readSection(Astro, talks);
+const Study = Astro.locals.study;
+const { rest, ...given } = props;
+---
+
+<div class="page-part">
+  {Study ? (
+    <Study kind={talks} design={design} content={{ ...content, base: `/study${content.base}` }} />
+  ) : (
+    <Fragment>
+      <TalksPage client:load {...given} />
+      {rest.length > 0 && (
+        <noscript>
+          <ul class="container">{rest.map(({ id, title }) => <li><a href={`/talks/${id}`}>{title}</a></li>)}</ul>
+        </noscript>
+      )}
+    </Fragment>
+  )}
+</div>

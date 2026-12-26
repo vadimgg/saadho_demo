@@ -67,12 +67,26 @@ export function pageGroups(choices, page) {
 }
 
 /**
+ * The menus of one section: [{ part?, name, groups }]. Most have one, named by the kind. One of several
+ * parts has one for each, named by the part (?card=opens), as its designs are given by part.
+ */
+export function sectionMenus(choices, section, page, sections) {
+  const { kind, design, designs } = section;
+  if (Array.isArray(designs)) return [{ name: kind, groups: sectionGroups(choices, section, page, sections) }];
+  return Object.entries(designs).map(([part, names]) => ({
+    part,
+    name: part,
+    groups: [group(choices, { label: 'Design', keys: [part], names, own: design[part] })],
+  }));
+}
+
+/**
  * What can be tried on one section: its designs first, then whatever else shows in it.
  * section:  as the page's sections are kept (study.js)
  * page:     the page's groups (pageGroups)
  * sections: all of the page's, since a choice made on one of two of a kind is that one's alone
  */
-export function sectionGroups(choices, section, page, sections) {
+function sectionGroups(choices, section, page, sections) {
   const { kind, id, design, designs, content } = section;
   const mine = `${kind}.${id}`;
   const alone = sections.filter((s) => s.kind === kind).length < 2 && !choices.has(mine);

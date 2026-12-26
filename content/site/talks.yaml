@@ -1,0 +1,146 @@
+# The talks' pages: what they are made of, and their words.
+#
+# features: each is a switch. One that is off ships no script and no markup, and its place is
+# not there. At launch the owner keeps the ones they want; all stand on while the design is
+# worked out, so every one can be seen.
+#
+#   said     search finds a talk by what is said in it, at its moment (needs transcripts)
+#   read     read what is said beside the film, the phrase being said marked (needs transcripts)
+#   two      read a talk in the other language too (needs a translation of its transcript)
+#   share    share a talk with its picture: the phone's share sheet, else WhatsApp, Facebook, X, Telegram, email
+#   line     share a line, or the talk from a moment: "from 4:12"
+#   lang     filter by Hindi or English
+#   length   filter by length
+#   resume   "go on where you stopped"
+#   save     save a talk for later, on this phone
+#   next     three close talks at the end of a talk's page
+#   ask      "Ask Gurudev", when no talk answers
+features:
+  said: true
+  read: true
+  two: true
+  share: true
+  line: true
+  lang: true
+  length: true
+  resume: true
+  save: true
+  next: true
+  ask: true
+
+# ---------- The words ----------
+# Drafts, until they are approved. What stands in {curly brackets} is filled in by the page.
+
+# The subjects offered first, under the search: what people come with. Keys of taxonomy.yaml
+first: [fear-depression, anger, loneliness, love, attachment, grief, restlessness, karma, purpose, death]
+
+# The page's name with a subject chosen, for a browser's tab, a shared link and a search engine
+titleOn: Talks on {subject}
+descriptionOn: Gurudev Sri Anish on {subject}. {n} talks to watch, in Hindi and English.
+
+# The title is a sentence that says what is on show: "Talks on grief in Hindi, under 10 minutes"
+sentence:
+  talksOn: Talks on
+  everything: everything
+  # With the reader's own list on show
+  talksYou: Talks you
+  saved: saved
+  hi: in Hindi
+  en: in English
+  short: under 10 minutes
+  medium: 10 to 30 minutes
+  long: over 30 minutes
+  # Read aloud: what a press on the subject does, and on one of the others
+  change: Choose another subject
+  takeOff: take off
+
+subjects:
+  every: Every subject
+  everything: Everything
+  saved: Talks you saved
+  language: Spoken in
+  length: Minutes
+  any: Any
+  hi: हिन्दी
+  en: English
+  short: Under 10
+  medium: 10–30
+  long: Over 30
+  show: Show {n} talks
+  showOne: Show 1 talk
+  close: Close
+
+list:
+  count: "{n} talks, newest first"
+  one: 1 talk
+  none: No talk is all of this yet
+  goOn: Go on with
+  everything: Show everything
+  more: Show more talks
+  shown: "{n} of {all}"
+  closeTo: Close to {subject}
+  allOf: All of {subject}
+  # On a talk's small line, where its title doesn't show it
+  inHindi: in Hindi
+  seconds: sec
+  minutes: min
+  hours: h
+
+search:
+  label: Search the talks
+  placeholder: Search in English or हिन्दी
+  within: Search in it
+  open: Search
+  stop: Stop searching
+  # Read aloud, on the subject that stands in the field
+  leave: Search every talk instead
+  begin: Begin with a word
+  subjects: Subjects
+  talks: Talks
+  allTalks: All {n} talks
+  said: Said in the talks
+  saidNote: Written down by machine, so a word may be misheard.
+  allSaid: All {n} talks where it is said
+  saidAt: Said at {time} in
+  moreMoments: "{n} more"
+  # Why a talk was found
+  asked: Asked
+  about: "On"
+  everyTalk: Search every talk
+  beyond: "{n} beyond {subject}"
+  nothing: Nothing yet on “{words}”
+  nothingIn: Nothing on “{words}” in {subject}
+  tryOne: Try one word, in English or Hindi.
+  elsewhere: There are {n} talks elsewhere.
+  elsewhereOne: There is one talk elsewhere.
+  meant: Did you mean
+  orBegin: Or begin with
+  failed: The search could not be fetched. Try again in a moment.
+
+card:
+  details: Details
+  film: Film
+  # Read aloud
+  aboutTalk: About this talk
+  detailsOf: about
+  backToFilm: Back to the film
+  play: Play
+  open: Open the talk
+  readQuestion: Read the question
+  readQuestions: Read all {n} questions
+  openWithQuestions: Open the talk, with all {n} questions
+  asked: Asked
+  closeFilm: Close the film
+  hi: Hindi
+  en: English
+
+talk:
+  back: All talks
+  asked: Asked in this talk
+  save: Save
+  saved: Saved
+  goOnFrom: go on from {time}
+  playFrom: Play from {time}
+  next: Close to this talk
+  question: A question of your own?
+  ask: Ask Gurudev

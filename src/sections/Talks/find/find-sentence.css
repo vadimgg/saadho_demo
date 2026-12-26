@@ -1,0 +1,182 @@
+/* The head of the talks as a sentence (FindSentence.jsx) */
+.find-sentence {
+  --bar-h: 52px;
+  padding-top: calc(var(--nav-h) + 26px);
+  padding-bottom: var(--section-y);
+}
+
+.find-sentence__side {
+  position: relative;
+}
+
+/* ---------- The sentence ---------- */
+.find-sentence__word {
+  --pen: 17px;
+  color: var(--clay-600);
+  text-align: start;
+  letter-spacing: inherit;
+  text-wrap: balance;
+}
+
+/* The brush's line under each line of the subject */
+.find-sentence__subject {
+  padding-bottom: 4px;
+  background: var(--clay-stroke) 0 100% / 100% 7px no-repeat;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+.find-sentence__word .pen-icon {
+  display: inline-block;
+  margin-left: 10px;
+  vertical-align: 0.12em;
+  transition: translate var(--dur-release) var(--ease);
+}
+
+@media (hover: hover) {
+  button.find-sentence__word:hover {
+    color: var(--clay-700);
+  }
+  .find-sentence__word:hover .pen-icon {
+    translate: 0 calc(3px * var(--motion));
+  }
+}
+
+.find-sentence__ways {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 18px;
+  margin-top: 10px;
+}
+
+.find-sentence__way {
+  --pen: 13px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  color: var(--clay-600);
+}
+
+/* ---------- The words to choose ---------- */
+.find-sentence__rail {
+  display: flex;
+  gap: 8px;
+  margin: 24px calc(var(--gutter) * -1) 14px;
+  padding: 3px var(--gutter);
+  overflow-x: auto;
+  scrollbar-width: none;
+  scroll-padding-inline: var(--gutter);
+}
+
+.find-sentence__rail .chip {
+  max-width: none;
+  white-space: nowrap;
+}
+
+.find-sentence__margin {
+  display: none;
+}
+
+/* ---------- Under the header once the sentence has gone by ---------- */
+.find-sentence__bar {
+  position: fixed;
+  z-index: var(--z-page-bar);
+  top: var(--nav-h);
+  right: 0;
+  left: 0;
+  display: flex;
+  align-items: center;
+  height: var(--bar-h);
+  padding-inline: var(--gutter);
+  background: color-mix(in srgb, var(--paper-sheet) 88%, transparent);
+  backdrop-filter: var(--glass-milky-filter);
+  border-bottom: 1px solid var(--edge-soft);
+  opacity: 0;
+  visibility: hidden;
+  translate: 0 calc(-8px * var(--motion));
+  transition:
+    opacity var(--dur) var(--ease-tone),
+    translate var(--dur) var(--ease),
+    visibility 0s linear var(--dur);
+}
+
+.find-sentence__bar.is-on {
+  opacity: 1;
+  visibility: visible;
+  translate: none;
+  transition-delay: 0s;
+}
+
+.find-sentence__again {
+  --pen: 14px;
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  height: 100%;
+  text-align: start;
+}
+
+.find-sentence__again > span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.find-sentence__now,
+.find-sentence__again .pen-icon {
+  color: var(--clay-600);
+}
+
+.subject-sheet__foot {
+  display: grid;
+  gap: 8px;
+}
+
+/* ---------- A laptop: in the page's margin, the subjects always there ---------- */
+@media (min-width: 1024px) {
+  .find-sentence {
+    display: grid;
+    grid-template-columns: 340px minmax(0, 1fr);
+    column-gap: 72px;
+    align-items: start;
+    padding-top: calc(var(--nav-h) + 48px);
+  }
+
+  .find-sentence__side {
+    position: sticky;
+    top: calc(var(--nav-h) + 24px);
+    display: flex;
+    flex-direction: column;
+    max-height: calc(100vh - var(--nav-h) - 24px);
+  }
+
+  /* As wide as the margin lets it be */
+  .find-sentence__title {
+    --type-display-size: 3rem;
+  }
+
+  .find-sentence__rail,
+  .find-sentence__bar {
+    display: none;
+  }
+
+  .find-sentence__margin {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-height: 0;
+    margin-top: 24px;
+  }
+
+  .find-sentence__subjects {
+    min-height: 0;
+    margin: 8px -16px 0;
+    padding: 0 16px 40px;
+    overflow-y: auto;
+    scrollbar-width: none;
+    mask-image: linear-gradient(#000 calc(100% - 60px), transparent);
+  }
+}

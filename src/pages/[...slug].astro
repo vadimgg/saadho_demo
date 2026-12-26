@@ -1,24 +1,22 @@
 ---
-import { getCollection, render } from 'astro:content';
+import { render } from 'astro:content';
+import { sitePages } from '#lib/pages.js';
 import { checkTags } from '#lib/pageTags.js';
 import SiteLayout from '#layouts/SiteLayout.astro';
 import { TAGS } from '#sections/tags.js';
 
-/** Every page in content/pages, at the address of its file. */
-export async function getStaticPaths() {
-  const pages = await getCollection('pages');
-  return pages.map((page) => ({ params: { slug: page.id }, props: { page } }));
-}
+/** Every page in content/pages, at the address of its file, and those it stands for (lib/pages.js). */
+export const getStaticPaths = sitePages;
 
-const { page } = Astro.props;
+const { page, data, subject } = Astro.props;
 // As it is written now, while you work: the build has checked it already (content.config.js)
 if (import.meta.env.DEV) await checkTags(page);
 const { Content } = await render(page);
 // For its sections (lib/readSection.js)
-Astro.locals.page = { id: page.id, ...page.data };
+Astro.locals.page = { id: page.id, ...data, subject };
 ---
 
-<SiteLayout page={page.data}>
+<SiteLayout page={data} address={`/${page.id}`}>
   <main id="main">
     <Content components={TAGS} />
   </main>

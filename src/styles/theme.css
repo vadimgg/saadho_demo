@@ -52,6 +52,8 @@
   --clay-600: #8e3b2a;
   --clay-700: #74301f;
   --clay-tint: color-mix(in srgb, var(--clay-600) 4%, transparent);     /* faint wash inside a clay outline */
+  /* The brush's line under words that wrap, each line its own (the talks' title) */
+  --clay-stroke: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 7' preserveAspectRatio='none'%3E%3Cpath fill='%238e3b2a' fill-opacity='.55' d='M1 3.6C22 2.2 48 1.9 74 2.6 92 3.1 108 3 119 2.5 109 4.1 92 4.6 74 4.2 48 3.6 24 4.2 1 4.9Z'/%3E%3C/svg%3E");
   --clay-outline: color-mix(in srgb, var(--clay-600) 34%, transparent); /* fine clay outline: Donate, avatar circles */
 
   /* Accents, used sparingly */

@@ -15,13 +15,13 @@ import SiteChrome from '#nav/SiteChrome.jsx';
 /**
  * Every page's frame: its head, its look (on <html>, so the header, the menus and the footer wear
  * it too), the navigation and the footer.
- * page: { title, description?, theme?, marks?, section?, draft? }, as a page's content says them
+ * page:    { title, description?, theme?, marks?, section?, draft? }, as a page's content says them
+ * address: the page the navigation marks as this one: the content's own, so a study of a page is marked
+ *          as the page is, and a page of one subject of the talks as the talks
  */
-const { page } = Astro.props;
+const { page, address = '/' } = Astro.props;
 const { title, description, theme, marks, section, draft } = page;
 const { nav, footer } = await readNav(section);
-// The page's own address: of its content, so a study of it is marked as the page is
-const address = `/${Astro.params.slug ?? ''}`;
 ---
 
 <!doctype html>

@@ -4,6 +4,11 @@ import { z } from 'astro/zod';
 import { MARK_SETS } from '#components/icons/markSets.js';
 import { formWords } from '#forms/words.js';
 import { checkTags } from '#lib/pageTags.js';
+import { talkFiles, transcriptFiles } from '#lib/talks/loaders.js';
+import { talk } from '#lib/talks/talk.js';
+import { talksPage as talksPageWords } from '#lib/talks/features.js';
+import { taxonomy as taxonomyShape } from '#lib/talks/taxonomy.js';
+import { transcript } from '#lib/talks/transcript.js';
 import * as site from '#nav/navSchema.js';
 
 /* What content/ and assets/images.yaml may hold. A file that doesn't fit stops the build and is
@@ -75,4 +80,11 @@ const footer = siteFile('footer', site.footer);
 const signIn = siteFile('sign-in', site.signIn);
 const notReady = siteFile('not-ready', site.notReady);
 
-export const collections = { pages, images, forms, navigation, footer, signIn, notReady };
+const taxonomy = siteFile('taxonomy', taxonomyShape);
+const talksPage = siteFile('talks', talksPageWords);
+
+/** A talk: content/talks/<slug>.yaml is /talks/<slug>. What is said in it: content/transcripts/<slug>.yaml. */
+const talks = defineCollection({ loader: talkFiles(), schema: talk });
+const transcripts = defineCollection({ loader: transcriptFiles(), schema: transcript });
+
+export const collections = { pages, images, forms, navigation, footer, signIn, notReady, taxonomy, talksPage, talks, transcripts };

@@ -1,0 +1,91 @@
+/* A talk's own page (TalkPage.jsx) */
+.talk-page {
+  max-width: calc(720px + var(--gutter) * 2);
+  padding-top: calc(var(--nav-h) + 8px);
+  padding-bottom: var(--section-y);
+}
+
+.talk-page__back {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  margin-bottom: 8px;
+  color: var(--clay-600);
+}
+
+.talk-page__back .icon-arrow {
+  width: 16px;
+  scale: -1 1;
+}
+
+.talk-page__title {
+  margin-top: 24px;
+}
+
+.talk-page__title:lang(hi) {
+  line-height: 1.4;
+}
+
+.talk-page__subtitle {
+  margin-top: 6px;
+  color: var(--ink-2);
+}
+
+.talk-page__meta {
+  margin-top: 10px;
+  color: var(--ink-3);
+}
+
+.talk-page__summary {
+  max-width: var(--measure);
+  margin-top: var(--section-text-gap);
+  color: var(--ink-2);
+}
+
+.talk-page__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 8px;
+  margin-top: 24px;
+}
+
+.talk-page__asked {
+  margin-top: 40px;
+}
+
+.talk-page__name {
+  margin-bottom: 14px;
+  color: var(--clay-600);
+}
+
+.talk-page__question {
+  position: relative;
+  padding: 0 0 16px 24px;
+}
+
+.talk-page__flame {
+  position: absolute;
+  top: 4px;
+  left: 0;
+}
+
+@media (min-width: 1024px) {
+  .talk-page {
+    display: grid;
+    grid-template-columns: minmax(0, 1.9fr) minmax(320px, 1fr);
+    column-gap: 64px;
+    align-items: start;
+    max-width: calc(var(--container) + var(--gutter) * 2);
+    padding-top: calc(var(--nav-h) + 24px);
+  }
+
+  .talk-page__back {
+    grid-column: 1 / -1;
+    justify-self: start;
+  }
+
+  .talk-page__asked {
+    margin-top: 0;
+  }
+}

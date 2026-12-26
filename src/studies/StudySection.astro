@@ -9,4 +9,4 @@ const { page } = Astro.locals;
 
 {/* Only in the browser: what it shows is in the address, which the built page can't know, so a
     design under study needn't match the page's HTML until it is picked */}
-<StudySection client:only="react" kind={kind.name.toLowerCase()} picked={kind.designs} design={design} content={content} page={{ theme: page.theme, marks: page.marks }} />
+<StudySection client:only="react" kind={kind.name.toLowerCase()} picked={kind.parts ?? kind.designs} design={design} content={content} page={{ theme: page.theme, marks: page.marks }} />
