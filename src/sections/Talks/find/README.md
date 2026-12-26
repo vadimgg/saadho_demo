@@ -21,7 +21,7 @@ It is then in the menu at the head of `/study/talks`, and `?find=doors` shows it
 | `ways` | the language and the length, those switched on: `[{ key, name, value, said, options: [{ value, label, lang, count }] }]`. `value` is `null` for any; `said` is how a sentence says it ("in Hindi") |
 | `choose(change)` | makes a choice: `{ language: 'hi' }`, `{ length: null }`, `{ topic: null, tag: null }`, `{ among: ['mind', 'emotions'] }` for any of these topics. Another subject, several, or everything is a step that Back undoes, and takes the one before it off; the language and the length stay |
 | `count` | how many talks are on show |
-| `search` | `{ q, type(words), close() }`: `q` is `null` while nothing is searched for |
+| `search` | `{ q, type(words), close(), open(), wake() }`: `q` is `null` while nothing is searched for; then what is found stands in place of the list. `open()` begins with an empty field, at the page's top, as a step that Back undoes: for a phone, where searching takes the page. `wake()` fetches what the search needs, just before it is used (`SearchField` does it) |
 | `tools` | a study's menu. Draw it as it is, first in the element it belongs to, which is `position: relative` or sticky and has `data-part="find"` |
 | `children` | the count, the list and "Show more talks": the head decides where they stand |
 | `list(end)` | the same, for a head with something of its own at the right end of the count's line, 44px high: `{list(<QuietWays … />)}` in place of `{children}`. After it is narrowed, "Show everything" stands before it; what has no room goes to a line under it |
@@ -37,4 +37,4 @@ its address, `aria-current`, and what a plain press does. So it opens in a new t
 - It must draw the same in the built page and as the browser takes over: what depends on the screen's
   width (`useMediaQuery`) is not there in the first drawing.
 - What is shared stands beside it: `SubjectSheet` (every subject, on the forms' sheet), `Ways` (language and
-  length); in `src/components`, `Chip`, `PenIcon`, `talks/SubjectList`.
+  length), `SearchField`, `StayingBar` (what is on show, under the header once the head has gone by); in `src/components`, `Chip`, `PenIcon`, `talks/SubjectList`.
