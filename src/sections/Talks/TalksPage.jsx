@@ -37,17 +37,19 @@ export function TalksPage({ Find = FindSentence, Cards = CardsDetails, tools, ..
     <TalksContext.Provider value={context}>
       <div className="talks">
         <Find {...head} tools={tools?.find}>
-          <div className="talks__count t-body-s">
-            <span role="status">{total === 1 ? words.list.one : total ? say(words.list.count, { n: total }) : words.list.none}</span>
-            {narrowed && (
-              <button type="button" className="talks__clear" onClick={list.clear}>
-                {words.list.everything}
-              </button>
-            )}
-          </div>
-          <div className="talks__cards" data-part="card" ref={cards}>
+          <div className="talks__list" data-part="card">
             {tools?.card}
-            <Cards talks={talks} lead={!narrowed} />
+            <div className="talks__count t-body-s">
+              <span role="status">{total === 1 ? words.list.one : total ? say(words.list.count, { n: total }) : words.list.none}</span>
+              {narrowed && (
+                <button type="button" className="talks__clear" onClick={list.clear}>
+                  {words.list.everything}
+                </button>
+              )}
+            </div>
+            <div ref={cards}>
+              <Cards talks={talks} lead={!narrowed} />
+            </div>
           </div>
           {total > talks.length && (
             <div className="talks__more">

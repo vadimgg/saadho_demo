@@ -5,6 +5,8 @@
   justify-content: space-between;
   gap: 16px;
   min-height: 44px;
+  /* On a study page the menu of the cards stands at this line's end (study-section.css) */
+  padding-right: var(--menu-w, 0px);
   color: var(--ink-3);
 }
 
@@ -19,7 +21,7 @@
   }
 }
 
-.talks__cards {
+.talks__list {
   position: relative;
 }
 

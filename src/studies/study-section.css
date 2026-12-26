@@ -18,9 +18,15 @@
   pointer-events: none;
 }
 
-/* Over a part, which has no margin of the page's */
+/* Over a part, which has no margin of the page's: at the end of its first line, which leaves it
+   the room (--menu-w) */
+[data-part]:has(> .study-section) {
+  --menu-w: 140px;
+}
+
 [data-part] > .study-section {
-  padding-inline: var(--inset);
+  --inset: 8px;
+  padding-inline: 0;
 }
 
 /* An open list lies over the next section's menu */
