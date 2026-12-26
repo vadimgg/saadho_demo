@@ -70,8 +70,6 @@ export function GalleryCards({ id, eyebrow, title, intro, photos, backdrop, surf
         </ol>
         {!alone && (
           <CarouselControls
-            className="gallery-cards__controls"
-            dots="solid"
             labels={photos.map((photo, i) => `Photo ${i + 1} of ${photos.length}`)}
             isOn={(i) => i === at}
             onStep={step}

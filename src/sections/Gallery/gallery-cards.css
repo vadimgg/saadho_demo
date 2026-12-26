@@ -171,9 +171,3 @@
     translate: calc((-2 * var(--away) + 1) * var(--card-share)) 0;
   }
 }
-
-/* ---------- The controls (CarouselControls) ---------- */
-.gallery-cards__controls {
-  --dot: 0.5rem;
-  --dot-long: 1.75rem;
-}
