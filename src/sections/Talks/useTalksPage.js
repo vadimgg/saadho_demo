@@ -81,7 +81,7 @@ export function useTalksPage({ base, title, subject: builtOn, topics, tags, firs
   const names = useMemo(() => Object.fromEntries([...topics, ...tags].map(({ key, name }) => [key, name])), [topics, tags]);
 
   const kept = useKept();
-  const { topic, tag, among, language, length, q } = choice;
+  const { topic, tag, among, language, length, q, place } = choice;
   const saved = words.features.save && choice.saved;
   const only = useMemo(() => (saved ? new Set(kept.saved) : undefined), [saved, kept.saved]);
   const chosen = tag ?? topic;
@@ -206,8 +206,10 @@ export function useTalksPage({ base, title, subject: builtOn, topics, tags, firs
       within: told.join(', ') || null,
       topics,
       first: offered,
+      kind: place,
+      choose,
       type,
-      everywhere: () => choose({ ...NOTHING, q }),
+      everywhere: () => choose({ ...NOTHING, q, place }),
     },
     list: {
       talks: listed.map((talk) => texts.get(talk.id) ?? talk),
