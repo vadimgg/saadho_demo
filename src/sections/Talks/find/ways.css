@@ -71,3 +71,9 @@
     padding-inline: 3px;
   }
 }
+
+@media (scripting: none) {
+  .ways {
+    display: none;
+  }
+}

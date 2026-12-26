@@ -68,3 +68,9 @@
     display: none;
   }
 }
+
+@media (scripting: none) {
+  .talks__clear {
+    display: none;
+  }
+}

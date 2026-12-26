@@ -28,5 +28,9 @@ const { page, talk, tags, words } = Astro.props;
 <SiteLayout page={page} address="/talks">
   <main id="main">
     <TalkPage client:load talk={talk} tags={tags} base="/talks" words={words} marks={page.marks} />
+    {/* The film plays in the page only with script */}
+    <noscript>
+      <p class="container"><a href={`https://www.youtube.com/watch?v=${talk.youtube}`}>{words.card.play}: {talk.title}</a></p>
+    </noscript>
   </main>
 </SiteLayout>
