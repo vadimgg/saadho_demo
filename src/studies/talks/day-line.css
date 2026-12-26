@@ -1,0 +1,185 @@
+/* The places along a day (DayLine.jsx). The line and what lies on it are placed by the list alone, so each
+   dot is a part of its name's button wherever the names stand */
+.day-line {
+  /* How high the line's own row is */
+  --line-h: 30px;
+  position: relative;
+  display: grid;
+  grid-template-columns: auto auto;
+  justify-content: center;
+  gap: 0 30px;
+  padding-top: var(--line-h);
+}
+
+/* The brush's thread, from the first to the last */
+.day-line::before {
+  content: '';
+  position: absolute;
+  top: calc(var(--line-h) / 2 - 3px);
+  inset-inline: calc(50% / var(--count));
+  height: 6px;
+  background: url('../assets/marks/thread-3-ink.svg') 50% / 100% 100% no-repeat;
+  opacity: 0.4;
+}
+
+.day-line__place {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 44px;
+}
+
+.day-line__dot,
+.day-line__sun {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: grid;
+  place-items: center;
+  width: calc(100% / var(--count));
+  height: var(--line-h);
+  translate: calc(100% * var(--i)) 0;
+}
+
+.day-line__dot::before {
+  content: '';
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--ochre);
+  box-shadow: 0 0 0 5px var(--paper);
+}
+
+.day-line__sun {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--dur-slow) var(--ease-tone);
+}
+
+.day-line__sun::before {
+  content: '';
+  width: 21px;
+  height: 21px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 42% 36%, var(--ochre-soft), var(--ochre) 58%);
+  box-shadow:
+    0 0 0 4px var(--paper),
+    0 0 16px 6px color-mix(in srgb, var(--ochre) 45%, transparent);
+}
+
+.day-line__sun.is-up {
+  opacity: 1;
+}
+
+.day-line__sun.is-going {
+  transition:
+    opacity var(--dur-slow) var(--ease-tone),
+    /* A longer way takes longer, as the light over it does (useDay.js) */
+    translate calc(var(--dur-settle) * (0.75 + 0.25 * var(--far))) var(--ease-tone);
+}
+
+.day-line__name {
+  transition: color var(--dur-slow) var(--ease-tone);
+}
+
+/* With one of them open, the others are quieter than what stands in it */
+.is-within .day-line__name {
+  color: var(--ink-2);
+}
+
+.day-line .is-on .day-line__name,
+.day-line .day-line__place:focus-visible .day-line__name {
+  color: var(--clay-600);
+}
+
+@media (hover: hover) {
+  .day-line .day-line__place:hover .day-line__name {
+    color: var(--clay-600);
+  }
+}
+
+.day-line__hint {
+  display: none;
+  color: var(--ink-2);
+}
+
+.day-line__last {
+  display: grid;
+  place-items: center;
+}
+
+/* Within a place, a phone keeps the line: its dots lead to the others, their names read aloud */
+@media (max-width: 599px) {
+  .day-line.is-within {
+    --line-h: 44px;
+    display: block;
+  }
+
+  .is-within .day-line__name {
+    position: absolute;
+    clip-path: inset(50%);
+  }
+
+  .is-within .day-line__place {
+    display: contents;
+  }
+
+  .is-within .day-line__last {
+    display: none;
+  }
+}
+
+/* ---------- From here each name stands under its dot ---------- */
+@media (min-width: 600px) {
+  .day-line {
+    grid-template-columns: repeat(var(--count), minmax(0, 1fr));
+    gap: 0;
+  }
+
+  .day-line__place {
+    justify-content: flex-start;
+  }
+
+  .day-line__last {
+    display: none;
+  }
+}
+
+/* No room for each on one line, so all take two */
+@media (min-width: 600px) and (max-width: 899px) {
+  .day-line {
+    margin-inline: -12px;
+  }
+
+  .day-line__name {
+    max-width: 5.4em;
+  }
+}
+
+/* What each holds is said until one of them is open */
+@media (min-width: 1024px) {
+  .day-line:not(.is-within) .day-line__hint {
+    display: block;
+  }
+}
+
+/* Without script no place can be chosen: each stands with its subjects under it */
+@media (scripting: none) {
+  .day-line {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+    padding-top: 20px;
+  }
+
+  .day-line::before,
+  .day-line__dot,
+  .day-line__sun {
+    display: none;
+  }
+
+  .day-line .subject-words {
+    justify-content: center;
+  }
+}

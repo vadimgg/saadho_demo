@@ -202,6 +202,11 @@ places:
 lands:
   paintings: [land-valley, land-mountains, land-daybreak, land-linga, land-union]
 
+# The head `hours`: one painting in five hours of its day, one for each of the places, in their order.
+# The first is the one at rest
+hours:
+  paintings: [hours-morning, hours-mist, hours-dusk, hours-night, hours-daybreak]
+
 # The head `poem`: what people come with, a few to a line, and a line for one's own words.
 # Each word as it is said, then the subject it leads to, a key of taxonomy.yaml
 poem:

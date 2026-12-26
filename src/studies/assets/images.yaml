@@ -63,3 +63,21 @@ land-union:
   position: '50% 50%'
   focus: '28% 50%'
   night: '#1a242a'
+
+# The five hours of the talks' head `hours`: the footer's valley (assets/paintings/footer-painting.svg)
+# whole, in five lights, each ending in its own brush strokes on clear paper, so they lie exactly on
+# one another.
+hours-morning:
+  file: paintings/hours-morning.webp
+
+hours-mist:
+  file: paintings/hours-mist.webp
+
+hours-dusk:
+  file: paintings/hours-dusk.webp
+
+hours-night:
+  file: paintings/hours-night.webp
+
+hours-daybreak:
+  file: paintings/hours-daybreak.webp
