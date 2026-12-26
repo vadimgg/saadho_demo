@@ -1,6 +1,7 @@
 import { getCollection, getEntry } from 'astro:content';
 import { formNamed } from '#forms/formNamed.js';
 import { subjectOf } from '#lib/talks/address.js';
+import { checkFirst } from '#lib/talks/check.js';
 import { countChoices, passes } from '#lib/talks/filters.js';
 import { talksForPage, textForSearch } from '#lib/talks/load.js';
 
@@ -28,8 +29,8 @@ export const talks = {
   async read(_, __, page) {
     const { first, ...words } = (await getEntry('talksPage', 'talks')).data;
     const { topics, tags } = (await getEntry('taxonomy', 'taxonomy')).data;
-    const unknown = first.filter((key) => ![...topics, ...tags].some((t) => t.key === key));
-    if (unknown.length) throw new Error(`offers ${unknown.map((key) => `"${key}"`).join(', ')} first (content/site/talks.yaml), which is no subject in taxonomy.yaml`);
+    const unknown = checkFirst(first, { topics, tags });
+    if (unknown.length) throw new Error(unknown.join('\n'));
 
     const entries = await getCollection('talks');
     const all = talksForPage(entries);

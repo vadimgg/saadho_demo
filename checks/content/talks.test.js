@@ -1,5 +1,7 @@
 import { getCollection } from 'astro:content';
 import { describe, expect, test } from 'vitest';
+import { checkFirst } from '#lib/talks/check.js';
+import { talksPage } from '#lib/talks/features.js';
 import { readTalks } from './readTalks.js';
 
 /* What an editor may get wrong in the talks' files: each stops the build, naming the file and
@@ -69,6 +71,20 @@ function transcriptOf(lines, changes = {}) {
 const filesOf = (given) => (given.talks || given.transcripts ? given : { talks: given });
 
 describe('stops the build, saying where and what to do', () => {
+  test('a subject offered first that is none', () => {
+    expect(checkFirst(['mind', 'angr'], taxonomy)).toEqual(['content/site/talks.yaml, first: "angr" is no topic and no tag. Did you mean "anger"? They are in content/site/taxonomy.yaml']);
+  });
+
+  test('a feature that is neither on nor off', () => {
+    const { issues } = talksPage.safeParse({ features: { said: 'yes' } }).error;
+    expect(issues.find((i) => i.path.join('.') === 'features.said').message).toBe('is true or false: whether the page has "Search what is said in the talks"');
+  });
+
+  test('a topic and a tag with one key', () => {
+    const both = { ...taxonomy, topics: [...taxonomy.topics, { key: 'anger', name: 'Anger', tags: ['anger'] }] };
+    expect(readTalks({ taxonomy: both })[0]).toContain('the topic and the tag "anger" have the same key, and would have the same page, /talks/on/anger');
+  });
+
   test.each(Object.entries(STOPS))('%s', (_, [files, says]) => {
     expect(first(filesOf(files))).toContain(says);
   });
