@@ -22,10 +22,12 @@
   fill: var(--ornament-gold);
 }
 
-/* The client's two-tongue flame leans to the right as it was painted: stood upright from its
-   foot, so it rises straight beside a step's words and on its thread, as a lamp's flame does */
+/* The client's two-tongue flame leans to the right as it was painted: stood upright, so it rises
+   straight beside a step's words and on its thread, as a lamp's flame does. Turned about its box's
+   middle, where its paint is centred: turned about its foot, all of it above swung to the left (a
+   tenth of its width), out of the middle of a ring, a light or a line it stands under */
 .ornament:is([data-mark='flame-two-tongues'], [data-mark='flame-two-tongues-gold']) {
-  transform-origin: 50% 92%;
+  transform-origin: 50% 50%;
   rotate: -10deg;
 }
 
