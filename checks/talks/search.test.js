@@ -62,18 +62,20 @@ describe('short words', () => {
 describe('what is given back', () => {
   it('marks the words in the string that is shown', () => {
     for (const query of ['anger', 'gussa', 'dhyan', 'full moon', 'ईश्वर', 'procrastination']) {
-      for (const { id, where, which, marks } of search.find(query).talks) {
+      for (const { id, places: [{ where, which, marks, also }] } of search.find(query).talks) {
         const talk = talks.find((t) => t.id === id);
         const shown = where === 'question' ? talk.questions[which] : talk[where];
-        if (where === 'tag') expect(talk.tags).toContain(which);
-        else if (where === 'topic') expect(talk.topics).toContain(which);
+        if (where === 'tag' || where === 'topic') {
+          expect(where === 'tag' ? talk.tags : talk.topics).toContain(which);
+          expect(marks.length + (also?.marks.length ?? 0), 'the word that led to it is told').toBeGreaterThan(0);
+        }
         else {
           expect(marks.length).toBeGreaterThan(0);
           for (const [from, to] of marks) expect(shown.slice(from, to)).toMatch(/^[\p{L}\p{M}\p{N}'’\u200b-\u200d]+$/u);
         }
       }
     }
-    const title = 'आप ग़ुस्सा क्यों रहते हो?', [[from, to]] = among(title).find('gussa').talks[0].marks;
+    const title = 'आप ग़ुस्सा क्यों रहते हो?', [[from, to]] = among(title).find('gussa').talks[0].places[0].marks;
     expect(title.slice(from, to)).toBe('ग़ुस्सा');
   });
 
@@ -91,7 +93,7 @@ describe('what is given back', () => {
   });
 
   it('gives nothing for nothing', () => {
-    for (const query of ['', '  ', '?!', 'g']) expect(search.find(query)).toEqual({ subjects: [], talks: [], near: null });
+    for (const query of ['', '  ', '?!', 'g']) expect(search.find(query)).toMatchObject({ subjects: [], talks: [], near: null });
   });
 
   it('finds as someone types', () => {

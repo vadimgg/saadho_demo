@@ -45,7 +45,8 @@ export function FindSentence({ words, subject, everything, saved, topics, among,
 
   return (
     <div className={cx('find-sentence', 'container', searching && 'is-searching')}>
-      <div className="find-sentence__side" data-part="find">
+      {/* Where the head is only the field, a study's menu has a line over it */}
+      <div className="find-sentence__side" data-part="find" data-part-in={compact && searching ? 'line' : undefined}>
         {tools}
         <div className="find-sentence__say" ref={said} inert={compact && searching}>
           <div>

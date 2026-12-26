@@ -50,6 +50,7 @@ import { CardsOpens } from './talks/CardsOpens.jsx';
 import { CardsWords } from './talks/CardsWords.jsx';
 import { FindLands } from './talks/FindLands.jsx';
 import { FindPoem } from './talks/FindPoem.jsx';
+import { MoreYears } from './talks/MoreYears.jsx';
 import { VerseHymn } from './verse/VerseHymn.jsx';
 import { VersePillar } from './verse/VersePillar.jsx';
 import { VersePrayer } from './verse/VersePrayer.jsx';
@@ -100,10 +101,15 @@ export const STUDIES = {
     },
     // How a talk stands in the list: { Cards }
     card: {
-      // Rows, one of which opens where it stands: its film and all that is told of it
+      // Rows that open where they stand, as many as one likes: the film and all that is told of it
       opens: { Cards: CardsOpens },
       // What it is about leads; its film stands whole beside it, growing out of the paper
       words: { Cards: CardsWords },
+    },
+    // How one goes on through the list: { More }, given what src/sections/Talks/more/README.md says
+    more: {
+      // The list in chapters, a year each; the year one is in stays in sight, and opens the others
+      years: { More: MoreYears },
     },
   },
   flow: {

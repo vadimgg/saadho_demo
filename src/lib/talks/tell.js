@@ -29,6 +29,13 @@ export const monthOf = (published) => MONTH.format(new Date(published));
 /** "2026-12-08" → "8 December 2026". */
 export const dayOf = (published) => DAY.format(new Date(published));
 
+// The names of months, short and whole
+const SHORT = new Intl.DateTimeFormat('en-US', { month: 'short', timeZone: 'UTC' });
+const WHOLE = new Intl.DateTimeFormat('en-US', { month: 'long', year: 'numeric', timeZone: 'UTC' });
+
+/** A time of the list (times.js) in words: "2021" → "2021", "2021-03" → "March 2021"; short: "Mar". */
+export const timeInWords = (time, { short = false } = {}) => (time.length === 4 ? time : (short ? SHORT : WHOLE).format(new Date(time)));
+
 /** The small line under a title: "12 min · Dec 2026", and "in Hindi" where the title doesn't show it. */
 export const metaOf = (talk, words) =>
   [lengthInWords(talk.seconds, words), monthOf(talk.published), talk.language === 'hi' && !inHindiLetters(talk.title) && words.inHindi].filter(Boolean).join(' · ');

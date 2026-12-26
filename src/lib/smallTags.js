@@ -13,6 +13,8 @@ const words = z.string().trim().min(1, 'is empty');
 const days = words
   .transform((on) => on.split(',').map((d) => d.trim()))
   .refine((on) => on.every((d) => z.iso.date().safeParse(d).success), 'is a day, like "2027-02-13", or a few with commas between them');
+/** An amount alone, "₹13,000" ("₹13,000/-" too): whom it is for has a place of its own. */
+const amount = words.refine((value) => !/\/\s*\p{L}/u.test(value), 'is the amount alone, like "₹13,000"; whom it is for goes in unit="per sadhak"');
 const time = z.iso.time({ precision: -1, error: 'is an hour and minutes, like "06:30"' });
 
 export const SMALL_TAGS = {
@@ -21,7 +23,7 @@ export const SMALL_TAGS = {
     holds: { items: 1, itemParts: { Session: 1 } },
   },
   Cta: { attrs: { label: words.optional(), href: words.optional(), form: words.optional() } },
-  Figure: { attrs: { value: words, label: words.optional() } },
+  Figure: { attrs: { value: amount, unit: words.optional(), label: words.optional() } },
   // emblem: the brush emblem that stands for it where a design draws those
   Icon: { attrs: { name: words, emblem: z.enum(Object.keys(EMBLEMS)).optional() } },
   Note: { attrs: { label: words.optional() }, holds: { opening: 1 } },
