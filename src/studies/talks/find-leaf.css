@@ -11,12 +11,30 @@
   min-height: 48px;
 }
 
+.find-leaf__name {
+  display: flex;
+  align-items: center;
+}
+
 .find-leaf__title {
   outline: none;
 }
 
+@media (max-width: 699px) {
+  .find-leaf__name.is-long {
+    --type-title-size: 1.5rem;
+  }
+}
+
+@media (max-width: 389px) {
+  .find-leaf__name.is-long {
+    --type-title-size: 1.375rem;
+  }
+}
+
 .find-leaf__back {
   --pen: 15px;
+  flex: none;
   display: grid;
   place-items: center;
   width: 44px;
@@ -95,7 +113,20 @@
   }
 }
 
+/* It fills a small phone's row: what is set stands under it, beside the two words */
+@media (max-width: 479px) {
+  .find-leaf__name.is-long ~ .find-leaf__set {
+    order: 0;
+    flex-basis: auto;
+    margin-top: 0;
+  }
+}
+
 /* ---------- Searching: the field draws itself along the row ---------- */
+.is-finding .find-leaf__head {
+  padding-bottom: 8px;
+}
+
 .find-leaf__field {
   flex: 1;
   clip-path: inset(0 0 0 0);
@@ -151,7 +182,7 @@
   }
 
   .find-leaf__head {
-    margin-bottom: 14px;
+    padding-bottom: 8px;
   }
 
   .find-leaf__words {

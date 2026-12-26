@@ -10,6 +10,9 @@ import { useFocusAlong } from './useFocusAlong.js';
 import { useSeek } from './useSeek.js';
 import './find-leaf.css';
 
+/** A name of more letters than this is set smaller on a phone, so it keeps to one line. */
+const LONG = 16;
+
 /**
  * The head of the talks as one quiet row: the page's name, "Every subject" and "Search", and the films
  * right under it. All there is to choose lies behind the one word, on a wide sheet over the films. What
@@ -46,18 +49,20 @@ export function FindLeaf({ words, subject, everything, saved, topics, index, amo
         <div className="find-leaf__tools" data-part="find" data-part-in="line">
           {tools}
         </div>
-        <h1 className={cx('find-leaf__title', 't-title', finding && 'visually-hidden')} tabIndex={-1}>
-          <span className="arrive" key={name}>{name}</span>
-        </h1>
+        <div className={cx('find-leaf__name', name.length > LONG && 'is-long')}>
+          <h1 className={cx('find-leaf__title', 't-title', finding && 'visually-hidden')} tabIndex={-1}>
+            <span className="arrive" key={name}>{name}</span>
+          </h1>
+          {one && !finding && (
+            <a className="find-leaf__back" {...everything.link} aria-label={`${words.heads.back} ${words.heads.allTalks}`}>
+              <PenIcon name="close" />
+            </a>
+          )}
+        </div>
         {finding ? (
           <SearchField ref={field} {...{ words, search, choose }} subject={one} open line onClose={search.close} className="find-leaf__field" />
         ) : (
           <>
-            {one && (
-              <a className="find-leaf__back" {...everything.link} aria-label={`${words.heads.back} ${words.heads.allTalks}`}>
-                <PenIcon name="close" />
-              </a>
-            )}
             {set.length > 0 && (
               <p className="find-leaf__set t-body-s">
                 {set.map((way) => (

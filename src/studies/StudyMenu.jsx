@@ -80,6 +80,7 @@ export function StudyMenu({ name, groups, onChoose, children }) {
                       checked={o.name === group.current}
                       onChange={() => onChoose(group, o.name)}
                     />
+                    {o.preview && <img className="study-menu__preview" src={o.preview} alt="" width="28" height="28" />}
                     {o.label}
                     {o.note && <span className="study-menu__note">{o.note}</span>}
                   </label>

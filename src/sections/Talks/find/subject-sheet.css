@@ -52,10 +52,11 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 0 26px;
+  gap: 0 12px;
 }
 
 .subject-sheet__show {
+  --type-strong-weight: var(--type-meta-weight);
   align-items: center;
   min-height: 44px;
   margin-left: auto;
@@ -88,6 +89,10 @@
 }
 
 @media (min-width: 1024px) {
+  .subject-sheet__foot--row {
+    column-gap: 26px;
+  }
+
   .subject-sheet__columns {
     columns: 3;
   }

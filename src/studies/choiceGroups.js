@@ -1,6 +1,7 @@
 import { isZone } from '#lib/viewerZone.js';
 import { SITE_TRAY } from '#nav/tabbar/trayDesign.js';
 import { MARK_SET_NAMES } from './marks.js';
+import { DIYAS, FLAMES, LOTUSES } from './night/icons.js';
 import { DAYBREAKS, SHRINES, isShrine } from './paintings.js';
 import { PRICES, hasFigure } from './process/prices.js';
 import { chosen } from './study.js';
@@ -10,7 +11,7 @@ import { TRAYS } from './trays/trays.js';
   Everything a study page lets you choose, as groups of choices: what a menu (StudyMenu) lists
   and what the page is drawn by. A group:
     label     what is chosen ('Design', 'Time zone')
-    options   [{ name, label, note }]: the name the address and the MDX use, and how it is listed
+    options   [{ name, label, note, preview? }]: the name in the address and how it is listed
     current   the name on show;  own: the page's own
     keys      where the address may say it, the narrowest first
     key       where a choice is written;  unsaid: the name on show without it there
@@ -20,7 +21,7 @@ import { TRAYS } from './trays/trays.js';
 const OWN = 'page’s own';
 
 /** labels: how to list names that don't speak for themselves; note: what is said of the own one, if anything */
-function group(choices, { label, keys, key = keys[0], names, own, labels = {}, note = OWN }) {
+function group(choices, { label, keys, key = keys[0], names, own, labels = {}, previews, note = OWN }) {
   const read = (from) => from.reduceRight((below, k) => chosen(choices, k, names, below), own);
   return {
     label,
@@ -29,7 +30,7 @@ function group(choices, { label, keys, key = keys[0], names, own, labels = {}, n
     own,
     current: read(keys),
     unsaid: read(keys.slice(keys.indexOf(key) + 1)),
-    options: names.map((name) => ({ name, label: labels[name] ?? name, note: name === own ? note : null })),
+    options: names.map((name) => ({ name, label: labels[name] ?? name, note: name === own ? note : null, preview: previews?.[name] })),
   };
 }
 
@@ -55,6 +56,7 @@ const ZONES = {
  */
 export function pageGroups(choices, page) {
   const one = (key, label, names, own, more) => group(choices, { label, keys: [key], names, own, ...more });
+  const drawing = (key, label, previews) => one(key, label, ['original', ...Object.keys(previews)], 'original', { previews, note: null });
   const zone = choices.get('tz');
   return {
     theme: page.theme ? one('theme', 'Theme', THEMES, page.theme) : one('theme', 'Theme', [NO_THEME, ...THEMES], NO_THEME),
@@ -62,6 +64,9 @@ export function pageGroups(choices, page) {
     tray: one('tray', 'Bar card', TRAYS, SITE_TRAY.name),
     // The passage over Ardhanarishvara, over the Shivalinga instead
     shrine: one('shrine', 'Painting', SHRINES, SHRINES[0]),
+    diya: drawing('diya', 'Diya', DIYAS),
+    lotus: drawing('lotus', 'Lotus', LOTUSES),
+    flame: drawing('flame', 'Flame', FLAMES),
     // How the night's flow ends
     daybreak: one('daybreak', 'Daybreak', DAYBREAKS, DAYBREAKS[0]),
     // How a step's figure, the contribution's amount, is set
@@ -97,6 +102,9 @@ function sectionGroups(choices, section, page, sections) {
   return [
     group(choices, { label: 'Design', keys: [mine, kind], key: alone || !id ? kind : mine, names: designs, own: design }),
     isShrine(content) && page.shrine,
+    kind === 'prose' && content.emblem && content.quote && page.diya,
+    kind === 'flow' && content.icon && content.moments.length > 1 && page.lotus,
+    kind === 'flow' && content.icon && page.flame,
     kind === 'flow' && content.backdrop && page.daybreak,
     kind === 'process' && hasFigure(content) && page.price,
     kind === 'schedule' && page.tz,
