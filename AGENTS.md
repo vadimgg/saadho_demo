@@ -24,7 +24,7 @@ src/
   forms/          the panels, their fields and the sheet they open in
   studies/        designs being tried, and the /study pages that switch between them
   lib/ styles/    hooks and helpers; theme.css (colours), tokens.css (everything else), base.css
-checks/           screenshots of every page and state, compared before and after a change
+checks/           earlier tests, no longer kept up (see 9)
 archive/          the React prototype this came from, the animation studies, documents. Frozen
 ```
 
@@ -40,8 +40,7 @@ Imports use `#sections/…`, `#components/…`, `#lib/…`, `#assets/…` (packa
   React design is given props and never knows about Markdown.
 - What a tag may hold is checked as the site builds: `attrs` and `holds` in the section's `<kind>.js`,
   and `src/lib/smallTags.js` for the small tags. Anything wrong stops the build and names the page and
-  the section. Say what is wrong in words an editor understands, and add the mistake to
-  `checks/content/mistakes.test.js` (`npm test`).
+  the section. Say what is wrong in words an editor understands.
 - No component asks which page it is on, or tests for a particular key or label. If it needs to know
   something, the content says it.
 - A page names its own look: `theme` and `marks` in its front matter, `design` on each section.
@@ -148,7 +147,8 @@ To work on a design:
 
 - Remove dead code, unused CSS and images, and anything written twice. Keep comments true: they say
   why, briefly, in plain words.
-- `make check` passes: the build, and the screenshots of every page and state. Look at the ones that
-  changed. No errors or hydration warnings in the browser's console.
+- **No tests.** This is a demo website: don't write tests, and don't run or extend the ones in `checks/`.
+  Instead, make sure it builds (`npx astro build`), and look at what you changed in the browser, on a phone's
+  width and a laptop's. No errors or hydration warnings in the browser's console.
 - Say plainly what changed on purpose, and what you haven't checked.
 - Nothing is pushed, or merged to `main`, until it has been seen on the local site and approved.
