@@ -115,12 +115,23 @@ from `images.yaml`; decoration has none.
 
 ### 8. Studies
 
-A page's look is what its MDX says. Other designs are tried on its study page, `/study/<its address>`,
-from the switcher or the address (`?faq=ask`, `?theme=valley`; `src/studies/study.js` lists them).
-Finished pages never import `src/studies`, and `make html` leaves the study pages out.
+A page's look is what its MDX says. Other designs are tried on its study page, `/study/<its address>`.
+While you work (`make dev`) a Studies button stands bottom left on every page, and leads there.
+
+- **The menus:** each section has one at its top right: `‹ gallery · window-mala ›` steps through the
+  designs, and the name opens the list, with whatever else can be tried there (a painting, the
+  daybreak, a time zone). Beside the Studies button is the whole page's (theme, marks, bar card), with the
+  way back to the page's own looks. The button hides and shows them all; what is chosen stays.
+- **The address says what is chosen**, so a link shows it: `?faq=ask`, `?theme=valley`. Where a page has two
+  sections of a kind, `?faq.<id>=ask` is one of them. `src/studies/choiceGroups.js` lists what there is.
+- **For a screenshot,** `?studies=0` leaves the button and the menus out, on any page.
+- Finished pages never import `src/studies`, and `make html` leaves all of it out.
+
+To work on a design:
 
 - **Try:** a new file in `src/studies/<kind>/` and a line in `src/studies/designs.js`. It takes the
-  content the kind's `read` gives. Never change a picked design to try something: add one beside it.
+  content the kind's `read` gives, and is in the section's menu by its name. Never change a picked
+  design to try something: add one beside it.
 - **Pick:** move it to `src/sections/<Kind>/`, give it its island, add its name to the kind's
   `designs`, and name it in the page's MDX.
 - **Set aside:** take its line out and move its files to `archive/`.

@@ -1,0 +1,74 @@
+/* The studies' controls, bottom left (Study.jsx): the Studies button, and beside it the whole
+   page's menu. On a finished page, the button alone (finishedPage.js). Above the phone's bottom
+   bar (--tabbar-room, 0 where there is none), in its layer, so nothing of the page covers it. */
+.study-bar {
+  --target: 34px;
+  position: fixed;
+  z-index: var(--z-tabbar);
+  left: var(--gutter);
+  bottom: calc(var(--gutter) + var(--tabbar-room, 0px));
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  max-width: calc(100vw - 2 * var(--gutter));
+  color: var(--on-dark);
+}
+
+@media (pointer: coarse) {
+  .study-bar {
+    --target: 44px;
+  }
+}
+
+.study-bar__switch {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: calc(var(--target) + 2px);
+  padding-inline: 14px;
+  border: 1px solid var(--line-dark);
+  border-radius: var(--r-pill);
+  background: color-mix(in srgb, var(--glass-smoky) 80%, transparent);
+  backdrop-filter: var(--glass-smoky-filter);
+}
+
+/* A small lamp says whether the menus are on show: lit, or only its rim */
+.study-bar__switch::before {
+  content: '';
+  width: 8px;
+  height: 8px;
+  border: 1px solid var(--on-dark-2);
+  border-radius: 50%;
+  transition:
+    background var(--dur-quick) var(--ease-tone),
+    border-color var(--dur-quick) var(--ease-tone);
+}
+
+.study-bar__switch[aria-pressed='true']::before {
+  background: var(--ochre);
+  border-color: var(--ochre);
+}
+
+.study-bar__switch:focus-visible {
+  outline-color: var(--ochre);
+  border-radius: var(--r-pill);
+}
+
+/* What stands at the foot of the page's menu: a way back, a way out */
+.study-bar__way {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: var(--target);
+  padding-inline: 10px;
+  border-radius: var(--r-sm);
+  text-align: left;
+}
+
+@media (hover: hover) {
+  .study-bar__way:hover {
+    --lean: 1;
+    background: color-mix(in srgb, var(--on-dark) 10%, transparent);
+  }
+}

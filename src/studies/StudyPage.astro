@@ -7,8 +7,8 @@ import StudySection from './StudySection.astro';
 
 /**
  * A page of the site with its designs to choose between: the same content, each section drawn in
- * the design the address asks for, and a switcher. At /study/ and the page's own address; not
- * part of the generated site (astro.config.mjs). What can be tried: study.js.
+ * the design the address asks for, under a menu of its designs. At /study/ and the page's own
+ * address; not part of the generated site (astro.config.mjs). What can be tried: choiceGroups.js.
  */
 export async function getStaticPaths() {
   const pages = await getCollection('pages');

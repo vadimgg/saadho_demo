@@ -3,7 +3,8 @@ import { MarkSetContext } from '#components/icons/markSets.js';
 import { Ornament } from '#components/icons/Ornament.jsx';
 import { LinkName } from '#components/LinkName.jsx';
 import { TabTray } from '#nav/tabbar/TabTray.jsx';
-import { MARK_SET_NAMES, chosen, useChoices } from '../study.js';
+import { MARK_SET_NAMES } from '../marks.js';
+import { chosen, useChoices } from '../study.js';
 import { useTrayMala } from './useTrayMala.js';
 import './tray-mala.css';
 
