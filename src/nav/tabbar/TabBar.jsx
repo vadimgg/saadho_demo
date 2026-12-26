@@ -1,4 +1,5 @@
 import { Fragment, useEffect, useRef, useState } from 'react';
+import { BarIcon } from '#components/icons/BarIcon.jsx';
 import { cx } from '#lib/cx.js';
 import { afterAnimations } from '#lib/motion.js';
 import { replay } from '#lib/replay.js';
@@ -129,7 +130,7 @@ export function TabBar({
                 from={from}
                 to={to}
                 here={current === 'page'}
-                drawing={<TabIcon name={t.icon} />}
+                drawing={<BarIcon name={t.icon} />}
                 onClose={trays.close}
                 onNavigate={trays.close}
               />

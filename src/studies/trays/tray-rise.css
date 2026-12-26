@@ -106,23 +106,13 @@
   user-select: none;
 }
 
-/* The tab's own drawing heading the sheet, in clay as its tab is while the sheet is open, and
-   flat on the paper: the sheen the bar paints over gold on a dark ground would read as a
-   smudge here (tabbar.css paints the drawing; a line drawing takes the colour) */
+/* The tab's drawing in clay at the head of the sheet. */
 .tab-tray--rise .tab-tray__icon {
-  --brush-fill: var(--clay-600);
-  --brush-sheen-lit: transparent;
-  --brush-sheen-deep: transparent;
+  --bar-icon-w: var(--rise-icon-w);
   color: var(--clay-600);
 }
 
-.tab-tray--rise .tab-tray__icon > * {
-  width: var(--rise-icon-w);
-  height: calc(var(--rise-icon-w) * 266 / 340);
-  fill: currentColor;
-}
-
-/* Its way to close: the Menu's brushed ×, painted through the traced cross as the header's ×
+/* Its way to close: the Menu's brushed ×, painted through the cross as the header's ×
    is (menu-button.css), at the line's end. Quiet ink, clay as you reach for it */
 .tray-rise__close {
   flex: none;
@@ -151,7 +141,7 @@
   width: 22px;
   height: 22px;
   background-color: currentColor;
-  mask: url('../../../assets/icons/tabbar/menu-logo-waves-close.svg') center / 128% auto no-repeat;
+  mask: url('../../../assets/icons/tabbar/menu-close.svg') center / 128% auto no-repeat;
   transition: scale var(--dur-release) var(--ease);
 }
 

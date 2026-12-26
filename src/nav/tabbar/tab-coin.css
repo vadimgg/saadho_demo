@@ -17,7 +17,6 @@
      --orb-face        the sindoor of its face, over its gold: --orb-face-lit at the top,
                        --orb-face-deep at the foot
      --orb-edge-lit    its lip, lit all round and most at the top left
-     --orb-lit         the drawing on it, a pale apricot, gilded toward cream at the top
      --orb-light       the colour of its light (how it lights: below)
      --orb-under       its shade beneath */
 .tabbar {
@@ -26,7 +25,6 @@
   --orb-face-lit: color-mix(in srgb, var(--pigment-gold) 82%, black);
   --orb-face-deep: color-mix(in srgb, color-mix(in srgb, var(--pigment-gold), var(--pigment-ember)) 70%, black);
   --orb-edge-lit: color-mix(in srgb, var(--pigment-sindoor) 80%, var(--pigment-apricot));
-  --orb-lit: color-mix(in srgb, var(--pigment-apricot) 55%, var(--cream-light));
   --orb-light: color-mix(in srgb, var(--pigment-gold) 65%, var(--pigment-ash));
   --orb-under: color-mix(in srgb, color-mix(in srgb, var(--pigment-umber) 60%, black) 30%, transparent);
 }
@@ -37,9 +35,6 @@
    whole in its place on a 360px phone */
 .tabbar__item[aria-current='page'] {
   --brush-raised: 17px;
-  --brush-fill: var(--orb-lit);
-  --brush-sheen-lit: color-mix(in srgb, var(--cream-light) 45%, transparent);
-  --brush-sheen-deep: color-mix(in srgb, var(--pigment-apricot) 30%, transparent);
   --type-label-track: 0em;
   color: var(--brush-current);
   font-weight: var(--type-label-weight);

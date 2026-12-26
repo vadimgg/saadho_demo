@@ -102,10 +102,8 @@
     opacity var(--tone-t);
 }
 
-/* This button is then only the x that closes the menu, painted through the client's brush as the
-   bar's drawings are (assets/icons/tabbar/menu-close.svg: the traced x's layers as one solid
-   stroke, so it reads clean, not hazy) in place of the crossed line waves, which stay out of
-   sight. Geometry: the artboard drawn a little wider than the box, so the x stands about as tall as
+/* The bar's brushed × in the header's own colour, in place of the crossed waves.
+   Geometry: the artboard drawn a little wider than the box, so the x stands about as tall as
    the logo's letters, inside its ring */
 .nav__burger--close-only .wave-icon {
   background-color: currentColor;

@@ -10,7 +10,7 @@ import { TrayInk } from './TrayInk.jsx';
   its pages, and gives each the same props:
     ref, id, section, current, open, tabRef, onNavigate   as TabTray takes them
   and, for designs that ask for more than ink does:
-    drawing   the place's own drawing (TabIcon), to head the card with
+    drawing   the place's own drawing (BarIcon), to head the card with
     onClose   closes the card (useTabTray), for a design with its own way to close it
     from      while switching straight from another place's card: that card (a ref), to reshape one
               into the next; otherwise null

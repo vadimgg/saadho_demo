@@ -41,22 +41,13 @@
 }
 
 /* ---------- Its colours ----------
-   They follow what passes beneath, as its glass does: on the cream page the drawings are in ink,
-   warm browns (umber and sindoor, deepened toward black in oklab so they stay rich under the
-   paint's grain); over a dark section (.tabbar--dark: the night, the clay band, a teal ground, a
-   photo) they turn to a pale, luminous gold, lit toward cream at the top and warmed with ember at
-   the foot, and the words to a paler gold.
-     --brush-paint    the icons                 --brush-ink       the words
-     --brush-lit      an open card's icon       --brush-current   its words, and the current place's
-     --brush-sheen-*  light across the paint (tab-icon.css)
-     --brush-rim      the bar's fine rim        --brush-live      Satsang's word while live */
+   The drawings fade from umber to gold over dark sections (tab-icon.css).
+   An open card's words take the current page's colour. */
 .tabbar {
-  --brush-paint: color-mix(in oklab, color-mix(in srgb, var(--pigment-umber) 50%, var(--pigment-sindoor)) 46%, black);
+  --brush-dark: 0;
   --brush-ink: color-mix(in oklab, color-mix(in srgb, var(--pigment-umber) 60%, var(--pigment-sindoor)) 50%, black);
   --brush-lit: color-mix(in srgb, var(--clay-500) 70%, var(--pigment-sindoor));
   --brush-current: var(--clay-500);
-  --brush-sheen-lit: color-mix(in srgb, var(--pigment-apricot) 6%, transparent);
-  --brush-sheen-deep: transparent;
   --brush-rim: color-mix(in srgb, var(--pigment-umber) 24%, transparent);
   --brush-live: var(--clay-500);
 
@@ -73,12 +64,9 @@
 /* Its dark glass is more saturated and dimmer than the header's, so a colour beneath reads as that
    colour, deepened: the clay band a deep rust, the night near black, for the gold to read on */
 .tabbar--dark {
-  --brush-paint: color-mix(in srgb, var(--pigment-apricot) 72%, var(--pigment-ash));
+  --brush-dark: 1;
   --brush-ink: color-mix(in srgb, var(--pigment-apricot) 50%, var(--pigment-ash));
-  --brush-lit: color-mix(in srgb, var(--pigment-gold) 55%, var(--cream-light));
   --brush-current: color-mix(in srgb, var(--cream-light) 45%, var(--pigment-ash));
-  --brush-sheen-lit: color-mix(in srgb, var(--cream-light) 40%, transparent);
-  --brush-sheen-deep: color-mix(in srgb, var(--pigment-ember) 30%, transparent);
   --brush-rim: color-mix(in srgb, var(--pigment-gold) 34%, transparent);
   --brush-live: var(--clay-300);
   --brush-glass-filter: blur(22px) saturate(2.8) brightness(0.7);
@@ -239,7 +227,6 @@
    place's colours, without the coin, which stays with the page you're on. The others step back, so
    the bar leads up into the card (but not the coin: faded over the veil it reads as a stain) */
 .tabbar__item--pages[aria-expanded='true'] {
-  --brush-fill: var(--brush-lit);
   color: var(--brush-current);
 }
 
