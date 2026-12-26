@@ -6,8 +6,8 @@ import { Document, isScalar, parse } from 'yaml';
 export const FOLDER = 'content/talks';
 /** The fields in the order a file has them. */
 export const FIELDS = ['youtube', 'title', 'subtitle', 'published', 'length', 'language', 'topics', 'tags', 'summary', 'questions', 'still', 'draft'];
-/** The ones that come from the sheet, and so the ones --update may take from it. */
-export const SHEET_FIELDS = ['title', 'subtitle', 'published', 'length', 'topics', 'tags', 'summary', 'questions'];
+/** The ones the import works out afresh, and so the ones --update may take from it. */
+export const SHEET_FIELDS = ['title', 'subtitle', 'published', 'length', 'language', 'topics', 'tags', 'summary', 'questions'];
 
 /** The text of a talk's file. Short lists in a line, a long text in one line (an editor's own
     program wraps it), and the length in quotes so that "12:12" is never read as a time. */
@@ -40,6 +40,7 @@ export function writeTalkFile(slug, data, folder = FOLDER) {
 
 const same = (a, b) => JSON.stringify(a ?? null) === JSON.stringify(b ?? null);
 
-/** [{ field, file, sheet }]: where a file differs from what the sheet would make of it. */
-export const differences = (file, sheet) =>
-  SHEET_FIELDS.filter((f) => !same(f === 'published' ? String(file[f] ?? '').slice(0, 10) : file[f], sheet[f])).map((field) => ({ field, file: file[field], sheet: sheet[field] }));
+/** [{ field, file, sheet }]: where a file differs from what the sheet would make of it, for the
+    fields given. */
+export const differences = (file, sheet, fields = SHEET_FIELDS) =>
+  fields.filter((f) => !same(file[f], sheet[f])).map((field) => ({ field, file: file[field], sheet: sheet[field] }));

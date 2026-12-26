@@ -105,7 +105,8 @@ export async function run(argv) {
     const existing = files.get(row.youtube);
     if (existing) {
       report.paste.set(row.row, { slug: existing.slug, on: '' });
-      const diff = differences(existing.data, data);
+      // A language that was only guessed is not YouTube's word, so it can't disagree with the file
+      const diff = differences(existing.data, data, SHEET_FIELDS.filter((f) => f !== 'language' || language.how !== 'guess'));
       if (diff.length) report.different.push({ slug: existing.slug, diff });
       else report.same++;
       if (row.slug && row.slug !== existing.slug) problems.push(`row ${row.row}: the sheet says the slug is "${row.slug}", the file is ${existing.slug}.yaml. A slug is not changed once made`);
@@ -131,7 +132,7 @@ function print({ made, same, different, notes, guessed, paste }, problems, gone,
   if (guessed.length) out(`YouTube's own language is not known for ${guessed.length} talks: the letters of the title decide (run again, with --ask-youtube or --facts <file>, to have YouTube's say). They are: ${guessed.map((g) => `${g.row.youtube}=${g.language}`).join(' ')}`);
   if (problems.length) { out('\nProblems:'); problems.forEach((p) => out(`  ${p}`)); }
   if (different.length) {
-    out('\nWhere a file differs from the sheet (the file is kept; --update <slug> --fields … takes the sheet\'s):');
+    out('\nWhere a file differs from the sheet (the file is kept; --update <slug> --fields … takes the sheet\'s, or the language as now judged):');
     for (const { slug, diff } of different) for (const d of diff) out(`  ${slug}: ${d.field}\n    file:  ${JSON.stringify(d.file)}\n    sheet: ${JSON.stringify(d.sheet)}`);
   }
   if (gone.length) { out('\nIn files, but not in the sheet (left as they are):'); gone.forEach((s) => out(`  ${s}`)); }
