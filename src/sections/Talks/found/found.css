@@ -1,4 +1,8 @@
 /* What the search of the talks finds (Found.jsx) */
+.found__kinds {
+  margin-top: 6px;
+}
+
 .found + .found {
   margin-top: 40px;
 }

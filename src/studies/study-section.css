@@ -32,7 +32,13 @@
 
 [data-part-in='line'] .study-section__menu {
   position: relative;
+  z-index: var(--z-studies);
   top: auto;
+}
+
+/* Over a field that covers what goes by above it */
+[data-part='find'][data-part-in='line'] > .study-section {
+  margin-bottom: 10px;
 }
 
 /* An open list lies over the next section's menu. A part is lifted whole with its open list: it may

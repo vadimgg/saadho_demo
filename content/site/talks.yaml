@@ -97,15 +97,7 @@ search:
   begin: Begin with a word
   subjects: Subjects
   talks: Talks
-  allTalks: All {n} talks
-  said: Said in the talks
   saidNote: Written down by machine, so a word may be misheard.
-  allSaid: All {n} talks where it is said
-  saidAt: Said at {time} in
-  moreMoments: "{n} more"
-  # Why a talk was found
-  asked: Asked
-  about: "On"
   everyTalk: Search every talk
   beyond: "{n} beyond {subject}"
   nothing: Nothing yet on “{words}”
@@ -116,6 +108,36 @@ search:
   meant: Did you mean
   orBegin: Or begin with
   failed: The search could not be fetched. Try again in a moment.
+
+# Where a talk was found
+found:
+  # The row over what is found: only the talks where it is found there. Its name is read out
+  only: Show where it is found
+  all: All
+  kinds:
+    title: Title
+    subject: Subject
+    description: Description
+    question: Questions
+    said: Said in the film
+  # Under a talk's title, before the words that were found
+  at:
+    title: In the title
+    subject: Its subject
+    description: In the description
+    question: In a question
+    said: Said at {time}
+  # The other places in the same talk: "Also: title, said at 4:12 and 3 more times"
+  also:
+    begin: "Also:"
+    title: title
+    subject: subject
+    description: description
+    question: question
+    said: said at {time}
+    and: and
+    once: once more
+    times: "{n} more times"
 
 card:
   details: Details
