@@ -4,6 +4,7 @@ import { useNavContent } from '#nav/navContent.js';
 import { SignInForm } from '#forms/SignInForm.jsx';
 import { SignInIntro } from '#forms/SignInIntro.jsx';
 import { DropCard } from './DropCard.jsx';
+import { NavWord } from './NavWord.jsx';
 import './signin-menu.css';
 
 /**
@@ -31,13 +32,9 @@ export function SignInMenu({ menus, swap, onSignIn, away = false }) {
         holdOpen: () => done.current,
       })}
     >
-      <button className="nav__signin t-label" aria-controls="drop-signin" {...menus.triggerProps('signin')}>
+      <NavWord as="button" className="nav__signin" aria-controls="drop-signin" {...menus.triggerProps('signin')}>
         {signIn.label}
-        {/* Clay copy that blooms as the card unfolds, like the section links (nav-links.css) */}
-        <span className="nav__link-bloom" aria-hidden="true">
-          {signIn.label}
-        </span>
-      </button>
+      </NavWord>
       <DropCard id="drop-signin" className="nav__drop--signin" inert={!open}>
         {/* The card's own name stays for assistive technology; the welcome is what is seen */}
         <p className="nav__drop-title visually-hidden">{signIn.label}</p>

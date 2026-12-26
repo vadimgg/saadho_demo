@@ -1,4 +1,5 @@
 import { useNavContent } from '#nav/navContent.js';
+import { NavWord } from './NavWord.jsx';
 import { SectionPanel } from './SectionPanel.jsx';
 import './nav-links.css';
 
@@ -20,13 +21,10 @@ export function NavSections({ active, activeHref, menus, loadPhotos, onPanelHeig
           const hasPanel = s.items.length > 0;
           return (
             <li key={s.key} {...(hasPanel ? menus.itemProps(s.key) : { className: 'nav__item' })}>
-              <a className="nav__link t-label" href={s.href} aria-current={active === s.key ? 'page' : undefined}>
+              {/* Its clay blooms in step with the panel photo's colour */}
+              <NavWord className="nav__link" href={s.href} aria-current={active === s.key ? 'page' : undefined}>
                 {s.label}
-                {/* Clay copy that blooms in step with the panel photo's colour (nav-links.css) */}
-                <span className="nav__link-bloom" aria-hidden="true">
-                  {s.label}
-                </span>
-              </a>
+              </NavWord>
               {hasPanel && (
                 <SectionPanel
                   section={s}
