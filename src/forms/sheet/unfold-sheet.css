@@ -129,8 +129,17 @@
   overscroll-behavior: contain;
   scrollbar-width: none;
   padding: 10px var(--hp-pad) 18px;
-  -webkit-mask-image: linear-gradient(transparent, #000 10px, #000 calc(100% - 18px), transparent);
-  mask-image: linear-gradient(transparent, #000 10px, #000 calc(100% - 18px), transparent);
+  --hp-quiet: 0px;
+  --hp-fade: linear-gradient(transparent calc(var(--hp-quiet) / 2), #000 calc(10px + var(--hp-quiet)), #000 calc(100% - 18px), transparent);
+  -webkit-mask-image: var(--hp-fade);
+  mask-image: var(--hp-fade);
+}
+
+/* A long list, once it is scrolled, leaves the title a space of its own; at its top it stands as ever */
+.hp--list .hp__scroll {
+  --hp-quiet: min(var(--hp-scrolled, 0px), 32px);
+  /* Where a row begins when the sheet opens further down (showChosen() in the script) */
+  scroll-padding-top: 28px;
 }
 
 .hp__scroll::-webkit-scrollbar {

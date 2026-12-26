@@ -33,6 +33,7 @@ export function SubjectSheet({ controllerRef, words, everything, saved, topics, 
       heading={{ id: `${id}-title`, text: words.sentence.talksOn }}
       closeLabel={words.subjects.close}
       controllerRef={controllerRef}
+      list
       onSubmit={(e) => e.preventDefault()}
       footer={
         <div className="subject-sheet__foot">
