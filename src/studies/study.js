@@ -35,12 +35,22 @@ function rewrite(change) {
   tell();
 }
 
+/* What has been chosen or taken back since the page opened: { key: name | null }. A page may have steps
+   of its own for the back button (the talks' subjects), and going back through them changes what the
+   page shows, not the design it is tried in. */
+const made = {};
+const make = (changes) => {
+  Object.assign(made, changes);
+  rewrite((params) => Object.entries(changes).forEach(([key, name]) => (name === null ? params.delete(key) : params.set(key, name))));
+};
+window.addEventListener('popstate', () => make(made));
+
 /** Makes a choice in a group (choiceGroups.js). One that needs no saying leaves the address. */
 export const choose = (group, name) =>
-  rewrite((params) => (name === group.unsaid ? params.delete(group.key) : params.set(group.key, name)));
+  make({ [group.key]: name === group.unsaid ? null : name });
 
 /** Takes every choice in these groups back: the page's own looks. */
-export const takeBack = (groups) => rewrite((params) => groups.flatMap((g) => g.keys).forEach((key) => params.delete(key)));
+export const takeBack = (groups) => make(Object.fromEntries(groups.flatMap((g) => g.keys).map((key) => [key, null])));
 
 /** The one of `names` the address asks for, or `own` when it asks for none there is. */
 export const chosen = (choices, key, names, own) => (names.includes(choices.get(key)) ? choices.get(key) : own);

@@ -18,6 +18,11 @@
   pointer-events: none;
 }
 
+/* Over a part, which has no margin of the page's */
+[data-part] > .study-section {
+  padding-inline: var(--inset);
+}
+
 /* An open list lies over the next section's menu */
 .study-section:has([aria-expanded='true']) {
   z-index: calc(var(--z-studies) + 1);

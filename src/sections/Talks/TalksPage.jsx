@@ -4,7 +4,7 @@ import { SubjectList } from '#components/talks/SubjectList.jsx';
 import { TalksContext } from '#components/talks/TalksContext.js';
 import { island } from '#lib/island.jsx';
 import { say } from '#lib/talks/tell.js';
-import { CardsPlain } from './CardsPlain.jsx';
+import { CardsDetails } from './CardsDetails.jsx';
 import { FindSentence } from './find/FindSentence.jsx';
 import { useTalksPage } from './useTalksPage.js';
 import './talks-page.css';
@@ -13,12 +13,14 @@ import './talks-page.css';
  * The talks: a head that says what is on show and finds a talk (`Find`), the list under it, or
  * beside it (`Cards`), and at the foot every subject.
  * Find:  the head's design, given the list as its children (find/README.md)
- * Cards: how a talk stands in the list: { talks, lead }
+ * Cards: how the talks stand in the list: { talks, lead }, `lead` when the first is the newest of all
+ *        and stands large. It may say of itself that it needs the summaries and questions
+ *        (Cards.needsTexts), and how many are enough at a time on a phone (Cards.phoneStep)
  * tools: { find, card }: what a study lays over each of the two, its menus
  * The rest is the content (talks.js).
  */
-export function TalksPage({ Find = FindSentence, Cards = CardsPlain, tools, ...content }) {
-  const { context, head, list } = useTalksPage(content);
+export function TalksPage({ Find = FindSentence, Cards = CardsDetails, tools, ...content }) {
+  const { context, head, list } = useTalksPage(content, Cards);
   const { words } = context;
   const { talks, total, narrowed } = list;
   const cards = useRef(null);

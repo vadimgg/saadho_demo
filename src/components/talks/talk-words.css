@@ -1,0 +1,49 @@
+/* What a card says of a talk (TalkWords.jsx) */
+.talk-subjects {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 16px;
+}
+
+.talk-subjects a {
+  position: relative;
+  color: var(--clay-600);
+}
+
+/* A finger's room round each */
+.talk-subjects a::after {
+  content: '';
+  position: absolute;
+  inset: -11px -6px;
+}
+
+@media (hover: hover) {
+  .talk-subjects a:hover {
+    color: var(--clay-700);
+  }
+}
+
+.talk-question {
+  position: relative;
+  padding-left: 22px;
+  color: var(--ink);
+}
+
+.talk-question__flame {
+  position: absolute;
+  top: 4px;
+  left: 0;
+}
+
+.talk-onward {
+  align-items: center;
+  min-height: 44px;
+}
+
+/* Words cut at a whole line, with "…" (--lines, measured by the card they are on) */
+.cut {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: var(--lines, 99);
+}

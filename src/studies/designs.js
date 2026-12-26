@@ -46,6 +46,7 @@ import { RelatedPath } from './related/RelatedPath.jsx';
 import { RelatedPortrait } from './related/RelatedPortrait.jsx';
 import { RelatedPrint } from './related/RelatedPrint.jsx';
 import { RelatedSankalpa } from './related/RelatedSankalpa.jsx';
+import { CardsPlain } from './talks/CardsPlain.jsx';
 import { VerseHymn } from './verse/VerseHymn.jsx';
 import { VersePillar } from './verse/VersePillar.jsx';
 import { VersePrayer } from './verse/VersePrayer.jsx';
@@ -90,7 +91,10 @@ export const STUDIES = {
     // How a talk is found: { Find }, given what src/sections/Talks/find/README.md says
     find: {},
     // How a talk stands in the list: { Cards }
-    card: {},
+    card: {
+      // A picture, a title and a line, which lead to the talk's page
+      plain: { Cards: CardsPlain },
+    },
   },
   flow: {
     // The night in its painted scenes, a painting glowing by each moment; its dawn a sunrise to
