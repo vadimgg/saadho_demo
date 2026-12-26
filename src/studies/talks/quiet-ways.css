@@ -8,6 +8,14 @@
   color: var(--ink-2);
 }
 
+.quiet-ways__saved {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-right: 16px;
+}
+
+.quiet-ways__saved,
 .quiet-ways__open.is-set {
   color: var(--clay-600);
 }
@@ -21,8 +29,9 @@
 }
 
 @media (hover: hover) {
+  .quiet-ways__saved:hover,
   .quiet-ways__open:hover {
-    color: var(--clay-600);
+    color: var(--clay-700);
   }
 }
 

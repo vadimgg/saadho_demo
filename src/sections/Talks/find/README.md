@@ -31,6 +31,18 @@ A **subject** is `{ key, name, count, on, link }`. `link` goes on an `<a>` as it
 its address, `aria-current`, and what a plain press does. So it opens in a new tab, and works without script.
 `count` is how many talks there would be if it were chosen now, the language and length staying.
 
+**Parts for heads being tried**, in `src/studies/talks/`, none of which says how a head looks:
+
+- `usePlaces(props)`: the subjects in the five places of `places` in talks.yaml. Given a head's props it returns
+  `places` (each `{ name, hint, keys, topics, isOpen, open() }`), `here` (the open one), `name` (what is on show),
+  `inside` (the subjects to go on to) and `back` (`{ to, link }`: a tag to its topic, a topic to its place, a place to
+  everything). A topic that no place names stands in the first.
+- `TopBar`: the way back and the search, over what is open. `SubjectWords`: subjects as words in a picture.
+- `QuietWays`, given to `list(…)`: "Language, length", and the reader's saved talks, on the count's line. Its rows lie
+  over the list, as wide as the nearest positioned element.
+- `useSeek(search, field)`: begins a search in the same press as the focus. `useFocusAlong(head, view)`: the keyboard
+  goes to the name of what was opened, and back to the word that opened it (`data-opens`).
+
 **The rules a head keeps**
 
 - It has the page's `<h1>`, its own room at the top (`--nav-h` and more), `.container` or its own width,

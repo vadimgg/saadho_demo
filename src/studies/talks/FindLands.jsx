@@ -11,20 +11,22 @@ import { StayingBar } from '#sections/Talks/find/StayingBar.jsx';
 import { SubjectWords } from './SubjectWords.jsx';
 import { TopBar } from './TopBar.jsx';
 import { useFocusAlong } from './useFocusAlong.js';
+import { usePlaces } from './usePlaces.js';
 import { useSeek } from './useSeek.js';
 import './find-lands.css';
 
 /**
  * The head of the talks as five painted places, one long view from the valley's day to the night.
  * Pressing one opens it: its painting comes up behind the header, its subjects stand in it and the
- * list has the talks on any of them; then come the tags of the one chosen. Once it has gone by, a ribbon of the painting stays under the header.
- * The places, and what stands in each, are `lands` in content/site/talks.yaml.
+ * list has the talks on any of them; then come the tags of the one chosen. Once it has gone by, a
+ * ribbon of the painting stays under the header.
+ * The places, and what stands in each: usePlaces.js.
  * What it is given: src/sections/Talks/find/README.md.
  */
-export function FindLands({ words, subject, everything, topics, among, ways, choose, count, search, tools, list }) {
-  const places = placesOf(words.lands.places, topics);
-  const topic = topics.find((t) => t.open);
-  const here = places.find((p) => (topic ? p.topics.includes(topic) : among?.every((key) => p.keys.includes(key))));
+export function FindLands({ list, tools, ...given }) {
+  const { words, subject, everything, saved, topics, ways, choose, count, search } = given;
+  const { places, here, name, inside, back } = usePlaces(given);
+  const paintings = words.lands.paintings.map(paintingOf);
   const hydrated = useHydrated();
 
   const head = useRef(null);
@@ -42,11 +44,11 @@ export function FindLands({ words, subject, everything, topics, among, ways, cho
     // Its painting comes from where its strip stood
     const stage = head.current.getBoundingClientRect();
     head.current.style.setProperty('--from', `${Math.round(e.currentTarget.getBoundingClientRect().top - stage.top)}px`);
-    choose({ among: place.keys });
+    place.open();
   };
   const openSheet = (e) => sheet.current.open({ button: e.currentTarget, touch: e.nativeEvent.pointerType === 'touch' });
-  const now = subject?.name ?? here?.name ?? words.heads.allTalks;
-  const ribbon = (here ?? places[1]).painting;
+  const whole = saved?.on ? saved.name : words.heads.title;
+  const ribbon = paintings[here ? places.indexOf(here) : 1];
 
   return (
     <div className={cx('find-lands', finding && 'is-finding')}>
@@ -54,13 +56,13 @@ export function FindLands({ words, subject, everything, topics, among, ways, cho
         {tools}
         <div className={cx('find-lands__whole', shown && 'is-left')} inert={Boolean(shown)}>
           <div className="find-lands__top container">
-            <Title is={!shown} className="find-lands__title t-display">{words.heads.title}</Title>
-            <SearchField ref={field} {...{ words, search, choose }} subject={subject ?? here} open={finding} onOpen={begin} onClose={search.close} className="find-lands__field" />
+            <Title is={!shown} className="find-lands__title t-display">{whole}</Title>
+            <SearchField ref={field} {...{ words, search, choose }} subject={saved?.on ? saved : (subject ?? here)} open={finding} onOpen={begin} onClose={search.close} className="find-lands__field" />
           </div>
           <ul className="find-lands__view" hidden={finding}>
-            {places.map((place) => (
-              <li key={place.name} className="find-lands__window" style={framing(place.painting)} data-dark={place.painting.night ? '' : undefined}>
-                <Painting {...place} />
+            {places.map((place, i) => (
+              <li key={place.name} className="find-lands__window" style={framing(paintings[i])} data-dark={paintings[i].night ? '' : undefined}>
+                <Painting painting={paintings[i]} />
                 <button type="button" className="find-lands__enter" onClick={enter(place)} data-opens={place.name}>
                   <span className="t-heading-l">{place.name}</span>
                   <span className="find-lands__hint t-body-s">{place.hint}</span>
@@ -69,37 +71,32 @@ export function FindLands({ words, subject, everything, topics, among, ways, cho
             ))}
           </ul>
         </div>
-        {places.map((place) => {
+        {places.map((place, i) => {
           const on = place === shown;
-          const chosen = on && subject;
-          const dark = Boolean(place.painting.night);
+          const title = on ? name : place.name;
+          const dark = Boolean(paintings[i].night);
           return (
             <div
               key={place.name}
               className={cx('find-lands__place', on && 'is-on')}
-              style={framing(place.painting)}
+              style={framing(paintings[i])}
               data-dark={dark ? '' : undefined}
               data-nav={on && dark ? 'dark' : undefined}
               inert={hydrated && !on}
             >
-              <Painting {...place} />
+              <Painting painting={paintings[i]} />
               <div className="find-lands__in container">
                 <TopBar
                   words={words}
                   onNear={search.wake}
                   onSearch={seek}
-                  {...(chosen?.isTag
-                    ? { to: topic.name, back: topic.link }
-                    : chosen
-                      ? { to: place.name, back: { onClick: () => choose({ among: place.keys }) } }
-                      : { to: words.heads.allTalks, back: everything.link })}
+                  to={on ? back.to : words.heads.allTalks}
+                  back={on ? back.link : everything.link}
                   className="find-lands__bar"
                 />
-                <div className="find-lands__words" key={chosen?.key ?? 'place'}>
-                  <Title is={on} className={cx('find-lands__name', (chosen?.name ?? place.name).length > 16 ? 't-title' : 't-display')}>
-                    {chosen?.name ?? place.name}
-                  </Title>
-                  {chosen ? <SubjectWords subjects={topic.tags} counts backTo={topic.link} /> : <SubjectWords subjects={place.topics} />}
+                <div className="find-lands__words" key={title}>
+                  <Title is={on} className={cx('find-lands__name', title.length > 16 ? 't-title' : 't-display')}>{title}</Title>
+                  {on && subject ? <SubjectWords subjects={inside} counts backTo={back.link} /> : <SubjectWords subjects={place.topics} />}
                 </div>
               </div>
             </div>
@@ -107,11 +104,11 @@ export function FindLands({ words, subject, everything, topics, among, ways, cho
         })}
       </div>
       <div className="find-lands__list container">
-        {list(<QuietWays {...{ words, ways, choose }} />)}
+        {list(<QuietWays {...{ words, saved, ways, choose }} />)}
       </div>
       <StayingBar
         head={head}
-        now={now}
+        now={saved?.on ? saved.name : (name ?? words.heads.allTalks)}
         change={words.sentence.change}
         search={words.search.open}
         onChange={openSheet}
@@ -123,19 +120,9 @@ export function FindLands({ words, subject, everything, topics, among, ways, cho
           <img src={ribbon.src} alt="" decoding="async" />
         </span>
       </StayingBar>
-      {hydrated && createPortal(<SubjectSheet controllerRef={sheet} {...{ words, everything, topics, ways, choose, count }} />, document.body)}
+      {hydrated && createPortal(<SubjectSheet controllerRef={sheet} {...{ words, everything, saved, topics, ways, choose, count }} />, document.body)}
     </div>
   );
-}
-
-/** The places, each with its painting, the keys of its topics, and those that have talks. A topic that is in none stands in the first. */
-function placesOf(places, topics) {
-  const placed = new Set(places.flatMap((p) => p.subjects));
-  const left = topics.map((t) => t.key).filter((key) => !placed.has(key));
-  return places.map(({ subjects, painting, ...place }, i) => {
-    const keys = i ? subjects : [...subjects, ...left];
-    return { ...place, keys, painting: paintingOf(painting), topics: keys.map((key) => topics.find((t) => t.key === key)).filter(Boolean) };
-  });
 }
 
 /** How a painting is framed, for the CSS (src/studies/assets/images.yaml says what each is). */

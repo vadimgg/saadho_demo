@@ -156,31 +156,29 @@ heads:
   language: language
   length: length
 
-# The head `lands`: the subjects in five places, each a painting (src/studies/assets/images.yaml).
+# The subjects in five places, for the heads that show them so (src/studies/talks/usePlaces.js).
 # subjects: keys of topics in taxonomy.yaml, in the order they are read. One that is in no place yet
 # stands in the first
+places:
+  - name: Everyday life
+    hint: Family, work, body
+    subjects: [family-relationships, work-daily-life, body-habits-wellbeing, conscious-leadership]
+  - name: Mind and heart
+    hint: Thoughts, feelings, sorrow
+    subjects: [mind, emotions, suffering-loss]
+  - name: Life’s questions
+    hint: Who am I? Why am I here?
+    subjects: [self-identity, purpose-fulfilment, karma-dharma-death]
+  - name: The inner path
+    hint: Guru, meditation, devotion
+    subjects: [meditation-sadhana, guru-discipleship, surrender-devotion]
+  - name: Awakening
+    hint: Shiva, freedom
+    subjects: [shiva-shakti, awakening-liberation]
+
+# The head `lands`: a painting for each of the places, in their order (src/studies/assets/images.yaml)
 lands:
-  places:
-    - name: Everyday life
-      hint: Family, work, body
-      painting: land-valley
-      subjects: [family-relationships, work-daily-life, body-habits-wellbeing, conscious-leadership]
-    - name: Mind and heart
-      hint: Thoughts, feelings, sorrow
-      painting: land-mountains
-      subjects: [mind, emotions, suffering-loss]
-    - name: Life’s questions
-      hint: Who am I? Why am I here?
-      painting: land-daybreak
-      subjects: [self-identity, purpose-fulfilment, karma-dharma-death]
-    - name: The inner path
-      hint: Guru, meditation, devotion
-      painting: land-linga
-      subjects: [meditation-sadhana, guru-discipleship, surrender-devotion]
-    - name: Awakening
-      hint: Shiva, freedom
-      painting: land-union
-      subjects: [shiva-shakti, awakening-liberation]
+  paintings: [land-valley, land-mountains, land-daybreak, land-linga, land-union]
 
 # The head `poem`: what people come with, a few to a line, and a line for one's own words.
 # Each word as it is said, then the subject it leads to, a key of taxonomy.yaml

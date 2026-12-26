@@ -21,7 +21,7 @@ import './find-poem.css';
  * The words are `poem` in content/site/talks.yaml.
  * What it is given: src/sections/Talks/find/README.md.
  */
-export function FindPoem({ words, subject, everything, topics, among, ways, choose, count, search, tools, list }) {
+export function FindPoem({ words, subject, everything, saved, topics, among, ways, choose, count, search, tools, list }) {
   const topic = topics.find((t) => t.open);
   const lines = linesOf(words.poem.lines, topics);
   const hydrated = useHydrated();
@@ -33,9 +33,10 @@ export function FindPoem({ words, subject, everything, topics, among, ways, choo
   const seek = useSeek(search, field);
   // A press on the field takes a phone's page; elsewhere nothing changes until a letter is typed
   const begin = () => compact && !finding && seek();
-  // Several topics may be chosen together (another head does): they stand as one
+  // One thing on show: the reader's own list, a subject, or several topics together (other heads choose so)
   const several = among && topics.filter((t) => among.includes(t.key));
-  const one = subject ?? (several && { key: among.join(), name: several.map((t) => t.name).join(', ') });
+  const one = (saved?.on && { key: 'saved', name: saved.name }) || subject || (several && { key: among.join(), name: several.map((t) => t.name).join(', ') });
+  const near = topic?.tags ?? several ?? [];
   const view = finding ? '' : (one?.key ?? '');
   useFocusAlong(head, view);
 
@@ -72,16 +73,18 @@ export function FindPoem({ words, subject, everything, topics, among, ways, choo
             <div className="find-poem__one arrive" key={one.key}>
               <h1 className={one.name.length > 16 ? 't-title' : 't-display'} tabIndex={-1}>{one.name}</h1>
               <Ornament name="rule-m" className="find-poem__rule" />
-              <ul className="find-poem__near">
-                {(topic?.tags ?? several)?.map((tag) => (
-                  <li key={tag.key}>
-                    {/* Pressed again, a tag is taken off: its topic is on show */}
-                    <Chip {...(tag.on ? topic.link : tag.link)} aria-current={tag.on || undefined} on={tag.on} count={tag.count} icon={tag.on && <PenIcon name="close" />}>
-                      {tag.name}
-                    </Chip>
-                  </li>
-                ))}
-              </ul>
+              {near.length > 0 && (
+                <ul className="find-poem__near">
+                  {near.map((tag) => (
+                    <li key={tag.key}>
+                      {/* Pressed again, a tag is taken off: its topic is on show */}
+                      <Chip {...(tag.on ? topic.link : tag.link)} aria-current={tag.on || undefined} on={tag.on} count={tag.count} icon={tag.on && <PenIcon name="close" />}>
+                        {tag.name}
+                      </Chip>
+                    </li>
+                  ))}
+                </ul>
+              )}
             </div>
           </>
         )}
@@ -95,7 +98,7 @@ export function FindPoem({ words, subject, everything, topics, among, ways, choo
           </button>
         )}
       </div>
-      <div className="find-poem__list">{list(<QuietWays {...{ words, ways, choose }} />)}</div>
+      <div className="find-poem__list">{list(<QuietWays {...{ words, saved, ways, choose }} />)}</div>
       <StayingBar
         head={head}
         now={one?.name ?? words.heads.allTalks}
@@ -105,7 +108,7 @@ export function FindPoem({ words, subject, everything, topics, among, ways, choo
         onNear={search.wake}
         onSearch={seek}
       />
-      {hydrated && createPortal(<SubjectSheet controllerRef={sheet} {...{ words, everything, topics, ways, choose, count }} />, document.body)}
+      {hydrated && createPortal(<SubjectSheet controllerRef={sheet} {...{ words, everything, saved, topics, ways, choose, count }} />, document.body)}
     </div>
   );
 }
