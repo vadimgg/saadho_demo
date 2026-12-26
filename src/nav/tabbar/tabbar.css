@@ -3,7 +3,7 @@
 
    Glass across the screen with a paper grain in it, taking the colour of what passes beneath
    (cream, teal, rust, the night); the client's own icons brushed in ink on the light and in gold
-   on the dark (tab-icon.css); and the current place on a painted coin (tab-coin.css).
+   on the dark (tab-icon.css); and the middle place on a painted coin (tab-coin.css).
    ========================================================= */
 
 /* --tabbar-room is the foot of the screen it takes, for whatever must stay clear of it (0 where
@@ -42,7 +42,7 @@
 
 /* ---------- Its colours ----------
    The drawings fade from umber to gold over dark sections (tab-icon.css).
-   An open card's words take the current page's colour. */
+   The current place's words and an open card's take --brush-current. */
 .tabbar {
   --brush-dark: 0;
   --brush-ink: color-mix(in oklab, color-mix(in srgb, var(--pigment-umber) 60%, var(--pigment-sindoor)) 50%, black);
@@ -227,14 +227,28 @@
   text-overflow: ellipsis;
 }
 
-/* A place whose card of pages is open (TabTray): its drawing lit and its words in the current
-   place's colours, without the coin, which stays with the page you're on. The others step back, so
-   the bar leads up into the card (but not the coin: faded over the veil it reads as a stain) */
+/* The current place: its words in the accent and a step heavier, the label role's own weight, and
+   untracked, so one as long as Namo Abhyas stays whole in its place on a 360px phone. Its drawing
+   is lit too (tab-icon.css) */
+.tabbar__item[aria-current='page'] {
+  --type-label-track: 0em;
+  color: var(--brush-current);
+  font-weight: var(--type-label-weight);
+}
+
+/* A place whose card of pages is open (TabTray): lit as the current place is, at its own weight.
+   The others step back, the current one with them, so the bar leads up into the card (but not the
+   coin: faded over the veil it reads as a stain) */
 .tabbar__item--pages[aria-expanded='true'] {
   color: var(--brush-current);
 }
 
-.tabbar.is-tray-open .tabbar__item:not([aria-expanded='true'], [aria-current='page']) {
+.tabbar.is-tray-open .tabbar__item:not([aria-expanded='true'], .tabbar__item--coin) {
+  opacity: 0.5;
+}
+
+/* Under the coin, the words alone step back, unless you are there */
+.tabbar.is-tray-open .tabbar__item--coin:not([aria-expanded='true'], [aria-current='page']) .tabbar__label {
   opacity: 0.5;
 }
 

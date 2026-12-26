@@ -8,7 +8,7 @@
    it), square at its foot so the two read as one surface, its top corners rounded and a soft
    shade only above that edge. Dynamic Island's way: the compact thing enlarged where it stands,
    so the tab row stays in view as the sheet's foot (Apple's HIG: you always know where you are),
-   and the current tab's coin, rising out of the bar, is seated in the sheet's paper. The pages
+   and the middle tab's coin, rising out of the bar, is seated in the sheet's paper. The pages
    keep the screen's gutters, so they line up with the page; where the sheet is wide enough (a
    tablet in the compact layout) the groups stand side by side.
    Motion: the sheet's top edge rises out of the bar's as the logo's waves rise, the client's dry
@@ -67,7 +67,7 @@
   min-width: 0;
   max-width: none;
   max-height: calc(100dvh - var(--nav-h) - 100% - var(--tide-air));
-  /* Among the bar's glass panes (-1, after its own glass), under its places, so the current
+  /* Among the bar's glass panes (-1, after its own glass), under its places, so the middle
      tab's coin stands over the sheet's foot. One closing as the other tab's opens lies under it,
      just over the veil (-2, which comes first) */
   z-index: -2;
