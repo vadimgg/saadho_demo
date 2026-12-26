@@ -30,7 +30,7 @@ export const list = {
         }),
       ),
       outro: outro && toLines(outro.opening),
-      cta: callIn(parts, page),
+      cta: await callIn(parts, page),
     };
   },
 };

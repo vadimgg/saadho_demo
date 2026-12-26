@@ -1,8 +1,10 @@
 import { useEffect, useRef, useState } from 'react';
 import { flushSync } from 'react-dom';
+import { send } from './send.js';
 
-/** One request at a time. Closing an unfinished submission keeps the draft available. */
-export function usePanelSubmission(send, sheetRef) {
+/** Sends the answers of the form named `form` (send.js), one request at a time. Closing before it
+    is done stops it and keeps what was written. */
+export function usePanelSubmission(form, sheetRef) {
   const request = useRef(null);
   const [busy, setBusy] = useState(false);
   const [failed, setFailed] = useState(false);
@@ -16,7 +18,7 @@ export function usePanelSubmission(send, sheetRef) {
     setBusy(true);
     if (failed) sheetRef.current.change(() => flushSync(() => setFailed(false)));
     try {
-      const result = await send(answers, { signal: pending.signal });
+      const result = await send(form, answers, { signal: pending.signal });
       if (!pending.signal.aborted) await complete(result);
     } catch {
       if (!pending.signal.aborted) sheetRef.current.change(() => flushSync(() => setFailed(true)));

@@ -24,7 +24,7 @@ import './page-hero.css';
  *          over the photo's darkened foot, under its subject (hero--centred).
  * actions: the calls, in order (usually Buttons). Each arrives on its own.
  * facts:   what sits on the hairline along the bottom (usually a FactStrip with `arrive`).
- * scene / columnRef: for pages whose calls open panels from the hero (components/unfold):
+ * scene / columnRef: for pages whose calls open forms from the hero (forms/FormButton):
  *          the open panel (data-unfold-scene) and the words' column it unfolds from. Every
  *          part carries data-unfold-fade, so the words dissolve while a panel is open.
  */

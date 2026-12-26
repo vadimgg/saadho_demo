@@ -22,7 +22,7 @@ export const steps = {
           backdrop: (await picturesIn(s.parts, 'Painting', paintingNamed))[0],
         })),
       ),
-      cta: callIn(parts, page),
+      cta: await callIn(parts, page),
       note: noteIn(parts),
     };
   },

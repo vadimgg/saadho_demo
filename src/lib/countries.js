@@ -1,3 +1,4 @@
+/** Each country's telephone code, by its two letters: { IN: '91', … }. */
 export const DIAL = Object.fromEntries(
   (
     'AF93 AL355 DZ213 AD376 AO244 AG1 AR54 AM374 AU61 AT43 AZ994 BS1 BH973 BD880 BB1 BY375 BE32 BZ501 BJ229 BT975 ' +
@@ -14,10 +15,14 @@ export const DIAL = Object.fromEntries(
     .split(' ')
     .map((c) => [c.slice(0, 2), c.slice(2)]),
 );
+
+// The browser's own names for them, which may differ from those of the machine that builds the page:
+// only for what is drawn in the browser alone (a form's panel)
 const names = new Intl.DisplayNames(['en'], { type: 'region' });
 export const COUNTRIES = Object.keys(DIAL)
   .map((iso) => ({ iso, name: names.of(iso), dial: DIAL[iso] }))
   .sort((a, b) => a.name.localeCompare(b.name));
+
 /** Where someone most likely is: India by its clock, otherwise by the browser's language. */
 export function likelyCountry() {
   try {

@@ -1,15 +1,12 @@
-import { Button } from '#components/Button.jsx';
-import { ArrowIcon } from '#components/icons/BrushIcons.jsx';
 import { cx } from '#lib/cx.js';
+import { Call } from './Call.jsx';
 import './section-cta.css';
 
-/** A section's call ({ label, href }), centred under its content: the same everywhere it appears. */
+/** A section's call (sections/call.js), centred under its content: the same everywhere it appears. */
 export function SectionCta({ cta, className }) {
   return (
     <div className={cx('section-cta', className)}>
-      <Button href={cta.href} iconAfter={<ArrowIcon />}>
-        {cta.label}
-      </Button>
+      <Call cta={cta} />
     </div>
   );
 }

@@ -1,10 +1,17 @@
+import { formNamed } from '#forms/formNamed.js';
+
 /**
- * The call a section makes with <Cta />: the page's own (its `cta`), or the words and the address
- * the tag gives it. Nothing without the tag.
+ * The call a section makes with <Cta />, as Call draws it: the page's own (its `cta`), or the words
+ * and the address the tag gives it, or with form="ask", the form it opens. Nothing without the tag.
  */
-export function callIn(parts, page) {
+export async function callIn(parts, page) {
   const tag = parts.find((p) => p.is === 'Cta');
   if (!tag) return undefined;
+  const { form, label, href } = tag.attrs;
+  if (form) {
+    if (!label || href) throw new Error(`has a <Cta form="${form}" />, which needs a label, the button's words, and no href`);
+    return { label, form: await formNamed(form) };
+  }
   const cta = { ...page.cta, ...tag.attrs };
   if (!cta.label || !cta.href) throw new Error('has a <Cta />, but neither it nor the page says its label and href');
   return { label: cta.label, href: cta.href };

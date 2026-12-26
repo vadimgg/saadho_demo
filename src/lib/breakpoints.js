@@ -17,8 +17,12 @@ export const NAV_COMPACT = '(max-width: 1023px)';
  */
 export const TABBAR_HIDDEN = '(max-height: 520px)';
 
-/** Matches the stacked Satsang hero and its bottom-aligned sheets. */
-export const SATSANG_STACKED = '(max-width: 860px) and (min-height: 521px), (max-width: 600px)';
+/**
+ * A screen held upright and narrow: a page's opening sets its words lower (page-hero.css), and a
+ * form's sheet stands at the foot of the screen, where a finger can pull it down. Their CSS asks
+ * the same.
+ */
+export const STACKED = '(max-width: 860px) and (min-height: 521px), (max-width: 600px)';
 
 /**
  * A phone: the footer folds its columns of links behind a control (components/footer). The

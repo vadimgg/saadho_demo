@@ -1,3 +1,5 @@
+/* A form's sheet (UnfoldSheet.jsx, unfoldSheet.js), and what it does to the button it opens from */
+
 .hp {
   /* The paper, and all that travels with it */
   --hp-open: 780ms var(--ease-unfold);
@@ -41,7 +43,8 @@
   background: none;
 }
 
-/* The mist: it gathers where the words were, and leaves Gurudev and the header clear */
+/* The mist: it gathers where the words were, at the left, and leaves the photo's subject and the
+   header clear */
 .hp__air {
   position: absolute;
   inset: 0;
@@ -51,6 +54,11 @@
   opacity: 0;
   touch-action: none;
   transition: opacity 620ms var(--ease-tone);
+}
+
+/* …and where the sheet stands centred on its button, among a page's words, it lies evenly over them */
+.hp--centred .hp__air {
+  background: color-mix(in srgb, var(--mist) 62%, transparent);
 }
 
 .hp.is-on .hp__air {
@@ -209,7 +217,7 @@
   display: none;
 }
 
-/* Match the hero layout: stacked screens put the sheet at the foot. */
+/* A narrow, upright screen (lib/breakpoints.js, STACKED): the sheet stands at its foot */
 @media (max-width: 860px) and (min-height: 521px), (max-width: 600px) {
   .hp {
     --hp-width: 520px;
@@ -281,7 +289,9 @@
   display: none;
 }
 
-/* A separate wrapper keeps this dissolve independent of the section's own animations. */
+/* A scene whose words dissolve while its panel is open (data-unfold-scene, on the words
+   data-unfold-fade): PageHero. A separate wrapper keeps this independent of the section's own
+   animations. */
 [data-unfold-fade] {
   transition:
     opacity 620ms var(--ease-tone) 240ms,

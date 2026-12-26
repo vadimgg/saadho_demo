@@ -3,6 +3,22 @@ import { cx } from '#lib/cx.js';
 import { useUnfoldSheet } from './useUnfoldSheet.js';
 import './unfold-sheet.css';
 
+/**
+ * The sheet of paper a form opens on: a modal dialog that unfolds from the button that was pressed
+ * and folds back into it, glides to fit what is on it, and on a phone stands at the foot of the
+ * screen, where it can be pulled down. It knows nothing of what it holds.
+ *
+ * heading:  { id, text, variant?: 'label', hidden?, ref? }; when: a quiet line under it
+ * footer:   what stands under the scrolling part (PanelAction)
+ * busy, error: the form is on its way, or couldn't be sent
+ * controllerRef: given the sheet's controls (UnfoldMotion): open(anchor), close(), change(edit)…
+ * The rest is its motion:
+ *   travel(anchor)  what goes along with the paper: [{ el, from, as: 'move' | 'widen' | 'stretch' }]
+ *   bare            its button is words without a body, so the paper appears around them
+ *   swapWords()     { from, to }: the button's words turning into others on the way
+ *   onStateChange(state) 'opening' | 'open' | 'closing' | 'closed'; onClosed(); onWidth(): it was
+ *                   given another width, before its height is measured
+ */
 export function UnfoldSheet({
   id, labelledBy, heading, when, closeLabel, formId, busy, error, onSubmit, footer, children, controllerRef, ...motion
 }) {

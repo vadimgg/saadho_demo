@@ -10,10 +10,13 @@ import { PanelResult } from './PanelResult.jsx';
 import { usePanelSubmission } from './usePanelSubmission.js';
 import './join-panel.css';
 
-export function JoinPanel({
-  id, content, labels, entryLabel, when, person, setPerson, send,
-  controllerRef, onVisibilityChange,
-}) {
+/**
+ * The person's details, answered with a link (a form of the kind 'join'): Join the Sunday Satsang.
+ * The pill it opens from becomes the sheet's own button, and once it is sent, the link itself.
+ * Drawn by FormButton, which says what its props are.
+ */
+export function JoinPanel({ id, form, label, when, controllerRef, onStateChange }) {
+  const { words, shared } = form;
   const formId = `${id}-form`;
   const titleId = `${id}-title`;
   const doneId = `${id}-done`;
@@ -23,8 +26,8 @@ export function JoinPanel({
   const doneTitle = useRef(null);
   const received = useRef(null);
   const [inviteUrl, setInviteUrl] = useState(null);
-  const details = usePersonFields(person, setPerson);
-  const submission = usePanelSubmission(send, controllerRef);
+  const details = usePersonFields();
+  const submission = usePanelSubmission(form.name, controllerRef);
   const done = Boolean(inviteUrl);
 
   function onSubmit(e) {
@@ -44,20 +47,20 @@ export function JoinPanel({
     <UnfoldSheet
       id={id}
       labelledBy={done ? doneId : titleId}
-      heading={{ id: titleId, text: content.title, hidden: done }}
+      heading={{ id: titleId, text: words.title, hidden: done }}
       when={!done && when}
       formId={formId}
       controllerRef={controllerRef}
-      onVisibilityChange={onVisibilityChange}
+      onStateChange={onStateChange}
       onClosed={() => {
         if (received.current) setInviteUrl(received.current);
         submission.reset();
       }}
-      closeLabel={labels.close}
+      closeLabel={shared.close}
       travel={({ button }) => [{ el: () => pill.current, from: () => rectOf(button), as: 'widen' }]}
       swapWords={() => done ? { from: entryFace.current, to: groupFace.current } : null}
       busy={submission.busy && !done}
-      error={!done && submission.failed ? labels.failure : undefined}
+      error={!done && submission.failed ? shared.failure : undefined}
       onSubmit={onSubmit}
       footer={
         <PanelAction
@@ -68,20 +71,20 @@ export function JoinPanel({
           type={done ? undefined : 'submit'}
           form={done ? undefined : formId}
           busy={submission.busy && !done}
-          sending={labels.sending}
+          sending={shared.sending}
           faces={{
-            entry: { label: entryLabel, icon: <ArrowIcon />, ref: entryFace },
-            group: { label: content.done.action, icon: <ArrowIcon />, ref: groupFace },
+            entry: { label, icon: <ArrowIcon />, ref: entryFace },
+            group: { label: words.done.action, icon: <ArrowIcon />, ref: groupFace },
           }}
           face={done ? 'group' : 'entry'}
         />
       }
     >
       <div hidden={done}>
-        <p className="join-panel__intro t-body-s" data-rise>{content.intro}</p>
-        <PersonFields id={id} content={labels.person} {...details} first />
+        <p className="join-panel__intro t-body-s" data-rise>{words.intro}</p>
+        <PersonFields id={id} content={shared.fields} {...details} first />
       </div>
-      <PanelResult id={doneId} titleRef={doneTitle} hidden={!done} content={content.done} inviteUrl={inviteUrl} when={when} />
+      <PanelResult id={doneId} titleRef={doneTitle} hidden={!done} content={words.done} inviteUrl={inviteUrl} when={when} />
     </UnfoldSheet>
   );
 }
