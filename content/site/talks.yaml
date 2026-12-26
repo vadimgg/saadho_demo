@@ -97,12 +97,13 @@ more:
   goTo: Go to {time}
   talks: "{n} talks"
   # Over the months of the year one is in
-  months: The months of {year}
+  yearMonths: The months of {year}
   # Read aloud
   years: Go to another year
-  talksFrom: Talks from {time}
+  months: The months of the talks, newest first
+  monthNewer: A month newer
+  monthOlder: A month older
   from: You are in {time}
-  here: You are here
 
 search:
   label: Search the talks

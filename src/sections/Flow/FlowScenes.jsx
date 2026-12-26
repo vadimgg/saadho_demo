@@ -53,7 +53,7 @@ import './flow-scenes.css';
  * ember's place. `layout` is a design's prop, not the content's.
  * Reduced motion: everything shown and lit, nothing travels.
  */
-export function FlowScenes({ id, eyebrow, title, intro, icon, moments, backdrop, sunrise = false, layout = 'alternate', startLeft = false }) {
+export function FlowScenes({ id, eyebrow, title, intro, icon, moments, backdrop, sunrise = false, layout = 'alternate', startLeft = false, momentIcon, finalIcon }) {
   const items = useRef([]);
   const marks = useRef([]);
   const reducedMotion = useMediaQuery('(prefers-reduced-motion: reduce)');
@@ -75,6 +75,7 @@ export function FlowScenes({ id, eyebrow, title, intro, icon, moments, backdrop,
         <ol className={cx('flow-scenes__moments', layout === 'alternate' && 'flow-scenes__moments--alternate')}>
           {moments.map((m, i) => {
             const culmination = i === last;
+            const drawing = culmination ? finalIcon : momentIcon;
             return (
               <li
                 key={i}
@@ -97,11 +98,11 @@ export function FlowScenes({ id, eyebrow, title, intro, icon, moments, backdrop,
                 <span ref={(el) => (marks.current[i] = el)} className="flow-scenes__mark" aria-hidden="true" data-arrived={arrived(i)}>
                   {icon ? (
                     <span className={cx('flow-scenes__coin', i < reached && 'is-drawn')}>
-                      {culmination ? (
+                      {drawing ?? (culmination ? (
                         <Ornament className="flow-scenes__ember" name="flame" drawn={i < reached} />
                       ) : (
                         <BarIcon name={icon} className="flow-scenes__coin-icon" />
-                      )}
+                      ))}
                     </span>
                   ) : culmination ? (
                     <Ornament className="flow-scenes__ember" name="flame" drawn={i < reached} />

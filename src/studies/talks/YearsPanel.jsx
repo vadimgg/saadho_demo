@@ -33,7 +33,7 @@ export function YearsPanel({ id, hidden, words, times, link, read, onGone }) {
       </ul>
       {here.months.length > 1 && (
         <>
-        <p className="years-panel__of t-meta" id={`${id}-of`}>{say(words.more.months, { year: here.key })}</p>
+        <p className="years-panel__of t-meta" id={`${id}-of`}>{say(words.more.yearMonths, { year: here.key })}</p>
         <ul className="years-panel__months" aria-labelledby={`${id}-of`}>
           {here.months.map(({ key }) => (
             <li key={key}>

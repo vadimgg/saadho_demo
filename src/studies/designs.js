@@ -55,6 +55,7 @@ import { FindLeaf } from './talks/FindLeaf.jsx';
 import { FindLine } from './talks/FindLine.jsx';
 import { FindMarks } from './talks/FindMarks.jsx';
 import { FindPoem } from './talks/FindPoem.jsx';
+import { MoreMala } from './talks/MoreMala.jsx';
 import { MoreThread } from './talks/MoreThread.jsx';
 import { MoreYears } from './talks/MoreYears.jsx';
 import { VerseHymn } from './verse/VerseHymn.jsx';
@@ -128,6 +129,8 @@ export const STUDIES = {
       years: { More: MoreYears },
       // The years on a thread down the list's edge, a bead on it where one is
       thread: { More: MoreThread },
+      // A mala of the months at the list's head and foot, drawn along with a finger
+      mala: { More: MoreMala },
     },
   },
   flow: {

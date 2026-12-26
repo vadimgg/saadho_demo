@@ -142,6 +142,30 @@
   cursor: pointer;
 }
 
+/* Keep the artwork in sight while switching between drawings on a phone. */
+.study-menu__group:has(.study-menu__preview) {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 2px;
+}
+
+.study-menu__group:has(.study-menu__preview) .study-menu__label {
+  grid-column: 1 / -1;
+}
+
+.study-menu__group:has(.study-menu__preview) .study-menu__choice {
+  flex-direction: column;
+  justify-content: center;
+  gap: 2px;
+  padding: 5px 0;
+}
+
+.study-menu__preview {
+  padding: 2px;
+  background: var(--night-deep);
+  border-radius: var(--r-pill);
+}
+
 @media (hover: hover) {
   .study-menu__choice:hover {
     background: color-mix(in srgb, var(--on-dark) 10%, transparent);
