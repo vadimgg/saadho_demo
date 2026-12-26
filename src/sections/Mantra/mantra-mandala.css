@@ -10,6 +10,10 @@
 .mantra-mandala {
   /* Room inside the band, above and below the figure */
   --band-y: calc(var(--section-head-gap) * 1.25);
+  /* Devanagari's letters hang in the upper part of their line: set this much (of the letter's
+     size) lower, their bodies, not their boxes, sit on the ring and in the circles of the choices
+     (geometry; measured on the painted letters न म य, which carry no sign above the headline) */
+  --hang: 0.14;
   /* The band's colour runs past the page's edges and is cut there, without a scrollbar */
   overflow-x: clip;
 }
@@ -97,9 +101,6 @@
   /* The syllables, and ॐ, sized as parts of the drawing (geometry) */
   --script: 13.5cqi;
   --om: 23cqi;
-  /* Devanagari's letters hang in the upper part of their line: set this much lower, their
-     bodies, not their boxes, sit on the ring (geometry) */
-  --hang: 0.14;
   /* Breaths before the round begins: none without an Om */
   --om-beats: 0;
 }
@@ -228,7 +229,8 @@
   place-items: center;
   width: 44px;
   height: 44px;
-  padding: 0;
+  /* The letter, lowered by --hang as on the ring (padding twice that moves the middle by it) */
+  padding: calc(var(--hang) * 2em) 0 0;
   border: 1px solid color-mix(in srgb, var(--section-ink) 30%, transparent);
   border-radius: 50%;
   background: none;
