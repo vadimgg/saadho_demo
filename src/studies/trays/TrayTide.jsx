@@ -6,7 +6,7 @@ import './tray-tide.css';
  * tide: the bar grows to hold its pages. While its card is open the bar's glass is solid paper
  * (tabbar.css), and that paper carries on upward: a sheet across the screen standing on the
  * bar's top edge, square at its foot and seamless with it, its tab row now the sheet's foot and
- * the current tab's coin seated where the two meet (White Cube's bottom nav, where the bar is the
+ * the middle tab's coin seated where the two meet (White Cube's bottom nav, where the bar is the
  * lip of a sheet; Google Maps' sheets docked to the bottom bar; Dynamic Island, the compact thing
  * enlarged where it stands; Apple's HIG: the tabs stay in view, so you always know where you are).
  * Its top edge rises out of the bar's as the logo's waves rise, the client's brush stroke leading
