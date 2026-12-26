@@ -1,5 +1,7 @@
 /* The head of the talks as a cell among them (FindCorner.jsx) */
+/* --quiet: the paper's small words, as quiet as can still be read on it (4.5:1) */
 .find-corner {
+  --quiet: color-mix(in srgb, var(--ink-2) 30%, var(--ink-3));
   position: relative;
   padding-top: calc(var(--nav-h) + 12px);
   padding-bottom: var(--section-y);

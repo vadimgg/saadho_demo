@@ -1,5 +1,6 @@
 /* The paper the head's cell unfolds into (CornerPaper.jsx) */
 .corner-paper {
+  --ink-3: var(--quiet);
   /* How far it reaches past the names on it, which keep the column's edge */
   --out: 26px;
   /* Over the head's name, and off the window's foot */
