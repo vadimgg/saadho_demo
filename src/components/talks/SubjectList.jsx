@@ -3,7 +3,8 @@ import './subject-list.css';
 
 /**
  * The subjects as rows, each its name and how many talks it has, ruled apart; the one on show marked
- * with a dot. Each is a link (find/README.md: `link`).
+ * with a dot, and in sight when the sheet that holds them opens (data-in-sight: forms/sheet). Each is a
+ * link (find/README.md: `link`).
  * everything: the row before them all, if it has one
  * saved:      the row of the reader's own list, if there is one
  * topics:     [{ key, name, count, on, open, link, tags }]
@@ -25,7 +26,7 @@ export function SubjectList({ everything, saved, topics, tagNames = false, tags 
       ))}
       {topics.map((topic) => (
         <li key={topic.key} className="subject-list__item">
-          <a className={cx('subject-list__row', topic.open && 'is-open')} {...topic.link}>
+          <a className={cx('subject-list__row', topic.open && 'is-open')} data-in-sight={topic.open || undefined} {...topic.link}>
             <span className={name}>{topic.name}</span>
             <span className="subject-list__count t-body-s">{topic.count}</span>
             {tagNames && <span className="subject-list__holds t-body-s">{topic.tags.map((t) => t.name).join(', ')}</span>}

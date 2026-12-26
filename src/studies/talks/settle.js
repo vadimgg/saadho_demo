@@ -1,8 +1,6 @@
 import { flushSync } from 'react-dom';
-import { prefersReducedMotion } from '#lib/motion.js';
+import { ms, prefersReducedMotion, token } from '#lib/motion.js';
 
-const token = (name) => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
-const ms = (name) => parseFloat(token(name)) * (token(name).endsWith('ms') ? 1 : 1000);
 const seen = (el) => el.getBoundingClientRect();
 const part = (card, name) => card.querySelector(`[data-settle="${name}"]`);
 

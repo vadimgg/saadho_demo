@@ -56,6 +56,7 @@ export const talksPage = strictObject('The talks page', {
     .min(2, 'has too few places'),
   lands: strictObject('The lands', { paintings: z.array(line).min(2, 'has too few: each place has a painting') }),
   marks: strictObject('The marks', { signs: z.array(line).min(2, 'has too few: each place has a sign') }),
+  hours: strictObject('The hours', { paintings: z.array(line).min(2, 'has too few: each place has its hour') }),
   poem: strictObject('The poem', {
     own: line,
     lines: z.array(z.record(line, z.string()), { error: 'is a list of lines, like { anger: anger, fear: fear-depression }' }).min(1, 'is empty'),
