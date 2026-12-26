@@ -109,6 +109,11 @@ export class UnfoldMotion {
     this.listen(window, 'resize', refit);
     this.listen(window.visualViewport, 'resize', refit);
     this.listen(window.visualViewport, 'scroll', refit);
+    // What is on it grew or shrank by itself, not through change()
+    this.growth = new ResizeObserver(() => {
+      if (this.sheet && Math.abs(this.card.offsetHeight - this.sheet.h) >= 1) this.refit(true);
+    });
+    this.growth.observe(this.card);
     this.pulling();
   }
 
@@ -124,6 +129,7 @@ export class UnfoldMotion {
 
   destroy() {
     this.listeners.abort();
+    this.growth.disconnect();
     if (this.dialog.open) this.dialog.close();
     this.cancelDeparture();
     this.settle();
@@ -146,7 +152,8 @@ export class UnfoldMotion {
 
   /* ---------------------------------------------- where the sheet rests */
 
-  place() {
+  /** steady: it only grew or shrank, so it stays where it is as far as there is room, wherever its button is by now. */
+  place(steady = false) {
     const vv = window.visualViewport;
     const css = getComputedStyle(this.dialog);
     const edge = (side) => parseFloat(css[`padding${side}`]);
@@ -167,7 +174,10 @@ export class UnfoldMotion {
     const h = this.card.offsetHeight;
     let x = (screenW - w) / 2;
     let y = free.y + free.h - bottom - h;
-    if (!this.stacked.matches) {
+    if (steady && !this.stacked.matches) {
+      x = this.sheet.x;
+      y = Math.min(this.sheet.y, Math.max(free.y + top, y));
+    } else if (!this.stacked.matches) {
       // Over the words the button closes, its own button as near as it can be to the one you pressed
       const { button, column } = this.anchor;
       const from = rectOf(button);
@@ -305,11 +315,11 @@ export class UnfoldMotion {
   }
 
   /* While it moves, the scroller lets its travellers out, so it can't hold the scroll itself: what is
-     scrolled out of sight is kept there. With no travellers, more than fits is simply left in the
-     scroller, or it would lie under the foot */
+     scrolled out of sight is kept there. When none of them is in it, more than fits is simply left in
+     the scroller, or it would lie under the foot */
   moving(on) {
     if (on === this.dialog.classList.contains('is-moving')) return;
-    if (on && this.overfull && !this.travel(this.anchor).length) return;
+    if (on && this.overfull && !this.travel(this.anchor).some((t) => this.scroll.contains(t.el()))) return;
     if (on) this.scrolled = this.scroll.scrollTop;
     this.dialog.classList.toggle('is-moving', on);
     this.bodyContent.style.translate = on && this.scrolled ? `0 ${-this.scrolled}px` : '';
@@ -337,7 +347,7 @@ export class UnfoldMotion {
     this.dialog.showModal();
     this.sheet = null;
     this.place();
-    this.scroll.scrollTop = 0; // where it was left last time
+    this.showChosen();
 
     // On touch the close control has focus until the visitor taps a field.
     const first = [...this.dialog.querySelectorAll('[data-first]')].find((el) => el.offsetParent && getComputedStyle(el).visibility === 'visible');
@@ -505,12 +515,12 @@ export class UnfoldMotion {
     return true;
   }
 
-  /** The space for the sheet changed (the keyboard, the window): move to where it rests now. */
-  refit() {
+  /** The space for the sheet changed (the keyboard, the window), or its height: move to where it rests now. */
+  refit(steady) {
     if (this.state !== 'open' || this.pulled) return;
     const was = this.sheet;
     const before = this.look();
-    this.place();
+    this.place(steady);
     const now = this.sheet;
     if (Math.abs(was.x - now.x) + Math.abs(was.y - now.y) + Math.abs(was.w - now.w) + Math.abs(was.h - now.h) < 1) return;
     this.glide(before, 'nudge');
@@ -544,6 +554,16 @@ export class UnfoldMotion {
     parts.push(...this.rising(fresh, name === 'glide' ? 160 : 0));
     this.play(parts, this.clear);
     this.gliding = { from: before.sheet, to: this.sheet, pace, animation: this.playing[0] };
+  }
+
+  /** The scroller begins at its top, or, when what is chosen (data-in-sight) is further down, with that a third down. */
+  showChosen() {
+    this.scroll.scrollTop = 0; // not where it was left last time
+    const chosen = this.scroll.querySelector('[data-in-sight]');
+    if (!chosen) return;
+    const a = rectOf(chosen);
+    const b = rectOf(this.scroll);
+    if (a.y + a.h > b.y + b.h - parseFloat(getComputedStyle(this.scroll).paddingBottom)) this.scroll.scrollTop = a.y - b.y - b.h / 3;
   }
 
   /** Scrolls a field to the middle of the sheet (never the page behind it). */

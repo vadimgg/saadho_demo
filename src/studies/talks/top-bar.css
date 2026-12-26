@@ -32,6 +32,32 @@
   margin-right: -12px;
 }
 
+/* With the name of what is open in its middle */
+.talks-top-bar--named {
+  display: grid;
+  grid-template-columns: minmax(44px, 1fr) auto minmax(44px, 1fr);
+  gap: 8px;
+}
+
+.talks-top-bar--named .talks-top-bar__back {
+  justify-self: start;
+}
+
+.talks-top-bar--named .talks-top-bar__search {
+  justify-self: end;
+}
+
+@media (max-width: 759px) {
+  .talks-top-bar--named .talks-top-bar__back {
+    min-width: 44px;
+  }
+
+  .talks-top-bar--named .talks-top-bar__to {
+    position: absolute;
+    clip-path: inset(50%);
+  }
+}
+
 /* What only script answers isn't offered without it; the bar keeps its height */
 @media (scripting: none) {
   .talks-top-bar button {
@@ -42,4 +68,8 @@
 /* On a study page the head's menu stands at the bar's end */
 [data-part]:has(> .study-section) .talks-top-bar {
   padding-right: 156px;
+}
+
+[data-part]:has(> .study-section) .talks-top-bar--named {
+  padding-inline: 156px;
 }

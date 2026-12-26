@@ -33,3 +33,7 @@ export const afterAnimations = (el, only) => settle(el, CSSAnimation, only);
 
 /** Whether someone has asked for reduced motion (for motion run from script). */
 export const prefersReducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/** A motion token as script needs it, so its value stays in tokens.css: a curve, or a duration in ms. */
+export const token = (name) => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+export const ms = (name) => parseFloat(token(name)) * (token(name).endsWith('ms') ? 1 : 1000);

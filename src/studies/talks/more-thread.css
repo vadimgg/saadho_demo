@@ -1,0 +1,127 @@
+/* The years on a thread down the list's edge (MoreThread.jsx) */
+.more-thread {
+  /* As wide as a finger needs. On a phone most of it is the page's own margin, the years midway between
+     the films and the screen's edge */
+  --lane: 44px;
+  --apart: 5px;
+  --out: 17px;
+  /* A year's own height on the thread; what is left of the screen lies between the years */
+  --name: 30px;
+  --bead: 12px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.more-thread:has(.more-thread__lane) {
+  grid-template-columns: minmax(0, 1fr) var(--lane);
+  column-gap: var(--apart);
+  margin-right: calc(var(--out) * -1);
+}
+
+.more-thread__list {
+  min-width: 0;
+}
+
+.more-thread__years {
+  position: sticky;
+  top: calc(var(--nav-h) + var(--bar-h, 0px) + 14px);
+  display: grid;
+  grid-auto-rows: minmax(0, 1fr);
+  height: calc(100svh - var(--nav-h) - var(--bar-h, 0px) - var(--tabbar-room, 0px) - 34px);
+  min-height: calc(var(--years) * var(--name));
+  max-height: calc(var(--years) * 84px);
+}
+
+.more-thread__stretch {
+  position: relative;
+  display: grid;
+  grid-template-rows: var(--name) minmax(0, 1fr);
+  justify-items: center;
+}
+
+.more-thread__year {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: var(--lane);
+  color: var(--ink-3);
+  font-variant-numeric: tabular-nums;
+  transition: color var(--dur-slow) var(--ease-tone);
+}
+
+/* A finger's height, and a little of the thread on either side is still the year's */
+.more-thread__year::after {
+  content: '';
+  position: absolute;
+  inset: -7px 0;
+}
+
+.more-thread__year[aria-current] {
+  color: var(--clay-600);
+}
+
+@media (hover: hover) {
+  .more-thread__year:hover {
+    color: var(--clay-600);
+  }
+}
+
+.more-thread__line {
+  position: relative;
+  width: var(--lane);
+}
+
+/* The month under a mouse, beside the thread */
+.more-thread__hint {
+  position: absolute;
+  z-index: 2;
+  top: 50%;
+  right: 100%;
+  padding: 5px 14px;
+  border-radius: var(--r-pill);
+  background: var(--paper-sheet);
+  box-shadow: var(--shadow-pop);
+  color: var(--ink-2);
+  white-space: nowrap;
+  translate: 0 -50%;
+  pointer-events: none;
+}
+
+.more-thread__thread {
+  position: absolute;
+  inset: 0 calc(50% - 3px);
+  container-type: size;
+  color: var(--line-strong);
+}
+
+/* ---------- Where one is ----------
+   A layer as tall as the thread, let down it by its own height */
+.more-thread__bead {
+  --row: calc(100% / var(--years));
+  position: absolute;
+  inset: 0;
+  color: var(--ochre);
+  pointer-events: none;
+  translate: 0 calc(var(--row) * var(--here) + var(--name) + (var(--row) - var(--name) - var(--bead)) * var(--through));
+  transition: translate calc(var(--dur-slow) * var(--motion)) var(--ease);
+}
+
+.more-thread__bead .ornament {
+  width: var(--bead);
+  margin-inline: auto;
+}
+
+/* Where there is room, inside the margin: the figures end under the header's last word and the search */
+@media (min-width: 700px) {
+  .more-thread {
+    --apart: 12px;
+    --out: 0px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .more-thread {
+    --apart: 20px;
+  }
+}

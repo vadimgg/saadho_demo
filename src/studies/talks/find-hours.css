@@ -1,0 +1,151 @@
+/* The head of the talks as one valley in five hours of its day (FindHours.jsx) */
+.find-hours {
+  padding-bottom: var(--section-y);
+}
+
+.find-hours__head {
+  position: relative;
+  isolation: isolate;
+  overflow-x: clip;
+  text-align: center;
+}
+
+/* ---------- The title and the search, or what is on show ---------- */
+.find-hours__top {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: center;
+  gap: 12px;
+  padding-top: calc(var(--nav-h) + 16px);
+}
+
+.find-hours__field {
+  width: 100%;
+  max-width: 460px;
+}
+
+.is-finding .find-hours__top {
+  padding-bottom: 12px;
+}
+
+.find-hours__bar {
+  min-height: 52px;
+  margin-top: calc(var(--nav-h) + 6px);
+}
+
+.find-hours__name {
+  font: var(--font-title);
+  letter-spacing: var(--type-title-track);
+  text-wrap: balance;
+  outline-offset: 6px;
+}
+
+/* The rest of the subjects: on a phone beside the names, else in the count's line */
+.find-hours__every {
+  --pen: 13px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  color: var(--ink-2);
+}
+
+@media (hover: hover) {
+  .find-hours__every:hover {
+    color: var(--clay-700);
+  }
+}
+
+.find-hours__every--line {
+  display: none;
+}
+
+/* ---------- What stands in the hour ---------- */
+.find-hours__inside .subject-words {
+  justify-content: center;
+}
+
+.find-hours__under {
+  /* The painting's last strokes are faint: the line may lie among them */
+  margin-top: -6px;
+}
+
+@media (min-width: 600px) {
+  .find-hours__inside {
+    padding-top: 10px;
+  }
+}
+
+.find-hours__list {
+  position: relative;
+}
+
+/* ---------- The sky that stays, under the header ---------- */
+/* On its paper at every hour, the night too: a dark band would be the loudest thing over the films */
+.find-hours__sky {
+  position: absolute;
+  inset: 0;
+}
+
+.find-hours__sky img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 26%;
+}
+
+.find-hours__sky::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, color-mix(in srgb, var(--paper) 94%, transparent) 30%, color-mix(in srgb, var(--paper) 58%, transparent));
+}
+
+/* A long name keeps to one line, or two short ones */
+@media (max-width: 599px) {
+  .find-hours__name--long {
+    font-size: var(--type-heading-l-size);
+    line-height: var(--type-heading-l-lh);
+  }
+}
+
+@media (min-width: 600px) {
+  .find-hours__every--line {
+    display: inline-flex;
+  }
+}
+
+@media (min-width: 1024px) {
+  .find-hours__top {
+    padding-top: calc(var(--nav-h) + 10px);
+  }
+
+  .find-hours__bar {
+    margin-block: calc(var(--nav-h) + 10px) 16px;
+  }
+}
+
+/* The search takes a phone's screen: its field, then what it finds */
+@media (max-width: 1023px) {
+  .is-finding .find-hours__title {
+    position: absolute;
+    clip-path: inset(50%);
+  }
+}
+
+@media (scripting: none) {
+  .find-hours__every {
+    display: none;
+  }
+}
+
+/* On a study page: under the head's menu, not beneath it */
+@media (max-width: 1023px) {
+  .find-hours__head:has(> .study-section) {
+    padding-top: 40px;
+  }
+
+  .find-hours__head:has(> .study-section) .talks-top-bar {
+    padding-inline: 0;
+  }
+}

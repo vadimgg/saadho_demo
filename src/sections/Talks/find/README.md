@@ -49,9 +49,12 @@ nothing has the page as it is.
   `places` (each `{ name, hint, keys, topics, isOpen, open() }`), `here` (the open one), `name` (what is on show),
   `inside` (the subjects to go on to) and `back` (`{ to, link }`: a tag to its topic, a topic to its place, a place to
   everything). A topic that no place names stands in the first.
-- `TopBar`: the way back and the search, over what is open. `SubjectWords`: subjects as words in a picture.
+- `TopBar`: the way back and the search, over what is open; given children, its name between them.
+  `SubjectWords`: subjects as words in a picture.
 - `QuietWays`, given to `list(…)`: "Language, length", and the reader's saved talks, on the count's line. Its rows lie
   over the list, as wide as the nearest positioned element.
+- `DayLine`, `HoursPainting`: the places along a brushed line with the sun at the one that is on, and one painting in as
+  many hours, which turns from one to the next (`hours`). `useGlide(head, view)`: what a press moves goes softly.
 - `useSeek(search, field)`: begins a search in the same press as the focus. `useFocusAlong(head, view)`: the keyboard
   goes to the name of what was opened, and back to the word that opened it (`data-opens`).
 - For a head whose words stay where they are: `useFocusKept(head, view)`, which moves the keyboard only when what had
