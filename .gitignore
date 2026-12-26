@@ -1,12 +1,16 @@
-# Saadho: saadho-app (the site's prototypes) and saadho-animations (design studies)
+# Saadho: the Astro site at the root; the React prototype and the animation studies in archive/
 
-# Original photos: only the ones the code actually loads are committed; the rest stay
-# on your machine. When the code starts using another one, add a "!" line for it here.
-/saadho-app/assests/*
-!/saadho-app/assests/6-1949-cad0a6b3.jpg
-!/saadho-app/assests/saadho-logo-white.png
-/saadho-animations/assests/*
-!/saadho-animations/assests/6-1949-cad0a6b3.jpg
+# Original photos: only the ones the archived code loads are committed; the rest stay
+# on your machine. The site's own images are in assets/, all committed.
+/archive/saadho-app/assests/*
+!/archive/saadho-app/assests/6-1949-cad0a6b3.jpg
+!/archive/saadho-app/assests/saadho-logo-white.png
+/archive/saadho-animations/assests/*
+!/archive/saadho-animations/assests/6-1949-cad0a6b3.jpg
+
+# The generated site (make html)
+/html/
+.astro/
 
 # Dependencies
 node_modules/

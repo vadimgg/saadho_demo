@@ -1,0 +1,379 @@
+/* =========================================================
+   Prototype: the brush looks of the phone bottom bar (?tabbar=brush-teal, brush-cream or
+   brush-rust; the Bottom bar row of ?study=1), from the client's sketch of the bar in its
+   three colours (../assests/nav-icons/bar-colours.png).
+
+   The bar floats off the screen's foot as a rounded pane of colour (not glass): dark teal,
+   cream paper or rust, with a faint grain and a hairline edge. Its icons are the client's,
+   brushed in gold (brushIcons.js), over its words in the serif's capitals. The current tab
+   is circled by an enso, brushed on as it becomes current (and as the bar first rises), in a
+   warm glow of its own (on cream, round a disc of paper raised from the bar), its name lit
+   and resting on a brush stroke.
+
+   TabBar draws the brush icons, the enso and the stroke in these looks (.tabbar--brush,
+   from <html data-tabbar>: useTabbarLook); this file colours and places them. Each colour
+   is a set of the --brush-* properties below. Like tabbar-looks.css, it goes once a look
+   is chosen: its rules into tabbar.css, with TABBAR_LOOKS and useTabbarLook.
+   ========================================================= */
+
+/* ---------- The three colours ---------- */
+:root[data-tabbar='brush-teal'] .tabbar {
+  --brush-pane: #13292b;
+  --brush-pane-foot: #0d1f21;
+  --brush-light: rgba(214, 170, 110, 0.07);    /* the pane's soft light, from above */
+  --brush-edge: rgba(222, 170, 102, 0.32);     /* its hairline */
+  --brush-grain: var(--brush-grain-light);
+  --brush-ink: #d79a52;                        /* the icons' paint */
+  --brush-sheen: #ffe0a8;                      /* its lighter streaks */
+  --brush-ink-current: var(--brush-ink);
+  --brush-label: #dcc197;
+  --brush-label-current: #f9efd2;
+  --brush-enso: #d8913f;
+  --brush-enso-sheen: #ffd59a;
+  --brush-glow: rgba(230, 160, 80, 0.22);
+}
+
+:root[data-tabbar='brush-cream'] .tabbar {
+  --brush-pane: #f8e2bb;
+  --brush-pane-foot: #f1d6a8;
+  --brush-light: rgba(255, 250, 238, 0.5);
+  --brush-edge: rgba(150, 95, 45, 0.2);
+  --brush-grain: var(--paper-grain);
+  --brush-ink: #5a3016;
+  --brush-sheen: #a8693c;
+  --brush-ink-current: #b0471d;
+  --brush-label: #5a3317;
+  --brush-label-current: #9a2f10;
+  --brush-enso: #a9441c;
+  --brush-enso-sheen: #dc8250;
+  --brush-glow: transparent;
+  /* The disc of paper the current icon rests on, raised from the bar */
+  --brush-disc: radial-gradient(circle at 50% 32%, #fff7e6 0%, #fbe9c9 55%, #f3d6a6 100%);
+  --brush-disc-shadow:
+    0 4px 10px -3px rgba(120, 62, 22, 0.42),
+    0 1px 2px rgba(120, 62, 22, 0.18),
+    inset 0 1px 1px rgba(255, 255, 255, 0.9),
+    inset 0 -3px 6px rgba(170, 105, 45, 0.16);
+}
+
+:root[data-tabbar='brush-rust'] .tabbar {
+  --brush-pane: #93300f;
+  --brush-pane-foot: #7a240a;
+  --brush-light: rgba(255, 196, 140, 0.12);
+  --brush-edge: rgba(250, 190, 120, 0.34);
+  --brush-grain: var(--brush-grain-light);
+  --brush-ink: #f0b46c;
+  --brush-sheen: #ffe6bd;
+  --brush-ink-current: var(--brush-ink);
+  --brush-label: #f1cf9c;
+  --brush-label-current: #fff3dc;
+  --brush-enso: #f2ac5c;
+  --brush-enso-sheen: #ffe2b2;
+  --brush-glow: rgba(255, 190, 110, 0.32);
+}
+
+/* ---------- The bar: a floating pane ---------- */
+:root[data-tabbar^='brush-'] {
+  /* The air beneath it, its head and foot a little deeper than the glass bar's, and the enso
+     reaching over its top edge: all of it room the page keeps clear (tabbar.css) */
+  --brush-air: 8px;
+  --tabbar-reach: calc(var(--brush-air) + 14px);
+  /* A light grain for the dark panes (--paper-grain is a dark one, for the cream) */
+  --brush-grain-light: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 .86  0 0 0 0 .66  0 0 0 .07 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+}
+
+.tabbar.tabbar--brush {
+  /* As wide as the screen on a phone; on a tablet, no wider than a phone's would be at most */
+  left: max(8px, (100vw - 600px) / 2);
+  right: max(8px, (100vw - 600px) / 2);
+  bottom: calc(var(--brush-air) + env(safe-area-inset-bottom));
+  padding: 6px 2px 5px;
+  /* Its words in the serif's capitals, a step smaller than the glass bar's, so each is whole
+     on one line in a fifth of the pane on a 360px phone (the longest: Namo Abhyas) */
+  --type-label-size: clamp(7.5px, 2.2vw - 0.5px, 9.5px);
+  --type-label-track: 0.05em;
+  /* Hidden: all the way below the screen's foot */
+  transform: translateY(calc(100% + var(--brush-air) + env(safe-area-inset-bottom) + 16px));
+}
+
+.tabbar.tabbar--brush.is-shown {
+  transform: none;
+}
+
+/* The pane, in place of the glass: colour lit softly from above, a faint grain, a hairline */
+.tabbar.tabbar--brush::before {
+  opacity: 1;
+  border-radius: 20px;
+  background:
+    var(--brush-grain),
+    radial-gradient(120% 90% at 50% 0%, var(--brush-light), transparent 70%),
+    linear-gradient(180deg, var(--brush-pane), var(--brush-pane-foot));
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  box-shadow:
+    inset 0 0 0 1px var(--brush-edge),
+    0 14px 30px -14px rgba(20, 10, 4, 0.6),
+    0 3px 8px -4px rgba(20, 10, 4, 0.3);
+}
+
+.tabbar.tabbar--brush::after {
+  display: none;
+}
+
+/* ---------- A tab: the icon, its words beneath ---------- */
+.tabbar--brush .tabbar__item {
+  --brush-icon-w: 44px;
+  --brush-icon-h: calc(var(--brush-icon-w) * 2 / 3);
+  --brush-icon-top: 7px;
+  /* The current tab's icon rises a little into its enso, and is drawn a little smaller, to
+     rest inside it; the enso, its glow and the press's ring centre on where it rests */
+  --brush-lift: 6px;
+  --brush-ring-mid: calc(var(--brush-icon-top) + var(--brush-icon-h) / 2 - var(--brush-lift));
+  --enso: 60px;
+  height: 60px;
+  justify-content: flex-start;
+  padding-top: var(--brush-icon-top);
+  gap: 4px;
+  color: var(--brush-label);
+  font-family: var(--font-serif);
+  font-optical-sizing: auto;
+  font-variation-settings: var(--serif-axes);
+  font-weight: 500;
+}
+
+.tabbar--brush .tabbar__item[aria-current='page'] {
+  color: var(--brush-label-current);
+  font-weight: 600;
+}
+
+.tabbar--brush .tabbar__item.is-live {
+  color: var(--brush-enso);
+}
+
+.tabbar--brush .tab-icon {
+  flex: none;
+  position: relative;
+  z-index: 1;
+  width: var(--brush-icon-w);
+  height: var(--brush-icon-h);
+  fill: var(--brush-ink);
+  stroke: none;
+  transition:
+    transform 250ms var(--ease),
+    translate 450ms var(--ease-icon),
+    scale 450ms var(--ease-icon),
+    fill var(--dur-quick) var(--ease-tone);
+}
+
+/* Teachings' open book has no brush drawing: its own, as large as it can be in the place */
+.tabbar--brush .tab-icon:not(.tab-icon--brush) {
+  width: var(--brush-icon-h);
+}
+
+.tabbar--brush .tabbar__item[aria-current='page'] > .tab-icon {
+  fill: var(--brush-ink-current);
+  stroke: none;
+  /* translate and scale compose with the press's transforms */
+  translate: 0 calc(-1 * var(--brush-lift));
+  scale: 0.9;
+}
+
+.tabbar--brush .tabbar__item > span {
+  position: relative;
+  z-index: 1;
+}
+
+/* The glass bar's wave under the current tab's name gives way to the brush stroke */
+.tabbar.tabbar--brush:not(.tabbar--text) .tabbar__item > span::after {
+  content: none;
+}
+
+/* ---------- The enso round the current tab ---------- */
+.tabbar--brush .tab-enso {
+  position: absolute;
+  z-index: 1;
+  left: 50%;
+  top: calc(var(--brush-ring-mid) - var(--enso) / 2);
+  width: var(--enso);
+  height: var(--enso);
+  margin-left: calc(var(--enso) / -2);
+  overflow: visible;
+  pointer-events: none;
+  fill: var(--brush-enso);
+  --brush-sheen: var(--brush-enso-sheen);
+  opacity: 0;
+  transition: opacity 260ms var(--ease-tone);
+}
+
+.tabbar--brush .tabbar__item[aria-current='page'] > .tab-enso {
+  opacity: 1;
+  transition-duration: 0s;
+}
+
+/* As it becomes current it is brushed on, clockwise from a little before the top, as the
+   ring was painted (heavy down the right, drying up the left): uncovered by a sweep that
+   opens round its middle (enso-brush). Drawn afresh as the bar first rises (TabBar), it waits
+   until the bar has risen most of the way. */
+.tabbar--brush .tabbar__item[aria-current='page'] > .tab-enso {
+  animation: enso-brush 950ms linear backwards;
+}
+
+.tabbar--brush.is-greeting .tabbar__item[aria-current='page'] > .tab-enso {
+  animation-delay: 420ms;
+}
+
+/* Its glow: the warm light the gold gives off, close round the ring (on cream, a raised
+   disc of paper inside it instead) */
+.tabbar--brush .tabbar__item::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: calc(var(--brush-ring-mid) - var(--enso) * 0.6);
+  width: calc(var(--enso) * 1.2);
+  height: calc(var(--enso) * 1.2);
+  margin-left: calc(var(--enso) * -0.6);
+  border-radius: 50%;
+  background: radial-gradient(closest-side, var(--brush-glow) 0%, var(--brush-glow) 38%, transparent 100%);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 300ms var(--ease-tone);
+}
+
+.tabbar--brush .tabbar__item[aria-current='page']::before {
+  opacity: 1;
+  transition: opacity 700ms var(--ease-tone) 150ms;
+}
+
+:root[data-tabbar='brush-cream'] .tabbar--brush .tabbar__item::before {
+  top: calc(var(--brush-ring-mid) - var(--enso) * 0.39);
+  width: calc(var(--enso) * 0.78);
+  height: calc(var(--enso) * 0.78);
+  margin-left: calc(var(--enso) * -0.39);
+  background: var(--brush-disc);
+  box-shadow: var(--brush-disc-shadow);
+  transform: scale(0.86);
+  transition:
+    opacity 260ms var(--ease-tone),
+    transform 260ms var(--ease-tone);
+}
+
+:root[data-tabbar='brush-cream'] .tabbar--brush .tabbar__item[aria-current='page']::before {
+  transform: none;
+  transition:
+    opacity 500ms var(--ease-tone) 80ms,
+    transform 700ms var(--ease-icon) 80ms;
+}
+
+/* ---------- The stroke the current tab's name rests on ---------- */
+.tabbar--brush .tab-stroke {
+  position: absolute;
+  left: 50%;
+  top: calc(100% + 2px);
+  width: 40px;
+  height: 5px;
+  margin-left: -20px;
+  overflow: visible;
+  fill: var(--brush-enso);
+  --brush-sheen: var(--brush-enso-sheen);
+  pointer-events: none;
+  /* Drawn out from the left, as the glass bar's wave is */
+  transform: scaleX(0);
+  transform-origin: 6% 50%;
+  opacity: 0.9;
+  transition: transform 220ms ease-in;
+}
+
+.tabbar--brush .tabbar__item[aria-current='page'] .tab-stroke {
+  transform: none;
+  transition: transform 700ms var(--ease-icon) 380ms;
+}
+
+/* ---------- Pressing ---------- */
+/* The ring a release spreads, from the icon's middle, in the enso's colour */
+.tabbar--brush:not(.tabbar--text) .tabbar__item::after {
+  top: var(--brush-ring-mid);
+  border-color: var(--brush-enso);
+}
+
+/* Released, a brush icon is painted again, left to right, as it springs back */
+.tabbar--brush .tab-icon--brush[data-play] {
+  -webkit-mask: linear-gradient(90deg, #000 40%, transparent 60%) 0 0 / 260% 100% no-repeat;
+  mask: linear-gradient(90deg, #000 40%, transparent 60%) 0 0 / 260% 100% no-repeat;
+  animation: brush-paint 620ms cubic-bezier(0.35, 0.2, 0.2, 1) backwards;
+}
+
+/* The drawings the tabs use, kept out of the way */
+.tabbar__brushes {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+}
+
+/* The enso's sweep: a wedge from its middle, its edge reaching well past the ring, opening
+   from 24deg before the top round to a full turn. A polygon (its centre, then 13 points along
+   the sweep's arc, 76% out) at eleven moments, the ease (cubic-bezier(.45, .1, .25, 1)) baked
+   into how far each has turned, so it runs linear between them */
+@keyframes enso-brush {
+  0% {
+    clip-path: polygon(50% 50%, 19.1% -19.4%, 19.1% -19.4%, 19.1% -19.4%, 19.1% -19.4%, 19.1% -19.4%, 19.1% -19.4%, 19.1% -19.4%, 19.1% -19.4%, 19.1% -19.4%, 19.1% -19.4%, 19.1% -19.4%, 19.1% -19.4%, 19.1% -19.4%);
+  }
+  10% {
+    clip-path: polygon(50% 50%, 19.1% -19.4%, 20.6% -20.1%, 22.1% -20.7%, 23.6% -21.3%, 25.1% -21.8%, 26.7% -22.3%, 28.2% -22.8%, 29.8% -23.3%, 31.3% -23.7%, 32.9% -24.1%, 34.5% -24.4%, 36.1% -24.7%, 37.7% -25%);
+  }
+  20% {
+    clip-path: polygon(50% 50%, 19.1% -19.4%, 24.1% -21.5%, 29.2% -23.1%, 34.5% -24.4%, 39.8% -25.3%, 45.2% -25.8%, 50.6% -26%, 56% -25.8%, 61.4% -25.1%, 66.7% -24.1%, 71.9% -22.8%, 77% -21%, 82% -18.9%);
+  }
+  30% {
+    clip-path: polygon(50% 50%, 19.1% -19.4%, 31.1% -23.6%, 43.7% -25.7%, 56.5% -25.7%, 69% -23.6%, 81.1% -19.4%, 92.2% -13.2%, 102.2% -5.2%, 110.7% 4.3%, 117.5% 15.1%, 122.4% 26.8%, 125.2% 39.3%, 126% 52%);
+  }
+  40% {
+    clip-path: polygon(50% 50%, 19.1% -19.4%, 40.7% -25.4%, 63.2% -24.8%, 84.5% -17.7%, 102.8% -4.7%, 116.5% 13.1%, 124.3% 34.2%, 125.7% 56.6%, 120.5% 78.5%, 109.1% 97.8%, 92.5% 113%, 72.2% 122.7%, 50% 126%);
+  }
+  50% {
+    clip-path: polygon(50% 50%, 19.1% -19.4%, 48.1% -26%, 77.4% -20.9%, 102.5% -4.9%, 119.6% 19.4%, 126% 48.5%, 120.7% 77.8%, 104.7% 102.8%, 80.2% 119.7%, 51.1% 126%, 21.9% 120.6%, -3.1% 104.4%, -19.9% 79.9%);
+  }
+  60% {
+    clip-path: polygon(50% 50%, 19.1% -19.4%, 52.6% -26%, 85.6% -17.1%, 111.5% 5.3%, 124.8% 36.7%, 123.1% 70.9%, 106.6% 100.8%, 78.6% 120.4%, 44.8% 125.8%, 12.1% 115.9%, -12.9% 92.7%, -25.2% 60.8%, -22.3% 26.7%);
+  }
+  70% {
+    clip-path: polygon(50% 50%, 19.1% -19.4%, 55.4% -25.8%, 90.4% -14.4%, 115.9% 12.1%, 126% 47.5%, 118.2% 83.5%, 94.4% 111.7%, 60.2% 125.3%, 23.6% 121.3%, -6.8% 100.5%, -23.9% 67.9%, -23.6% 31.1%, -6.1% -1.3%);
+  }
+  80% {
+    clip-path: polygon(50% 50%, 19.1% -19.4%, 56.9% -25.7%, 93% -12.7%, 118.1% 16.3%, 125.9% 53.8%, 114.4% 90.4%, 86.4% 116.7%, 49.2% 126%, 12.2% 116%, -15.2% 89.1%, -26% 52.3%, -17.4% 14.9%, 8.3% -13.5%);
+  }
+  90% {
+    clip-path: polygon(50% 50%, 19.1% -19.4%, 57.7% -25.6%, 94.3% -11.8%, 119.1% 18.5%, 125.7% 57%, 112.2% 93.7%, 82.2% 118.9%, 43.7% 125.7%, 6.8% 112.6%, -18.6% 82.8%, -25.8% 44.4%, -13% 7.4%, 16.6% -18.2%);
+  }
+  100% {
+    clip-path: polygon(50% 50%, 19.1% -19.4%, 57.9% -25.6%, 94.7% -11.5%, 119.4% 19.1%, 125.6% 57.9%, 111.5% 94.7%, 80.9% 119.4%, 42.1% 125.6%, 5.3% 111.5%, -19.4% 80.9%, -25.6% 42.1%, -11.5% 5.3%, 19.1% -19.4%);
+  }
+}
+
+@keyframes brush-paint {
+  from {
+    -webkit-mask-position: 100% 0;
+    mask-position: 100% 0;
+  }
+  to {
+    -webkit-mask-position: 0 0;
+    mask-position: 0 0;
+  }
+}
+
+/* Reduced motion: the bar is simply there once you scroll; the enso and the stroke fade in
+   rather than being brushed on (the keyframes end at once: base.css) */
+@media (prefers-reduced-motion: reduce) {
+  .tabbar.tabbar--brush {
+    transform: none;
+  }
+  .tabbar--brush .tab-stroke {
+    transform: none;
+    opacity: 0;
+    transition: opacity 220ms var(--ease-tone);
+  }
+  .tabbar--brush .tabbar__item[aria-current='page'] .tab-stroke {
+    opacity: 0.9;
+    transition: opacity 450ms var(--ease-tone) 100ms;
+  }
+}
