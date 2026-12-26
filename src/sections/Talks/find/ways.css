@@ -108,8 +108,8 @@
 
 .ways--plain .ways__one {
   min-height: 44px;
-  /* Closer on a small phone, so that the minutes keep to one line */
-  padding-inline: clamp(4px, 4px + (100vw - 360px) * 0.13, 9px);
+  /* Closer on a small phone, so that the minutes keep to one line; a narrow place has its own (--way-room) */
+  padding-inline: var(--way-room, clamp(4px, 4px + (100vw - 360px) * 0.13, 9px));
 }
 
 .ways--plain .ways__one:has(:checked) {

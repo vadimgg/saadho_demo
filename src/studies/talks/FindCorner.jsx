@@ -107,8 +107,12 @@ export function FindCorner({ words, subject, everything, saved, topics, index, a
       className={cx('find-corner', 'container', narrowed && 'is-narrowed', finding && 'is-finding', paper.open && 'has-paper', paper.beside && 'is-beside')}
     >
       <div className="find-corner__side">
-        <div className="find-corner__head" data-part="find">
-          {tools}
+        {tools && (
+          <div className="find-corner__tools" data-part="find" data-part-in="line">
+            {tools}
+          </div>
+        )}
+        <div className="find-corner__head">
           <div className="find-corner__top" ref={top}>
             <div className="find-corner__name">
               <h1 className="find-corner__title t-title" tabIndex={-1}>
@@ -121,7 +125,7 @@ export function FindCorner({ words, subject, everything, saved, topics, index, a
                   className="find-corner__back"
                   {...everything.link}
                   // While it is being searched in, only the subject goes
-                  {...(finding && { onClick: (e) => { e.preventDefault(); choose({ topic: null, tag: null, q: search.q }); } })}
+                  {...(finding && { onClick: (e) => { e.preventDefault(); choose({ topic: null, tag: null, q: search.q }); field.current.focus(); } })}
                   aria-label={`${words.heads.back} ${words.heads.allTalks}`}
                 >
                   <PenIcon name="close" />
@@ -207,7 +211,7 @@ function useFocusBack(root, seeking) {
   const was = useRef(seeking);
   useEffect(() => {
     if (was.current && !seeking && document.activeElement === document.body) {
-      [...root.current.querySelectorAll('.find-corner__search')].find((el) => el.offsetWidth)?.focus({ preventScroll: true });
+      [...root.current.querySelectorAll('.find-corner__search')].find((el) => el.checkVisibility({ visibilityProperty: true }))?.focus({ preventScroll: true });
     }
     was.current = seeking;
   }, [root, seeking]);

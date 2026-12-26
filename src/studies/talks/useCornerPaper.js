@@ -24,6 +24,11 @@ export function useCornerPaper(root, off) {
   // What was pressed, and whether by the keyboard
   const from = useRef(null);
   const isOpen = open && !off;
+  // Back on a wide screen it begins closed again
+  if (off && open) {
+    setOpen(false);
+    setBeside(false);
+  }
 
   const close = useCallback(() => {
     if (!root.current.classList.contains('has-paper')) return;

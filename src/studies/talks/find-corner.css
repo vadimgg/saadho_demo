@@ -18,12 +18,14 @@
 
 .find-corner__back {
   --pen: 15px;
+  position: relative;
+  top: -2px;
   display: inline-grid;
   place-items: center;
   width: 44px;
   height: 44px;
   /* The line it is on gets no higher */
-  margin-block: -10px;
+  margin: -14px 0 -10px -6px;
   vertical-align: middle;
   color: var(--ink-3);
 }
@@ -120,6 +122,14 @@
   }
 }
 
+/* ---------- The studies' menus: over the film beside, so the cell is as it will be ---------- */
+.find-corner__tools {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  pointer-events: auto;
+}
+
 /* ---------- A narrow screen: the newest, and after it the name and the two words in one row. Once something is
    chosen no film stands large, and the row is at the page's top ---------- */
 @media (max-width: 1023px) {
@@ -128,6 +138,8 @@
     display: flex;
     flex-wrap: wrap;
     align-items: center;
+    /* Under a long name the two words begin where it does */
+    justify-content: space-between;
     min-height: 48px;
   }
 
@@ -136,8 +148,8 @@
   }
 
   .find-corner__words {
-    gap: 14px;
-    margin-inline: auto -12px;
+    gap: 8px;
+    margin-right: -12px;
   }
 
   .find-corner__search {
@@ -170,9 +182,21 @@
   .find-corner:not(.is-narrowed, .is-finding) .find-corner__title {
     visibility: visible;
   }
+
+  .find-corner:not(.is-narrowed, .is-finding) .find-corner__tools {
+    position: absolute;
+    z-index: 2;
+    top: calc(var(--nav-h) + 12px);
+    right: var(--gutter);
+  }
 }
 
 @media (max-width: 699px) {
+  /* They are one press away on the sheet, and the films come sooner */
+  .find-corner__near {
+    display: none;
+  }
+
   /* The newest from edge to edge, right under the header */
   .find-corner:not(.is-narrowed, .is-finding) {
     --list-top: 0px;
@@ -202,12 +226,18 @@
     pointer-events: none;
   }
 
+  .find-corner__tools {
+    position: absolute;
+    z-index: 1;
+    top: 12px;
+    right: calc(100% + var(--corner-gap) + 12px);
+  }
+
   .find-corner__head {
     isolation: isolate;
     position: relative;
   }
 
-  /* The studies' menus lie at the column's right, over nothing */
   .find-corner:is(.has-paper, .is-finding) .find-corner__head {
     position: sticky;
     top: calc(var(--nav-h) + var(--corner-top));
