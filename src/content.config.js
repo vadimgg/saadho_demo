@@ -2,6 +2,7 @@ import { defineCollection } from 'astro:content';
 import { file, glob } from 'astro/loaders';
 import { z } from 'astro/zod';
 import { MARK_SETS } from '#components/icons/markSets.js';
+import { formWords } from '#forms/words.js';
 
 /* What content/ and assets/images.yaml may hold. A file that doesn't fit stops the build and is
    named, with what is wrong in it. What a page's sections may hold is with each section
@@ -50,4 +51,7 @@ export const image = z.strictObject({
 });
 const images = defineCollection({ loader: file('assets/images.yaml'), schema: image });
 
-export const collections = { pages, images };
+/** The forms' words: content/forms/ask.yaml is the form "ask"; shared.yaml, what they all say. */
+const forms = defineCollection({ loader: glob({ base: './content/forms', pattern: '*.yaml' }), schema: formWords });
+
+export const collections = { pages, images, forms };

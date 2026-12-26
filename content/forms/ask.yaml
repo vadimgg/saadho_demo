@@ -1,0 +1,22 @@
+# A question to Gurudev: the question first, then the person's details.
+# To put it on a page, inside a section:  <Cta form="ask" label="Ask Gurudev" />
+#
+# Prototype: draft copy, pending editorial approval.
+
+# A form that asks for a question, then the details
+kind: ask
+
+# What stands on the empty page, and what it says if it is left empty
+question: What would you like to ask?
+missing: Write your question here first
+# On to the details; back to the question
+continue: Continue
+edit: Edit
+send: Send my question
+
+# Once it is sent
+done:
+  # The emblem painted at the head (sangha, bhakti, seva…: src/components/icons/emblems.js)
+  emblem: bhakti
+  title: Your question is on its way to Gurudev
+  text: Thank you for asking from the heart.

@@ -16,7 +16,7 @@ export function useUnfoldSheet(parts, controllerRef, config) {
         bare,
         travel: (anchor) => latest.current.travel?.(anchor) ?? [],
         swapWords: () => latest.current.swapWords?.(),
-        onVisibilityChange: (anchor) => latest.current.onVisibilityChange?.(anchor),
+        onStateChange: (state) => latest.current.onStateChange?.(state),
         onWidth: () => latest.current.onWidth?.(),
         onClosed: () => latest.current.onClosed?.(),
       },

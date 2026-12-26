@@ -1,4 +1,4 @@
-import { SATSANG_STACKED } from '#lib/breakpoints.js';
+import { STACKED } from '#lib/breakpoints.js';
 import { afterAnimations, afterTransitions, prefersReducedMotion as still } from '#lib/motion.js';
 
 // The sheet stays full-screen behind a moving outline. Its travellers share the outline's
@@ -83,14 +83,23 @@ function unfolding(a, b, pace, bow) {
 
 /* ------------------------------------------------------------------ the panel */
 
+/**
+ * parts: the sheet's elements (UnfoldSheet.jsx).
+ * open(anchor): where it unfolds from:
+ *   button        what was pressed: the paper comes from its shape and goes back to it, and so does focus
+ *   column?       on a wide screen, the words it stands over, from their left edge; else it stands
+ *                 centred on the button
+ *   label?, line? the words and the line of a text button, for a panel whose `travel` takes them along
+ *   touch?        pressed with a finger, so no field is focused and no keyboard comes up unasked
+ */
 export class UnfoldMotion {
-  constructor(parts, { travel, bare, onVisibilityChange, onWidth, onClosed, swapWords }) {
-    Object.assign(this, parts, { travel, bare, onVisibilityChange, onWidth, onClosed, swapWords });
+  constructor(parts, { travel, bare, onStateChange, onWidth, onClosed, swapWords }) {
+    Object.assign(this, parts, { travel, bare, onStateChange, onWidth, onClosed, swapWords });
     this.state = 'closed';
     this.playing = [];
     this.run = 0;
     this.pulled = 0;
-    this.stacked = matchMedia(SATSANG_STACKED);
+    this.stacked = matchMedia(STACKED);
     this.listeners = new AbortController();
 
     this.listen(this.air, 'click', () => this.close());
@@ -130,10 +139,8 @@ export class UnfoldMotion {
 
   setState(state) {
     this.state = state;
-    const visible = state === 'opening' || state === 'open';
-    if (this.dialog.classList.contains('is-on') === visible) return;
-    this.dialog.classList.toggle('is-on', visible);
-    this.onVisibilityChange(visible ? this.anchor : null);
+    this.dialog.classList.toggle('is-on', state === 'opening' || state === 'open');
+    this.onStateChange(state);
   }
 
   destroy() {
@@ -182,9 +189,10 @@ export class UnfoldMotion {
     let x = (screenW - w) / 2;
     let y = free.y + free.h - bottom - h;
     if (!this.stacked.matches) {
-      // Over the hero's words, its button as near as it can be to the one you pressed
-      x = clamp(this.anchor.column.getBoundingClientRect().left, edge('Left'), screenW - w - edge('Right'));
-      const from = rectOf(this.anchor.button);
+      // Over the words the button closes, its own button as near as it can be to the one you pressed
+      const { button, column } = this.anchor;
+      const from = rectOf(button);
+      x = clamp(column ? rectOf(column).x : from.x + (from.w - w) / 2, edge('Left'), screenW - w - edge('Right'));
       const under = parseFloat(css.getPropertyValue('--nav-h')) + 8;
       const roof = free.y + (!typing && h <= free.h - under - bottom ? under : top);
       const footing = this.foot.offsetTop + 30;
@@ -336,7 +344,8 @@ export class UnfoldMotion {
     if (this.state === 'closing') return this.turn('opening');
     if (this.state !== 'closed' || !anchor) return;
     this.anchor = anchor;
-    const { button, touch } = anchor;
+    const { button, column, touch } = anchor;
+    this.dialog.classList.toggle('hp--centred', !column);
     button.classList.remove('hp-landed');
     this.dialog.showModal();
     this.sheet = null;

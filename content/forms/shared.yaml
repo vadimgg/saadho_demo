@@ -1,0 +1,35 @@
+# The words every form shares: what it asks of a person, and what its panel says as it works.
+#
+# Prototype: draft copy, pending editorial approval.
+
+kind: shared
+
+# The cross at the panel's corner (read out by screen readers), and the last button of a question
+close: Close
+# Read out while it is on its way (on screen, a wave runs through the button)
+sending: Sending
+# When it couldn't be sent. What was written stays
+failure: We couldn’t send that just now. Please try again.
+
+# Each field's name, and what it says beside it when it is empty (missing) or doesn't look right
+# (invalid). City and Country stand side by side, so theirs are short
+fields:
+  name:
+    label: Name
+    missing: Please add your name
+  email:
+    label: Email
+    missing: Please add your email
+    invalid: Please check your email
+  phone:
+    label: WhatsApp number
+    missing: Please add your number
+    invalid: Please check your number
+  city:
+    label: City
+    missing: Please add
+  country:
+    label: Country
+    missing: Please choose
+  # The list of codes before the number (+91), for screen readers
+  dial: Country code

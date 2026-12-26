@@ -1,0 +1,23 @@
+# Joining the Sunday Satsang: a person's details, then the link to the WhatsApp group.
+# To put it on a page, inside a section:  <Cta form="join" label="Join on Sunday" />
+#
+# Prototype: draft copy, pending editorial approval.
+
+# A form that asks for the details and gives a link back
+kind: join
+
+title: Join the Sunday Satsang
+intro: Leave your details and you’ll receive the link to our WhatsApp group, where the live link is shared every Sunday.
+
+# Once it is sent
+done:
+  # The emblem painted at the head (sangha, bhakti, seva…: src/components/icons/emblems.js)
+  emblem: sangha
+  title: You are registered
+  text: 'One last step: join the Saadho Satsang WhatsApp group. Every Sunday, the link to the live Satsang is shared there.'
+  # {when} is the next Satsang's day and time. On a page that doesn't know it, this line is left out
+  note: 'Next Satsang: {when}. The live link opens after 7:30 AM.'
+  # The button that opens the group, and the link's own small button
+  action: Join the WhatsApp group
+  copy: Copy link
+  copied: Copied
