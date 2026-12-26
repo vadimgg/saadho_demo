@@ -1,0 +1,138 @@
+/* A gallery as a wall of lamps on the night (GalleryRows.jsx): the photos in justified rows
+   across the page's container, each whole in its own shape, every row filled to both edges
+   but the last; each photo comes into its light as the reader reaches its row. */
+
+.gallery-rows {
+  /* The height a row is laid to before it is stretched to fill the width, so the wall's scale:
+     on a phone a landscape fills a row and portraits go two or three to one, on a laptop four
+     or five photos to a row (geometry, by eye) */
+  --row-h: clamp(8rem, 8rem + 96 * var(--type-grow), 14rem);
+  /* How much taller than that a row may grow, when it holds few or wide photos: enough for a
+     landscape alone on a phone's row to fill it, short of a photo alone on a laptop's row
+     becoming a poster (geometry) */
+  --row-reach: 2;
+  /* Between photos side by side close, and between rows wider, so a caption reads as its
+     photo's, not as the next row's */
+  --wall-gap-x: var(--section-text-gap);
+  --wall-gap-y: var(--section-item-gap);
+  /* A caption close under its photo, nearer it than the row below */
+  --caption-gap: 0.6rem;
+  /* A photo not yet in its light: unlit (--photo-unlit), and a little sunk into the night; its
+     caption fainter still, as words beside a lamp not yet lit */
+  --lamp-unlit: 0.82;
+  --caption-unlit: 0.3;
+  /* Photos reached together are lit this far apart, so a row lights as one slow wave from the
+     left, several coming into their light at once; however many are reached together (a quick
+     scroll), none waits longer than a photo takes to light, so the last of many is never kept
+     in the dark; and a caption comes a beat after its photo */
+  --lamp-pace: calc(var(--dur-bloom) / 4);
+  --lamp-wait-most: var(--dur-settle);
+  --caption-beat: var(--dur-slow);
+}
+
+.gallery-rows__head {
+  max-width: var(--measure);
+}
+
+/* ---------- The wall ----------
+   Each photo's width grows from its row height times its shape, by its shape: so every photo in
+   a row grows to the same height, keeps its whole shape, and the row fills the width. Rows
+   align at the top, so captions hang under their photos and a missing one takes no room */
+.gallery-rows__wall {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: var(--wall-gap-y) var(--wall-gap-x);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Last in the wall, so always on its last row, a filler takes almost all that row's spare
+   width, so its photos keep the wall's height and the row stops where they end, as a
+   paragraph's last line does. It takes back the gap before it, so it never wraps to a row of
+   its own */
+.gallery-rows__wall::after {
+  content: '';
+  flex: 100000 1 0;
+  margin-inline-start: calc(var(--wall-gap-x) * -1);
+}
+
+/* The cap is a height too (the reach times its shape), so the photos of a row reach it
+   together and stay one height */
+.gallery-rows__lamp {
+  flex: var(--ar) 1 calc(var(--ar) * var(--row-h));
+  min-width: 0;
+  max-width: calc(var(--ar) * var(--row-h) * var(--row-reach));
+}
+
+/* A gallery of one: its photo at the tallest a row may be (narrower where the screen is) */
+.gallery-rows__lamp:only-child {
+  flex-basis: calc(var(--ar) * var(--row-h) * var(--row-reach));
+}
+
+.gallery-rows__figure {
+  margin: 0;
+}
+
+/* Whole, in its own shape (its width or its guess at 3:2: the size in the content keeps it
+   while it loads); a plate of the night a shade lighter until it does */
+.gallery-rows__photo {
+  display: block;
+  height: auto;
+  aspect-ratio: var(--ar);
+  border-radius: var(--r-sm);
+  background: var(--bark-2);
+}
+
+/* Its caption in the section's quieter ink, wrapping within the photo's width, a long word
+   broken rather than spilling past it */
+.gallery-rows__caption {
+  margin-top: var(--caption-gap);
+  color: var(--section-ink-2);
+  overflow-wrap: break-word;
+  text-wrap: pretty;
+}
+
+/* ---------- Coming into the light ----------
+   A photo waits unlit until the reader reaches its row, then eases into its light, those
+   reached together one after another from the left (useArrivals: --i, --from), its caption a
+   beat after. Light only: nothing moves or grows. One reached unseen is simply lit
+   (data-arrived, base.css) */
+.gallery-rows__lamp {
+  --wait: min(max(0, var(--i) - var(--from)) * var(--lamp-pace), var(--lamp-wait-most));
+}
+
+.gallery-rows__photo {
+  filter: var(--photo-unlit);
+  opacity: var(--lamp-unlit);
+  transition:
+    filter var(--dur-slow) var(--ease-tone),
+    opacity var(--dur-slow) var(--ease-tone);
+}
+
+.gallery-rows__lamp.is-lit .gallery-rows__photo {
+  filter: none;
+  opacity: 1;
+  transition:
+    filter var(--dur-settle) var(--ease-bloom) var(--wait),
+    opacity var(--dur-settle) var(--ease-bloom) var(--wait);
+}
+
+.gallery-rows__caption {
+  opacity: var(--caption-unlit);
+  transition: opacity var(--dur-slow) var(--ease-tone);
+}
+
+.gallery-rows__lamp.is-lit .gallery-rows__caption {
+  opacity: 1;
+  transition: opacity var(--dur-bloom) var(--ease-tone) calc(var(--wait) + var(--caption-beat));
+}
+
+/* Reduced motion: the light still comes, a change of light and not travel, but a row lights as
+   one: the lamps lit one after another along it would read as light travelling across */
+@media (prefers-reduced-motion: reduce) {
+  .gallery-rows {
+    --lamp-pace: 0s;
+  }
+}

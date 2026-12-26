@@ -1,0 +1,154 @@
+/* Related, as a path to another page (RelatedPath.jsx): the words, then the page as a quiet
+   card that is one link. Under each other and centred on a phone; side by side with room. */
+
+.related-path__frame {
+  container-type: inline-size;
+}
+
+.related-path__spread {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--section-head-gap);
+  max-width: 62rem;
+  margin-inline: auto;
+}
+
+.related-path__words {
+  max-width: var(--measure);
+  text-align: center;
+}
+
+/* The head runs on into the line under it, so the words read as one passage */
+.related-path__head {
+  margin-bottom: 0;
+}
+
+/* The line that stands out: the clay capitals of a label, on a line of its own */
+.related-path__note {
+  margin-top: var(--section-item-gap);
+  color: var(--section-accent);
+  text-wrap: balance;
+}
+
+.related-path__body {
+  margin-top: var(--section-text-gap);
+  color: var(--section-ink);
+  text-wrap: pretty;
+}
+
+.related-path__body > * + * {
+  margin-top: var(--section-para-gap);
+}
+
+/* ---------- The card ----------
+   A sheet a shade lighter than the page with the photograph printed on it, inset by a margin
+   of the sheet as a print on a card is; its own stacking context, so the print's blend stays
+   on it. The whole of it the link. */
+.related-path__card {
+  /* The sheet's margin round the print, and the room round the words under it */
+  --card-pad: clamp(10px, 3cqi, 14px);
+  --card-words: clamp(14px, 4cqi, 18px);
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 27rem;
+  padding: var(--card-pad);
+  border-radius: var(--r-lg);
+  background: var(--paper-sheet);
+  box-shadow: 0 0 0 1px var(--edge-soft), var(--shadow-sm);
+  color: var(--section-ink);
+  text-align: start;
+  -webkit-tap-highlight-color: transparent;
+  transition: box-shadow var(--dur-slow) var(--ease-tone);
+}
+
+/* The print (BloomPhoto sizes itself by its parent's box), its corners following the card's */
+.related-path__photo {
+  position: relative;
+  aspect-ratio: 3 / 2;
+  border-radius: calc(var(--r-lg) - var(--card-pad));
+}
+
+.related-path__about {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: var(--card-words);
+  padding-top: calc(var(--card-words) + var(--card-pad));
+}
+
+/* Without a print, the words keep the same room on every side */
+.related-path__about:only-child {
+  padding-top: var(--card-words);
+}
+
+.related-path__title {
+  text-wrap: balance;
+}
+
+.related-path__text {
+  margin-top: 6px;
+  color: var(--section-ink-2);
+}
+
+/* The link's words, as a MoreLink's: clay, with the brush arrow */
+.related-path__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: var(--section-text-gap);
+  color: var(--section-accent);
+  transition: color var(--dur) var(--ease);
+}
+
+/* Hovered or focused, the arrow leans on and the clay deepens, and the card is lifted a little
+   further off the page by its shadow (a change of light, not a movement) */
+@media (hover: hover) {
+  .related-path__card:hover {
+    --lean: 1;
+    box-shadow: 0 0 0 1px var(--edge-soft), var(--shadow-md);
+  }
+
+  .related-path__card:hover .related-path__link {
+    color: var(--clay-700);
+  }
+}
+
+.related-path__card:focus-visible {
+  --lean: 1;
+  border-radius: var(--r-lg);
+}
+
+.related-path__card:focus-visible .related-path__link {
+  color: var(--clay-700);
+}
+
+.related-path__card:active {
+  --push: 1;
+}
+
+/* ---------- Side by side, with room ----------
+   The words from one edge beside the card, from where both columns hold a comfortable line
+   and the title's few words a line */
+@container (min-width: 52rem) {
+  .related-path__spread {
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    gap: clamp(3rem, 8cqi, 6.5rem);
+  }
+
+  .related-path__words {
+    flex: 1 1 0;
+    max-width: 30rem;
+    text-align: start;
+  }
+
+  .related-path__card {
+    flex: 1 1 0;
+    max-width: 28rem;
+  }
+}

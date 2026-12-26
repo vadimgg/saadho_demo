@@ -1,0 +1,352 @@
+/* =========================================================
+   Header shell (Navbar.jsx): still. Nothing moves; only light changes.
+
+   .nav--light       over a dark surface (photo, dark sections): cream text
+   .nav--glass       scrolled: a pane of glass behind the bar
+   .nav--glass-dark  …and that glass is smoky (over the photo / dark sections)
+   .nav--panel       a section card is open: the sheet unfolds, other links step back
+   .nav--menu        phone menu open: the bar clears over the menu's ripple, the waves cross
+   .nav--folding     just let go: the bar keeps its paper while the sheet folds up
+   .nav--switching   moved straight from one panel to the next
+
+   The parts each style themselves: nav-links.css, section-panel.css, donate.css,
+   account-menu.css, signin-menu.css, drop-card.css, menu-button.css.
+   (--bloom, the colour bloom's radius, is registered in styles/motion.css)
+   ========================================================= */
+
+.nav {
+  --h: var(--nav-h);
+  /* Tone: how the header's light changes (glass, shade, text, the sheet's bar).
+     Everything tonal shares it, so nothing changes colour ahead of the rest.
+     At rest it is quick: scrolling carries dark and light sections under the bar fast,
+     and the text has to keep up. Opening a sheet is gentler (.nav--panel / .nav--menu);
+     letting go is gentlest and waits for the sheet to fold up first (.nav--folding). */
+  --tone: var(--dur-quick);
+  --tone-delay: 0ms;
+  --tone-t: var(--tone) var(--ease-tone) var(--tone-delay);
+  --panel-h: 280px;   /* the open panel's height, measured (useNavSheet) */
+  --list-w: 400px;
+  /* When a panel's list and photo begin to arrive: on first opening, just behind the
+     fold's edge; moving between links (.nav--switching), as soon as the last list
+     has faded, so there is no empty pause */
+  --enter: 280ms;
+  /* The colour bloom (--dur-bloom, --ease-bloom) begins just after the list */
+  --bloom-delay: calc(var(--enter) + 60ms);
+  /* The sheet's unfold and fold, shared by everything that moves with it (Donate's fill) */
+  --sheet-unfold: var(--unfold) 90ms;
+  --sheet-fold: var(--fold) 40ms;
+
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: var(--z-header);
+  height: var(--h);
+  /* The header's text colour, as a variable: anything with its own colour transition
+     takes var(--fg) rather than inheriting. (Inheriting from a parent that is itself
+     transitioning makes the browser restart the child's transition every frame, so
+     the links lag far behind the rest; that was the slow change while scrolling.) */
+  --fg: var(--ink);
+  color: var(--fg);
+  transition: color var(--tone-t);
+}
+
+.nav--panel,
+.nav--menu {
+  --tone: var(--tone-sheet-open);
+}
+
+/* The phone menu's ripple spreads under the bar: the glass clears and the logo turns to
+   clay once it has (--menu-delay: quick from the ☰, later from the bottom bar) */
+.nav--menu {
+  --tone-delay: var(--menu-delay, 160ms);
+}
+
+/* Just let go: the bar keeps its paper while the sheet below folds up into it,
+   then clears with the text */
+.nav--folding {
+  --tone: var(--tone-sheet-fold);
+  --tone-delay: var(--tone-sheet-fold-delay);
+}
+
+.nav--switching {
+  --enter: 160ms;
+}
+
+.nav--light {
+  --fg: var(--on-dark);
+}
+
+/* ---------- A soft shade under the header while it floats over a photo,
+   so cream text reads even over bright sky and leaves ---------- */
+.nav__scrim {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 170%;
+  z-index: -3;
+  pointer-events: none;
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--shade) 46%, transparent) 0%,
+    color-mix(in srgb, var(--shade) 26%, transparent) 45%,
+    transparent 100%
+  );
+  opacity: 0;
+  transition: opacity var(--tone-t);
+}
+
+.nav--light:not(.nav--glass) .nav__scrim {
+  opacity: 1;
+}
+
+.nav__logo svg {
+  filter: drop-shadow(0 1px 10px transparent);
+  transition: filter var(--tone-t);
+}
+
+.nav--light .nav__logo svg {
+  filter: drop-shadow(0 1px 10px color-mix(in srgb, var(--shade) 30%, transparent));
+}
+
+/* ---------- Glass ----------
+   Two panes cross-fade (gradients can't animate between each other):
+   ::before  milky glass, for the cream page
+   ::after   smoky glass, for the photo and dark sections */
+.nav::before,
+.nav::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    opacity var(--tone-t),
+    box-shadow var(--tone-t);
+}
+
+.nav::before {
+  background:
+    var(--glass-milky-sheen),
+    linear-gradient(180deg, color-mix(in srgb, var(--glass-milky) 72%, transparent) 0%, color-mix(in srgb, var(--paper) 50%, transparent) 100%);
+  backdrop-filter: var(--glass-milky-filter);
+  -webkit-backdrop-filter: var(--glass-milky-filter);
+  box-shadow: var(--glass-milky-edges);
+}
+
+.nav::after {
+  background:
+    var(--glass-smoky-sheen),
+    linear-gradient(180deg, color-mix(in srgb, var(--glass-smoky) 50%, transparent) 0%, color-mix(in srgb, var(--glass-smoky) 28%, transparent) 100%);
+  backdrop-filter: var(--glass-smoky-filter);
+  -webkit-backdrop-filter: var(--glass-smoky-filter);
+  box-shadow: var(--glass-smoky-edges);
+}
+
+.nav--glass:not(.nav--glass-dark)::before,
+.nav--glass-dark::after {
+  opacity: 1;
+}
+
+/* ---------- The sheet ----------
+   Hovering a section turns the header into one solid cream surface, in two parts
+   that meet without a seam:
+     .nav__sheet  the bar itself. It fades in over the glass (which stays, so the page
+                  under the bar is always blurred), at the same pace as the text turns
+                  to ink: the two change together, no cream flash under cream text.
+     .nav__fold   the panel below. It unfolds downward from the bar's edge with a soft
+                  start and a long settle. It fades in with the bar, so their meeting
+                  edge never shows; by the time it has opened any real height it is solid.
+   Letting go reverses it: the list fades, the fold glides back up into the bar while
+   the bar keeps its paper (staying solid, so nothing shows through), then the bar
+   clears with the text. */
+.nav__sheet {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: var(--paper-sheet);
+  opacity: 0;
+  transition: opacity var(--tone-t);
+}
+
+.nav--panel .nav__sheet {
+  opacity: 1;
+}
+
+.nav__fold {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  height: var(--panel-h);
+  z-index: -1;
+  pointer-events: none;
+  background: var(--paper-sheet);
+  box-shadow: var(--shadow-sheet);
+  clip-path: inset(0 0 100% 0);
+  opacity: 0;
+  /* Whatever is left of it when the bar starts to clear, clears with the bar */
+  transition:
+    clip-path var(--sheet-fold),
+    height 560ms var(--ease-unfold),
+    opacity var(--tone-t);
+}
+
+.nav--panel .nav__fold {
+  clip-path: inset(0 0 -90px 0);
+  opacity: 1;
+  transition:
+    clip-path var(--sheet-unfold),
+    height 560ms var(--ease-unfold),
+    opacity 260ms var(--ease-tone);
+}
+
+/* Moving straight from one panel to another: the sheet is already there, so it only
+   glides to the new height (and takes over at once from Donate's ripple: the same cream) */
+.nav--switching .nav__fold {
+  transition: height 560ms var(--ease-unfold);
+}
+
+/* ---------- Donate's sheet: spreading from the pill ----------
+   Opening Donate from closed (not moving over from another panel, where the sheet is
+   already there), the sheet spreads out from the pill like a ripple from a drop, as the
+   phone menu opens from its button: a circle of the sheet's cream with a soft clay rim
+   crossing the page, the rows rising as it passes them. Letting go, it drains back into
+   the pill, then the clay drains out of the pill (donate.css), then the bar clears.
+   Navbar measures the pill's centre (--donate-x). As designed in saadho-animations/header,
+   at the site's own pace. Reduced motion: no ripple; the sheet fades as for the others. */
+@media (prefers-reduced-motion: no-preference) {
+  .nav--ripple {
+    /* The rows and the photo wait for the ripple to reach them */
+    --enter: 520ms;
+  }
+
+  .nav--ripple.nav--folding {
+    /* …and the bar keeps its paper until the ripple has drained */
+    --tone-delay: 600ms;
+  }
+
+  .nav__ripple {
+    --rip: 0px;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    height: var(--panel-h);
+    z-index: -1;
+    pointer-events: none;
+    visibility: hidden;
+    /* Centred on the pill's lower edge, just above the sheet */
+    background: radial-gradient(
+      circle at var(--donate-x, 85%) -22px,
+      var(--paper-sheet) calc(var(--rip) - 26px),
+      color-mix(in srgb, var(--clay-600) 13%, var(--paper-sheet)) calc(var(--rip) - 5px),
+      transparent var(--rip)
+    );
+  }
+
+  .nav--ripple .nav__ripple {
+    visibility: visible;
+  }
+
+  /* Spreading: it starts as the clay reaches the pill's lower half; the sheet's shadow
+     comes up beneath it as it finishes */
+  .nav--ripple.nav--panel .nav__ripple {
+    --rip: max(125vw, 1500px);
+    box-shadow: var(--shadow-sheet);
+    transition:
+      --rip 1100ms var(--ease-unfold) 260ms,
+      box-shadow 400ms var(--ease-tone) 1000ms;
+  }
+
+  /* Draining back into the pill, once the rows have faded */
+  .nav--ripple:not(.nav--panel) .nav__ripple {
+    transition:
+      --rip 560ms var(--ease-fold) 100ms,
+      box-shadow 200ms var(--ease-tone);
+  }
+
+  /* While the ripple is the sheet, the usual one waits beneath it, open but unseen */
+  .nav.nav--ripple .nav__fold {
+    clip-path: inset(0 0 -90px 0);
+    opacity: 0;
+    transition: none;
+  }
+}
+
+/* --row-gap: between the row's parts (Donate and you sit closer: --pair-gap) */
+.nav__inner {
+  --row-gap: 28px;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  gap: var(--row-gap);
+}
+
+/* ---------- Logo: always left ---------- */
+/* (its cream twin lies over it during Donate's pulse: PulseEcho) */
+.nav__logo {
+  position: relative;
+  flex: none;
+  width: 108px;
+  margin-right: auto;
+  color: var(--clay-600);
+  border-radius: 6px;
+  transition: color var(--tone-t);
+}
+
+.nav__logo svg {
+  width: 100%;
+  height: auto;
+}
+
+.nav--light .nav__logo {
+  color: var(--on-dark);
+}
+
+/* Every item fills the bar's height, so its panel or card hangs from the bar's edge */
+.nav__item {
+  height: 100%;
+}
+
+/* Small laptops: a little tighter so everything stays on one line */
+@media (max-width: 1180px) {
+  .nav__inner {
+    --row-gap: 20px;
+    --pair-gap: 6px;
+  }
+}
+
+/* =========================================================
+   The compact layout: logo · Sign in (or your circle) · ☰ (phones and tablets, or
+   whenever the full row doesn't fit; useNavLayout sets data-nav-layout on <html>). The
+   links and Donate live in the phone menu. After scrolling, the bottom bar rises too
+   (TabBar.jsx, tabbar.css); ☰ above and Menu below balance each other. (Where the bar's
+   Menu is the way in, ☰ is only the open menu's ×, and Sign in keeps the end: menu-button.css.)
+   The bar's height drops to 64px with --nav-h.
+   Each part's compact rule is written for .nav__inner:not([data-measuring]) > part:
+   while useNavLayout checks whether the full row fits, it marks the row, and the parts
+   lay out full for that moment (unseen) without touching anything outside the header.
+   ========================================================= */
+:root[data-nav-layout='compact'] .nav__inner:not([data-measuring]) {
+  /* Sign in (or your circle) sits close beside ☰, whose round target brings its own air */
+  --row-gap: 8px;
+  /* Its card hangs from the row's right end, between the gutters (drop-card.css): a card
+     hung from the button itself, a little in from the edge, wouldn't fit a phone */
+  position: relative;
+}
+
+:root[data-nav-layout='compact'] .nav__inner:not([data-measuring]) > .nav__logo {
+  width: 92px;
+}
+
+/* Reduced motion: the sheet fades in and out with the bar instead of unfolding
+   (the header's light still changes at its own pace) */
+@media (prefers-reduced-motion: reduce) {
+  .nav__fold {
+    clip-path: inset(0 0 -90px 0);
+  }
+}

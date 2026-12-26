@@ -1,0 +1,56 @@
+/* ---------- Done ---------- */
+
+/* The emblem stands at the sheet's head (its drawing has air of its own around it) */
+.hp-done__emblem {
+  width: 88px;
+  height: 88px;
+  margin: -14px 0 -8px -12px;
+  color: var(--clay-600);
+}
+
+.hp-done__title {
+  margin-top: 16px;
+  outline: none;
+}
+
+.hp-done__text {
+  margin-top: 12px;
+  color: var(--ink-2);
+}
+
+/* The group's address, to open on another device */
+.hp-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 22px;
+  padding: 12px 0;
+  border-block: 1px solid var(--line);
+}
+
+.hp-link span {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--ink-2);
+}
+
+.hp-link button {
+  flex: none;
+  min-height: 32px;
+  color: var(--clay-600);
+  border-radius: 4px;
+}
+
+@media (hover: hover) {
+  .hp-link button:hover {
+    color: var(--clay-700);
+  }
+}
+
+.hp-done__note {
+  margin-top: 14px;
+  color: var(--ink-3);
+}

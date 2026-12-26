@@ -1,0 +1,197 @@
+# Every image the pages use, by the name content gives it (photo: abhishekam).
+#   file          where it is, in this folder
+#   alt           what it shows, for people who can't see it. Paintings and icons are decorative
+#                 and have none
+#   position      how it is framed when it is cropped (across, then down);
+#                 positionNarrow on phones and tablets
+#   focus         where its subject is, when that isn't the centre
+#   width, height its size, so the page keeps its place while it loads
+#   lift          (the hero) how far it slides up, as a share of the screen; liftNarrow on phones
+#   night         (a painting on the night) the dark it is painted in, when that isn't its page
+#                 theme's (--night-painted in src/styles/theme.css): the section deepens into it, so
+#                 the painting has no edge
+#   blank         (the closing's painting) its bare paper above and below, as shares of its height
+#
+# To add one: put the file in photos/ or paintings/, then give it a name here.
+
+# ---------- Photographs ----------
+
+abhishekam:
+  file: photos/abhishekam.jpg
+  alt: 'Gurudev Sri Anish at the Maha-abhishekam, bent over the Shivalinga, a copper kalash pouring above it'
+  position: '50% 0%'
+  positionNarrow: '39% 0%'
+  lift: 0.07
+  liftNarrow: 0.1
+
+receiving:
+  file: photos/receiving.jpg
+  alt: 'Gurudev with folded hands and eyes closed'
+  position: '50% 30%'
+  positionNarrow: '56% 100%'
+
+satsang-hero:
+  file: photos/satsang-hero.jpg
+  alt: 'Gurudev Sri Anish speaking in an outdoor Satsang, seekers listening'
+  position: '24% 22%'
+
+inner-preparation:
+  file: photos/inner-preparation.jpg
+  alt: 'Gurudev Sri Anish seated in meditation, eyes closed, wrapped in a brown shawl, trees in soft light behind him'
+  width: 1200
+  height: 800
+  position: '45% 50%'
+
+flow-abhishekam:
+  file: photos/flow/abhishekam.jpg
+  alt: 'Gurudev pouring the abhishekam from a copper kalash over the Shivalinga'
+  width: 768
+  height: 768
+
+flow-yajna:
+  file: photos/flow/yajna.jpg
+  alt: 'Gurudev making an offering into the sacred fire at night'
+  width: 768
+  height: 768
+
+flow-satsang:
+  file: photos/flow/satsang.png
+  alt: 'Gurudev speaking in satsang'
+  width: 768
+  height: 768
+
+flow-kirtan:
+  file: photos/flow/kirtan.jpg
+  alt: 'A singer in a mustard shawl leading kirtan, eyes closed, with musicians behind her'
+  width: 768
+  height: 768
+
+flow-celebration:
+  file: photos/flow/celebration.jpg
+  alt: 'Sadhaks dancing in celebration in the decorated hall'
+  width: 768
+  height: 768
+
+flow-dhyan:
+  file: photos/flow/dhyan.jpg
+  alt: 'Gurudev in deep meditation'
+  width: 768
+  height: 768
+
+flow-prasadam:
+  file: photos/flow/prasadam.jpg
+  alt: 'Sadhaks seated in a row under the trees, sharing prasadam'
+  width: 768
+  height: 768
+
+flow-awakening:
+  file: photos/flow/awakening.jpg
+  alt: 'The Sangha at first light, the night complete'
+  width: 768
+  height: 768
+
+glimpse-abhishekam:
+  file: photos/glimpses/abhishekam.jpg
+  alt: 'Gurudev at the Maha-abhishekam, a copper kalash pouring onto the Shivalinga, seekers standing in prayer behind'
+  position: '40% 40%'
+  width: 1600
+  height: 1067
+
+glimpse-offering:
+  file: photos/glimpses/offering.jpg
+  alt: 'A hand letting an offering fall like golden dust onto the Shivalinga and its silver serpent, lit in the dark'
+  position: '60% 50%'
+  width: 1067
+  height: 1600
+
+glimpse-garlanded:
+  file: photos/glimpses/garlanded.jpg
+  alt: 'The Shivalinga garlanded in marigolds and rudraksha, the tripundra on the stone, a kalash dripping above and a lamp burning before it'
+  position: '58% 50%'
+  width: 1600
+  height: 1067
+
+glimpse-bliss:
+  file: photos/glimpses/bliss.jpg
+  alt: 'Gurudev with his eyes closed and head tilted back, one hand raised, lost in the moment'
+  position: '44% 30%'
+  width: 900
+  height: 675
+
+glimpse-swayambhu:
+  file: photos/glimpses/swayambhu.jpg
+  alt: 'The Swayambhu Shivalinga in the ashram temple, covered in turmeric and flowers, clay lamps burning around it'
+  position: '50% 55%'
+  width: 1200
+  height: 1500
+
+glimpse-seekers:
+  file: photos/glimpses/seekers.jpg
+  alt: 'Gurudev smiling, seated among seekers in the ashram garden'
+  position: '48% 36%'
+  width: 900
+  height: 601
+
+nav-programs:
+  file: photos/nav-programs.jpg
+  alt: 'Gurudev with folded hands, eyes closed'
+  position: '50% 30%'
+  focus: '56% 45%'
+
+nav-teachings:
+  file: photos/nav-teachings.jpg
+  alt: 'Books by Gurudev, an open book on a stand, lamp light'
+  position: '40% 65%'
+  focus: '50% 60%'
+
+# ---------- Paintings: decorative, behind or above the words ----------
+
+ardhanarishvara:
+  file: paintings/ardhanarishvara.png
+  focus: '50% 35.5%'
+  night: '#1a242a'
+
+linga-glow-violet:
+  file: paintings/linga-glow-violet.png
+  focus: '50% 53.5%'
+
+linga-halo:
+  file: paintings/linga-halo.svg
+  width: 1612
+  height: 976
+  blank: { top: 0.215, bottom: 0.157 }
+
+tripundra-mist-dusk:
+  file: paintings/tripundra-mist-dusk.png
+  focus: '50% 22.9%'
+
+night-flow-daybreak-wide:
+  file: paintings/night-flow-daybreak-wide.webp
+  focus: '65% 49%'
+  width: 2172
+  height: 724
+
+misty-mountains:
+  file: paintings/misty-mountains.webp
+  width: 1600
+  height: 900
+
+# ---------- Icons brushed in gold ----------
+
+gold-harmony:
+  file: icons/gold/harmony.svg
+
+gold-inner-peace:
+  file: icons/gold/inner-peace.svg
+
+gold-devotion:
+  file: icons/gold/devotion.svg
+
+gold-release-karma:
+  file: icons/gold/release-karma.svg
+
+gold-focus:
+  file: icons/gold/focus.svg
+
+gold-restful-sleep:
+  file: icons/gold/restful-sleep.svg

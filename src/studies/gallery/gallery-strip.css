@@ -1,0 +1,209 @@
+/* The gallery as a strip of film on the night (GalleryStrip.jsx): the head in the column, the
+   photos in one row at one height running off the screen's right edge, lit as they come into
+   view; under it, the count and the brush line that warms from night to sunrise. */
+
+.gallery-strip {
+  /* The widest a photo may be: four fifths of the screen, so the next always peeks in. The
+     section's width (cqw: it is the container) stands for the screen's, without the
+     scrollbar's */
+  --strip-max-w: 82cqw;
+  /* Between two photos: a film's frame line on a phone, a little more on a laptop (geometry) */
+  --strip-gap: clamp(0.75rem, 0.75rem + 12 * var(--type-grow), 1.5rem);
+  /* The page's margin: the row runs out across it to the screen's edges, its first photo at
+     the column's edge. Measured against the section (its container) */
+  --strip-bleed: max(var(--gutter), (100cqw - var(--container)) / 2);
+  /* The light: how long the arrival waits between one photo being lit and the next, and how
+     far into a photo's light its caption begins to show */
+  --strip-pace: calc(var(--dur-settle) / 5);
+  --strip-caption-after: calc(var(--dur-settle) * 0.3);
+  /* The line's ink through the night: the violet of the vigil, the rose of first light, the
+     gold of sunrise */
+  --strip-night: var(--pigment-violet);
+  --strip-first-light: var(--pigment-rose);
+  --strip-sunrise: var(--ochre);
+  /* The section is the row's measure (--strip-bleed, --strip-max-w), and the row runs past the
+     page's edges, cut at the screen's */
+  container-type: inline-size;
+  overflow-x: clip;
+}
+
+/* The head keeps a reading column, from the column's edge */
+.gallery-strip__head {
+  max-width: var(--measure);
+}
+
+/* ---------- The row ---------- */
+
+/* As wide as the screen, its first photo at the column's edge (the padding, and the snap's
+   padding, both keep the page's margin). It snaps gently: a photo near the column's edge
+   settles on it, one left between two stays (mandatory would trap a reader among photos of
+   many widths). It scrolls only sideways, so a wheel or a swipe down always moves the page.
+   A little air above and below, taken back outside, so its focus ring clears the photos */
+.gallery-strip__row {
+  /* Its height: about half the screen's on a laptop, within a floor and a ceiling, and never
+     so tall that the strip's widest shape (--strip-widest, GalleryStrip: a landscape at most)
+     is wider than --strip-max-w, so on a phone one stands with the next peeking in, and a
+     strip of portraits stands taller than one with landscapes in it */
+  --strip-h: min(clamp(15rem, 52vh, 32rem), var(--strip-max-w) / var(--strip-widest));
+  --strip-ring-room: 12px;
+  display: flex;
+  gap: var(--strip-gap);
+  margin: calc(var(--strip-ring-room) * -1) calc(var(--strip-bleed) * -1);
+  padding: var(--strip-ring-room) var(--strip-bleed);
+  scroll-padding-inline: var(--strip-bleed);
+  overflow-x: auto;
+  overflow-y: hidden;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x proximity;
+  scrollbar-width: none;
+}
+
+.gallery-strip__row::-webkit-scrollbar {
+  display: none;
+}
+
+/* Focused, the row is outlined inside its edges: they lie at the screen's */
+.gallery-strip__row:focus-visible {
+  outline-offset: -2px;
+  border-radius: 0;
+}
+
+/* A frame: the photo's own width at the row's height, held to the widest a photo may be. Its
+   caption wraps within that width */
+.gallery-strip__frame {
+  flex: none;
+  width: min(var(--strip-h) * var(--ratio), var(--strip-max-w));
+  scroll-snap-align: start;
+}
+
+/* The photo in a band of the row's height, standing on its foot, so one held lower (wider
+   than a landscape) keeps the others' foot line, and every caption starts on one line */
+.gallery-strip__figure {
+  display: grid;
+  grid-template-rows: var(--strip-h) auto;
+  margin: 0;
+}
+
+/* Its own shape, so nothing is cropped; the night's lifted dark holds its place while it
+   loads. Dim until lit (below) */
+.gallery-strip__photo {
+  align-self: end;
+  width: 100%;
+  height: auto;
+  aspect-ratio: var(--ratio);
+  border-radius: var(--r-sm);
+  background: var(--bark-2);
+  filter: var(--photo-unlit);
+  transition: filter var(--dur-bloom) var(--ease-tone);
+}
+
+.gallery-strip__caption {
+  margin-top: calc(var(--section-text-gap) * 0.75);
+  color: var(--section-ink-2);
+  opacity: 0;
+  transition: opacity var(--dur) var(--ease-tone);
+}
+
+/* Lit: the photo warms into its light, like a lamp coming up, and its caption follows. Going
+   out (above) it dims a little quicker, the caption first */
+.gallery-strip__frame.is-lit .gallery-strip__photo {
+  filter: none;
+  transition: filter var(--dur-settle) var(--ease-bloom) var(--strip-wait, 0s);
+}
+
+.gallery-strip__frame.is-lit .gallery-strip__caption {
+  opacity: 1;
+  transition: opacity var(--dur-bloom) var(--ease-tone) calc(var(--strip-wait, 0s) + var(--strip-caption-after));
+}
+
+/* Arriving: the photos in view are lit one after another, by their order among them */
+.gallery-strip__row.is-arriving .gallery-strip__frame {
+  --strip-wait: calc(var(--order, 0) * var(--strip-pace));
+}
+
+/* ---------- Under the row: the count and the line ---------- */
+
+/* In the column: the count from its edge, the line across the rest */
+.gallery-strip__controls {
+  display: flex;
+  align-items: center;
+  gap: var(--section-text-gap);
+  margin-top: var(--section-text-gap);
+}
+
+/* The first arrow's drawing on the column's edge: its target reaches past it (StepButton's
+   44px round an 18px arrow; geometry) */
+.gallery-strip__count {
+  margin-inline-start: -13px;
+}
+
+.gallery-strip__progress {
+  flex: 1;
+  min-width: 0;
+}
+
+/* The brush line, in the row (InkLine sits under a word by default) and pressed flat, as a
+   text button's is at rest, so across a long reach its wave doesn't read as a sag: its base a
+   faint thread, its ink over it */
+.gallery-strip__line {
+  position: static;
+  display: block;
+  width: 100%;
+  height: 4px;
+}
+
+.gallery-strip__line g {
+  transform-box: view-box;
+  transform-origin: 0 50%;
+  /* flat (not 0: a flat-to-nothing transform would hide the line) */
+  transform: scaleY(0.001);
+}
+
+.gallery-strip__line .l-base {
+  stroke: var(--section-line);
+}
+
+/* Whole and gold, where the browser can't follow the row's scroll (below). It reaches out
+   from the line's start */
+.gallery-strip__line .l-ink {
+  stroke: var(--strip-sunrise);
+  stroke-width: 1.5;
+  transform-box: view-box;
+  transform-origin: 0 0;
+}
+
+/* Where it can, the ink is drawn along the line as far as the reader has come through the
+   strip, and warms from the night's violet through first light to sunrise. The row's
+   scroll drives it, shared with the line through the section (timeline-scope).
+   Reduced motion: it follows the scroll the same, since it moves only with the reader */
+@supports (animation-timeline: scroll()) {
+  .gallery-strip {
+    timeline-scope: --strip-row;
+  }
+
+  .gallery-strip__row {
+    scroll-timeline: --strip-row inline;
+  }
+
+  .gallery-strip__line .l-ink {
+    animation: strip-dawn linear both;
+    animation-timeline: --strip-row;
+  }
+}
+
+/* A touch of ink at the start, drawn out to the line's end */
+@keyframes strip-dawn {
+  from {
+    transform: scaleX(0.03);
+    stroke: var(--strip-night);
+  }
+
+  55% {
+    stroke: var(--strip-first-light);
+  }
+
+  to {
+    transform: none;
+    stroke: var(--strip-sunrise);
+  }
+}

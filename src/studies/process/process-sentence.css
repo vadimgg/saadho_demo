@@ -1,0 +1,154 @@
+/* Process as a sentence (ProcessSentence.jsx): the titles as one line of the serif, an arrow of
+   the brush between each and the next, each step's words small beneath its title. On one line
+   while the titles fit (useRowFits); else stacked and centred, the arrows turned down. */
+
+.process-sentence {
+  /* The sentence's widest: a line the eye takes in at once, never the whole screen */
+  --sentence-w: 70rem;
+  /* A step's narrowest in the row: its words still read as a few lines under a short title */
+  --step-min: 12rem;
+  /* The room an arrow stands in, between one title and the next */
+  --arrow-room: clamp(48px, 48px + 24 * var(--type-grow), 72px);
+  /* Stacked: the room between steps, the arrow turned down in it */
+  --arrow-room-y: clamp(64px, 64px + 16 * var(--type-grow), 80px);
+  /* The arrow beside a title in the serif, larger than beside a link's label (geometry) */
+  --arrow-w: 22px;
+  --arrow-h: 15px;
+  /* Quieter than the titles, so it reads as a pause between them, not a link */
+  --arrow-ink: color-mix(in srgb, var(--section-ink-2) 60%, transparent);
+  /* An arrow drawn from its tail to its head; steps reached together one after another */
+  --pace: calc(var(--dur-draw) * 2);
+}
+
+/* The opening line keeps a reading measure */
+.process-sentence__head {
+  max-width: var(--measure);
+  margin-inline: auto;
+}
+
+.process-sentence__steps {
+  margin-inline: auto;
+}
+
+.process-sentence__step {
+  position: relative;
+}
+
+.process-sentence__title,
+.process-sentence__text {
+  text-box: trim-both cap alphabetic;
+}
+
+.process-sentence__title {
+  color: var(--section-ink);
+  overflow-wrap: break-word;
+}
+
+/* Where the sentence ends: the outcome, in the clay */
+.process-sentence__step--outcome .process-sentence__title {
+  color: var(--section-accent);
+}
+
+.process-sentence__text {
+  margin-top: calc(var(--section-text-gap) * 1.25);
+  color: var(--section-ink-2);
+  text-wrap: pretty;
+}
+
+/* ---------- The arrow on to the next step ----------
+   Reads the title's font, so it can stand on its line (cap, ex) */
+.process-sentence__arrow {
+  --wait: calc(max(0, var(--i) + 1 - var(--from)) * var(--pace));
+  position: absolute;
+  display: grid;
+  place-items: center;
+  font: var(--font-statement-m);
+  color: var(--arrow-ink);
+}
+
+.process-sentence__icon {
+  width: var(--arrow-w);
+  height: var(--arrow-h);
+  opacity: 0;
+  clip-path: inset(-50% 100% -50% 0);
+}
+
+/* Drawn from its tail as the step it points to is reached */
+.process-sentence__arrow.is-drawn .process-sentence__icon {
+  opacity: 1;
+  clip-path: inset(-50% -50% -50% 0);
+  transition:
+    clip-path var(--pace) var(--ease-calm) var(--wait),
+    opacity var(--pace) var(--ease-tone) var(--wait);
+}
+
+.process-sentence__note {
+  max-width: var(--measure);
+  margin: var(--section-item-gap) auto 0;
+  color: var(--section-ink-2);
+  text-align: center;
+  text-wrap: balance;
+}
+
+/* ---------- On one line ----------
+   Each step as wide as its title on one line (its words take no width of their own), the
+   arrows in the room between. Also while useRowFits lays it out to see whether it fits
+   (data-measuring) */
+.process-sentence__steps:is([data-layout='row'], [data-measuring]) {
+  display: flex;
+  justify-content: center;
+  column-gap: var(--arrow-room);
+  max-width: var(--sentence-w);
+}
+
+.process-sentence__steps:is([data-layout='row'], [data-measuring]) > .process-sentence__step {
+  flex: none;
+  min-width: var(--step-min);
+}
+
+.process-sentence__steps:is([data-layout='row'], [data-measuring]) .process-sentence__title {
+  white-space: nowrap;
+}
+
+.process-sentence__steps:is([data-layout='row'], [data-measuring]) .process-sentence__text {
+  contain: inline-size;
+}
+
+/* In the room after its title, at the middle of the title's small letters */
+.process-sentence__steps[data-layout='row'] .process-sentence__arrow {
+  top: calc(1cap - 0.5ex - var(--arrow-h) / 2);
+  left: 100%;
+  width: var(--arrow-room);
+  height: var(--arrow-h);
+}
+
+/* ---------- Stacked: centred, each arrow turned down to the next ---------- */
+.process-sentence__steps[data-layout='column']:not([data-measuring]) {
+  display: grid;
+  row-gap: var(--arrow-room-y);
+  max-width: var(--measure);
+  text-align: center;
+}
+
+.process-sentence__steps[data-layout='column']:not([data-measuring]) .process-sentence__title {
+  text-wrap: balance;
+}
+
+.process-sentence__steps[data-layout='column']:not([data-measuring]) .process-sentence__arrow {
+  top: 100%;
+  left: 0;
+  right: 0;
+  height: var(--arrow-room-y);
+}
+
+.process-sentence__steps[data-layout='column']:not([data-measuring]) .process-sentence__icon {
+  rotate: 90deg;
+}
+
+/* Reduced motion: drawing on travels, so an arrow fades in where it would be drawn */
+@media (prefers-reduced-motion: reduce) {
+  .process-sentence__icon,
+  .process-sentence__arrow.is-drawn .process-sentence__icon {
+    clip-path: none;
+  }
+}

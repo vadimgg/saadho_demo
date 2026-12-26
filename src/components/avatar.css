@@ -1,0 +1,183 @@
+/* A person in a fine clay circle (Avatar.jsx): a faint clay wash inside a clay outline,
+   their initial in the light serif, or a photo filling the circle. A pressable one answers
+   hover and press (below); contexts add their own looks on top (the header's frost over
+   photos). */
+
+/* The initial is sized to its circle (--initial): geometry, not a role; its face and
+   weight are the name's (.t-statement-s) */
+.avatar {
+  --size: 40px;
+  --icon: 22px;
+  --initial: 1.25rem;
+  flex: none;
+  width: var(--size);
+  height: var(--size);
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  border: 1px solid var(--clay-outline);
+  background-color: var(--clay-tint);
+  color: var(--clay-600);
+  font: var(--type-statement-s-weight) var(--initial) / 1 var(--font-serif);
+  font-variation-settings: var(--serif-axes);
+}
+
+.avatar--md {
+  --size: 46px;
+  --icon: 24px;
+}
+
+.avatar--lg {
+  --size: 64px;
+  --icon: 32px;
+  --initial: 1.75rem;
+}
+
+/* The quiet figure (the brush-drawn You), the same for everyone: in soft ink rather
+   than clay */
+.avatar--figure {
+  color: var(--ink-2);
+}
+
+.avatar-figure {
+  width: var(--icon);
+  height: var(--icon);
+}
+
+/* A photo: a neutral hairline and sand behind it while it loads */
+.avatar--photo {
+  border-color: color-mix(in srgb, var(--ink) 12%, transparent);
+  background-color: var(--paper-3);
+}
+
+.avatar-photo {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+/* ---------- Pressable: the circle that opens your space (`pressable`) ----------
+   The same in the header and the phone menu, as designed in saadho-animations/buttons,
+   at the site's own pace. Hover firms the circle, warms the figure to clay and it bows,
+   leaving a trace of ink; a press squashes it and soaks the ink in, and letting go it
+   springs back, a touch past, and settles. While what it opens is open (`open`), ink
+   soaks up into the figure from its feet, as ink rises through paper: the shoulders
+   first, then the head, so the figure is full just as your space has opened.
+   It answers its own hover and press, or those of the control it sits in (.avatar-host),
+   so a circle with its words beside it is one target. */
+.avatar--pressable {
+  position: relative;
+  transition:
+    color var(--dur) var(--ease-tone),
+    border-color var(--dur) var(--ease-tone),
+    transform var(--dur-release) var(--ease);
+}
+
+.avatar--pressable.is-open {
+  border-color: var(--clay-600);
+  color: var(--clay-600);
+}
+
+@media (hover: hover) {
+  :is(.avatar--pressable:hover, .avatar-host:hover .avatar--pressable) {
+    border-color: var(--clay-600);
+    color: var(--clay-600);
+  }
+  /* It bows, the head dipping and coming back up as the shoulders give a little */
+  :is(.avatar--pressable:hover, .avatar-host:hover .avatar--pressable) .i-head {
+    animation: you-bow 1.2s var(--ease-calm) both;
+  }
+  :is(.avatar--pressable:hover, .avatar-host:hover .avatar--pressable) .i-body {
+    animation: you-settle 1.2s var(--ease-calm) both;
+  }
+  :is(.avatar--pressable:hover, .avatar-host:hover .avatar--pressable) .i-fill {
+    opacity: var(--ink-trace);
+  }
+}
+
+/* The figure's spring back after a press (its own small overshoot, as an icon's) */
+.avatar--pressable .icon-you {
+  transition: transform 700ms cubic-bezier(0.3, 1.7, 0.5, 1);
+}
+
+:is(.avatar--pressable:active, .avatar-host:active .avatar--pressable) {
+  transform: scale(calc(1 - 0.06 * var(--motion)));
+  transition-duration: var(--dur-press);
+}
+
+:is(.avatar--pressable:active, .avatar-host:active .avatar--pressable) .icon-you {
+  transform: scale(calc(1 - 0.12 * var(--motion)));
+  transition: transform var(--dur-press) ease-out;
+}
+
+:is(.avatar--pressable:active, .avatar-host:active .avatar--pressable) .i-fill {
+  opacity: var(--ink-soak);
+  transition-duration: 120ms;
+}
+
+/* Open: the ink rises from the feet (the shoulders as the card starts down, the head as
+   it settles); closing, it drains the other way */
+.avatar--pressable .i-head .i-soak {
+  transition: clip-path 200ms cubic-bezier(0.4, 0, 1, 1);
+}
+
+.avatar--pressable .i-body .i-soak {
+  transition: clip-path 240ms var(--ease-calm) 160ms;
+}
+
+.avatar--pressable.is-open .i-fill {
+  opacity: var(--ink-trace);
+}
+
+.avatar--pressable.is-open .i-soak {
+  clip-path: inset(0);
+}
+
+.avatar--pressable.is-open .i-body .i-soak {
+  transition: clip-path 260ms cubic-bezier(0.45, 0, 0.8, 0.7) 30ms;
+}
+
+.avatar--pressable.is-open .i-head .i-soak {
+  transition: clip-path 300ms cubic-bezier(0.15, 0.45, 0.3, 1) 300ms;
+}
+
+/* The bow (also the header's greeting once you've signed in: account-menu.css) */
+@keyframes you-bow {
+  0%,
+  100% {
+    transform: none;
+  }
+  40% {
+    transform: translateY(1.1px);
+  }
+  72% {
+    transform: translateY(-0.2px);
+  }
+}
+
+@keyframes you-settle {
+  0%,
+  100% {
+    transform: none;
+  }
+  40% {
+    transform: scaleY(0.965);
+  }
+  72% {
+    transform: scaleY(1.005);
+  }
+}
+
+/* Reduced motion: nothing squashes (--motion), the bow ends at once (base.css), and the
+   ink fades into the figure instead of rising */
+@media (prefers-reduced-motion: reduce) {
+  .avatar--pressable .i-soak {
+    clip-path: none;
+    opacity: 0;
+    transition: opacity 300ms var(--ease-tone);
+  }
+  .avatar--pressable.is-open .i-soak {
+    opacity: 1;
+  }
+}

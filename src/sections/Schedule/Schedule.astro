@@ -1,0 +1,13 @@
+---
+import { NEAR } from '#lib/near.js';
+import { readSection } from '#lib/readSection.js';
+import ScheduleDays from './ScheduleDays.jsx';
+import { schedule } from './schedule.js';
+
+const { design, content, props } = await readSection(Astro, schedule);
+const Study = Astro.locals.study;
+---
+
+<div class="page-part">
+  {Study ? <Study kind={schedule} design={design} content={content} /> : <ScheduleDays client:visible={NEAR} {...props} />}
+</div>

@@ -1,0 +1,38 @@
+.panel-action {
+  width: 100%;
+  padding-inline: 12px;
+  white-space: normal;
+}
+
+@media (max-width: 860px) and (min-height: 521px), (max-width: 600px) {
+  .panel-action {
+    --h: 50px;
+  }
+}
+
+.panel-action[aria-disabled="true"] {
+  cursor: progress;
+}
+
+/* Sending: water moving through the clay */
+.panel-action__wave {
+  width: 84px;
+  height: 14px;
+  overflow: hidden;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 30%, #000 70%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 30%, #000 70%, transparent);
+}
+
+.panel-action[aria-disabled="true"] .panel-action__wave path {
+  animation: hp-flow 1.5s linear infinite;
+}
+
+@keyframes hp-flow {
+  to {
+    transform: translateX(-28px);
+  }
+}

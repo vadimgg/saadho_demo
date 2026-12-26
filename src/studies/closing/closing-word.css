@@ -1,0 +1,71 @@
+/* A program page's last word given to Gurudev (ClosingWord.jsx): his words large under the lit
+   marker, the invitation quieter under them, everything on the paper's middle. No card and no
+   rule: the space below is the footer's sky, which begins on bare paper. */
+
+.closing-word {
+  padding-block: var(--section-y);
+  text-align: center;
+  color: var(--ink);
+}
+
+.closing-word__inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* The marker: as wide as the column, so its light has the room it reaches for, with air
+   between it and the words it lights */
+.closing-word__mark {
+  align-self: stretch;
+  margin-bottom: var(--section-title-gap);
+}
+
+/* His words: a line of the serif at its largest felt voice breaks into two even lines on a
+   laptop, three on a phone; signed under the brush in the clay, the close's one accent */
+.closing-word__quote {
+  max-width: 40rem;
+  --quote-rule: var(--clay-600);
+}
+
+/* The line in his words' place (no quote): a few words a line, so it reads as one breath */
+.closing-word__text {
+  max-width: 20ch;
+  text-wrap: balance;
+}
+
+.closing-word__note {
+  margin-top: var(--section-title-gap);
+  max-width: var(--measure);
+  color: var(--ink-2);
+  text-wrap: balance;
+}
+
+.closing-word__cta {
+  display: flex;
+  margin-top: var(--section-head-gap);
+}
+
+/* The line under the call: smaller and quieter than the note above it */
+.closing-word__after {
+  margin-top: var(--section-title-gap);
+  max-width: var(--measure);
+  color: var(--ink-2);
+  text-wrap: balance;
+}
+
+/* ---------- After his words ----------
+   The invitation is one small item under them, a section head's gap below his name: its line
+   and note as close as a heading and its words, and the call nearer than after a title */
+.closing-word--quoted .closing-word__text {
+  max-width: var(--measure);
+  margin-top: var(--section-head-gap);
+}
+
+.closing-word--quoted .closing-word__note {
+  margin-top: var(--section-text-gap);
+}
+
+.closing-word--quoted .closing-word__cta {
+  margin-top: var(--section-item-gap);
+}

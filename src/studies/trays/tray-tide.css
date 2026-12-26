@@ -1,0 +1,257 @@
+/* =========================================================
+   tide (TrayTide.jsx): the bar grows to hold its pages.
+
+   White Cube's bottom nav, where the bar is the lip of a sheet, and Google Maps' sheets docked
+   to the bottom bar: nothing separate appears. While the card is open the bar's glass is solid
+   paper (tabbar-brush.css), and the same paper carries on upward from the bar's top edge, a
+   sheet across the screen as tall as its pages (never past the header: a long list scrolls in
+   it), square at its foot so the two read as one surface, its top corners rounded and a soft
+   shade only above that edge. Dynamic Island's way: the compact thing enlarged where it stands,
+   so the tab row stays in view as the sheet's foot (Apple's HIG: you always know where you are),
+   and the current tab's coin, rising out of the bar, is seated in the sheet's paper. The pages
+   keep the screen's gutters, so they line up with the page; where the sheet is wide enough (a
+   tablet in the compact layout) the groups stand side by side.
+   Motion: the sheet's top edge rises out of the bar's as the logo's waves rise, the client's dry
+   brush stroke (brush/stroke.svg) as its leading edge, the wash ink paints its card with
+   (tray-ink.css), at a sheet's pace; each line is written in gold as the edge passes it, from the
+   foot up, settling to its ink, the section's name last. Closing, the lines fade where they are
+   and the edge sinks back into the bar. Pulled down by its top line, the sheet sinks into the
+   bar with the finger (useTrayRiseDrag: --drag, data-drag).
+   ========================================================= */
+
+.tab-tray--tide {
+  /* Geometry: the air the sheet keeps under the header at its tallest, and between its last
+     line and the coin rising out of the bar into its foot (--tabbar-reach: how far the coin
+     stands over the bar's edge, tabbar-brush.css); and how deep a long list's lines dissolve
+     into the paper at its ends as they scroll (below) */
+  --tide-air: 16px;
+  --tide-foot: 10px;
+  --tide-fade: 12px;
+  /* The brush (ink's, tray-ink.css): its stroke laid across 130% of the sheet, so its thin ends
+     fall outside and only its body crosses it, and how tall it is drawn there (the file is
+     254 × 52 and keeps its proportions). Each mask layer is drawn over twice the sheet's height
+     and more, and slid up through it by --wash, so the stroke and the paint under it move as one
+     whatever the sheet's height: at 0% the stroke lies under the sheet's foot (in the bar), at
+     100% the paint has passed its top. The stroke is solid only along its top, so under it the
+     paint soaks in, from clear a little above its middle to solid a little under it, and its
+     ragged top is the only edge you see */
+  --tide-brush: calc(var(--tray-w, 100vw) * 1.3 * 52 / 254);
+  --tide-reach: calc(var(--tide-brush) * 0.75);
+  --tide-mask-h: calc(200% + var(--tide-reach));
+  --tide-wet: calc(50% - var(--tide-brush) * 0.12);
+  --tide-solid: calc(50% + var(--tide-brush) * 0.16);
+  /* The paint is drawn this far past the sheet's foot (into the bar, where nothing of the sheet
+     shows): a mask ending exactly at the foot leaves a hairline of the page along the seam */
+  --tide-past: 2px;
+
+  /* Choreography. The edge takes a long breath to rise through the sheet. The lines are written
+     in its wake, the foot's first and the top's last spread over the same span whatever their
+     number, the name after them; the shade above the edge gathers as it nears the top. Leaving,
+     the lines and the shade lift away at once, the edge sinks once they have begun to, and the
+     card is let go once it has */
+  --tide-rise: 720ms var(--ease-calm);
+  --tide-write: 640ms;
+  --write-at: 100ms;
+  --write-span: 340ms;
+  --shade-at: 380ms;
+  --tide-lift: 140ms;
+  --sink-at: 100ms;
+  --tray-leave: calc(var(--sink-at) + var(--dur-fold));
+
+  /* Standing on the bar's top edge, across the screen (in place of the card's own place over
+     its tab, tab-tray.css). 100%: the bar's own height */
+  left: 0;
+  right: 0;
+  bottom: 100%;
+  width: auto;
+  min-width: 0;
+  max-width: none;
+  max-height: calc(100dvh - var(--nav-h) - 100% - var(--tide-air));
+  /* Among the bar's glass panes (-1, after its own glass), under its places, so the current
+     tab's coin stands over the sheet's foot. One closing as the other tab's opens lies under it,
+     just over the veil (-2, which comes first) */
+  z-index: -2;
+  /* Nothing of it shows below the bar's edge: pulled down, the paper sinks into the bar (above,
+     its shade has all the room it needs) */
+  clip-path: inset(-100vh 0 0 0);
+}
+
+.tab-tray--tide.is-open {
+  z-index: -1;
+}
+
+/* ---------- The sheet: the bar's paper, risen ---------- */
+
+/* The shared paper in the bar's own recipe (tab-tray.css), square at its foot, its lines in the
+   screen's gutters and clear of the coin. Its name stays at the top and its foot clear; only
+   the pages scroll, between them (below). It shows only where the edge has risen past (the
+   wash), and follows a pull down (never up: the sheet would come away from the bar) */
+.tab-tray--tide .tab-tray__paper {
+  --wash: 0%;
+  container: tray-tide / inline-size;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  padding: 0 var(--gutter) calc(var(--tabbar-reach, 0px) + var(--tide-foot) - var(--tide-fade));
+  border-radius: var(--tray-r) var(--tray-r) 0 0;
+  -webkit-mask:
+    url('../../../assets/icons/tabbar/stroke.svg') 50% calc(var(--wash) + var(--tide-past)) / 130% var(--tide-mask-h) no-repeat,
+    linear-gradient(transparent var(--tide-wet), #000 var(--tide-solid)) 0 calc(var(--wash) + var(--tide-past)) / 100% var(--tide-mask-h) no-repeat;
+  mask:
+    url('../../../assets/icons/tabbar/stroke.svg') 50% calc(var(--wash) + var(--tide-past)) / 130% var(--tide-mask-h) no-repeat,
+    linear-gradient(transparent var(--tide-wet), #000 var(--tide-solid)) 0 calc(var(--wash) + var(--tide-past)) / 100% var(--tide-mask-h) no-repeat;
+  translate: 0 max(0px, var(--drag, 0px));
+  transition: --wash var(--fold) var(--sink-at);
+}
+
+.tab-tray--tide.is-open .tab-tray__paper {
+  --wash: 100%;
+  transition: --wash var(--tide-rise);
+}
+
+/* Its top edge, the bar's own edge risen: a faint warm rim and a soft shade above it only (none
+   falls on the bar), on a layer of its own under the paper so the wash never cuts it into the
+   stroke's shape. It gathers as the edge nears the top, and goes first when the sheet closes */
+.tab-tray--tide::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: var(--tray-r) var(--tray-r) 0 0;
+  box-shadow:
+    0 -1px 0 var(--edge-soft),
+    0 -14px 36px -18px color-mix(in srgb, var(--shade) 40%, transparent);
+  opacity: 0;
+  translate: 0 max(0px, var(--drag, 0px));
+  transition: opacity var(--tide-lift) var(--ease-tone);
+}
+
+.tab-tray--tide.is-open::after {
+  opacity: 1;
+  transition: opacity var(--dur-slow) var(--ease-tone) var(--shade-at);
+}
+
+/* The section's name, on the sheet's top line, across its whole width, so the pull is to hand
+   wherever the finger meets the top of the sheet */
+.tab-tray--tide .tab-tray__top {
+  flex: none;
+  margin: 0 calc(-1 * var(--gutter));
+  padding: 18px var(--gutter) 0;
+  /* Pulled down by the finger, not scrolled or selected */
+  touch-action: none;
+  user-select: none;
+}
+
+/* The pages: a long list scrolls here, under the name and over the foot, its lines dissolving
+   into the paper at either end (--tide-fade, room kept clear at rest so no line is touched)
+   rather than breaking off at the sheet's unseen seam with the bar or slipping under the coin.
+   Spanning the screen's width, so the dot hung before the page you're on stays in view; focus
+   moving through it brings each line clear of the fades */
+.tab-tray--tide .tab-tray__links {
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  margin-inline: calc(-1 * var(--gutter));
+  padding: var(--tide-fade) var(--gutter);
+  scroll-padding-block: var(--tide-fade);
+  -webkit-mask: linear-gradient(transparent, #000 var(--tide-fade), #000 calc(100% - var(--tide-fade)), transparent);
+  mask: linear-gradient(transparent, #000 var(--tide-fade), #000 calc(100% - var(--tide-fade)), transparent);
+}
+
+/* The section's name and its groups' titles in the bar's own voice, as its tabs say them
+   (tabbar-brush.css): the label role in the serif at the serif's weight, so the sheet and the
+   bar under it speak as one surface. Geometry: tracked a little tighter than the sans's label,
+   the serif's capitals being wider */
+.tab-tray--tide :is(.tab-tray__head .t-label, .tab-tray__label) {
+  --type-label-track: var(--type-label-track-tight);
+  font-family: var(--font-serif);
+  font-variation-settings: var(--serif-axes);
+  font-weight: var(--type-heading-weight);
+}
+
+/* Where the sheet is wide enough, the groups stand side by side, each column a calm measure,
+   instead of one long column; on a phone they keep one, the screen's width. Groups that wrap
+   onto another row keep the room they have stacked (link-groups.css), as a gap */
+@container tray-tide (min-width: 34rem) {
+  .tab-tray--tide .tab-tray__links {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
+    align-items: start;
+    gap: 22px var(--gutter);
+  }
+
+  .tab-tray--tide .tab-tray__links > .link-groups__group {
+    margin-top: 0;
+  }
+}
+
+/* ---------- Pulled by its top line (useTrayRiseDrag) ----------
+   Held, it follows the finger (nothing eased); let go short of closing, it eases back up; let go
+   to close, it sinks on into the bar from where the finger left it, still moving */
+.tab-tray--tide.is-open[data-drag='back'] .tab-tray__paper {
+  transition:
+    --wash var(--tide-rise),
+    translate var(--dur-slow) var(--ease);
+}
+
+.tab-tray--tide.is-open[data-drag='back']::after {
+  transition:
+    opacity var(--dur-slow) var(--ease-tone) var(--shade-at),
+    translate var(--dur-slow) var(--ease);
+}
+
+.tab-tray--tide[data-drag='away']:not(.is-open) .tab-tray__paper {
+  transition: --wash var(--dur-fold) var(--ease);
+}
+
+/* ---------- The lines: written in gold as the edge passes, settling to their ink ----------
+   (--n: how many pages; --i: each line's place, the name before the first, a group's title with
+   its first row, the dot by the page you're on with its row). A keyframe play (motion.css), so
+   once written each line's own colour and hover (arrow-list.css) are untouched. Leaving, they
+   fade where they are, at once */
+.tab-tray--tide :is(.tab-tray__head, .tab-tray__label, .tab-tray__links li, .tab-tray__more) {
+  opacity: 0;
+  transition: opacity var(--tide-lift) var(--ease-tone);
+}
+
+.tab-tray--tide.is-open :is(.tab-tray__head, .tab-tray__label, .tab-tray__links li, .tab-tray__more) {
+  opacity: 1;
+  transition: none;
+}
+
+.tab-tray--tide.is-open :is(.tab-tray__head, .tab-tray__label, .tab-tray__links a > span, .arrow-list__here, .tab-tray__more) {
+  animation: ink-write var(--tide-write) var(--ease-tone)
+    calc(var(--write-at) + (var(--n) - var(--i, 0)) * var(--write-span) / var(--n)) backwards;
+}
+
+/* Reduced motion: no edge rises; the sheet fades in where it stands, its shade with it, and its
+   lines with the paper (their keyframe plays end at once: base.css). A pull still follows the
+   finger; let go, the sheet is back in place at once, or fades where it was left */
+@media (prefers-reduced-motion: reduce) {
+  .tab-tray--tide .tab-tray__paper,
+  .tab-tray--tide.is-open .tab-tray__paper {
+    -webkit-mask: none;
+    mask: none;
+  }
+
+  .tab-tray--tide .tab-tray__paper {
+    opacity: 0;
+    transition: opacity var(--dur-fold) var(--ease-tone) var(--sink-at);
+  }
+
+  .tab-tray--tide[data-drag='away']:not(.is-open) .tab-tray__paper {
+    transition: opacity var(--dur-fold) var(--ease-tone);
+  }
+
+  .tab-tray--tide.is-open .tab-tray__paper,
+  .tab-tray--tide.is-open[data-drag='back'] .tab-tray__paper {
+    opacity: 1;
+    transition: opacity var(--dur) var(--ease-tone);
+  }
+
+  .tab-tray--tide.is-open::after,
+  .tab-tray--tide.is-open[data-drag='back']::after {
+    transition: opacity var(--dur) var(--ease-tone);
+  }
+}

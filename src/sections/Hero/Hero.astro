@@ -1,0 +1,14 @@
+---
+import { readSection } from '#lib/readSection.js';
+import ProgramHero from './ProgramHero.jsx';
+import { hero } from './hero.js';
+import opening from './opening.js?raw';
+
+const { design, content, props } = await readSection(Astro, hero);
+const Study = Astro.locals.study;
+---
+
+<div class="page-part">
+  {Study ? <Study kind={hero} design={design} content={content} /> : <ProgramHero client:load {...props} />}
+  <script is:inline set:html={opening} />
+</div>

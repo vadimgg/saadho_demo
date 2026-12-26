@@ -1,0 +1,275 @@
+/* Verse as a pillar of light (VersePillar.jsx): on the night, the poem centred and threaded
+   down a fine column of gold light, each line coming into light as the light is drawn down
+   to it. */
+
+.verse-pillar {
+  /* On the night, the accents are the lamp's gold, as the night sections' are */
+  --section-accent: var(--ochre);
+  /* The light: the gold of the night's lettering, glowing a little round its stroke; the
+     shaft behind the poem far fainter, so the words over it keep their contrast */
+  --pillar-ink: var(--ochre);
+  --pillar-halo: color-mix(in srgb, var(--ochre) 70%, transparent);
+  --pillar-haze: color-mix(in srgb, var(--ochre) 30%, transparent);
+  --pillar-shaft: color-mix(in srgb, var(--ochre) 10%, transparent);
+  --pillar-pool: color-mix(in srgb, var(--ochre) 13%, transparent);
+  /* A line not yet reached: in the dark, there to be seen coming but not yet read */
+  --pillar-unlit: 0.26;
+
+  /* Geometry: the breath between two lines, where the light shows, longer than the leading
+     inside a line so a line that wraps still reads as one; the room between the light and
+     the letters; the stroke's breadth (the brush's taper laid along a length); how far the
+     light runs on past the poem before it is lost in the dark; how wide the shaft spreads;
+     wide enough that a line of verse holds one row on a laptop */
+  --pillar-gap: clamp(2.75rem, 2.75rem + 16 * var(--type-grow), 3.75rem);
+  --pillar-clear: 0.375rem;
+  --stroke-w: 5px;
+  --pillar-tail: clamp(4rem, 4rem + 32 * var(--type-grow), 6rem);
+  --shaft-w: 20rem;
+  --verse-w: 44rem;
+
+  /* Where the scroll can't drive it: the light drawn down to a line, then the line lit */
+  --pillar-pass: calc(var(--dur-draw) * 1.5);
+  --pillar-pace: calc(var(--pillar-pass) + var(--dur-draw));
+}
+
+.verse-pillar__poem {
+  position: relative;
+  isolation: isolate;
+  margin: 0;
+}
+
+/* A soft shaft of the light behind the whole poem, as if the pillar lit the night round it;
+   added to the night (screen) so it lifts it rather than tinting it, and fading out at both
+   ends, so it has no beginning and no end. It comes up as the poem arrives, a change of
+   light, so reduced motion keeps it */
+.verse-pillar__shaft {
+  position: absolute;
+  z-index: -1;
+  top: calc(-1 * var(--section-head-gap));
+  bottom: 0;
+  left: 50%;
+  width: var(--shaft-w);
+  translate: -50% 0;
+  background: linear-gradient(90deg, transparent, var(--pillar-shaft), transparent);
+  -webkit-mask-image: linear-gradient(transparent, #000 25%, #000 70%, transparent);
+  mask-image: linear-gradient(transparent, #000 25%, #000 70%, transparent);
+  mix-blend-mode: screen;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity var(--dur-slow) var(--ease-tone);
+}
+
+.verse-pillar__poem.is-seen .verse-pillar__shaft {
+  opacity: 1;
+  transition: opacity calc(var(--dur-settle) * 2) var(--ease-bloom);
+}
+
+/* ---------- The lines ---------- */
+
+.verse-pillar__lines {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--pillar-gap);
+  margin: 0;
+}
+
+/* A line that wraps does so evenly, two halves of one line rather than a line and a word */
+.verse-pillar__line {
+  position: relative;
+  max-width: var(--verse-w);
+  color: var(--section-ink);
+  text-align: center;
+  text-wrap: balance;
+  overflow-wrap: break-word;
+}
+
+/* The poem's close, in the light's own gold */
+.verse-pillar__line--close {
+  color: var(--pillar-ink);
+}
+
+/* The name, after the close, in the gold capitals of a label, the light running on past it */
+.verse-pillar__line--name {
+  margin: var(--pillar-gap) auto 0;
+  color: var(--section-accent);
+}
+
+/* Where the light passes behind a line, it lights it from behind: a soft pool of the gold
+   round the line's middle, coming up as the line does */
+.verse-pillar__line::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  left: 50%;
+  top: 50%;
+  width: min(100%, 26rem);
+  height: calc(100% + var(--pillar-gap) * 1.5);
+  translate: -50% -50%;
+  background: radial-gradient(closest-side, var(--pillar-pool), transparent);
+  pointer-events: none;
+}
+
+/* The words, dark until the light reaches them */
+.verse-pillar__words {
+  display: block;
+}
+
+/* ---------- The light ----------
+   Down to each line from the one before, across the breath between them, stopping a little
+   short of both. Its box is as tall as that run, and the brush's rule is laid down it
+   (Ornament's stretch="down", which needs the box to be a size container) */
+.verse-pillar__light {
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% + var(--pillar-clear));
+  width: var(--stroke-w);
+  height: calc(var(--pillar-gap) - var(--pillar-clear) * 2);
+  translate: -50% 0;
+  container-type: size;
+  color: var(--pillar-ink);
+  pointer-events: none;
+}
+
+/* The first comes down from the title */
+.verse-pillar__line:first-child .verse-pillar__light {
+  height: calc(var(--section-head-gap) - var(--pillar-clear) * 2);
+}
+
+/* Above the title it comes down out of the dark from the section's top, so the pillar has no
+   beginning: it hangs from nothing over the head, in the section's padding */
+.verse-pillar__crown {
+  display: block;
+  position: relative;
+  height: 0;
+}
+
+.verse-pillar__crown .verse-pillar__light {
+  bottom: var(--pillar-clear);
+  height: calc(var(--section-y) - var(--pillar-clear) * 2);
+  -webkit-mask-image: linear-gradient(transparent, #000 75%);
+  mask-image: linear-gradient(transparent, #000 75%);
+}
+
+/* …and past the poem it runs on into the dark, where it is lost */
+.verse-pillar__tail {
+  display: block;
+  position: relative;
+  width: var(--stroke-w);
+  height: var(--pillar-tail);
+  margin: var(--pillar-clear) auto 0;
+  container-type: size;
+  color: var(--pillar-ink);
+  -webkit-mask-image: linear-gradient(#000, transparent);
+  mask-image: linear-gradient(#000, transparent);
+  pointer-events: none;
+}
+
+.verse-pillar__stroke {
+  /* A glow close round the stroke and a haze wider out: light, not ink */
+  filter: drop-shadow(0 0 3px var(--pillar-halo)) drop-shadow(0 0 10px var(--pillar-haze));
+}
+
+/* ---------- Coming into light ----------
+   The light is wiped down its run (clipped from below: horizontally the clip reaches past
+   the stroke, so its glow isn't cut), then the line comes up from the dark. Reduced motion:
+   a wipe travels, so the light fades in where it stands. */
+
+@supports (animation-timeline: view()) {
+  /* Driven by the reading: as a line rises from low on the screen to a little below its
+     middle, the light is drawn down to it, then it comes into light; and back into the dark
+     if the reader goes back up. Each line is its own timeline's subject; the light and the
+     words read their line's */
+  .verse-pillar__line,
+  .verse-pillar__crown,
+  .verse-pillar__tail {
+    view-timeline: --verse-pillar block;
+  }
+
+  .verse-pillar__light,
+  .verse-pillar__tail {
+    animation: verse-pillar-draw linear both;
+    animation-timeline: --verse-pillar;
+    animation-range: cover 10% cover 26%;
+  }
+
+  .verse-pillar__words,
+  .verse-pillar__line::before {
+    animation: verse-pillar-light linear both;
+    animation-timeline: --verse-pillar;
+    animation-range: cover 24% cover 40%;
+  }
+
+  .verse-pillar__line::before {
+    animation-name: verse-pillar-fade;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .verse-pillar__light,
+    .verse-pillar__tail {
+      animation-name: verse-pillar-fade;
+    }
+  }
+}
+
+@keyframes verse-pillar-draw {
+  from {
+    clip-path: inset(0 -1rem 100% -1rem);
+  }
+  to {
+    clip-path: inset(0 -1rem 0 -1rem);
+  }
+}
+
+@keyframes verse-pillar-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes verse-pillar-light {
+  from {
+    opacity: var(--pillar-unlit);
+  }
+}
+
+/* Elsewhere: in the dark until the poem is in view, then lit line by line, the light drawn
+   down to each before it comes up. The light over the head stands drawn: it is there before
+   the poem comes */
+@supports not (animation-timeline: view()) {
+  .verse-pillar__poem :is(.verse-pillar__light, .verse-pillar__tail) {
+    clip-path: inset(0 -1rem 100% -1rem);
+  }
+
+  .verse-pillar__words {
+    opacity: var(--pillar-unlit);
+  }
+
+  .verse-pillar__line::before {
+    opacity: 0;
+  }
+
+  .verse-pillar__poem.is-seen :is(.verse-pillar__light, .verse-pillar__tail) {
+    clip-path: inset(0 -1rem 0 -1rem);
+    transition: clip-path var(--pillar-pass) var(--ease-calm) calc(var(--i, 0) * var(--pillar-pace));
+  }
+
+  .verse-pillar__poem.is-seen .verse-pillar__words,
+  .verse-pillar__poem.is-seen .verse-pillar__line::before {
+    opacity: 1;
+    transition: opacity var(--dur-slow) var(--ease-tone) calc(var(--i) * var(--pillar-pace) + var(--pillar-pass));
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .verse-pillar__poem :is(.verse-pillar__light, .verse-pillar__tail) {
+      clip-path: none;
+      opacity: 0;
+    }
+
+    .verse-pillar__poem.is-seen :is(.verse-pillar__light, .verse-pillar__tail) {
+      clip-path: none;
+      opacity: 1;
+      transition: opacity var(--pillar-pass) var(--ease-tone) calc(var(--i, 0) * var(--pillar-pace));
+    }
+  }
+}

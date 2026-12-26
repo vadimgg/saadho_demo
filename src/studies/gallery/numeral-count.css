@@ -1,0 +1,96 @@
+/* The numeral count between its arrows (NumeralCount.jsx), in the section's colours: the photo
+   on show a numeral in the night's gold, a stroke of the brush, and the whole count, small
+   and quieter. */
+
+.numeral-count {
+  /* An arrow stands well apart from the figures, so the numeral is read on its own */
+  --numeral-apart: 3rem;
+  /* Close inside the figures, so the three read as one (geometry) */
+  --numeral-inner: 0.75rem;
+  /* A digit rolling out of its place and the next into it: a soft ease-out, no overshoot */
+  --numeral-roll: var(--dur-slow) var(--ease-settle);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--numeral-apart);
+  color: var(--section-ink);
+}
+
+/* The numeral, the stroke and the total on one middle line. Figures of one width and all on
+   the line, so nothing shifts as they change */
+.numeral-count__figures {
+  display: flex;
+  align-items: center;
+  gap: var(--numeral-inner);
+  margin: 0;
+  font-variant-numeric: tabular-nums lining-nums;
+  white-space: nowrap;
+}
+
+/* In the gold the night's lamps and labels are lit in, which reads well above contrast on it */
+.numeral-count__at {
+  display: flex;
+  color: var(--ochre);
+}
+
+/* A digit's place: the glyphs rolling through it are seen only within it, with a little air
+   round the figure for its round strokes (geometry) */
+.numeral-count__place {
+  --numeral-air: 0.1em;
+  display: grid;
+  padding-block: var(--numeral-air);
+  overflow: clip;
+}
+
+/* A digit's box is the figure alone, cap height to baseline, so the numeral is centred on what
+   is seen (the line's room above it would set it low beside the stroke and the total).
+   A digit comes in from below as the reader goes on (from above going back), and the one it
+   replaces goes out the other way, each passing wholly out of its place as it fades */
+.numeral-count__digit {
+  --numeral-out: calc(var(--roll) * (100% + var(--numeral-air) * 2) * var(--motion));
+  grid-area: 1 / 1;
+  text-box: trim-both cap alphabetic;
+  transition:
+    translate var(--numeral-roll),
+    opacity var(--numeral-roll);
+}
+
+.numeral-count__digit.is-leaving {
+  opacity: 0;
+  translate: 0 calc(var(--numeral-out) * -1);
+}
+
+@starting-style {
+  .numeral-count__digit.is-fresh {
+    opacity: 0;
+    translate: 0 var(--numeral-out);
+  }
+}
+
+.numeral-count__rule {
+  color: var(--section-ink-2);
+}
+
+/* A short stroke: about the numeral's width, so the three stay one figure (geometry) */
+.numeral-count__stroke {
+  width: 2.25rem;
+}
+
+.numeral-count__of {
+  color: var(--section-ink-2);
+}
+
+/* On a phone the arrows go out to the column's edges, under the slivers either side, where
+   the thumbs are */
+@container (max-width: 40rem) {
+  .numeral-count {
+    justify-content: space-between;
+  }
+}
+
+/* Reduced motion: nothing rolls (--motion); the digits crossfade, a little quicker */
+@media (prefers-reduced-motion: reduce) {
+  .numeral-count {
+    --numeral-roll: var(--dur) var(--ease-tone);
+  }
+}

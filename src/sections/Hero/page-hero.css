@@ -1,0 +1,411 @@
+/* =========================================================
+   A page's opening (PageHero.jsx): one full screen, the photo edge to edge, the words on its dark fades.
+   Arriving: the photo settles slowly out of a little closeness while the title's words
+   come into focus one after another, then the byline and the lede, the calls one by one,
+   the facts' hairline drawn and the facts. One thing at a time, in reading order;
+   everything is readable by about 3s. If the photo or the title's font is late, the first
+   frame holds (briefly, opening.js) so no word arrives before the scene it belongs to.
+   Scrolling away (where scroll timelines exist): the photo drifts down at about a third
+   of the page's speed and eases in a little. Nothing is pinned.
+   Reduced motion: the arrivals are keyframe plays, which end at once (base.css), and
+   the drift scales its distance by --motion, so the opening is simply there and still.
+   ========================================================= */
+
+.hero {
+  /* Its choreography: when each part arrives */
+  --settle: 9s;          /* the photo settling, like breath slowing down */
+  --words-at: 0.2s;      /* the title's first word… */
+  --word-step: 0.1s;     /* …and each next one */
+  --byline-at: 0.45s;
+  --lede-at: 0.6s;
+  --calls-at: 0.85s;     /* the first call; each next a moment after */
+  --call-step: 0.1s;
+  --facts-at: 1.15s;     /* the hairline drawn, then the facts (FactStrip); timed for two calls */
+  /* Every arrival holds its first frame while the opening waits (data-opening, opening.js);
+     the facts read it too */
+  --arrive-play: running;
+
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  min-height: max(100vh, 600px);
+  min-height: max(100svh, 600px);
+  overflow: hidden;
+  background: var(--bark);
+  color: var(--on-dark);
+}
+
+:where([data-opening='waiting']) .hero {
+  --arrive-play: paused;
+}
+
+/* ---------- The scene ---------- */
+
+.hero__media {
+  --pos-now: var(--pos);
+  --raise: var(--lift-asked, 0);
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  transform-origin: 50% 40%;
+}
+
+.hero__img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  /* A photo that asks to be raised (content's `photo.lift`) is slid up that share of the screen
+     at its own size, never zoomed. The foot it leaves is the hero's own dark, so the photo's
+     last stretch (three times the lift) dissolves into it and no edge shows; with no lift the
+     mask is solid */
+  translate: 0 calc(var(--raise, 0) * -100%);
+  mask-image: linear-gradient(#000 calc(100% - var(--raise, 0) * 300%), transparent);
+  animation: hero-settle var(--settle) var(--ease-settle) both;
+  animation-play-state: var(--arrive-play);
+}
+
+/* Out of a little closeness and a little dim, as a breath slows */
+@keyframes hero-settle {
+  from {
+    opacity: 0.55;
+    transform: scale(calc(1 + 0.07 * var(--motion)));
+  }
+  30% {
+    opacity: 1;
+  }
+}
+
+/* Dark where the words and the header sit, so both read on any photo: the header's glass
+   at the top, the facts and words at the foot, a little ground on the words' side, and
+   a trace of morning light at the top right. The very foot is the bark itself, so the hero
+   runs on into a night section below without a seam. Each layer is named, so the centred
+   words (hero--centred) can move the ground under them and leave the rest */
+.hero__shade {
+  --dark: var(--bark);
+  --shade-light: radial-gradient(55% 45% at 85% 0%, color-mix(in srgb, var(--on-dark) 14%, transparent), transparent 70%);
+  --shade-top: linear-gradient(180deg, color-mix(in srgb, var(--dark) 55%, transparent), color-mix(in srgb, var(--dark) 20%, transparent) 12%, transparent 24%);
+  --shade-foot: linear-gradient(0deg, var(--dark), color-mix(in srgb, var(--dark) 88%, transparent) 7%, color-mix(in srgb, var(--dark) 60%, transparent) 30%, transparent 62%);
+  --shade-ground: linear-gradient(90deg, color-mix(in srgb, var(--dark) 45%, transparent), transparent 55%);
+  position: absolute;
+  /* A little past the foot, where the hero's own edge cuts it: when that edge falls on a
+     fraction of a device pixel, the drifting photo fills the last row of pixels and the shade
+     would only part-cover it, leaving a bright hairline between the hero and a dark section
+     below */
+  inset: 0 0 -2px;
+  z-index: -1;
+  background: var(--shade-light), var(--shade-top), var(--shade-foot), var(--shade-ground);
+}
+
+/* ---------- The words ---------- */
+
+.hero__content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding-top: calc(var(--nav-h) + clamp(24px, 5vh, 56px));
+  /* Clear of the bottom bar where it shows from the top of the page (tabbar.css) */
+  padding-bottom: var(--tabbar-room-top, 0px);
+}
+
+.hero__copy {
+  max-width: 640px;
+  margin-bottom: clamp(36px, 6vh, 72px);
+}
+
+/* Title (.t-display), on two or three lines, the lede's measure */
+.hero__title {
+  max-width: 7.2em;
+}
+
+/* With no lede to keep to, the title is set as a name, as the poster sets it: on one line
+   where it fits within about half the screen, so the photo keeps the other half for its
+   subject; a longer one wraps at 9em */
+.hero__title--wide {
+  max-width: min(9em, 47vw);
+}
+
+/* A line the title takes after its first: the name stands above it, and it is set a size down in
+   the section title's recipe (H2), on a line of its own */
+.hero__title-sub {
+  display: block;
+  font: var(--font-title);
+  letter-spacing: var(--type-title-track);
+  margin-top: 0.15em;
+}
+
+/* The dissolve (opening a panel) has its own layer so the arrivals keep their styles */
+.hero__word,
+.hero__focus,
+.hero__word .hero__dissolve {
+  display: inline-block;
+}
+
+.hero__byline .hero__dissolve,
+.hero__lede .hero__dissolve {
+  display: block;
+}
+
+.hero__ctas .hero__dissolve {
+  display: flex;
+}
+
+.hero__focus {
+  animation: hero-focus var(--dur-bloom) var(--ease-bloom) both;
+  animation-delay: calc(var(--words-at) + var(--i) * var(--word-step));
+  animation-play-state: var(--arrive-play);
+}
+
+/* The byline (.t-statement-m): who it is with, in the serif close under the title, as the
+   poster sets it. Meant as one line; a longer one keeps to a short measure, beside the photo */
+.hero__byline {
+  margin-top: 12px;
+  max-width: 32ch;
+  /* The gold of the page's lit marks, the name beneath the title */
+  color: var(--pigment-gold);
+}
+
+/* A word or two of the lede picked out (the content's `ledeAccent`), in the gold of the page's
+   lit marks */
+.hero__accent {
+  color: var(--pigment-gold);
+}
+
+/* The lede (.t-lede): the body's voice, a little larger */
+.hero__lede {
+  margin-top: 24px;
+  max-width: 38ch;
+  color: color-mix(in srgb, var(--on-dark) 82%, transparent);
+}
+
+.hero__lede-narrow {
+  display: none !important;
+}
+
+.hero__arrive {
+  display: block;
+  animation: hero-arrive var(--dur-bloom) var(--ease-bloom) var(--lede-at) both;
+  animation-play-state: var(--arrive-play);
+}
+
+.hero__byline .hero__arrive {
+  animation-delay: var(--byline-at);
+}
+
+/* The text button takes its colour from here: cream on the photo */
+.hero__ctas {
+  margin-top: var(--cta-gap-above);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px 32px;
+  color: var(--on-dark);
+}
+
+/* A flex box, so the button inside sits on no text line (no strut below it) */
+.hero__call {
+  display: flex;
+  animation: hero-arrive var(--dur-bloom) var(--ease-bloom) both;
+  animation-delay: calc(var(--calls-at) + var(--i) * var(--call-step));
+  animation-play-state: var(--arrive-play);
+}
+
+.hero__strip {
+  --arrive: var(--facts-at);
+}
+
+/* A word comes into focus: out of a soft blur, rising a little */
+@keyframes hero-focus {
+  from {
+    opacity: 0;
+    filter: blur(8px);
+    transform: translateY(calc(0.16em * var(--motion)));
+  }
+  60% {
+    filter: blur(0);
+  }
+}
+
+@keyframes hero-arrive {
+  from {
+    opacity: 0;
+    transform: translateY(calc(12px * var(--motion)));
+  }
+}
+
+/* ---------- Scrolling away ----------
+   Driven by the scroll itself (not script), so it moves on the same frame as the page and
+   can never lag or open a gap. Browsers without scroll-driven animations keep the photo
+   still. */
+@supports (animation-timeline: scroll()) {
+  .hero__media {
+    animation: hero-drift auto linear both;
+    animation-timeline: scroll(root block);
+    animation-range: 0 100vh;
+  }
+}
+
+@keyframes hero-drift {
+  to {
+    transform: translate3d(0, calc(32vh * var(--motion)), 0) scale(calc(1 + 0.06 * var(--motion)));
+  }
+}
+
+/* ---------- Tablets and phones held upright: the same full screen, the words lower.
+   A phone on its side (wide and short) keeps the laptop layout ---------- */
+
+@media (max-width: 860px) and (min-height: 521px), (max-width: 600px) {
+  /* The content's framing and lift for narrow screens, when it has them */
+  .hero__media {
+    --pos-now: var(--pos-narrow, var(--pos));
+    --raise: var(--lift-asked-narrow, var(--lift-asked, 0));
+  }
+
+  /* The shade under the words rises with them where the bottom bar shows from the top of the
+     page (--tabbar-room-top, 0 otherwise), so they keep the same dark behind them */
+  .hero__shade {
+    --lift: var(--tabbar-room-top, 0px);
+    background:
+      linear-gradient(180deg, color-mix(in srgb, var(--dark) 55%, transparent), transparent 18%),
+      linear-gradient(0deg, var(--dark) var(--lift), color-mix(in srgb, var(--dark) 92%, transparent) calc(7% + var(--lift)), color-mix(in srgb, var(--dark) 72%, transparent) calc(42% + var(--lift)), transparent calc(68% + var(--lift)));
+  }
+
+  .hero__content {
+    padding-top: calc(var(--nav-h) + 32px);
+  }
+
+  .hero__copy {
+    margin-bottom: 24px;
+  }
+
+  /* The photo's subject stands above the words here, so a name may take the width */
+  .hero__title--wide {
+    max-width: 9em;
+  }
+
+  /* The byline (With Gurudev Sri Anish) is left out on a phone: the words stand lower, clear
+     of the face above them. A centred hero keeps it: its words stand under the subject already */
+  .hero:not(.hero--centred) .hero__byline {
+    display: none;
+  }
+
+  /* On a phone the lede takes the body's size (17), not the larger 20 it has on a laptop */
+  .hero__lede {
+    margin-top: 14px;
+    font-size: var(--type-body-size);
+  }
+
+  .hero__ctas {
+    margin-top: 24px;
+    gap: 12px 24px;
+  }
+}
+
+/* Before a dark section the hairline between them stands midway: the seam's room under the
+   facts (the bottom bar's room, where it shows from the top of the page, is part of it, and on
+   a phone more than the seam's own: the facts may not stand under the bar) as that section
+   keeps over its first line (prose-shrine.css) */
+:where(.page-part):has(+ :where(.page-part) .program-section--night) .hero .fact-strip {
+  padding-bottom: max(0px, calc(var(--seam-room) - var(--tabbar-room-top, 0px)));
+}
+
+/* A phone: the facts take less room under the call, so the words above stand lower on the
+   photo, clear of the face */
+@media (max-width: 600px) {
+  .hero .fact-strip {
+    gap: 12px 20px;
+    padding: 20px 0 24px;
+  }
+
+  .hero__copy {
+    margin-bottom: 14px;
+  }
+
+  /* The shorter lede, where the content gives one, in place of the full one */
+  .hero__lede-wide {
+    display: none !important;
+  }
+
+  .hero__lede-narrow {
+    display: block !important;
+  }
+}
+
+/* Short phones held upright (e.g. iPhone SE): the essentials stay: title, Join, date, time,
+   language */
+@media (max-width: 600px) and (max-height: 700px) {
+  .hero__byline,
+  .hero__lede {
+    display: none;
+  }
+}
+
+/* A phone on its side: the words keep to the left of the frame, however small the phone */
+@media (max-height: 520px) and (min-width: 601px) {
+  .hero__copy {
+    max-width: 44vw;
+  }
+}
+
+/* ---------- Centred (hero--centred, align 'centre'): the words down the middle ----------
+   Low over the photo's darkened foot, under its subject, so the subject keeps the screen
+   above them whichever side it stands. With no side of dark to lean on, the foot's fade is a
+   little deeper, and the ground moves from the words' side to beneath them: a pool of dark
+   in the middle of the foot, where the words cross whatever the subject lets fall there */
+.hero--centred .hero__shade {
+  --shade-foot: linear-gradient(0deg, var(--dark), color-mix(in srgb, var(--dark) 90%, transparent) 8%, color-mix(in srgb, var(--dark) 68%, transparent) 32%, transparent 64%);
+  --shade-ground: radial-gradient(45% 36% at 50% 80%, color-mix(in srgb, var(--dark) 50%, transparent), transparent);
+}
+
+/* Each line keeps its own measure, centred; the column itself takes the width (also on a
+   phone on its side, where the words would otherwise keep to the left) */
+.hero--centred .hero__copy {
+  max-width: none;
+  text-align: center;
+}
+
+.hero--centred .hero__title,
+.hero--centred .hero__byline,
+.hero--centred .hero__lede {
+  margin-inline: auto;
+}
+
+/* Centred lines read best of a like length: the title is balanced already (base.css), and so
+   are the byline and the lede here */
+.hero--centred .hero__byline,
+.hero--centred .hero__lede {
+  text-wrap: balance;
+}
+
+/* The subject stands above the words, not beside them, so the title keeps no column: it runs
+   wide, and a long one takes two lines, not four, staying low and clear of the subject */
+.hero--centred .hero__title {
+  max-width: 14em;
+  text-wrap: balance;
+  /* The name a little firmer than the display's 400, over the lighter line under it (geometry
+     of this design: the poster's name) */
+  font-weight: 600;
+}
+
+.hero--centred .hero__ctas {
+  justify-content: center;
+}
+
+/* The facts follow the words to the middle (text-align is inherited, so any strip does) */
+.hero--centred .hero__strip {
+  text-align: center;
+}
+
+/* A screen more than twice as wide as it is tall (a laptop's browser under its bars): a photo
+   filling the width shows only its upper part, so a subject there comes down to the words.
+   The byline and the lede step out, as on short phones, and the title keeps clear under it.
+   A phone on its side scrolls its opening anyway, so keeps them */
+@media (min-aspect-ratio: 2/1) and (min-height: 521px) {
+  .hero--centred .hero__byline,
+  .hero--centred .hero__lede {
+    display: none;
+  }
+}

@@ -1,0 +1,149 @@
+/* =========================================================
+   Emblem (Emblem.jsx): painted on with the logo's brush, then lit.
+   The ink shows through a mask of its own centre lines (k), each drawn along its length
+   at its own moment (--t, --d: seconds, from the drawing); then the gold parts light,
+   swelling a little as a flame catches. Then it rests: nothing flickers or floats.
+   ========================================================= */
+
+.emblem {
+  /* How slowly it paints: 1 is the pace of the design in saadho-animations */
+  --emblem-pace: 0.7;
+  --emblem-gold: var(--ochre);
+  display: block;
+  width: 64px;
+  height: 64px;
+  overflow: visible;
+}
+
+.emblem .e-ink {
+  fill: currentColor;
+}
+
+/* The traces the ink shows through (a mask: white is seen) */
+.emblem .k {
+  fill: none;
+  stroke: #fff;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 1 2;
+  stroke-dashoffset: 1.0001;
+}
+
+.emblem .e-gold {
+  fill: var(--emblem-gold);
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: 50% 50%;
+}
+
+/* A flame swells from its base */
+.emblem .e-flame {
+  transform-origin: 50% 96%;
+}
+
+.emblem.is-drawn .k {
+  animation: emblem-paint calc(var(--d) * 1s * var(--emblem-pace)) var(--ease-calm)
+    calc(var(--delay, 0ms) + var(--t) * 1s * var(--emblem-pace)) forwards;
+}
+
+.emblem.is-drawn .e-gold {
+  animation: emblem-light calc(0.9s * var(--emblem-pace)) var(--ease-icon)
+    calc(var(--delay, 0ms) + var(--t) * 1s * var(--emblem-pace)) forwards;
+}
+
+/* Archive: for the archived ListCards and ProseKindle (src/archive/program/).
+   Its under-drawing (ghost), faintly there until it is painted over */
+.emblem .e-ghost {
+  fill: currentColor;
+  opacity: 0.14;
+}
+
+/* ---------- Painted by the scroll (scroll), as part of a held scene ----------
+   The parent names the timeline and places the painting in it, as contain-range
+   percentages: --emblem-timeline (a view timeline name), --emblem-at (where the first
+   stroke starts) and --emblem-span (how much scroll stands for one second of the drawing).
+   Each stroke and each gold part takes its own window from its --t and --d. Where scroll
+   timelines aren't supported it simply stands drawn. */
+.emblem--scroll .k {
+  stroke-dashoffset: 0;
+}
+
+.emblem--scroll .e-gold {
+  opacity: 1;
+}
+
+@supports (animation-timeline: view()) {
+  .emblem--scroll .k {
+    animation: emblem-stroke linear both;
+    animation-timeline: var(--emblem-timeline);
+    animation-range:
+      contain calc(var(--emblem-at) + var(--t) * var(--emblem-span))
+      contain calc(var(--emblem-at) + (var(--t) + var(--d)) * var(--emblem-span));
+  }
+
+  .emblem--scroll .e-gold {
+    animation: emblem-light linear both;
+    animation-timeline: var(--emblem-timeline);
+    animation-range:
+      contain calc(var(--emblem-at) + var(--t) * var(--emblem-span))
+      contain calc(var(--emblem-at) + var(--t) * var(--emblem-span) + 11%);
+  }
+}
+
+@keyframes emblem-stroke {
+  from {
+    stroke-dashoffset: 1.0001;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+/* Reduced motion: painting is a wipe, so the ink fades in over the same stretch instead;
+   and the gold, which a scroll would otherwise swell, simply comes to light */
+@media (prefers-reduced-motion: reduce) {
+  .emblem--scroll .k {
+    animation: none;
+    stroke-dashoffset: 0;
+  }
+
+  @supports (animation-timeline: view()) {
+    .emblem--scroll .e-ink {
+      animation: emblem-fade linear both;
+      animation-timeline: var(--emblem-timeline);
+      animation-range: contain var(--emblem-at) contain calc(var(--emblem-at) + var(--emblem-span));
+    }
+
+    .emblem--scroll .e-gold {
+      animation-name: emblem-fade;
+    }
+  }
+}
+
+@keyframes emblem-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes emblem-paint {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+/* Reduced motion: keyframe plays end at once (base.css), so it simply appears drawn */
+@keyframes emblem-light {
+  0% {
+    opacity: 0;
+    transform: scale(0.2);
+  }
+  55% {
+    opacity: 1;
+    transform: scale(1.1, 1.16);
+  }
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}

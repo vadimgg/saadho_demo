@@ -1,0 +1,20 @@
+/* A gallery's count between its arrows (GalleryCount.jsx), in the section's colours: the
+   arrows and the place on show in its ink, the whole count quieter */
+.gallery-count {
+  display: flex;
+  align-items: center;
+  /* Room for an arrow's focus ring (outside its target) to clear the figures (geometry) */
+  gap: 10px;
+  color: var(--section-ink);
+}
+
+.gallery-count__figures {
+  margin: 0;
+  /* Figures of one width, so the count doesn't shift as it changes */
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.gallery-count__of {
+  color: var(--section-ink-2);
+}

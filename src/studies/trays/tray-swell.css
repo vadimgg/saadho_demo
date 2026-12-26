@@ -1,0 +1,401 @@
+/* =========================================================
+   swell (TraySwell.jsx): the bar swells up above its tab into the card.
+
+   While its card is open the bar is paper (the bar's own CSS: tabbar-brush.css, joinsBar), and
+   only above the pressed tab its top edge swells up: a neck about as wide as the tab's place,
+   the current tab's coin seated in it, widening through soft inward-curving shoulders into the
+   card of pages. The bar, the neck and the card read as one surface: the same paper and grain,
+   no seam, one soft shadow around the raised shape and none between its parts. After iOS 26's
+   Liquid Glass (a glass button morphing into its menu), the "folder-tab" and "speech-bubble"
+   tab bars, and the client's panels sketch (saadho-animations/menu/saadho-panels.css: "the bar
+   and the panel are one surface while open").
+
+   Opening, the neck rises out of the bar's edge, then the card grows out of the neck at a
+   sheet's pace, and its lines are written in (ink-write, as ink's are), from the foot
+   up. Closing, the lines fade at once, the card draws back into the neck and the neck sinks into
+   the bar, leaving it flat. Opened straight from the other tab's card, the swell moves along the
+   bar to its own tab and reshapes there, the old one giving way at once.
+
+   How it is drawn: pieces of paper in CSS, not one SVG path. The shape moves in stages on the
+   tokens' curves (the neck rising, then the card growing out of it), and reshapes from wherever
+   another swell has got to; as registered numbers each stage eases in CSS, with no script running
+   the motion (a path only morphs between two shapes on one curve, so its stages would need a
+   script redrawing it every frame). The pieces are cut from layers of one
+   size laid on one paper, so the grain runs through them unbroken and they overlap without a
+   seam; that grain is set on the bar's own (each tile meets the bar's top edge, from its left
+   edge), so the join with the bar is seamless too. One filter over the whole draws one shadow
+   around their union, cut off at the bar's top edge so none falls inside the bar.
+
+   Every shape is a set of insets from the card's edges: its tab's box (--tab-*, useTrayPlace),
+   or the swell it reshapes from (--swell-was-*, useTraySwellFrom).
+   ========================================================= */
+
+/* How far it has swelled (0: a flat bar, 1: the card): the neck risen out of the bar, the card
+   spread from the neck's width to its own, and its top risen from the neck's to its own.
+   Registered, so each eases on its own curve, and inherited, so the card's pieces and its lines
+   all follow one shape */
+@property --swell-rise {
+  syntax: '<number>';
+  inherits: true;
+  initial-value: 0;
+}
+
+@property --swell-spread {
+  syntax: '<number>';
+  inherits: true;
+  initial-value: 0;
+}
+
+@property --swell-lift {
+  syntax: '<number>';
+  inherits: true;
+  initial-value: 0;
+}
+
+/* The shape now, as insets from the card's edges: the card's top, right, bottom and left, and
+   its neck's sides. Lengths, so a card switched to reads where this one has got to
+   (useTraySwellFrom) */
+@property --swell-t {
+  syntax: '<length>';
+  inherits: true;
+  initial-value: 0px;
+}
+
+@property --swell-r {
+  syntax: '<length>';
+  inherits: true;
+  initial-value: 0px;
+}
+
+@property --swell-b {
+  syntax: '<length>';
+  inherits: true;
+  initial-value: 0px;
+}
+
+@property --swell-l {
+  syntax: '<length>';
+  inherits: true;
+  initial-value: 0px;
+}
+
+@property --swell-nl {
+  syntax: '<length>';
+  inherits: true;
+  initial-value: 0px;
+}
+
+@property --swell-nr {
+  syntax: '<length>';
+  inherits: true;
+  initial-value: 0px;
+}
+
+.tab-tray--swell {
+  /* Over the bar's glass and under its places, so the neck lies behind the tab's drawing and
+     words, and behind the current tab's coin */
+  z-index: -1;
+
+  /* Geometry. The card's foot stands --swell-foot over the bar's top (tab-tray.css places it
+     at the bar's reach and the gap): the neck's height, enough to seat the coin (it rises 17px
+     over the bar's edge) with a breath of paper over it. The neck a little narrower than its
+     tab's place, so its shoulders never crowd a neighbour's drawing. Its top rounded as it
+     rises (--swell-cap tall, the card's corners), before the card grows from it. The
+     shoulders: where the neck leaves the bar, and where it meets the card's foot */
+  --tray-gap: 8px;
+  --swell-foot: calc(var(--tabbar-reach, 0px) + var(--tray-gap));
+  --swell-neck-in: 5px;
+  --swell-cap: 24px;
+  --swell-shoulder: 20px;
+  --swell-fillet: 14px;
+  /* Room about the card for its shadow, and how far the pieces overlap (unseen, on one paper) so
+     no edge between them shows */
+  --swell-room: 32px;
+  --swell-overlap: 2px;
+
+  /* Its own neck, over its tab: kept within the card, so a tab near the screen's edge (the card
+     held in by the gutter) has its neck flush with the card's side rather than outside it */
+  --swell-own-nl: max(0px, var(--tab-l, 0px) + var(--swell-neck-in));
+  --swell-own-nr: max(0px, var(--tab-r, 0px) + var(--swell-neck-in));
+
+  /* The shape now. Swelling from its own tab, the card starts as the neck's top, a cap at the
+     bar's edge, and rises with the neck (rise), then grows to its own sides (spread) and its own
+     top (lift). Reshaping from another swell (--swell-was-*), it starts as that
+     one, neck and all, and every edge moves to its own */
+  --swell-nl: calc(var(--swell-was-nl, var(--swell-own-nl)) + (var(--swell-own-nl) - var(--swell-was-nl, var(--swell-own-nl))) * var(--swell-spread));
+  --swell-nr: calc(var(--swell-was-nr, var(--swell-own-nr)) + (var(--swell-own-nr) - var(--swell-was-nr, var(--swell-own-nr))) * var(--swell-spread));
+  --swell-l: calc(var(--swell-was-l, var(--swell-own-nl)) * (1 - var(--swell-spread)));
+  --swell-r: calc(var(--swell-was-r, var(--swell-own-nr)) * (1 - var(--swell-spread)));
+  --swell-b: calc(var(--swell-was-b, -1 * var(--swell-foot)) * (1 - var(--swell-rise)));
+  --swell-t: calc((var(--swell-was-t, var(--tray-h, 0px) - var(--swell-b) - var(--swell-cap) * var(--swell-rise))) * (1 - var(--swell-lift)));
+
+  /* Its curves now. The card's foot corners and the shoulders under them share the room between
+     the card's side and the neck's: plenty, they take their full size; where the neck nears the
+     card's side (while the card spreads from it, or a neck held in at the gutter), they share
+     what room there is, half each, so the card's corner turns straight into the shoulder (one
+     S-curve), and with no room the neck runs on as the card's side. The shoulders at the bar
+     grow with the neck, never more than half its height, so it rises as a soft swell of the
+     bar's edge rather than a box */
+  --swell-room-l: calc(var(--swell-nl) - var(--swell-l));
+  --swell-room-r: calc(var(--swell-nr) - var(--swell-r));
+  --swell-corner-l: clamp(0px, var(--swell-room-l) * 0.5, var(--tray-r));
+  --swell-corner-r: clamp(0px, var(--swell-room-r) * 0.5, var(--tray-r));
+  --swell-fillet-l: clamp(0px, var(--swell-room-l) * 0.5, var(--swell-fillet));
+  --swell-fillet-r: clamp(0px, var(--swell-room-r) * 0.5, var(--swell-fillet));
+  --swell-shoulder-now: min(var(--swell-shoulder), (var(--swell-foot) + var(--swell-cap)) * var(--swell-rise) * 0.5);
+
+  /* Choreography. Opening: the bar turns to paper (at its own pace), and once it mostly has, the
+     neck rises out of its edge, quick to show and long to settle; as it settles, the card grows
+     out of its top, rising and spreading as one, a sheet unfolding; the lines are written once it
+     has mostly formed, the foot's first and the name last, spread over the same span whatever
+     their number. Closing: the lines fade at once, the card draws back into the neck, and the neck
+     sinks into the bar as the card nears it */
+  --swell-rise-at: 90ms;
+  --swell-unfold-at: 220ms;
+  --swell-write-at: 460ms;
+  --swell-write-span: 260ms;
+  --swell-write: 640ms;
+  --swell-lines-out: 120ms;
+  --swell-gather-at: 60ms;
+  --swell-sink-at: calc(var(--swell-gather-at) + var(--dur-fold) - 140ms);
+  --tray-leave: calc(var(--swell-sink-at) + var(--dur-release));
+  transition:
+    visibility 0s linear var(--tray-leave),
+    --swell-spread var(--fold) var(--swell-gather-at),
+    --swell-lift var(--fold) var(--swell-gather-at),
+    --swell-rise var(--dur-release) var(--ease-fold) var(--swell-sink-at);
+}
+
+.tab-tray--swell.is-open {
+  --swell-rise: 1;
+  --swell-spread: 1;
+  --swell-lift: 1;
+  transition:
+    visibility 0s,
+    --swell-rise var(--dur-slow) var(--ease) var(--swell-rise-at),
+    --swell-lift var(--unfold) var(--swell-unfold-at),
+    --swell-spread var(--unfold) var(--swell-unfold-at);
+}
+
+/* The lines lie on the shape's paper, not on paper of their own, and keep to the card's shape */
+.tab-tray--swell .tab-tray__paper {
+  background: none;
+  clip-path: inset(
+    max(0px, var(--swell-t)) max(0px, var(--swell-r)) max(0px, var(--swell-b)) max(0px, var(--swell-l))
+      round var(--tray-r) var(--tray-r) var(--swell-corner-r) var(--swell-corner-l)
+  );
+}
+
+/* ---------- The shape: one paper, under one shadow ----------
+   A layer from a little above the card (room for its shadow, and for a taller card it reshapes
+   from) down to the bar's top edge, where it is cut off: the bar's own paper carries on below
+   it. Its pieces each fill it, on the same paper with the grain set on the bar's, and are cut
+   to their shapes, so they join without a seam; the shadow is the whole layer's */
+.tray-swell {
+  --swell-canvas-t: calc(min(0px, var(--swell-was-t, 0px)) - var(--swell-room));
+  --swell-canvas-r: calc(min(0px, var(--swell-was-r, 0px)) - var(--swell-room));
+  --swell-canvas-l: calc(min(0px, var(--swell-was-l, 0px)) - var(--swell-room));
+  /* The neck's sides, from the layer's left and right edges, and the card's foot, from its foot
+     (the bar's top edge): where every piece is cut */
+  --swell-x-l: calc(var(--swell-nl) - var(--swell-canvas-l));
+  --swell-x-r: calc(var(--swell-nr) - var(--swell-canvas-r));
+  --swell-y: calc(var(--swell-foot) + var(--swell-b));
+  position: absolute;
+  z-index: -1;
+  top: var(--swell-canvas-t);
+  right: var(--swell-canvas-r);
+  bottom: calc(-1 * var(--swell-foot));
+  left: var(--swell-canvas-l);
+  pointer-events: none;
+  /* A drop card's shadow (--shadow-pop), drawn around the union of the pieces: a fine warm edge,
+     a close soft shade and a long one falling under the card (a filter has no spread, so the
+     long one is drawn smaller) */
+  filter: drop-shadow(0 0 0.5px color-mix(in srgb, var(--shade) 14%, transparent))
+    drop-shadow(0 2px 5px color-mix(in srgb, var(--shade) 6%, transparent))
+    drop-shadow(0 14px 22px color-mix(in srgb, var(--shade) 16%, transparent));
+  /* The shadow ends at the bar's top edge, as the layer does */
+  clip-path: inset(0);
+}
+
+/* The paper, on each piece. Its grain's tiles start at the bar's left edge (the card's left, less
+   where the bar begins: --rip-x and --tab-x are the tab's centre from each) and end at the
+   layer's foot, the bar's top edge, where the bar's own tiles begin */
+.tray-swell__neck,
+.tray-swell__panel,
+.tray-swell__shoulders::before,
+.tray-swell__shoulders::after {
+  position: absolute;
+  inset: 0;
+  background:
+    var(--paper-grain) calc(var(--rip-x, 0px) - var(--tab-x, 0px) - var(--swell-canvas-l)) 100%,
+    var(--paper-sheet);
+}
+
+/* Two shoulders each: their ::before the left one, ::after the right */
+.tray-swell__shoulders {
+  position: absolute;
+  inset: 0;
+}
+
+.tray-swell__shoulders::before,
+.tray-swell__shoulders::after {
+  content: '';
+}
+
+/* The card: its corners the drop card's at the top, and at its foot each the share of the room
+   beside the neck (above) */
+.tray-swell__panel {
+  clip-path: inset(
+    calc(var(--swell-t) - var(--swell-canvas-t)) calc(var(--swell-r) - var(--swell-canvas-r))
+      calc(var(--swell-foot) + var(--swell-b)) calc(var(--swell-l) - var(--swell-canvas-l))
+      round var(--tray-r) var(--tray-r) var(--swell-corner-r) var(--swell-corner-l)
+  );
+}
+
+/* The neck, from the bar's top edge up into the card's foot (unseen there, under its paper) */
+.tray-swell__neck {
+  clip-path: inset(
+    calc(100% - var(--swell-y) - var(--swell-overlap) * var(--swell-rise)) var(--swell-x-r) 0 var(--swell-x-l)
+  );
+}
+
+/* The shoulders: on each side of the neck, a corner cut round from outside, where the neck
+   leaves the bar (the shoulder curving from the bar's top edge up into the neck's side) and,
+   turned over, where it meets the card's foot. Each is a square (--swell-q: its side) cut to its
+   place, reaching a little into the neck and the card so no hairline shows where they meet, less
+   a circle about its outer corner (--swell-c: the circle's centre) with a soft edge, as a clip's */
+.tray-swell__shoulders::before,
+.tray-swell__shoulders::after {
+  --swell-edge: 0.4px;
+  -webkit-mask: radial-gradient(
+    circle at var(--swell-c),
+    transparent calc(var(--swell-q) - var(--swell-edge)),
+    #000 calc(var(--swell-q) + var(--swell-edge))
+  );
+  mask: radial-gradient(
+    circle at var(--swell-c),
+    transparent calc(var(--swell-q) - var(--swell-edge)),
+    #000 calc(var(--swell-q) + var(--swell-edge))
+  );
+}
+
+/* Where the neck leaves the bar: they grow as it rises */
+.tray-swell__shoulders--bar::before,
+.tray-swell__shoulders--bar::after {
+  --swell-q: var(--swell-shoulder-now);
+}
+
+.tray-swell__shoulders--bar::before {
+  --swell-c: calc(var(--swell-x-l) - var(--swell-q)) calc(100% - var(--swell-q));
+  clip-path: inset(
+    calc(100% - var(--swell-q)) calc(100% - var(--swell-x-l) - var(--swell-overlap)) 0 calc(var(--swell-x-l) - var(--swell-q))
+  );
+}
+
+.tray-swell__shoulders--bar::after {
+  --swell-c: calc(100% - var(--swell-x-r) + var(--swell-q)) calc(100% - var(--swell-q));
+  clip-path: inset(
+    calc(100% - var(--swell-q)) calc(var(--swell-x-r) - var(--swell-q)) 0 calc(100% - var(--swell-x-r) - var(--swell-overlap))
+  );
+}
+
+/* Where it meets the card's foot: each the share of the room beside the neck (above) */
+.tray-swell__shoulders--card::before {
+  --swell-q: var(--swell-fillet-l);
+  --swell-c: calc(var(--swell-x-l) - var(--swell-q)) calc(100% - var(--swell-y) + var(--swell-q));
+  clip-path: inset(
+    calc(100% - var(--swell-y) - var(--swell-overlap)) calc(100% - var(--swell-x-l) - var(--swell-overlap))
+      calc(var(--swell-y) - var(--swell-q)) calc(var(--swell-x-l) - var(--swell-q))
+  );
+}
+
+.tray-swell__shoulders--card::after {
+  --swell-q: var(--swell-fillet-r);
+  --swell-c: calc(100% - var(--swell-x-r) + var(--swell-q)) calc(100% - var(--swell-y) + var(--swell-q));
+  clip-path: inset(
+    calc(100% - var(--swell-y) - var(--swell-overlap)) calc(var(--swell-x-r) - var(--swell-q))
+      calc(var(--swell-y) - var(--swell-q)) calc(100% - var(--swell-x-r) - var(--swell-overlap))
+  );
+}
+
+/* ---------- The lines: written in as ink's are, once the card has mostly formed ----------
+   (--n: how many pages; --i: each line's place, the name before the first, a group's title with
+   its first row, the helpful line after the last). Written from the foot up, as the paper rose,
+   the dot by the page you're on with its row. A keyframe play, so once written each line's own
+   colour and hover (arrow-list.css) are untouched. Leaving, they fade where they are, at once */
+.tab-tray--swell :is(.tab-tray__head, .tab-tray__label, .tab-tray__links li, .tab-tray__more) {
+  opacity: 0;
+  transition: opacity var(--swell-lines-out) var(--ease-tone);
+}
+
+.tab-tray--swell.is-open :is(.tab-tray__head, .tab-tray__label, .tab-tray__links li, .tab-tray__more) {
+  opacity: 1;
+  transition: none;
+}
+
+.tab-tray--swell.is-open :is(.tab-tray__head, .tab-tray__label, .tab-tray__links a > span, .arrow-list__here, .tab-tray__more) {
+  animation: ink-write var(--swell-write) var(--ease-tone)
+    calc(var(--swell-write-at) + (var(--n) - var(--i, 0)) * var(--swell-write-span) / var(--n)) backwards;
+}
+
+/* ---------- Switching straight from one tab's card to the other's ---------- */
+
+/* Reshaping (from): it starts as the swell it replaces, as that one is now (useTraySwellFrom),
+   its neck already risen, and every edge moves at once, the neck sliding along the bar to its
+   own tab as the card reshapes over it */
+.tab-tray--swell.is-open:has(> [data-switch='from']) {
+  transition:
+    visibility 0s,
+    --swell-rise 0s,
+    --swell-spread var(--unfold),
+    --swell-lift var(--unfold);
+}
+
+/* Replaced (to): its shape and shadow leave at once, as the new one starts exactly over them,
+   and its lines fade out on top of the new one, whichever side of it its tab lies (raised over
+   it); then it is set back flat unseen */
+.tab-tray--swell:has(> [data-switch='to']) {
+  --tray-leave: var(--swell-lines-out);
+  z-index: 0;
+  transition:
+    visibility 0s linear var(--tray-leave),
+    --swell-rise 0s linear var(--tray-leave),
+    --swell-spread 0s linear var(--tray-leave),
+    --swell-lift 0s linear var(--tray-leave);
+}
+
+.tray-swell[data-switch='to'] {
+  opacity: 0;
+}
+
+/* Reduced motion: nothing swells or moves along the bar; the whole shape, the card and its lines
+   fade in and out where they stand (a swell replaced by another fades quickly over it as the new
+   one fades in), and is set flat again once unseen. The lines' keyframe plays end at once
+   (base.css), so they come with the paper */
+@media (prefers-reduced-motion: reduce) {
+  .tab-tray--swell {
+    --tray-leave: var(--dur-fold);
+    transition:
+      visibility 0s linear var(--tray-leave),
+      --swell-lift 0s linear var(--tray-leave),
+      --swell-spread 0s linear var(--tray-leave),
+      --swell-rise 0s linear var(--tray-leave);
+  }
+  .tab-tray--swell:has(> [data-switch='to']) {
+    --tray-leave: var(--dur-quick);
+  }
+  .tab-tray--swell.is-open,
+  .tab-tray--swell.is-open:has(> [data-switch='from']) {
+    transition: visibility 0s;
+  }
+  .tray-swell,
+  .tray-swell[data-switch='to'],
+  .tab-tray--swell .tab-tray__paper {
+    opacity: 0;
+    transition: opacity var(--tray-leave) var(--ease-tone);
+  }
+  .tab-tray--swell.is-open :is(.tray-swell, .tab-tray__paper) {
+    opacity: 1;
+    transition: opacity var(--dur) var(--ease-tone);
+  }
+}

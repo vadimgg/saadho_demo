@@ -1,0 +1,696 @@
+/* =========================================================
+   Phone bottom bar: rises when the app shows it (TabBar.jsx, shown)
+   ========================================================= */
+
+/* Only in the compact layout (logo · Sign in · ☰), which useNavLayout sets on <html>. --tabbar-room is
+   the foot of the screen it takes, for whatever must stay clear of it (0 where there's no bar),
+   with anything a look of the bar reaches above its height (--tabbar-reach: tabbar-brush.css).
+   --tabbar-room-top is the room it takes at the very top of the page, for what fills the first
+   screen (the hero) to keep clear of: none, as the bar rises only once you scroll (unset, 0); a
+   look that shows it from the top sets it to --tabbar-room (tabbar-brush.css) */
+.tabbar {
+  display: none;
+}
+
+:root[data-nav-layout='compact'] {
+  --tabbar-room: calc(var(--tabbar-h) + var(--tabbar-reach, 0px) + env(safe-area-inset-bottom));
+}
+
+:root[data-nav-layout='compact'] .tabbar {
+  display: grid;
+}
+
+/* A phone on its side: too short a screen to give up its foot (the menu holds every shortcut).
+   Script asks the same (TABBAR_HIDDEN, lib/breakpoints.js): there the header keeps its ☰ */
+@media (max-height: 520px) {
+  :root[data-nav-layout='compact'] {
+    --tabbar-room: 0px;
+  }
+
+  :root[data-nav-layout='compact'] .tabbar {
+    display: none;
+  }
+}
+
+.tabbar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: var(--z-tabbar);
+  /* The side padding is slight, to give the places all the width there is */
+  --tab-side: 4px;
+  /* As many places as it has, sharing the width equally */
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  padding: 4px var(--tab-side) calc(4px + env(safe-area-inset-bottom));
+  transform: translateY(100%);
+  /* Hidden once it has slid away, so its shadow doesn't linger at the screen's foot */
+  visibility: hidden;
+  transition:
+    transform 480ms var(--ease-tone),
+    visibility 0s linear 480ms;
+}
+
+/* Rises with a soft start and a long settle (after the menu, as it folds away) */
+.tabbar.is-shown {
+  transform: none;
+  visibility: visible;
+  transition:
+    transform 720ms var(--ease-unfold) 240ms,
+    visibility 0s;
+}
+
+/* Glass panes, cross-faded like the header's */
+.tabbar::before,
+.tabbar::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  /* Quick, like the header's: sections pass under the bar fast while scrolling (and stepping
+     away while a card's design asks it to: below) */
+  transition:
+    opacity var(--dur-quick) var(--ease-tone),
+    translate var(--away);
+}
+
+.tabbar::before {
+  background: linear-gradient(0deg, color-mix(in srgb, var(--glass-milky) 78%, transparent) 0%, color-mix(in srgb, var(--paper) 56%, transparent) 100%);
+  backdrop-filter: var(--glass-milky-filter);
+  -webkit-backdrop-filter: var(--glass-milky-filter);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.7),
+    0 -1px 0 var(--edge-soft),
+    0 -14px 34px -22px rgba(45, 30, 20, 0.25);
+}
+
+.tabbar::after {
+  opacity: 0;
+  background: linear-gradient(0deg, color-mix(in srgb, var(--glass-smoky) 56%, transparent) 0%, color-mix(in srgb, var(--glass-smoky) 34%, transparent) 100%);
+  backdrop-filter: var(--glass-smoky-filter);
+  -webkit-backdrop-filter: var(--glass-smoky-filter);
+  box-shadow: inset 0 1px 0 rgba(255, 245, 230, 0.14);
+}
+
+/* What a filled icon's cuts show (the book's spine, the hall's lamp, the seam between
+   the palms): the glass behind the bar */
+.tabbar {
+  --fill-cut: var(--glass-milky);
+}
+
+.tabbar--dark {
+  --fill-cut: var(--glass-smoky);
+}
+
+.tabbar--dark::before {
+  opacity: 0;
+}
+
+.tabbar--dark::after {
+  opacity: 1;
+}
+
+/* While a card of pages is open above the bar (TabTray): a soft veil over the page and the
+   header, so the card and the bar read over a quiet page. It is the bar's own (fixed inside
+   it, beneath its glass panes), and a tap on it closes the card (useTabTray). Each design of
+   the card may want another (below) */
+.tabbar__veil {
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  background: color-mix(in srgb, var(--shade) 22%, transparent);
+  opacity: 0;
+  pointer-events: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: opacity var(--dur-fold) var(--ease-tone) 90ms;
+}
+
+.tabbar__veil.is-shown {
+  opacity: 1;
+  pointer-events: auto;
+  transition: opacity var(--dur-slow) var(--ease-tone);
+}
+
+/* As designed in saadho-animations/menu: brush icons over small capitals */
+.tabbar__item {
+  /* Its label (.t-label), in every place: one size and tracking for all of them, each
+     whole on one line in a fifth of a 360px phone and up (room for one as long as Namo Abhyas).
+     So they are tracked less than other labels, and grow with the screen to their full
+     size. Geometry, not a role of its own: each place points the label role's size and
+     track at these, for itself (not the whole bar: a card of pages above it, TabTray, keeps
+     the role's own) */
+  --type-label-size: clamp(8.5px, 2.43vw - 0.25px, 10.5px);
+  --type-label-track: 0.06em;
+  height: 56px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  position: relative;
+  color: var(--ink-3);
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+  transition:
+    color var(--dur-quick) var(--ease-tone),
+    opacity var(--dur) var(--ease-tone),
+    translate var(--away);
+}
+
+/* A shortcut whose card of pages is open (TabTray) is in clay, as the page you're on is; the
+   other places step back, so the bar leads up into the card. The page you're on keeps its
+   place (a coin faded over the veil reads as a stain, not a step back) */
+.tabbar__item--pages[aria-expanded='true'] {
+  color: var(--clay-600);
+}
+
+.tabbar.is-tray-open .tabbar__item:not([aria-expanded='true'], [aria-current='page']) {
+  opacity: 0.5;
+}
+
+/* ---------- How the bar answers each design of its card (data-tray: trays/trays.js) ----------
+   What lies behind an open card, as each wants it: the soft dim above (ripple, fan); a deeper
+   scrim under rise's sheet; a frost of the paper over the page for grow (apple.com's curtain,
+   Tunic's blurred world behind a crisp page); and for ink, the page turned to paper (Ōkami's
+   brush: the world stills into a wash of cream and grain) */
+.tabbar[data-tray='rise'] .tabbar__veil {
+  background: color-mix(in srgb, var(--shade) 32%, transparent);
+}
+
+.tabbar[data-tray='grow'] .tabbar__veil {
+  background: color-mix(in srgb, var(--paper) 30%, transparent);
+  backdrop-filter: blur(8px) saturate(0.85);
+  -webkit-backdrop-filter: blur(8px) saturate(0.85);
+}
+
+.tabbar[data-tray='ink'] .tabbar__veil {
+  background: var(--paper-grain), color-mix(in srgb, var(--paper) 36%, transparent);
+  backdrop-filter: grayscale(0.7) sepia(0.25) brightness(1.04);
+  -webkit-backdrop-filter: grayscale(0.7) sepia(0.25) brightness(1.04);
+}
+
+/* mala lays its names straight over the page, so the page is stilled further into paper, enough
+   for words in ink to read over the night or a photo */
+.tabbar[data-tray='mala'] .tabbar__veil {
+  background: var(--paper-grain), color-mix(in srgb, var(--paper) 88%, transparent);
+  backdrop-filter: grayscale(0.7) sepia(0.2) blur(3px);
+  -webkit-backdrop-filter: grayscale(0.7) sepia(0.2) blur(3px);
+}
+
+/* rise: while its sheet is open the bar sinks away below the screen's foot, its glass and its
+   places together, as the sheet rises from behind it; it comes back up as the sheet sinks,
+   with the bar's own soft start and long settle, once the sheet has begun to go (--away: the
+   pace each way, on the state it is heading for). Reduced motion: it fades where it is
+   (--motion) */
+.tabbar {
+  --away: var(--dur-slow) var(--ease-unfold) 160ms;
+}
+
+.tabbar[data-tray='rise'].is-tray-open {
+  --away: var(--fold);
+}
+
+.tabbar[data-tray='rise'].is-tray-open::before,
+.tabbar[data-tray='rise'].is-tray-open::after {
+  translate: 0 calc(100% * var(--motion));
+  opacity: 0;
+}
+
+/* The places go all the way down, the current tab's coin with them (it stands --tabbar-reach
+   over the bar's edge), so none of it peeks over the sheet's foot as they come back */
+.tabbar[data-tray='rise'].is-tray-open .tabbar__item {
+  translate: 0 calc((100% + var(--tabbar-reach, 0px) + 16px + env(safe-area-inset-bottom)) * var(--motion));
+  opacity: 0;
+}
+
+/* mala: while its thread is open the other places settle into a low, quiet band, and the bar's
+   glass with them, so the pressed tab (the meru the thread rises from) stands alone; they rise
+   back as it closes (--away). Reduced motion: they only fade back (--motion) */
+.tabbar[data-tray='mala'].is-tray-open {
+  --away: var(--unfold);
+}
+
+.tabbar[data-tray='mala'].is-tray-open::before,
+.tabbar[data-tray='mala'].is-tray-open::after {
+  translate: 0 calc(30% * var(--motion));
+}
+
+.tabbar[data-tray='mala'].is-tray-open .tabbar__item:not([aria-expanded='true']) {
+  translate: 0 calc(16px * var(--motion));
+  opacity: 0.35;
+}
+
+/* Reduced motion: the glass can't sink, so it fades, the dark tone's too (the painted bar
+   keeps that pane lit over a dark section: tabbar-brush.css, hence :root to outrank it).
+   Only here: moving, the dark glass fading back in on close would let the page show through */
+@media (prefers-reduced-motion: reduce) {
+  :root .tabbar[data-tray='rise'].is-tray-open::before,
+  :root .tabbar[data-tray='rise'].is-tray-open::after {
+    opacity: 0;
+  }
+}
+
+/* Letterspacing leaves air after the last letter; take it back so words sit centred.
+   A label longer than its place (the content may name a shortcut anything) ends softly
+   in "…" rather than running into its neighbours; the outer span keeps the wave beneath it. */
+.tabbar__item > span {
+  max-width: 100%;
+  margin-right: calc(-1 * var(--type-label-track));
+  white-space: nowrap;
+}
+
+.tabbar__label {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* The icons: filled brush strokes, drawn with the logo's hand (tabIcons.js, and the
+   mark's two waves for Menu) */
+.tabbar__item .tab-icon {
+  display: block;
+  width: 26px;
+  height: 26px;
+  overflow: visible;
+  fill: currentColor;
+  transition: transform 250ms var(--ease);
+}
+
+/* =========================================================
+   Pressing, as designed in saadho-animations/menu.
+   Hover leaves a trace of ink in the icon (and lifts it a hair). Pressing squashes it
+   and the ink starts to soak in. On release it springs back, plays, and a fine ring
+   spreads from it (TabBar.jsx sets data-press on the tab, data-play on its icon).
+   Selected (the page you're on), the ink fills the icon and the label rests on the
+   logo's lower wave, as the menu marks the current section. Moving to another page,
+   the new tab fills and its wave draws out as the old one's empties and draws back.
+   ========================================================= */
+.tab-icon .i-fill {
+  opacity: 0;
+  transition: opacity 300ms var(--ease-tone);
+}
+
+.tab-icon .i-cut {
+  transition: fill 300ms var(--ease-tone);
+}
+
+@media (hover: hover) {
+  .tabbar__item:hover > .tab-icon .i-fill {
+    opacity: var(--ink-trace);
+  }
+  .tabbar__item:hover > .tab-icon {
+    transform: translateY(calc(-1px * var(--motion)));
+  }
+}
+
+.tabbar__item:active > .tab-icon .i-fill {
+  opacity: var(--ink-soak);
+  transition-duration: 120ms;
+}
+
+.tabbar__item:active > .tab-icon {
+  transform: scale(calc(1 - 0.14 * var(--motion)));
+  transition-duration: 100ms;
+}
+
+.tabbar__item[aria-current='page'] > .tab-icon .i-fill {
+  opacity: 1;
+  transition: opacity 450ms var(--ease-tone) 100ms;
+}
+
+/* In a filled icon its cuts turn to light: the glass shows through them */
+.tabbar__item[aria-current='page'] > .tab-icon .i-cut {
+  fill: var(--fill-cut);
+  transition-delay: 100ms;
+}
+
+/* Released: springs back past its size and settles */
+.tabbar__item[data-press] > .tab-icon {
+  animation: tab-release 600ms cubic-bezier(0.3, 0.7, 0.3, 1);
+}
+
+/* …and a fine ring spreads from the icon's centre (just above the label) */
+.tabbar:not(.tabbar--text) .tabbar__item::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: calc(50% - 7.75px);
+  width: 46px;
+  height: 46px;
+  margin: -23px 0 0 -23px;
+  border-radius: 50%;
+  border: 1.5px solid currentColor;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.tabbar:not(.tabbar--text) .tabbar__item[data-press]::after {
+  animation: tab-ring 650ms cubic-bezier(0.2, 0.7, 0.3, 1);
+}
+
+/* The label is the anchor its look's light is placed against (tabbar-brush.css) */
+.tabbar:not(.tabbar--text) .tabbar__item > span {
+  position: relative;
+}
+
+/* The current page: the logo's clay, and its icon a touch heavier */
+.tabbar__item[aria-current='page'] {
+  color: var(--clay-600);
+}
+
+.tabbar__item[aria-current='page'] .tab-icon {
+  stroke: currentColor;
+  stroke-width: 0.35;
+  stroke-linejoin: round;
+}
+
+.tabbar--dark .tabbar__item {
+  color: color-mix(in srgb, var(--on-dark) 72%, transparent);
+}
+
+.tabbar--dark .tabbar__item[aria-current='page'] {
+  color: var(--on-dark);
+}
+
+/* An icon's play: the sun rises and its rays appear, the flame lifts over the opening
+   book, the lotus opens, the hall rises under its roof as the cap settles on it and the
+   lamp lights, the palms draw together and bow. The current page's icon plays once as the
+   bar first rises on a page; any icon plays when its tab is released (data-play) */
+.tab-icon g {
+  transform-box: fill-box;
+}
+
+.tab-icon .i-sun {
+  transform-origin: 50% 100%;
+}
+
+.tab-icon .i-rays path {
+  transform-box: fill-box;
+  transform-origin: 50% 50%;
+}
+
+.tab-icon .i-flame {
+  transform-origin: 50% 100%;
+}
+
+.tab-icon .i-book {
+  transform-origin: 50% 60%;
+}
+
+.tab-icon .i-petal-c {
+  transform-origin: 50% 100%;
+}
+
+.tab-icon .i-petal-l {
+  transform-origin: 100% 100%;
+}
+
+.tab-icon .i-petal-r {
+  transform-origin: 0 100%;
+}
+
+.tab-icon :is(.i-hall, .i-cap, .i-lamp) {
+  transform-origin: 50% 100%;
+}
+
+/* The palms (and the seam between them) turn about the wrists, where they meet */
+.tab-icon :is(.i-palm-l, .i-palm-r, .i-seam) {
+  transform-box: view-box;
+  transform-origin: 13.3px 17.6px;
+}
+
+/* The pace of each icon's motion; rising with the bar, it waits until the bar has risen
+   most of the way */
+.tabbar.is-greeting .tabbar__item[aria-current='page'] .tab-icon {
+  --play: 850ms;
+  --after: 360ms;
+}
+
+.tabbar .tabbar__item .tab-icon[data-play] {
+  --play: 850ms;
+  --after: 0ms;
+}
+
+:is(.tabbar.is-greeting [aria-current='page'] .tab-icon, .tab-icon[data-play]) .i-sun {
+  animation: tab-rise var(--play) var(--ease-icon) var(--after) both;
+}
+
+:is(.tabbar.is-greeting [aria-current='page'] .tab-icon, .tab-icon[data-play]) .i-rays path {
+  animation: tab-pop calc(var(--play) * 0.7) cubic-bezier(0.3, 0.7, 0.3, 1.2) both;
+}
+
+:is(.tabbar.is-greeting [aria-current='page'] .tab-icon, .tab-icon[data-play]) .i-rays path:nth-child(1) {
+  animation-delay: calc(var(--after) + var(--play) * 0.32);
+}
+
+:is(.tabbar.is-greeting [aria-current='page'] .tab-icon, .tab-icon[data-play]) .i-rays path:nth-child(2) {
+  animation-delay: calc(var(--after) + var(--play) * 0.22);
+}
+
+:is(.tabbar.is-greeting [aria-current='page'] .tab-icon, .tab-icon[data-play]) .i-rays path:nth-child(3) {
+  animation-delay: calc(var(--after) + var(--play) * 0.42);
+}
+
+:is(.tabbar.is-greeting [aria-current='page'] .tab-icon, .tab-icon[data-play]) .i-flame {
+  animation: tab-flame var(--play) cubic-bezier(0.3, 0.7, 0.3, 1) calc(var(--after) + var(--play) * 0.18) both;
+}
+
+:is(.tabbar.is-greeting [aria-current='page'] .tab-icon, .tab-icon[data-play]) .i-book {
+  animation: tab-book var(--play) var(--ease-icon) var(--after) both;
+}
+
+:is(.tabbar.is-greeting [aria-current='page'] .tab-icon, .tab-icon[data-play]) .i-petal-c {
+  animation: tab-grow var(--play) cubic-bezier(0.2, 0.8, 0.2, 1.15) var(--after) both;
+}
+
+:is(.tabbar.is-greeting [aria-current='page'] .tab-icon, .tab-icon[data-play]) .i-petal-l {
+  animation: tab-open-l var(--play) cubic-bezier(0.2, 0.8, 0.2, 1.2) calc(var(--after) + var(--play) * 0.12) both;
+}
+
+:is(.tabbar.is-greeting [aria-current='page'] .tab-icon, .tab-icon[data-play]) .i-petal-r {
+  animation: tab-open-r var(--play) cubic-bezier(0.2, 0.8, 0.2, 1.2) calc(var(--after) + var(--play) * 0.12) both;
+}
+
+:is(.tabbar.is-greeting [aria-current='page'] .tab-icon, .tab-icon[data-play]) .i-hall {
+  animation: tab-hall var(--play) var(--ease-icon) var(--after) both;
+}
+
+:is(.tabbar.is-greeting [aria-current='page'] .tab-icon, .tab-icon[data-play]) .i-cap {
+  animation: tab-settle var(--play) ease-out calc(var(--after) + var(--play) * 0.14) both;
+}
+
+/* The lamp lights as the book's flame does */
+:is(.tabbar.is-greeting [aria-current='page'] .tab-icon, .tab-icon[data-play]) .i-lamp {
+  animation: tab-flame var(--play) cubic-bezier(0.3, 0.7, 0.3, 1) calc(var(--after) + var(--play) * 0.4) both;
+}
+
+/* Two beats, joining and bowing, so a little longer than the others */
+:is(.tabbar.is-greeting [aria-current='page'] .tab-icon, .tab-icon[data-play]) .i-palm-l {
+  animation: tab-join-l calc(var(--play) * 1.3) var(--ease-icon) var(--after) both;
+}
+
+:is(.tabbar.is-greeting [aria-current='page'] .tab-icon, .tab-icon[data-play]) .i-palm-r {
+  animation: tab-join-r calc(var(--play) * 1.3) var(--ease-icon) var(--after) both;
+}
+
+:is(.tabbar.is-greeting [aria-current='page'] .tab-icon, .tab-icon[data-play]) .i-seam {
+  animation: tab-seam calc(var(--play) * 1.3) var(--ease-icon) var(--after) both;
+}
+
+/* Live: Satsang turns clay on Sunday morning, whichever page you're on */
+.tabbar__item.is-live {
+  color: var(--clay-600);
+}
+
+.tabbar--dark .tabbar__item.is-live {
+  color: var(--clay-300);
+}
+
+/* Words only (?bar=text): the current one in clay, resting on a fine line as in the header */
+.tabbar--text .tabbar__item {
+  height: 52px;
+}
+
+.tabbar--text .tabbar__item > span {
+  position: relative;
+}
+
+.tabbar--text .tabbar__item > span::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: var(--type-label-track);
+  top: calc(100% + 7px);
+  height: 1px;
+  background: currentColor;
+  opacity: 0;
+  transition: opacity var(--dur) var(--ease);
+}
+
+.tabbar--text .tabbar__item[aria-current='page'] > span::after {
+  opacity: 0.6;
+}
+
+/* The bar icons' motions (from saadho-animations/menu/saadho-menu.css) */
+@keyframes tab-release {
+  0% {
+    transform: scale(0.86);
+  }
+  42% {
+    transform: scale(1.1);
+  }
+  70% {
+    transform: scale(0.97);
+  }
+  100% {
+    transform: none;
+  }
+}
+
+@keyframes tab-ring {
+  from {
+    opacity: 0.5;
+    transform: scale(0.42);
+  }
+  to {
+    opacity: 0;
+    transform: scale(1.32);
+  }
+}
+
+@keyframes tab-rise {
+  from {
+    transform: translateY(3.5px) scale(0.9);
+    opacity: 0.25;
+  }
+}
+
+@keyframes tab-pop {
+  from {
+    transform: scale(0);
+    opacity: 0;
+  }
+}
+
+@keyframes tab-flame {
+  0% {
+    transform: translateY(3px) scale(0.2);
+    opacity: 0;
+  }
+  55% {
+    transform: translateY(-0.5px) scale(1.15, 1.2);
+    opacity: 1;
+  }
+  100% {
+    transform: none;
+  }
+}
+
+@keyframes tab-book {
+  from {
+    transform: scaleX(0.82);
+  }
+}
+
+@keyframes tab-grow {
+  from {
+    transform: scaleY(0.55);
+  }
+}
+
+@keyframes tab-open-l {
+  from {
+    transform: rotate(22deg);
+  }
+}
+
+@keyframes tab-open-r {
+  from {
+    transform: rotate(-22deg);
+  }
+}
+
+/* The hall rises from its base as its eaves spread */
+@keyframes tab-hall {
+  from {
+    transform: scale(0.9, 0.84);
+  }
+}
+
+/* The cap comes down onto the roof and settles */
+@keyframes tab-settle {
+  0% {
+    transform: translateY(-3px);
+    opacity: 0;
+  }
+  45% {
+    transform: translateY(0.6px);
+    opacity: 1;
+  }
+  72% {
+    transform: translateY(-0.25px);
+  }
+  100% {
+    transform: none;
+  }
+}
+
+/* The palms come together from apart, then bow a little deeper into their lean and rise */
+@keyframes tab-join-l {
+  0% {
+    transform: rotate(-16deg);
+  }
+  50% {
+    transform: none;
+  }
+  72% {
+    transform: rotate(-4deg);
+  }
+  100% {
+    transform: none;
+  }
+}
+
+@keyframes tab-join-r {
+  0% {
+    transform: rotate(16deg);
+  }
+  50% {
+    transform: none;
+  }
+  72% {
+    transform: rotate(-4deg);
+  }
+  100% {
+    transform: none;
+  }
+}
+
+/* The seam shows once the palms meet, and bows with them */
+@keyframes tab-seam {
+  0%,
+  45% {
+    transform: none;
+    opacity: 0;
+  }
+  72% {
+    transform: rotate(-4deg);
+    opacity: 1;
+  }
+  100% {
+    transform: none;
+  }
+}
+
+/* Reduced motion: the bar is simply there when shown, instead of rising (its
+   glass still changes tone gently). The press's spring, ring and play are keyframes, which end
+   at once (base.css) */
+@media (prefers-reduced-motion: reduce) {
+  .tabbar,
+  .tabbar.is-shown {
+    transform: none;
+    transition: none;
+  }
+}

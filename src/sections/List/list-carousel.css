@@ -1,0 +1,495 @@
+/* A list as a carousel on the night (ListCarousel.jsx): lit experiences in a row that runs
+   out to the screen's edges and snaps each to the page's margin; under it, the dots between
+   two arrows. */
+
+.list-carousel {
+  /* The emblem in the light: the size of a held flame, the figure of the section (geometry) */
+  --carousel-emblem: clamp(84px, 84px + 24 * var(--type-grow), 108px);
+  /* A painted icon in its place: its square, the share of it its glow takes on each side,
+     and how long it takes to brush on (geometry of the icons; the pace of the emblem's
+     painting) */
+  --carousel-painting: calc(var(--carousel-emblem) * 1.45);
+  --carousel-painting-glow: 0.14;
+  --carousel-paint: calc(var(--dur-bloom) * 1.6);
+  --carousel-gap: var(--section-head-gap);
+  /* One: on a phone the page's whole column, so it stands on the same axis as the head above
+     it, the next one waiting just past the screen's edge; two side by side on a tablet,
+     three on a laptop (below) */
+  --slide-w: 100%;
+  /* A dot, and the length one in view is drawn out to, short enough that a few in view
+     side by side still read as dots (geometry) */
+  --dot: 8px;
+  --dot-long: 18px;
+  /* The gold of the light, the names and the controls: reads on the night, where the clay
+     would sink */
+  --carousel-gold: var(--ochre);
+  /* The page's margin, worked out from the screen's width: the row runs out across it */
+  --bleed: max(var(--gutter), (100vw - var(--container)) / 2);
+  /* The row runs past the page's edges and is cut at the screen's, without a scrollbar */
+  overflow-x: clip;
+}
+
+/* The head keeps a reading column, though the row below it is wider */
+.list-carousel__head {
+  max-width: var(--measure);
+  margin-inline: auto;
+  /* The icons stand closer under the title than a section's head usually leaves its content */
+  margin-bottom: var(--section-item-gap);
+}
+
+/* The row's stage: what lies behind the row (the lit design's mist) is laid under it here, in
+   the page's column, still while the row moves. A grid, so the row's air (below) reaches up
+   out of it rather than moving it */
+.list-carousel__stage {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  /* the row's scroll, for what lies behind it to follow (the mist's drift, below) */
+  timeline-scope: --carousel-row;
+}
+
+/* The row: as wide as the screen, its first one on the page's margin (the padding and the
+   snap both keep that margin, worked out from the screen's width). It keeps a little air above, where its scrolling would
+   otherwise cut the lamps' light (below them are only words) */
+.list-carousel__row {
+  display: flex;
+  gap: var(--carousel-gap);
+  margin: -3rem calc(var(--bleed) * -1) 0;
+  padding: 3rem var(--bleed) 0;
+  list-style: none;
+  scroll-padding-inline: var(--bleed);
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  scroll-timeline: --carousel-row x;
+  /* Across the margins, so one passing through them fades rather than being cut */
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 var(--bleed), #000 calc(100% - var(--bleed)), transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 var(--bleed), #000 calc(100% - var(--bleed)), transparent);
+}
+
+.list-carousel__row::-webkit-scrollbar {
+  display: none;
+}
+
+/* Focused, the row is outlined inside its edges: they lie off the screen */
+.list-carousel__row:focus-visible {
+  outline-offset: -2px;
+  border-radius: 0;
+}
+
+/* One experience: dim while it waits at the edge, lit once in view; where the browser can
+   follow the row's scroll, it comes up and goes down with the finger instead (below) */
+.list-carousel__slide {
+  flex: 0 0 var(--slide-w);
+  scroll-snap-align: start;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  opacity: 0.32;
+  transition: opacity var(--dur-slow) var(--ease-tone);
+}
+
+.list-carousel__slide.is-lit {
+  opacity: 1;
+}
+
+/* The title's last words in the carousel's gold, as the names under the icons */
+.list-carousel__head .section-head__title-em {
+  color: var(--carousel-gold);
+}
+/* Archive: from here down to the lit (glow) rules, the emblem, the painted icon and the gold
+   icon without glow serve the archived carousel, painted and gold-on-teal lists
+   (src/archive/program/list/designs.js); the live design is the gold icon lit. */
+
+/* The emblem, across the slide's width so the lamp has room to reach */
+.list-carousel__light {
+  position: relative;
+  /* The lamp's light lies behind the emblem, in the slide's own layer */
+  isolation: isolate;
+  align-self: stretch;
+  display: grid;
+  place-items: center;
+  margin-bottom: var(--icon-gap-below);
+  --lamp-reach: 20rem;
+  --lamp-glow: 34%;
+  --lamp-glow-mid: 12%;
+}
+
+.list-carousel__emblem {
+  width: var(--carousel-emblem);
+  height: var(--carousel-emblem);
+  color: var(--section-ink);
+}
+
+/* A painted icon in the emblem's place (figure="painting"). Its figure lies inside a glow of
+   its own, so its square is drawn larger than the emblem's for the figure to stand as tall,
+   and the glow's margin is taken back above and below, so the name keeps the emblem's
+   distance. It is brushed on from the left as the row arrives, a soft edge sweeping across
+   it, as the emblem's strokes are painted on, every one at once, so one that comes in later is
+   already painted as it does.
+   Reduced motion: the sweep's play ends at once (base.css), so it simply stands painted */
+.list-carousel__painting {
+  display: block;
+  width: var(--carousel-painting);
+  height: var(--carousel-painting);
+  margin-block: calc(var(--carousel-painting) * var(--carousel-painting-glow) * -1);
+  object-fit: contain;
+  -webkit-mask-image: linear-gradient(100deg, #000 40%, transparent 60%);
+  mask-image: linear-gradient(100deg, #000 40%, transparent 60%);
+  -webkit-mask-size: 300% 100%;
+  mask-size: 300% 100%;
+  -webkit-mask-position: 100% 0;
+  mask-position: 100% 0;
+}
+
+.list-carousel__row.is-seen .list-carousel__painting {
+  -webkit-mask-position: 0 0;
+  mask-position: 0 0;
+  animation: carousel-paint var(--carousel-paint) var(--ease-calm) both;
+}
+
+@keyframes carousel-paint {
+  from {
+    -webkit-mask-position: 100% 0;
+    mask-position: 100% 0;
+  }
+}
+
+/* A gold icon in the emblem's place (figure="gold"), on the teal it was painted on. Its artboard
+   is wider than tall (6 : 5) and its paint carries no glow, so the light is the page's, and
+   all of it lies behind the icon, so its strokes stay as crisp as they were brushed: a warm
+   pool gathered closer than the emblem's lamp, and under it, where the icons stand on one
+   baseline, a low glow along the ground, as a lamp lights the floor it stands on. It comes
+   up with the slide, and fades as it leaves */
+.list-carousel--gold {
+  --carousel-gold-icon: calc(var(--carousel-emblem) * 1.3);
+  --gold-floor: color-mix(in srgb, var(--ochre) 34%, transparent);
+  --gold-floor-mid: color-mix(in srgb, var(--ochre) 14%, transparent);
+  --gold-floor-low: color-mix(in srgb, var(--ochre) 4%, transparent);
+}
+
+.list-carousel--gold .list-carousel__light {
+  --lamp-reach: calc(var(--carousel-gold-icon) * 1.3);
+  --lamp-shape: 1.2;
+  --lamp-glow: 58%;
+  --lamp-glow-mid: 24%;
+  --lamp-mid-at: 40%;
+  /* the icons stand on one baseline, so their weight sits a little below the box's middle */
+  --lamp-at: 58%;
+}
+
+/* The glow on the ground: a flat pool of light centred on the baseline (388 of the
+   artboard's 400) */
+.list-carousel--gold .list-carousel__light::after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  left: 50%;
+  top: 97%;
+  width: calc(var(--carousel-gold-icon) * 1.4);
+  aspect-ratio: 4.5;
+  translate: -50% -50%;
+  border-radius: 50%;
+  /* eased toward its rim, so it has no edge */
+  background: radial-gradient(closest-side, var(--gold-floor), var(--gold-floor-mid) 32%, var(--gold-floor-low) 64%, transparent);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity var(--dur-slow) var(--ease-tone);
+}
+
+.list-carousel--gold .list-carousel__slide.is-lit .list-carousel__light::after {
+  opacity: 1;
+  transition: opacity var(--dur-bloom) var(--ease-bloom) var(--dur-slow);
+}
+
+/* Its paint carries no glow to take back, so it keeps its own box */
+.list-carousel__painting--gold {
+  width: var(--carousel-gold-icon);
+  height: calc(var(--carousel-gold-icon) * 5 / 6);
+  margin: 0;
+}
+
+/* Lit (glow): the icon, in the client's lit amber, is the light itself, as in their painting,
+   on the night or on a dark ground the design lays under it. Its glow is orange, not
+   gold: on a cool dark, gold light mixes toward olive, where the painting's orange warms the
+   dark it falls on. Its glow is light, a soft halo rather than a bloom, so the brushstrokes
+   stay crisp. It has no lamp's pool behind it (ListCarousel leaves it out) and no glow on the
+   ground, and gold dust drifts round it, over a field a little wider than the icon (GoldDust).
+   The halo is on a wrapper, outside the sweep's mask, so it arrives with the paint and runs
+   past the icon's box */
+.list-carousel--glow {
+  --glow-near: color-mix(in srgb, var(--pigment-ember) 40%, transparent);
+  --glow-far: color-mix(in srgb, var(--pigment-ember) 16%, transparent);
+}
+
+.list-carousel--glow .list-carousel__light {
+  --dust-w: calc(var(--carousel-gold-icon) * 1.05);
+  --dust-h: calc(var(--carousel-gold-icon) * 0.75);
+}
+
+.list-carousel--glow .list-carousel__light::after {
+  content: none;
+}
+
+/* The mist behind the row: one cloud across the row's places, laid on the stage, so it stays
+   still as the experiences pass over it and each comes to rest in it. On a phone, with one
+   place, it is a cloud round its icon; with several, one band of mist behind them all, as dense
+   under each as under the next (a band, not an oval, which would be densest between two). It is
+   the wisps of the client's midnight mist (mist.webp, a mask made by scripts/build-ground.py),
+   lit as by the row of icons, warm along their waves and the night's grey-blue above and below,
+   and dissolving into the night at its ends and its top and foot, so the corners, the head and
+   the words stand on the night alone. Its middle is a little below the icons' middle, where the
+   waves' light is.
+   As the row is leafed through, the mist drifts the same way inside the still cloud, slower
+   than the row (--mist-parallax of its speed), so it lies further back. The row's scroll
+   drives it (--carousel-row), over a reach of scroll longer than any row's, so the mist moves
+   the same for every pixel scrolled, however many experiences there are.
+   Reduced motion: the mist stays still (--motion) */
+.list-carousel--glow {
+  --mist-warm: color-mix(in srgb, var(--pigment-ember) 60%, var(--on-dark-2));
+  --mist-cool: var(--on-dark-2);
+  --mist-strength: 0.32;
+  --mist-parallax: 0.18;
+  --mist-reach: 20000px;
+  /* how far past the page's column it reaches each side, and how long it takes to dissolve at
+     each end (geometry, by the icon, so a phone's one cloud keeps its round shape) */
+  --mist-spill: calc(var(--carousel-gold-icon) * 0.3);
+  --mist-fade: var(--carousel-gold-icon);
+}
+
+.list-carousel__mist {
+  --mist-wisps: url('../../../assets/paintings/mist.webp') 38% 50% / calc(var(--carousel-gold-icon) * 4.5) auto repeat-x;
+  --mist-ends: linear-gradient(90deg, transparent, #000 var(--mist-fade), #000 calc(100% - var(--mist-fade)), transparent);
+  --mist-rise: linear-gradient(transparent, rgb(0 0 0 / 0.45) 22%, #000 40%, #000 60%, rgb(0 0 0 / 0.45) 78%, transparent);
+  position: absolute;
+  z-index: -1;
+  inset-inline: calc(var(--mist-spill) * -1);
+  /* its middle at 56% down an icon's box (5/6 of an icon tall), and as tall as 1.45 icons */
+  top: calc(var(--carousel-gold-icon) * (5 / 6 * 0.56 - 0.725));
+  height: calc(var(--carousel-gold-icon) * 1.45);
+  background: linear-gradient(var(--mist-cool), var(--mist-warm) 62%, var(--mist-cool));
+  -webkit-mask: var(--mist-wisps), var(--mist-ends), var(--mist-rise);
+  -webkit-mask-composite: source-in;
+  mask: var(--mist-wisps), var(--mist-ends), var(--mist-rise);
+  mask-composite: intersect;
+  opacity: var(--mist-strength);
+  pointer-events: none;
+}
+
+@supports (animation-timeline: scroll()) {
+  .list-carousel__mist {
+    animation: carousel-mist-drift linear both;
+    animation-timeline: --carousel-row;
+    animation-range: 0 var(--mist-reach);
+  }
+}
+
+/* The wisps slide back across the still cloud; its fades stay where they are */
+@keyframes carousel-mist-drift {
+  to {
+    -webkit-mask-position: calc(38% - var(--mist-reach) * var(--mist-parallax) * var(--motion)) 50%, 0 0, 0 0;
+    mask-position: calc(38% - var(--mist-reach) * var(--mist-parallax) * var(--motion)) 50%, 0 0, 0 0;
+  }
+}
+
+/* The bloom's two reaches, in px: a brushstroke's width, then a little more. Light, and none
+   at the paint's own edge, so the strokes stay crisp; and short, since on the cool night
+   orange this faint turns it a dull grey round the icon (geometry) */
+.list-carousel__glow {
+  display: block;
+  filter: drop-shadow(0 0 4px var(--glow-near)) drop-shadow(0 0 12px var(--glow-far));
+}
+
+/* Its name in the serif's heading, and its sentence under it in the body's sans, at the
+   gap every item on the page keeps between the two */
+.list-carousel__lead {
+  color: var(--section-ink);
+}
+
+.list-carousel__name {
+  margin: 0 0 var(--section-text-gap);
+  color: var(--carousel-gold);
+  text-wrap: balance;
+}
+
+.list-carousel__text {
+  margin: 0;
+  color: var(--section-ink-2);
+  text-wrap: balance;
+}
+
+/* ---------- Passing through the row ---------- */
+
+/* Where the browser can follow the row's scroll, each experience follows the finger through
+   the row, by its view of the row inset to the page's column (--carousel-pass): dim while it
+   waits in the margin, it comes up as it enters the column, its figure growing to its size,
+   and its words drifting in a little behind it and coming up last; leaving, it goes down the
+   same way, its words first, so one's words are gone before the next one's come. It stays up
+   wherever it rests in the column. This stands in for the lit state's fade.
+   Reduced motion: nothing grows or drifts (--motion), and the fades stay */
+.list-carousel {
+  /* how far the words trail the figure as they come in and go out (geometry) */
+  --carousel-drift: 2.5rem;
+}
+
+@supports (animation-timeline: view()) {
+  .list-carousel__slide {
+    view-timeline: --carousel-pass x;
+    view-timeline-inset: var(--bleed);
+    animation: carousel-pass linear both;
+    animation-timeline: --carousel-pass;
+  }
+
+  .list-carousel__light {
+    animation: carousel-pass-figure linear both;
+    animation-timeline: --carousel-pass;
+  }
+
+  .list-carousel__name,
+  .list-carousel__text {
+    animation: carousel-pass-words linear both;
+    animation-timeline: --carousel-pass;
+  }
+}
+
+@keyframes carousel-pass {
+  entry 0%,
+  exit 100% {
+    opacity: 0.32;
+  }
+
+  entry 100%,
+  exit 0% {
+    opacity: 1;
+  }
+}
+
+@keyframes carousel-pass-figure {
+  entry 0%,
+  exit 100% {
+    scale: calc(1 - 0.12 * var(--motion));
+  }
+
+  entry 100%,
+  exit 0% {
+    scale: 1;
+  }
+}
+
+@keyframes carousel-pass-words {
+  entry 0%,
+  exit 100% {
+    opacity: 0;
+    translate: calc(var(--carousel-drift) * var(--motion)) 0;
+  }
+
+  entry 45%,
+  exit 55% {
+    opacity: 0;
+  }
+
+  entry 100%,
+  exit 0% {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+/* ---------- The controls: the dots between two arrows ---------- */
+
+.list-carousel__controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: calc(var(--section-item-gap) * 1.2);
+  color: var(--carousel-gold);
+}
+
+/* The dots: one row, and each as tall as a finger's reach though drawn small, so a few of
+   them lie close without a miss. The row gives up room evenly on a narrow phone */
+.list-carousel__dots {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+}
+
+.list-carousel__dot {
+  position: relative;
+  width: calc(var(--dot) + 16px);
+  height: 44px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* The drawn dot: a ring of gold at rest, and those in view solid, drawn out into a short
+   stroke. Width is geometry on a small shape, so it is the one that animates, quickly */
+.list-carousel__dot::before {
+  content: '';
+  position: absolute;
+  inset-block: calc(50% - var(--dot) / 2);
+  inset-inline: calc(50% - var(--dot) / 2);
+  border-radius: var(--dot);
+  border: 1.5px solid color-mix(in srgb, var(--carousel-gold) 70%, transparent);
+  background: transparent;
+  transition:
+    inset-inline var(--dur) var(--ease),
+    background-color var(--dur) var(--ease-tone),
+    border-color var(--dur) var(--ease-tone);
+}
+
+.list-carousel__dot:hover::before {
+  border-color: var(--carousel-gold);
+}
+
+.list-carousel__dot.is-current::before {
+  inset-inline: calc(50% - var(--dot-long) / 2);
+  border-color: var(--carousel-gold);
+  background: var(--carousel-gold);
+}
+
+/* ---------- The close ---------- */
+
+.list-carousel__outro {
+  max-width: var(--measure);
+  margin: var(--section-item-gap) auto 0;
+  text-align: center;
+  /* The lede, as a section's closing words are, in the gold of the dots and the names */
+  color: var(--carousel-gold);
+  text-wrap: balance;
+}
+
+/* Its strong line keeps the closing's own weight and gold, not the strong's cream */
+.list-carousel__outro .lines__line strong {
+  color: inherit;
+  font-weight: inherit;
+}
+
+/* ---------- A tablet: two side by side ---------- */
+@media (min-width: 40rem) {
+  .list-carousel {
+    --slide-w: calc((100% - var(--carousel-gap)) / 2);
+  }
+}
+
+/* ---------- A laptop: three side by side, the fourth waiting in the margin ---------- */
+@media (min-width: 64rem) {
+  .list-carousel {
+    --slide-w: calc((100% - var(--carousel-gap) * 2) / 3);
+  }
+
+  /* A name stays on one line, centred on its slide: a long one runs a little into the gap
+     either side (the gap is far wider than the few pixels it takes) */
+  .list-carousel__name {
+    white-space: nowrap;
+  }
+}
+
+/* Not yet known whether the row needs them: the room is kept, nothing shows */
+.list-carousel__controls.is-pending {
+  visibility: hidden;
+}

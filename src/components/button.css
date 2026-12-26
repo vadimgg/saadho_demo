@@ -1,0 +1,347 @@
+/* Buttons speak the same small-capitals voice as the header (.t-label, set by Button.jsx).
+   Quiet objects: a slim pill, a faint glaze on the clay, a soft shadow that settles it
+   onto the page. Hover changes only light and colour (and the arrow leans on); a press
+   sinks it at once and it comes back softly, so a tap is always answered. As designed
+   in saadho-animations/buttons, at the site's own pace. Hover looks only apply where
+   there is a pointer to hover with, so a tap on a phone never leaves one behind. */
+
+.btn {
+  --h: 48px;
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  height: var(--h);
+  padding-inline: 30px;
+  border-radius: var(--r-pill);
+  white-space: nowrap;
+  border: 1px solid transparent;
+  isolation: isolate;
+  /* How far a press sinks it */
+  --sink: 0.975;
+  transition:
+    background-color var(--dur) var(--ease),
+    color var(--dur) var(--ease),
+    border-color var(--dur) var(--ease),
+    box-shadow var(--dur) var(--ease),
+    opacity 360ms var(--ease-tone),
+    transform var(--dur-release) var(--ease);
+}
+
+/* Letterspacing leaves air after the last letter; take it back so words sit centred */
+.btn__label {
+  margin-right: calc(-1 * var(--type-label-track));
+}
+
+/* The arrow (ArrowIcon) leans forward on hover (brush-icons.css) */
+.btn .icon-arrow {
+  margin-right: -3px;
+}
+
+@media (hover: hover) {
+  .btn:hover:not(:disabled) {
+    --lean: 1;
+  }
+}
+
+/* A press sinks it in at once; letting go, it comes back quickly and lands softly */
+.btn:active:not(:disabled) {
+  transform: translateY(calc(0.5px * var(--motion))) scale(calc(1 - (1 - var(--sink)) * var(--motion)));
+  transition-duration: var(--dur-press);
+}
+
+.btn:focus-visible {
+  border-radius: var(--r-pill);
+}
+
+.btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.btn--sm {
+  --h: 40px;
+  --sink: 0.96;
+  padding-inline: 22px;
+}
+
+/* Clay, lightly glazed: a sheen at the top edge, a warm shadow beneath. Hover brings a
+   soft warm light up in the glaze, from the top, and deepens the shadow */
+.btn--primary {
+  color: var(--on-clay);
+  background-color: var(--clay-600);
+  background-image: linear-gradient(180deg, rgba(255, 236, 220, 0.1), rgba(255, 236, 220, 0) 55%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 232, 214, 0.16),
+    0 1px 2px rgba(60, 22, 12, 0.16),
+    0 10px 22px -14px color-mix(in srgb, var(--clay-700) 40%, transparent);
+}
+
+.btn--primary::before {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  z-index: -1;
+  border-radius: inherit;
+  background: radial-gradient(70% 120% at 50% 0%, rgba(255, 226, 200, 0.2), rgba(255, 226, 200, 0) 70%);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--dur) var(--ease);
+}
+
+@media (hover: hover) {
+  .btn--primary:hover:not(:disabled)::before {
+    opacity: 1;
+    transition-duration: var(--dur-draw);
+  }
+  .btn--primary:hover:not(:disabled) {
+    box-shadow:
+      inset 0 1px 0 rgba(255, 232, 214, 0.2),
+      0 1px 2px rgba(60, 22, 12, 0.2),
+      0 14px 28px -14px color-mix(in srgb, var(--clay-700) 55%, transparent);
+  }
+}
+
+.btn--primary:active:not(:disabled) {
+  box-shadow:
+    inset 0 1px 2px rgba(40, 14, 8, 0.25),
+    0 1px 1px rgba(60, 22, 12, 0.16);
+}
+
+/* A fine outline on the paper */
+.btn--secondary {
+  border-color: var(--line-strong);
+  color: var(--ink);
+}
+
+@media (hover: hover) {
+  .btn--secondary:hover {
+    border-color: var(--ink-3);
+    background-color: color-mix(in srgb, var(--ink) 3%, transparent);
+  }
+}
+
+/* A faint clay wash inside a fine clay outline (Donate, in the header and the menu);
+   hover firms the outline */
+.btn--tint {
+  border-color: var(--clay-outline);
+  background-color: var(--clay-tint);
+  color: var(--clay-600);
+}
+
+@media (hover: hover) {
+  .btn--tint:hover {
+    border-color: var(--clay-600);
+  }
+}
+
+.btn--tint:active {
+  background-color: color-mix(in srgb, var(--clay-600) 9%, transparent);
+}
+
+/* On photographs: a pane of frosted glass */
+.btn--light {
+  border-color: var(--frost-edge);
+  background-color: var(--frost-fill);
+  backdrop-filter: var(--frost-filter);
+  -webkit-backdrop-filter: var(--frost-filter);
+  color: var(--on-dark);
+}
+
+@media (hover: hover) {
+  .btn--light:hover {
+    border-color: color-mix(in srgb, var(--cream-light) 60%, transparent);
+    background-color: color-mix(in srgb, var(--cream-light) 18%, transparent);
+  }
+}
+
+/* Archive: for the archived ContributionPass and ClosingTicket (src/archive/program/).
+   On dark sections */
+.btn--cream {
+  background: var(--on-dark);
+  color: var(--clay-700);
+}
+
+@media (hover: hover) {
+  .btn--cream:hover {
+    background: #fff;
+  }
+}
+
+/* ---------- Pour (pour, poured): clay pours in from the top ----------
+   As designed in saadho-animations/buttons. A clay layer carrying its own cream word,
+   held still while the layer moves, so where the clay has reached, the word is cream.
+   Its leading edge is the logo's wave: the middle runs a little ahead, like poured clay.
+   The parent sets the pace, so it can move with something else (the header's sheet):
+     --pour-in    filling   (default --unfold)
+     --pour-out   draining  (default --fold) */
+.btn__pour {
+  --lip: 7px;
+  --pour-edge: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 7' preserveAspectRatio='none'%3E%3Cpath d='M0 0H100V.4C96 .5 92 .9 88 1.6C80 3 72 5.6 62 6.5C56 7 44 7 38 6.5C28 5.6 20 3 12 1.6C8 .9 4 .5 0 .4Z'/%3E%3C/svg%3E");
+  position: absolute;
+  inset: -1px;
+  border-radius: var(--r-pill);
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.btn__pour > span {
+  position: absolute;
+  inset: 0 0 calc(var(--lip) * -1);
+  background: var(--clay-600);
+  color: var(--on-clay);
+  text-shadow: none;
+  -webkit-mask:
+    linear-gradient(#000 0 0) top / 100% calc(100% - var(--lip) + 1px) no-repeat,
+    var(--pour-edge) bottom / 100% var(--lip) no-repeat;
+  mask:
+    linear-gradient(#000 0 0) top / 100% calc(100% - var(--lip) + 1px) no-repeat,
+    var(--pour-edge) bottom / 100% var(--lip) no-repeat;
+  transform: translateY(-100%);
+}
+
+/* The cream word, moving the other way so it stays exactly over the clay one (the left
+   padding stands in for the trailing letterspace the label trims) */
+.btn__pour > span > span {
+  position: absolute;
+  inset: 0 0 var(--lip);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-left: var(--type-label-track);
+  transform: translateY(calc(100% + var(--lip)));
+}
+
+.btn__pour > span,
+.btn__pour > span > span {
+  transition: transform var(--pour-out, var(--fold));
+}
+
+.btn.is-poured {
+  border-color: var(--clay-600);
+}
+
+.btn.is-poured .btn__pour > span,
+.btn.is-poured .btn__pour > span > span {
+  transform: none;
+  transition: transform var(--pour-in, var(--unfold));
+}
+
+/* A quiet underlined link in the same voice. Its hairline (InkLine) is the logo's lower
+   wave pressed flat: hover draws ink along it from the left (leaving, it lifts away to
+   the right); a press bends it into the wave, and letting go it springs flat with one
+   small bounce, like water settling */
+.btn--text {
+  --h: auto;
+  --sink: 0.965;
+  padding: 8px 0 9px;
+  border-radius: 2px;
+}
+
+/* A finger-sized target (44px tall), wider than the words and their line, which stay as drawn */
+.btn--text::after {
+  content: '';
+  position: absolute;
+  inset: -7px -6px;
+}
+
+.btn--text .ink-line g {
+  transform-box: view-box;
+  transform-origin: 0 1.5px;
+  /* flat (not 0: a flat-to-nothing transform would hide the line) */
+  transform: scaleY(0.001);
+  transition: transform 760ms cubic-bezier(0.3, 2, 0.45, 1);
+}
+
+.btn--text .ink-line .l-base {
+  opacity: 0.38;
+}
+
+.btn--text .ink-line .l-ink {
+  transform-box: view-box;
+  transform-origin: 100% 0;
+  transform: scaleX(0.001);
+  transition: transform var(--dur) var(--ease-calm);
+}
+
+@media (hover: hover) {
+  .btn--text:hover .ink-line .l-ink {
+    transform-origin: 0 0;
+    transform: none;
+    transition: transform var(--dur-draw) var(--ease-calm);
+  }
+}
+
+.btn--text:active .ink-line g {
+  transform: none;
+  transition: transform 120ms cubic-bezier(0.3, 0.7, 0.4, 1);
+}
+
+.btn--text:focus-visible {
+  border-radius: 2px;
+}
+
+/* Reduced motion: the press doesn't sink (--motion), the line doesn't bend, and its ink
+   fades in instead of being drawn; the clay fades into the pill instead of pouring */
+@media (prefers-reduced-motion: reduce) {
+  .btn__pour {
+    opacity: 0;
+    transition: opacity var(--pour-out, var(--fold));
+  }
+  .btn.is-poured .btn__pour {
+    opacity: 1;
+    transition: opacity var(--pour-in, var(--unfold));
+  }
+  .btn__pour > span,
+  .btn__pour > span > span {
+    transform: none;
+  }
+  .btn--text .ink-line g,
+  .btn--text:active .ink-line g {
+    transform: scaleY(0.001);
+  }
+  .btn--text .ink-line .l-ink {
+    transform: none;
+    opacity: 0;
+    transition: opacity var(--dur) var(--ease-tone);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) and (hover: hover) {
+  .btn--text:hover .ink-line .l-ink {
+    opacity: 1;
+  }
+}
+
+/* Alternate faces share a cell so changing the label keeps the pill's footprint. */
+.btn--faces {
+  display: grid;
+  justify-content: stretch;
+  overflow: hidden;
+}
+
+.btn__face {
+  grid-area: 1 / 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(calc(7px * var(--motion)));
+  transition:
+    opacity 200ms var(--ease-tone),
+    transform 200ms var(--ease-tone),
+    visibility 0s linear 200ms;
+}
+
+.btn__face.is-on {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  transition:
+    opacity 420ms var(--ease-tone) 160ms,
+    transform 520ms var(--ease) 160ms,
+    visibility 0s;
+}

@@ -1,0 +1,106 @@
+/* =========================================================
+   Drop card (DropCard.jsx): the small card under Sign in / your circle.
+   ========================================================= */
+
+/* ---------- The small card under Sign in / your initial ----------
+   The sheet's cream, a hairline edge and a soft shadow. Same voice as the
+   section panels: a small label, then light serif rows, arrow on hover.
+
+   It moves like the header's sheet, in miniature: its paper (::before) unfolds
+   downward from under the label with a soft start and a long settle, the contents
+   settle in one after another just behind its edge, and letting go they fade where
+   they are while the paper folds back up. The paper's height follows the contents
+   (--drop-h, measured in DropCard.jsx), so between the form's steps it glides. */
+.nav__drop {
+  position: absolute;
+  top: calc(100% - 8px);
+  right: -16px;
+  color: var(--ink);
+  text-align: left;
+  isolation: isolate;
+  visibility: hidden;
+  transition: visibility 0s linear 460ms;
+}
+
+.nav__item.is-open .nav__drop {
+  visibility: visible;
+  transition-delay: 0s;
+}
+
+.nav__drop::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: var(--drop-h, 100%);
+  z-index: -1;
+  background: var(--paper-sheet);
+  border-radius: 18px;
+  box-shadow: var(--shadow-pop);
+  /* Room at the sides and below for the shadow; folded, nothing shows */
+  clip-path: inset(-2px -80px calc(100% + 2px) -80px);
+  opacity: 0;
+  transition:
+    clip-path 380ms var(--ease-fold) 60ms,
+    height 420ms var(--ease),
+    opacity 0s linear 460ms;
+}
+
+.nav__item.is-open .nav__drop::before {
+  clip-path: inset(-2px -80px -80px -80px);
+  opacity: 1;
+  transition:
+    clip-path 600ms var(--ease-unfold),
+    height 420ms var(--ease),
+    opacity var(--dur-quick) var(--ease-tone);
+}
+
+/* The compact layout: the card hangs from the row's right end instead (the row is its
+   anchor there: navbar.css), under its button and ☰, and is never wider than the screen
+   between its gutters, so the form and long words wrap inside it */
+:root[data-nav-layout='compact'] .nav__inner:not([data-measuring]) .nav__drop {
+  right: var(--gutter);
+  max-width: calc(100% - 2 * var(--gutter));
+}
+
+.nav__drop-body {
+  padding: 22px 24px 20px;
+}
+
+/* Contents settle in one after another, behind the paper's edge; leaving, they fade
+   where they are, then reset unseen */
+.nav__drop-body > :not(.nav__drop-links),
+.nav__drop-links li {
+  opacity: 0;
+  transform: translateY(calc(6px * var(--motion)));
+  transition:
+    opacity 160ms var(--ease-tone),
+    transform 0s linear 200ms;
+}
+
+.nav__item.is-open .nav__drop-body > :not(.nav__drop-links),
+.nav__item.is-open .nav__drop-links li {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity 520ms var(--ease-tone) var(--d, 120ms),
+    transform 760ms var(--ease) var(--d, 120ms);
+}
+
+/* Reduced motion: the paper fades in and out at the card's pace instead of unfolding,
+   and doesn't glide between the form's steps */
+@media (prefers-reduced-motion: reduce) {
+  .nav__drop::before {
+    clip-path: inset(-2px -80px -80px -80px);
+    transition: opacity 380ms var(--ease-fold) 60ms;
+  }
+  .nav__item.is-open .nav__drop::before {
+    transition: opacity 600ms var(--ease-unfold);
+  }
+}
+
+.nav__drop-title {
+  --d: 100ms;
+  color: var(--ink-3);
+}

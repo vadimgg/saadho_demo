@@ -1,0 +1,304 @@
+/* Process on one line (ProcessLine.jsx): quiet columns of type on the sand, joined by one fine
+   stroke of the brush with a dot at each step and the flame at the last. Side by side while they
+   fit (useRowFits), the line over the columns, each step centred under its mark; else stacked,
+   the line running down beside them. */
+
+.process-line {
+  /* The row's widest: room for five columns of a reading width on a laptop, never the whole screen */
+  --line-w: 80rem;
+  /* A column's narrowest in the row: a few words to a line of the body still read as a
+     paragraph; past it, the steps stack (useRowFits measures against it) */
+  --step-min: 11.5rem;
+  --col-gap: clamp(32px, 32px + 24 * var(--type-grow), 56px);
+  /* Stacked: more room between steps than inside one, so each reads as one */
+  --row-gap: clamp(44px, 44px + 12 * var(--type-grow), 56px);
+  /* A mark's box: the flame's size, a little larger than it was drawn, so it holds its own
+     beside a heading; the dot a little smaller (geometry) */
+  --mark-w: 13px;
+  --mark-h: 18px;
+  --dot: 11px;
+  /* From the line to the label under it (a row), or from the marks to the words (stacked) */
+  --mark-gap: 24px;
+  /* Air between a stroke's tapering end and a mark, so each step stands as a station */
+  --leg-gap: 10px;
+  /* The stroke's breadth, the brush's taper drawn out along it (geometry) */
+  --stroke-h: 6px;
+  /* Quieter than the words and the marks, so it only joins them */
+  --stroke-ink: color-mix(in srgb, var(--section-ink-2) 40%, transparent);
+  /* One stroke from a mark to the next; steps reached together follow each other this far
+     apart, so each mark is put down as its stroke arrives */
+  --pace: calc(var(--dur-draw) * 2);
+}
+
+.process-line__steps--icons {
+  /* A painted icon stands in its mark's place, at a size it reads at */
+  --mark-w: 40px;
+  --mark-h: 40px;
+}
+
+/* The opening line keeps a reading measure */
+.process-line__head {
+  max-width: var(--measure);
+  margin-inline: auto;
+}
+
+.process-line__steps {
+  margin-inline: auto;
+}
+
+/* ---------- A step ----------
+   Its lines trimmed to the capitals and the baseline (text-box), so its mark centres on the
+   label's capitals and the padding is the room the eye sees */
+.process-line__step {
+  --wait: calc(max(0, var(--i) - var(--from)) * var(--pace));
+  position: relative;
+}
+
+.process-line--ground {
+  /* Over the misty Himalaya: the painting fills the section behind its words (Section's `foot`,
+     its band the section's whole height), so no room is kept under them for it */
+  --foot-band: 100%;
+  /* The painting's sky dissolves in at its top and is the breath after the section before, so
+     half the usual top padding, as a section that runs on into the next keeps (Section) */
+  padding-block: calc(var(--section-y) / 2) var(--section-y);
+}
+
+.process-line__label,
+.process-line__title,
+.process-line__text {
+  text-box: trim-both cap alphabetic;
+}
+
+.process-line__label {
+  margin-bottom: var(--section-text-gap);
+  color: var(--section-accent);
+}
+
+.process-line__title {
+  color: var(--section-ink);
+  text-wrap: balance;
+  overflow-wrap: break-word;
+}
+
+.process-line__text {
+  margin-top: calc(var(--section-text-gap) * 1.5);
+  color: var(--section-ink-2);
+  text-wrap: pretty;
+}
+
+/* ---------- The marks and the stroke between them ----------
+   The mark and the stroke read the label's font, so `cap` is its capitals (a step with no
+   label: its title's) */
+.process-line__mark,
+.process-line__leg {
+  position: absolute;
+  font: var(--font-label);
+}
+
+.process-line__step--bare :is(.process-line__mark, .process-line__leg) {
+  font: var(--font-heading);
+}
+
+.process-line__mark {
+  display: grid;
+  place-items: center;
+  width: var(--mark-w);
+  height: var(--mark-h);
+}
+
+/* A dot in the ink, the flame (the arrival) in the clay; each put down as its stroke reaches
+   it (the first, as its step is reached) */
+.process-line__marker {
+  --delay: calc(var(--wait) + var(--pace));
+  width: var(--dot);
+  color: var(--section-ink-2);
+}
+
+.process-line__step:first-child .process-line__marker {
+  --delay: var(--wait);
+}
+
+.process-line__marker--arrival {
+  --ornament-gold: var(--section-accent);
+  width: var(--mark-w);
+}
+
+/* The painted icon in a mark's place, coming up out of a faint impression; multiplied into
+   the sand, so its gold deepens instead of washing out */
+.process-line__icon {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  mix-blend-mode: multiply;
+  opacity: 0.14;
+  transition: opacity var(--dur-slow) var(--ease-tone);
+}
+
+.process-line__icon.is-drawn {
+  opacity: 1;
+  transition: opacity var(--dur-bloom) var(--ease-bloom) var(--wait);
+}
+
+/* The stroke on to the next mark, timed as that step is: drawn as it is reached */
+.process-line__leg {
+  --wait: calc(max(0, var(--i) + 1 - var(--from)) * var(--pace));
+  /* A size container, so the stroke can be laid down it when stacked (Ornament stretch="down") */
+  container-type: size;
+}
+
+.process-line__stroke {
+  --delay: var(--wait);
+  --ornament-paint: var(--pace);
+  color: var(--stroke-ink);
+}
+
+.process-line__note {
+  max-width: var(--measure);
+  margin: var(--section-item-gap) auto 0;
+  color: var(--section-ink-2);
+  text-align: center;
+  text-wrap: balance;
+}
+ 
+/* As close under the call as a call's line keeps (as the contribution's note is) */
+.section-cta + .process-line__note {
+  margin-top: var(--section-title-gap);
+}
+
+/* ---------- Side by side: the line over the columns ----------
+   Also while useRowFits lays it out to see whether it fits (data-measuring). Each step is a
+   centred column: its label (Day 1, Every day) above the line, its mark on the line at the
+   column's middle, its title and words under it */
+.process-line__steps:is([data-layout='row'], [data-measuring]) {
+  display: flex;
+  column-gap: var(--col-gap);
+  max-width: var(--line-w);
+}
+
+.process-line__steps:is([data-layout='row'], [data-measuring]) > .process-line__step {
+  /* The label's capitals (it is trimmed to them), then the air to the line */
+  --label-h: calc(var(--type-label-size) * 0.7);
+  --line-top: calc(var(--label-h) + var(--mark-gap));
+  flex: 1 1 0;
+  min-width: var(--step-min);
+  padding-top: calc(var(--line-top) + var(--mark-h) + var(--mark-gap));
+  text-align: center;
+}
+
+.process-line__steps:is([data-layout='row'], [data-measuring]) .process-line__label {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  margin: 0;
+}
+
+.process-line__steps:is([data-layout='row'], [data-measuring]) .process-line__text {
+  text-wrap: balance;
+}
+
+/* On the line, at the middle of its column */
+.process-line__steps:is([data-layout='row'], [data-measuring]) .process-line__mark {
+  top: var(--line-top);
+  left: calc(50% - var(--mark-w) / 2);
+}
+
+/* From just past this mark, across the gap, to just before the next: the next column's middle is
+   half a column and a gap beyond this one's end */
+.process-line__steps[data-layout='row'] .process-line__leg {
+  top: calc(var(--line-top) + (var(--mark-h) - var(--stroke-h)) / 2);
+  left: calc(50% + var(--mark-w) / 2 + var(--leg-gap));
+  right: calc(var(--mark-w) / 2 + var(--leg-gap) - var(--col-gap) - 50%);
+  height: var(--stroke-h);
+}
+
+.process-line__steps[data-layout='row'] .process-line__stroke {
+  width: 100%;
+  height: 100%;
+  /* The page's reset holds images to their box; a stretched stroke is as wide as its leg */
+  max-width: none;
+}
+
+/* ---------- Stacked: the line running down beside the steps ---------- */
+.process-line__steps[data-layout='column']:not([data-measuring]) {
+  display: grid;
+  row-gap: var(--row-gap);
+  max-width: calc(var(--measure) + var(--mark-w) + var(--mark-gap));
+}
+
+.process-line__steps[data-layout='column']:not([data-measuring]) > .process-line__step {
+  /* Where a mark stands: centred on the first line's capitals */
+  --mark-top: calc(0.5cap - var(--mark-h) / 2);
+  padding-left: calc(var(--mark-w) + var(--mark-gap));
+}
+
+.process-line__steps[data-layout='column']:not([data-measuring]) .process-line__mark {
+  top: var(--mark-top);
+  left: 0;
+}
+
+/* From just under this mark, down the gap, to just above the next */
+.process-line__steps[data-layout='column']:not([data-measuring]) .process-line__leg {
+  top: calc(var(--mark-top) + var(--mark-h) + var(--leg-gap));
+  bottom: calc(var(--leg-gap) - var(--row-gap) - var(--mark-top));
+  left: calc((var(--mark-w) - var(--stroke-h)) / 2);
+  width: var(--stroke-h);
+}
+
+/* ---------- Stacked, centred (stacked="centred") ----------
+   One centred axis, as verses are read on a phone: a step is set off from the one before by the
+   brush's divider (a dab between its two strokes), the stroke and dots left out; the arrival's
+   divider has its flame for the dab. Side by side it is the line as ever. */
+.process-line__divider {
+  display: none;
+}
+
+.process-line--centred .process-line__steps[data-layout='column']:not([data-measuring]) {
+  max-width: var(--measure);
+  text-align: center;
+}
+
+.process-line--centred .process-line__steps[data-layout='column']:not([data-measuring]) > .process-line__step {
+  padding-left: 0;
+}
+
+.process-line--centred .process-line__steps[data-layout='column']:not([data-measuring]) > .process-line__step:not(:first-child) {
+  padding-top: calc(var(--mark-h) + var(--mark-gap));
+}
+
+.process-line--centred .process-line__steps[data-layout='column']:not([data-measuring]) .process-line__leg,
+.process-line--centred .process-line__steps[data-layout='column']:not([data-measuring]) .process-line__mark,
+.process-line--centred .process-line__steps[data-layout='column']:not([data-measuring]) .process-line__mark {
+  display: none;
+}
+
+.process-line--centred .process-line__steps[data-layout='column']:not([data-measuring]) .process-line__divider {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  translate: -50% 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: var(--mark-h);
+  color: var(--section-accent);
+}
+
+.process-line__dab {
+  --delay: var(--wait);
+}
+
+.process-line__dab--arrival {
+  --ornament-gold: var(--section-accent);
+  width: var(--mark-w);
+}
+
+.process-line__rule {
+  --delay: calc(var(--wait) + var(--dur-quick));
+  color: color-mix(in srgb, var(--section-ink-2) 60%, transparent);
+}
+
+/* The head's last words stand on a line of their own, under the title's first */
+.process-line__head .section-head__title-em {
+  display: block;
+}

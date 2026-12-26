@@ -1,0 +1,25 @@
+/* A session's time (ScheduleTime.jsx): a line each, the viewer's own first. Colours follow
+   the section; a design tunes them with --time-ink (the time to act on) and --time-ink-2 (the
+   program's own, beneath it). */
+
+.schedule-time {
+  --time-ink: var(--section-ink);
+  --time-ink-2: var(--section-ink-2);
+  margin: 0;
+  color: var(--time-ink);
+}
+
+.schedule-time__line {
+  display: block;
+  text-wrap: balance;
+}
+
+.schedule-time__piece {
+  white-space: nowrap;
+}
+
+/* "your time" steps back, so the eye lands on the time itself */
+.schedule-time__yours,
+.schedule-time__own {
+  color: var(--time-ink-2);
+}

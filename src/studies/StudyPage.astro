@@ -1,0 +1,30 @@
+---
+import { getCollection, render } from 'astro:content';
+import SiteLayout from '#layouts/SiteLayout.astro';
+import { TAGS } from '#sections/tags.js';
+import Study from './Study.jsx';
+import StudySection from './StudySection.astro';
+
+/**
+ * A page of the site with its designs to choose between: the same content, each section drawn in
+ * the design the address asks for, and a switcher. At /study/ and the page's own address; not
+ * part of the generated site (astro.config.mjs). What can be tried: study.js.
+ */
+export async function getStaticPaths() {
+  const pages = await getCollection('pages');
+  return pages.map((page) => ({ params: { slug: page.id }, props: { page } }));
+}
+
+const { page } = Astro.props;
+const { Content } = await render(page);
+const { theme = 'dusk', marks } = page.data;
+Astro.locals.page = { id: page.id, ...page.data, theme };
+Astro.locals.study = StudySection;
+---
+
+<SiteLayout page={{ ...page.data, title: `Study: ${page.data.title}`, draft: true }}>
+  <main id="main">
+    <Content components={TAGS} />
+  </main>
+  <Study client:only="react" page={{ theme, marks, tray: 'ink' }} />
+</SiteLayout>

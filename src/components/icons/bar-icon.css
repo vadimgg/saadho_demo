@@ -1,0 +1,9 @@
+/* A painted drawing of the bottom bar (BarIcon.jsx): its shape is a mask over the text's colour.
+   The drawings share one artboard, 340 x 266 (the bar's, tabbar-brush.css) */
+.bar-icon {
+  display: block;
+  width: var(--bar-icon-w, 42px);
+  aspect-ratio: 340 / 266;
+  background-color: currentColor;
+  mask: var(--bar-icon) center / contain no-repeat;
+}

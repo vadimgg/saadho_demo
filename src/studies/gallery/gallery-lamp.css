@@ -1,0 +1,307 @@
+/* The gallery as a lamp-lit row on the night (GalleryLamp.jsx): the head centred; the photos in
+   one row at one height across the screen, one at its centre, lit, its neighbours dim and cut
+   by the screen's edges, where the row dissolves into the night; under it, the centre's
+   caption, the count and the brush line that warms from night to sunrise. */
+
+.gallery-lamp {
+  /* The widest a photo may be: a little over two thirds of a phone's width, two thirds of a
+     tablet's, so an eighth of the screen or more shows of a neighbour on both sides of the
+     centre photo, whatever its shape. The section's width (cqw: it is the container) stands
+     for the screen's (geometry) */
+  --lamp-max-w: min(72cqw, 62cqw + 1.5rem);
+  /* Between two photos: close on a phone, where the neighbours show only their edges, a little
+     more on a laptop (geometry) */
+  --lamp-gap: clamp(0.625rem, 0.625rem + 14 * var(--type-grow), 1.5rem);
+  /* The page's margin: the row runs out across it to the screen's edges, so its centre is the
+     screen's. Measured against the section (its container) */
+  --lamp-bleed: max(var(--gutter), (100cqw - var(--container)) / 2);
+  /* How far in from each screen edge the row dissolves into the night: little on a phone,
+     where the neighbours show only a strip, more on a laptop (geometry) */
+  --lamp-fade: clamp(1rem, 10cqw - 1.25rem, 8rem);
+  /* The neighbours stand a little back from the centre: the share of their size they give up
+     (× --motion, so under reduced motion they stand as they are) */
+  --lamp-shrink: 0.06;
+  /* The light. A photo at the centre is in its own light; once the row comes to rest on it,
+     its lamp is lit a moment later (--lamp-after), slowly: the last of its light, a little
+     brighter and warmer (--lamp-lit). When the reader has been still a while, the neighbours
+     dim a step further (--lamp-hush), more slowly still, the room settling; any move brings
+     them back */
+  --lamp-lit: brightness(1.06) saturate(1.1) sepia(0.06);
+  --lamp-hush: brightness(0.72) saturate(0.8);
+  --lamp-after: calc(var(--dur-settle) / 6);
+  --lamp-hush-dur: calc(var(--dur-settle) * 2);
+  /* The caption comes after the light has begun to rise, a few px up into its place */
+  --lamp-caption-after: calc(var(--dur-settle) * 0.4);
+  --lamp-caption-rise: 6px;
+  /* A caption's measure: a short line, as under a photo in a book (geometry) */
+  --lamp-caption-w: 26rem;
+  /* The line's ink through the night: the violet of the vigil, the rose of first light, the
+     gold of sunrise */
+  --lamp-night: var(--pigment-violet);
+  --lamp-first-light: var(--pigment-rose);
+  --lamp-sunrise: var(--ochre);
+  /* The section is the row's measure (--lamp-max-w, --lamp-bleed), and the row runs past the
+     page's edges, cut at the screen's */
+  container-type: inline-size;
+  overflow-x: clip;
+}
+
+/* The head keeps a reading column, centred over the row's centre */
+.gallery-lamp__head {
+  max-width: var(--measure);
+  margin-inline: auto;
+}
+
+/* ---------- The row ---------- */
+
+/* As wide as the screen, so the photo at its centre is at the screen's (useCentre keeps the
+   room at both ends, --centre-start / --centre-end, for the first and last to come there). One
+   photo a swipe, always resting on one at the centre; it scrolls only sideways, so a wheel or
+   a swipe down always moves the page. Its edges dissolve into the night. A little air above
+   and below, taken back outside, so the focus ring round the centre photo clears the edge */
+.gallery-lamp__row {
+  /* Its height: about half the screen's on a laptop, within a floor and a ceiling, and never so
+     tall that its widest shape (--lamp-widest, GalleryLamp: a landscape at most) is wider than
+     --lamp-max-w, so on a phone the neighbours' edges show, and a row of portraits stands
+     taller than one with landscapes in it */
+  --lamp-h: min(clamp(15rem, 52vh, 32rem), var(--lamp-max-w) / var(--lamp-widest));
+  --lamp-ring-room: 12px;
+  display: flex;
+  align-items: center;
+  gap: var(--lamp-gap);
+  margin: calc(var(--lamp-ring-room) * -1) calc(var(--lamp-bleed) * -1);
+  padding-block: var(--lamp-ring-room);
+  padding-inline: var(--centre-start, 0px) var(--centre-end, 0px);
+  overflow-x: auto;
+  overflow-y: hidden;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 var(--lamp-fade), #000 calc(100% - var(--lamp-fade)), transparent);
+  mask-image: linear-gradient(to right, transparent, #000 var(--lamp-fade), #000 calc(100% - var(--lamp-fade)), transparent);
+}
+
+.gallery-lamp__row::-webkit-scrollbar {
+  display: none;
+}
+
+/* Focused, the ring is drawn round the photo the keys move from (below): the row's own edges
+   lie in the night it dissolves into */
+.gallery-lamp__row:focus-visible {
+  outline: none;
+}
+
+/* An item: the photo's own width at the row's height, held to the widest a photo may be. It
+   holds its unseen caption (visually-hidden), so that stays inside the row */
+.gallery-lamp__item {
+  --lamp-w: min(var(--lamp-h) * var(--ratio), var(--lamp-max-w));
+  /* How near the centre its light begins to come up: within half its own width and a third of
+     the row's height, so a neighbour at rest (half the centre photo's width and a gap away, at
+     least a third of the height for a portrait) stays dim, and the light comes up evenly over a
+     move, whatever the shapes */
+  --lamp-reach: calc(var(--lamp-w) / 2 + var(--lamp-h) / 3);
+  position: relative;
+  flex: none;
+  width: var(--lamp-w);
+  border-radius: var(--r-sm);
+  scroll-snap-align: center;
+  scroll-snap-stop: always;
+}
+
+/* A neighbour can be tapped to the centre; the centre promises nothing */
+.gallery-lamp__item:not(.is-centre) {
+  cursor: pointer;
+}
+
+/* The focus ring in the gold the night's own focus rings are lit in (base.css), round the
+   centre photo rather than the row */
+.gallery-lamp__row:focus-visible .gallery-lamp__item.is-centre {
+  outline: 2px solid var(--ochre);
+  outline-offset: 4px;
+}
+
+.gallery-lamp__frame {
+  margin: 0;
+}
+
+/* Its own shape, so nothing is cropped; the night's lifted dark holds its place while it loads.
+   Its lamp is unlit until the row rests on it (below); the light of its place in the row is
+   the frame's. A lamp going out as the row moves on, or the room's stillness lifting, changes
+   at a moderate pace */
+.gallery-lamp__photo {
+  width: 100%;
+  height: auto;
+  aspect-ratio: var(--ratio);
+  border-radius: var(--r-sm);
+  background: var(--bark-2);
+  transition: filter var(--dur-slow) var(--ease-tone);
+}
+
+/* At rest, the centre's lamp is lit: the last of its light rises a moment after it lands */
+.gallery-lamp__stage:is([data-room='lit'], [data-room='hushed']) .gallery-lamp__item.is-centre .gallery-lamp__photo {
+  filter: var(--lamp-lit);
+  transition: filter var(--dur-settle) var(--ease-bloom) var(--lamp-after);
+}
+
+/* Still a while: the room settles round the one photo, its neighbours dimming a step further */
+.gallery-lamp__stage[data-room='hushed'] .gallery-lamp__item:not(.is-centre) .gallery-lamp__photo {
+  filter: var(--lamp-hush);
+  transition: filter var(--lamp-hush-dur) var(--ease-tone);
+}
+
+/* The light carried along the row: a photo comes into its light, and to its full size, as it
+   nears the centre, following the row's own scroll (the frame's place in the row drives it:
+   50% of `cover` is its centre on the row's). Outside --lamp-reach of the centre it waits dim
+   (--photo-unlit) and a little back. Reduced motion: the light follows the reader's scroll the
+   same; the size doesn't change (--motion) */
+@supports (animation-timeline: view()) {
+  .gallery-lamp__frame {
+    animation: gallery-lamp-near 1ms linear both;
+    animation-timeline: view(inline);
+    animation-range: cover calc(50% - var(--lamp-reach)) cover calc(50% + var(--lamp-reach));
+  }
+}
+
+@keyframes gallery-lamp-near {
+  0%,
+  100% {
+    filter: var(--photo-unlit);
+    scale: calc(1 - var(--lamp-shrink) * var(--motion));
+  }
+
+  50% {
+    filter: none;
+    scale: 1;
+  }
+}
+
+/* Where the browser can't follow the row's scroll: the photo at the centre is lit, the others
+   wait, each changing as the centre passes to it */
+@supports not (animation-timeline: view()) {
+  .gallery-lamp__frame {
+    filter: var(--photo-unlit);
+    scale: calc(1 - var(--lamp-shrink) * var(--motion));
+    transition:
+      filter var(--dur-bloom) var(--ease-tone),
+      scale var(--dur-bloom) var(--ease-tone);
+  }
+
+  .gallery-lamp__item.is-centre .gallery-lamp__frame {
+    filter: none;
+    scale: 1;
+    transition:
+      filter var(--dur-settle) var(--ease-bloom),
+      scale var(--dur-settle) var(--ease-settle);
+  }
+}
+
+/* ---------- The caption ---------- */
+
+/* One slot under the centre photo: every caption laid in the same place, so the slot keeps the
+   height of the longest and the count under it never moves. A short line, which on a phone
+   may reach a little past the photo's edges into the column, rather than leave a word alone */
+.gallery-lamp__captions {
+  display: grid;
+  max-width: var(--lamp-caption-w);
+  margin: var(--section-title-gap) auto 0;
+  text-align: center;
+}
+
+/* Going: it fades as the row moves, then drops back into place unseen */
+.gallery-lamp__caption {
+  grid-area: 1 / 1;
+  color: var(--section-ink-2);
+  opacity: 0;
+  translate: 0 calc(var(--lamp-caption-rise) * var(--motion));
+  transition:
+    opacity var(--dur) var(--ease-tone),
+    translate 0s linear var(--dur);
+}
+
+/* Coming: once the row rests, after the light has begun to rise */
+.gallery-lamp__caption.is-shown {
+  opacity: 1;
+  translate: none;
+  transition:
+    opacity var(--dur-bloom) var(--ease-tone) var(--lamp-caption-after),
+    translate var(--dur-bloom) var(--ease) var(--lamp-caption-after);
+}
+
+/* ---------- Under it: the count and the line ---------- */
+
+/* Centred, the line under the count as long as the count with its arrows (the column is as
+   wide as the count) */
+.gallery-lamp__controls {
+  display: grid;
+  justify-content: center;
+  margin-top: var(--section-text-gap);
+}
+
+.gallery-lamp__progress {
+  display: block;
+}
+
+/* The brush line, pressed flat, as a text button's is at rest (InkLine sits under a word by
+   default): its base a faint thread, its ink over it */
+.gallery-lamp__line {
+  position: static;
+  display: block;
+  width: 100%;
+  height: 4px;
+}
+
+.gallery-lamp__line g {
+  transform-box: view-box;
+  transform-origin: 0 50%;
+  /* flat (not 0: a flat-to-nothing transform would hide the line) */
+  transform: scaleY(0.001);
+}
+
+.gallery-lamp__line .l-base {
+  stroke: var(--section-line);
+}
+
+/* Whole and gold, where the browser can't follow the row's scroll (below). It reaches out
+   from the line's start */
+.gallery-lamp__line .l-ink {
+  stroke: var(--lamp-sunrise);
+  stroke-width: 1.5;
+  transform-box: view-box;
+  transform-origin: 0 0;
+}
+
+/* Where it can, the ink is drawn along the line as far as the reader has come along the row,
+   and warms from the night's violet through first light to sunrise. The row's scroll drives
+   it, shared with the line through the section (timeline-scope).
+   Reduced motion: it follows the scroll the same, since it moves only with the reader */
+@supports (animation-timeline: scroll()) {
+  .gallery-lamp {
+    timeline-scope: --lamp-row;
+  }
+
+  .gallery-lamp__row {
+    scroll-timeline: --lamp-row inline;
+  }
+
+  .gallery-lamp__line .l-ink {
+    animation: gallery-lamp-dawn linear both;
+    animation-timeline: --lamp-row;
+  }
+}
+
+/* A touch of ink at the start, drawn out to the line's end */
+@keyframes gallery-lamp-dawn {
+  from {
+    transform: scaleX(0.03);
+    stroke: var(--lamp-night);
+  }
+
+  55% {
+    stroke: var(--lamp-first-light);
+  }
+
+  to {
+    transform: none;
+    stroke: var(--lamp-sunrise);
+  }
+}

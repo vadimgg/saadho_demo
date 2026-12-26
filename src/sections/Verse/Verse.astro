@@ -1,0 +1,13 @@
+---
+import { NEAR } from '#lib/near.js';
+import { readSection } from '#lib/readSection.js';
+import VerseChant from './VerseChant.jsx';
+import { verse } from './verse.js';
+
+const { design, content, props } = await readSection(Astro, verse);
+const Study = Astro.locals.study;
+---
+
+<div class="page-part">
+  {Study ? <Study kind={verse} design={design} content={content} /> : <VerseChant client:visible={NEAR} {...props} />}
+</div>

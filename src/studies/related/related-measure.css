@@ -1,0 +1,159 @@
+/* Related as a measure (RelatedMeasure.jsx): the words, then the page they point to in type
+   alone, its name's figure set large in the clay with the rest of the name beside it. Under
+   each other and centred on a phone; side by side with room. */
+
+.related-measure__frame {
+  container-type: inline-size;
+}
+
+.related-measure__spread {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--section-head-gap);
+  max-width: 58rem;
+  margin-inline: auto;
+}
+
+.related-measure__words {
+  max-width: var(--measure);
+  text-align: center;
+}
+
+/* The head runs on into the line under it, so the words read as one passage */
+.related-measure__head {
+  margin-bottom: 0;
+}
+
+/* The line that stands out: the clay capitals of a label, on a line of its own */
+.related-measure__note {
+  margin-top: var(--section-item-gap);
+  color: var(--section-accent);
+  text-wrap: balance;
+}
+
+.related-measure__body {
+  margin-top: var(--section-text-gap);
+  color: var(--section-ink);
+}
+
+.related-measure__body > * + * {
+  margin-top: var(--section-para-gap);
+}
+
+/* ---------- The measure ----------
+   One link: the name, its figure set large; its line and the link's words under it */
+.related-measure__page {
+  /* Before it comes into view, the figure is a faint impression, as a page pressed but not
+     inked (as the ledger's numbers are) */
+  --impression: 0.14;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  max-width: 100%;
+  color: var(--section-ink);
+  text-align: center;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Centred, the figure is the name's first word, raised on its first line, and the name turns
+   over in even lines under it (one run of text, so it centres whatever its length) */
+.related-measure__title {
+  text-wrap: balance;
+}
+
+.related-measure__figure {
+  margin-inline-end: 0.12em;
+  color: var(--section-accent);
+  font-variant-numeric: lining-nums;
+  white-space: nowrap;
+  opacity: var(--impression);
+  transition: opacity var(--dur-slow) var(--ease-tone);
+}
+
+/* Ink rises in it as it comes into view: a change of light, so it stays under reduced motion */
+.related-measure__figure.is-inked {
+  opacity: 1;
+  transition: opacity var(--dur-bloom) var(--ease-bloom);
+}
+
+.related-measure__name {
+  text-wrap: balance;
+}
+
+.related-measure__text {
+  margin-top: var(--section-text-gap);
+  color: var(--section-ink-2);
+}
+
+/* The link's words, as a MoreLink's: clay, with the brush arrow */
+.related-measure__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 6px;
+  color: var(--section-accent);
+  transition: color var(--dur) var(--ease);
+}
+
+/* Hovered or focused, the arrow leans on and the clay deepens; pressed, it pushes on */
+@media (hover: hover) {
+  .related-measure__page:hover {
+    --lean: 1;
+  }
+
+  .related-measure__page:hover .related-measure__link {
+    color: var(--clay-700);
+  }
+}
+
+.related-measure__page:focus-visible {
+  --lean: 1;
+}
+
+.related-measure__page:focus-visible .related-measure__link {
+  color: var(--clay-700);
+}
+
+.related-measure__page:active {
+  --push: 1;
+}
+
+/* ---------- Side by side, with room ----------
+   The words from one edge beside the measure, which stands level with their close, so the
+   head has the air above it and the page answers the line that asks for it. The figure stands
+   beside the name as a drop numeral does: the name's last line on the figure's foot, the name
+   as wide as a few words of it, so a long one turns over beside the figure, not under it */
+@container (min-width: 48rem) {
+  .related-measure__spread {
+    flex-direction: row;
+    justify-content: center;
+    align-items: flex-end;
+    gap: clamp(3rem, 9cqi, 7rem);
+  }
+
+  .related-measure__title {
+    display: grid;
+    grid-template-columns: auto minmax(0, 16rem);
+    align-items: last baseline;
+    column-gap: 0.4em;
+  }
+
+  .related-measure__figure {
+    margin-inline-end: 0;
+  }
+
+  .related-measure__words {
+    flex: 1 1 0;
+    max-width: 30rem;
+    text-align: start;
+  }
+
+  /* As wide as a few words of the name and its line, so a long line turns over under it */
+  .related-measure__page {
+    flex: 0 1 auto;
+    max-width: 22rem;
+    align-items: flex-start;
+    text-align: start;
+  }
+}

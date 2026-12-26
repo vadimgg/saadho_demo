@@ -1,0 +1,140 @@
+/* =========================================================
+   ☰ (MenuButton.jsx), phones & tablets only: the logo's two waves.
+   ========================================================= */
+
+/* ---------- ☰ (phone only): the logo's two waves ----------
+   In the logo's clay (cream over a photo), like the logo itself. They cross into the
+   close mark as the menu opens (WaveIcon.jsx); a press shows as a soft round shade. */
+.nav__burger {
+  position: relative;
+  flex: none;
+  display: none;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  margin-right: -10px;
+  border-radius: 50%;
+  color: var(--clay-600);
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+  transition: color var(--tone-t);
+}
+
+.nav--light .nav__burger {
+  color: var(--on-dark);
+}
+
+/* The ripple starts right here, so the icon turns to clay at once rather than with
+   the rest of the header (which waits for the ripple to reach it) */
+.nav--menu .nav__burger {
+  transition: color 200ms var(--ease-tone);
+}
+
+.nav__burger::before {
+  content: '';
+  position: absolute;
+  inset: 2px;
+  border-radius: 50%;
+  background: currentColor;
+  opacity: 0;
+  transform: scale(calc(1 - 0.5 * var(--motion)));
+  transition:
+    opacity 350ms var(--ease),
+    transform 350ms var(--ease);
+}
+
+.nav__burger:active::before {
+  opacity: 0.09;
+  transform: none;
+  transition-duration: 60ms;
+}
+
+.nav__burger .wave-icon {
+  display: block;
+  width: 28px;
+  height: 28px;
+  overflow: visible;
+  fill: currentColor;
+  transition:
+    transform 250ms var(--ease),
+    filter var(--tone-t);
+}
+
+.nav--light .nav__burger .wave-icon {
+  filter: drop-shadow(0 1px 8px color-mix(in srgb, var(--shade) 35%, transparent));
+}
+
+.nav__burger:active .wave-icon {
+  transform: scale(calc(1 - 0.1 * var(--motion)));
+  transition-duration: var(--dur-press);
+}
+
+/* The compact layout: logo · Sign in (or your circle) · ☰ (useNavLayout sets
+   data-nav-layout on <html>) */
+:root[data-nav-layout='compact'] .nav__inner:not([data-measuring]) > .nav__burger {
+  display: grid;
+}
+
+/* ---------- Only the menu's × (closeOnly: the bottom bar's Menu opens the menu) ----------
+   Out of the row, lying over its right end just where it would stand (the row is its
+   anchor in the compact layout: navbar.css), so Sign in (or your circle) keeps the end.
+   At rest it is out of sight and out of reach. */
+:root[data-nav-layout='compact'] .nav__inner:not([data-measuring]) > .nav__burger--close-only {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  right: var(--gutter);
+  margin-block: auto;
+}
+
+.nav__burger--close-only:not([aria-expanded='true']) {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+/* It fades in with the header's light, as the menu's ripple (spreading from the bar) reaches
+   the header and Sign in steps away (signin-menu.css); already clay by then, so the × simply
+   appears where Sign in was */
+.nav--menu .nav__burger--close-only {
+  transition:
+    color 200ms var(--ease-tone),
+    opacity var(--tone-t);
+}
+
+/* The painted bottom bar (tabbar-brush.css) closes the menu with an x: this button is only that x
+   then, painted through the brushed x (brush/menu-close.svg: the traced x's layers as one solid
+   stroke, so it reads clean, not hazy) in place of the crossed line waves, which stay out of
+   sight. With Menu's default drawing (no data-menu-icon); the archive's other drawings
+   (archive/nav/menu-icons.css) keep the crossed line waves, or paint their own x. Geometry: the
+   artboard drawn a little wider than the box, so the x stands about as tall as the logo's
+   letters, inside its ring */
+:root[data-tabbar^='brush']:not([data-menu-icon]) .nav__burger--close-only .wave-icon {
+  background-color: currentColor;
+  mask: url('../../../assets/icons/tabbar/menu-close.svg') center / 104% auto no-repeat;
+}
+
+/* A clean ring round it, in the same colour as the brushed x (it goes out of sight with the
+   button), clear of the x on every side */
+.nav__burger--close-only::after {
+  content: '';
+  position: absolute;
+  inset: 3px;
+  border: 1.5px solid currentColor;
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+:root[data-tabbar^='brush']:not([data-menu-icon]) .nav__burger--close-only .wave-icon > path {
+  visibility: hidden;
+}
+
+/* As the menu closes (the header letting go: .nav--folding) it fades with the header's light,
+   crossing back with Sign in, then rests out of reach. Any other time (arriving on a page,
+   the bar's look changing) it is simply not there, with nothing to fade */
+.nav--folding .nav__burger--close-only:not([aria-expanded='true']) {
+  transition:
+    color var(--tone-t),
+    opacity var(--tone-t),
+    visibility 0s linear calc(var(--tone-delay) + var(--tone));
+}

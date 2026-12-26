@@ -1,0 +1,25 @@
+# Paintings only the studies use, named and described as in assets/images.yaml.
+
+linga-glow:
+  file: paintings/linga-glow.png
+
+linga-glow-dusk:
+  file: paintings/linga-glow-dusk.png
+
+tripundra-mist:
+  file: paintings/tripundra-mist.png
+  focus: '50% 22.8%'
+
+night-flow-sunrise:
+  file: paintings/night-flow-sunrise.webp
+  focus: '69% 57%'
+
+night-flow-daybreak:
+  file: paintings/night-flow-daybreak.webp
+
+night-flow-daybreak-sunrise:
+  file: paintings/night-flow-daybreak-sunrise.webp
+  focus: '73% 51%'
+
+grace-of-shiva-dawn:
+  file: paintings/grace-of-shiva-dawn.webp

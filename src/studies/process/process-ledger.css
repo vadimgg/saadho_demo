@@ -1,0 +1,204 @@
+/* Process as a ledger (ProcessLedger.jsx): rows on the sand between strokes of the brush laid
+   across the page, each step's number in a column of its own. Its number over its words on a
+   phone; beside its title and words with room, the number's column as wide as its widest
+   figure (a subgrid), so the numbers stand in one column down the page. */
+
+.process-ledger {
+  /* The ledger's widest: a page of a fine book, opened, not the whole screen */
+  --ledger-w: 60rem;
+  /* Room above and below a row's words, inside its rules: a contents page's leading */
+  --row-y: clamp(28px, 28px + 14 * var(--type-grow), 42px);
+  --ledger-gap: clamp(20px, 20px + 36 * var(--type-grow), 56px);
+  /* The brush's rule laid across a row: its breadth, the taper drawn out along the row's width
+     (geometry) */
+  --rule-h: 8px;
+  /* How far a rule runs past the row at either end, so its tapering ends fall outside the
+     words and the rule reads at its full breadth across them (geometry) */
+  --rule-over: 12px;
+  /* Ruled slower than a sign-off is written: a line drawn across the page */
+  --rule-pass: calc(var(--dur-draw) * 3);
+  /* From one row to the next when several are reached together */
+  --pace: var(--dur-slow);
+  /* Quieter than the words, so the rows lead and the rules only hold them */
+  --rule-ink: color-mix(in srgb, var(--section-ink-2) 40%, transparent);
+  /* A number before its row is reached: a faint impression, as a page pressed but not inked */
+  --impression: 0.14;
+}
+
+/* The opening line keeps a reading measure */
+.process-ledger__head {
+  max-width: var(--measure);
+  margin-inline: auto;
+}
+
+.process-ledger__frame {
+  container-type: inline-size;
+  max-width: var(--ledger-w);
+  margin-inline: auto;
+}
+
+.process-ledger__rows {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+/* ---------- A row ----------
+   The figures and words trim their lines to the capitals and the baseline (text-box), so the
+   number's top, the label's and the words' first line stand on one line, the number's foot
+   near the title's baseline, and the row's padding is the room the eye sees */
+.process-ledger__row {
+  --wait: calc(max(0, var(--i) - var(--from)) * var(--pace));
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas:
+    'figure'
+    'name'
+    'text';
+  align-items: start;
+  padding-block: var(--row-y);
+}
+
+/* The rule over the row, across it and a little past, ruled as the row is reached */
+.process-ledger__rule {
+  --delay: var(--wait);
+  --ornament-paint: var(--rule-pass);
+  position: absolute;
+  top: 0;
+  left: calc(-1 * var(--rule-over));
+  width: calc(100% + 2 * var(--rule-over));
+  /* The page's reset holds images to their box; a stretched rule is as wide as the row */
+  max-width: none;
+  height: var(--rule-h);
+  translate: 0 -50%;
+  color: var(--rule-ink);
+}
+
+/* The rule under the last row, ruled after the outcome's own */
+.process-ledger__rule--foot {
+  --delay: calc(max(0, var(--n) - var(--from)) * var(--pace));
+  position: relative;
+  color: color-mix(in srgb, var(--section-accent) 70%, transparent);
+}
+
+.process-ledger__figure {
+  grid-area: figure;
+  margin-bottom: calc(var(--section-title-gap) * 1.5);
+}
+
+/* Ink rises in the number once its line is ruled. A change of light, so it stays under
+   reduced motion */
+.process-ledger__numeral,
+.process-ledger__icon {
+  display: block;
+  opacity: var(--impression);
+  transition: opacity var(--dur-slow) var(--ease-tone);
+}
+
+.process-ledger__row.is-read :is(.process-ledger__numeral, .process-ledger__icon) {
+  opacity: 1;
+  transition: opacity var(--dur-bloom) var(--ease-bloom) calc(var(--wait) + var(--dur-draw));
+}
+
+.process-ledger__numeral {
+  color: var(--section-ink-2);
+  font-variant-numeric: lining-nums;
+  white-space: nowrap;
+  text-box: trim-both cap alphabetic;
+}
+
+/* The painted icon in the number's place, as tall as the number's size, so the column keeps
+   its weight; raised a little, since a painting keeps air round its subject where a figure's
+   capitals stand on the line's top (geometry); multiplied into the sand, so its gold deepens
+   instead of washing out */
+.process-ledger__icon {
+  width: auto;
+  height: var(--type-display-size);
+  margin-top: calc(var(--type-display-size) * -0.12);
+  mix-blend-mode: multiply;
+}
+
+.process-ledger__name {
+  grid-area: name;
+}
+
+.process-ledger__label,
+.process-ledger__title,
+.process-ledger__text {
+  text-box: trim-both cap alphabetic;
+}
+
+/* Capitals to capitals once trimmed: the room an item keeps under its label, and the leading
+   the trim took */
+.process-ledger__label {
+  margin-bottom: var(--section-text-gap);
+  color: var(--section-accent);
+}
+
+.process-ledger__title {
+  color: var(--section-ink);
+  text-wrap: balance;
+}
+
+/* Under the title (a phone, a tablet): the room an item keeps between its heading and its
+   words, and the leading the trim took from both */
+.process-ledger__text {
+  grid-area: text;
+  margin-top: calc(var(--section-text-gap) * 1.75);
+  color: var(--section-ink-2);
+  text-wrap: pretty;
+}
+
+/* ---------- The outcome: set in the accent, between rules of its colour ---------- */
+.process-ledger__row--outcome {
+  --rule-ink: color-mix(in srgb, var(--section-accent) 70%, transparent);
+}
+
+.process-ledger__row--outcome :is(.process-ledger__numeral, .process-ledger__title) {
+  color: var(--section-accent);
+}
+
+.process-ledger__note {
+  max-width: var(--measure);
+  margin: var(--section-item-gap) auto 0;
+  color: var(--section-ink-2);
+  text-align: center;
+  text-wrap: balance;
+}
+
+/* ---------- With room: the number in its own column ----------
+   Every row shares the ledger's columns (subgrid), so the number's column is as wide as the
+   widest number and they read straight down. A tablet: the words under the title */
+@container (min-width: 30rem) {
+  .process-ledger__rows {
+    grid-template-columns: max-content minmax(0, 1fr);
+    column-gap: var(--ledger-gap);
+  }
+
+  .process-ledger__row {
+    grid-column: 1 / -1;
+    grid-template-columns: subgrid;
+    grid-template-areas:
+      'figure name'
+      'figure text';
+  }
+
+  .process-ledger__figure {
+    margin-bottom: 0;
+  }
+}
+
+/* A laptop: number, name and words side by side, as a contents page sets them */
+@container (min-width: 50rem) {
+  .process-ledger__rows {
+    grid-template-columns: max-content minmax(0, 1fr) minmax(0, 1.35fr);
+  }
+
+  .process-ledger__row {
+    grid-template-areas: 'figure name text';
+  }
+
+  .process-ledger__text {
+    margin-top: 0;
+  }
+}

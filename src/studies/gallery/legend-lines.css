@@ -1,0 +1,50 @@
+/* Words whose lines rise into place, one after another (LegendLines.jsx). The parent says when
+   and how, in custom properties it sets round them:
+     --lines-at    when the first line begins, from the moment they are shown
+     --lines-gap   how far apart the lines come
+     --lines-rise  how far under its place each line starts
+     --lines-gone  how long the parent takes to fade them away, after which they are hidden */
+
+.legend-lines {
+  display: block;
+  opacity: 0;
+  transition: opacity 0s linear var(--lines-gone, 0s);
+}
+
+/* Shown whole (under reduced motion, or reached unseen): it fades in as its first line would
+   have begun */
+.legend-lines.is-shown {
+  opacity: 1;
+  transition: opacity var(--dur-bloom) var(--ease-tone) var(--lines-at, 0s);
+}
+
+/* Rising: the lines carry its light */
+.legend-lines.is-rising {
+  transition: none;
+}
+
+/* A line, cut off just under itself, so its words rise out of an invisible line there; room
+   round it so no accent, descender or overhang is cut once it is up */
+.legend-lines__line {
+  display: block;
+  clip-path: inset(-0.4em -0.25em -0.2em);
+}
+
+/* Each line rises from a little under its place, coming into its light as it does, on one long
+   soft breath with no overshoot, the next a little after it. Never rewrapped while it rises:
+   it is the line the plain text broke at (useLegendLines) */
+.legend-lines__words {
+  --line-at: calc(var(--lines-at, 0s) + var(--line) * var(--lines-gap, 0s));
+  display: block;
+  white-space: nowrap;
+  transition:
+    translate var(--dur-settle) var(--ease-settle) var(--line-at),
+    opacity var(--dur-bloom) var(--ease-tone) var(--line-at);
+}
+
+@starting-style {
+  .legend-lines__words {
+    opacity: 0;
+    translate: 0 calc(var(--lines-rise, 0.5em) * var(--motion));
+  }
+}

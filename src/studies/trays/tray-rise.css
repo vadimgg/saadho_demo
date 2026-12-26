@@ -1,0 +1,257 @@
+/* =========================================================
+   rise (TrayRise.jsx): a sheet as tall as its pages rises from behind the bar as the bar
+   sinks away (the client's direction).
+
+   The sheet spans the screen's foot, its top corners rounded, only as tall as its pages and
+   never taller than the screen under the header (a long list scrolls inside it). It lies
+   beneath the bar's glass and places and above the bar's veil (tabbar.css), so it comes up
+   from behind the bar as the bar sinks (tabbar.css, data-tray='rise'): the bar is the sheet's
+   edge, as White Cube's bottom nav is.
+   The surface and its words keep separate tempos, as Aman's do. The sheet glides up at a
+   sheet's unfolding pace; once it is nearly up, the tab's drawing fades in and settles at its
+   head, the section's name beside it and the × at the end; once the head has settled, the
+   pages arrive one by one from the top, with a breath between groups (apple.com's nav), the
+   helpful line after them and the dot by the page you're on last.
+   Closing mirrors it (Toteme): the words fade quickly where they are, then the sheet sinks
+   back behind the bar, which comes back by itself. Pulled down by its head, the sheet follows
+   the finger (useTrayRiseDrag: --drag, data-drag).
+   ========================================================= */
+
+.tab-tray--rise {
+  /* Geometry: the air it keeps under the header at its tallest, and the drawing heading it
+     (the brush drawings share one artboard, 340 x 266) */
+  --rise-air: 24px;
+  --rise-icon-w: 34px;
+  /* Choreography: the drawing once the sheet is nearly up, the name a beat after it, the ×
+     just after; the pages once the head has settled, each a little after the one above, with
+     a pause between groups. Leaving, the words fade fast, the sheet sinks once they are mostly
+     gone, and the card is let go once it has sunk */
+  --icon-at: 380ms;
+  --head-at: calc(var(--icon-at) + 120ms);
+  --aside-at: calc(var(--head-at) + 80ms);
+  --rows-at: 700ms;
+  --row-gap: 45ms;
+  --group-pause: 80ms;
+  --word-in: 480ms;
+  --word-out: 150ms;
+  --sink-at: 120ms;
+  --tray-leave: calc(var(--sink-at) + var(--dur-fold));
+  left: 0;
+  right: 0;
+  bottom: 0;
+  width: auto;
+  min-width: 0;
+  max-width: none;
+  max-height: calc(100dvh - var(--nav-h) - var(--rise-air));
+  /* Under the bar's glass (-1) and its places; over its veil (-2, which comes first) */
+  z-index: -2;
+  translate: 0 calc(100% * var(--motion));
+  transition:
+    translate var(--fold) var(--sink-at),
+    visibility 0s linear var(--tray-leave);
+}
+
+.tab-tray--rise.is-open {
+  translate: 0 var(--drag, 0px);
+  transition:
+    translate var(--unfold),
+    visibility 0s;
+}
+
+/* ---------- Pulled by its head (useTrayRiseDrag) ---------- */
+
+/* Held: it follows the finger, nothing eased */
+.tab-tray--rise.is-open[data-drag='hold'] {
+  transition: visibility 0s;
+}
+
+/* Let go short of closing: it eases back into place, quick to start, long to settle */
+.tab-tray--rise.is-open[data-drag='back'] {
+  transition:
+    translate var(--dur-slow) var(--ease),
+    visibility 0s;
+}
+
+/* Let go to close: it sinks on at once from where the finger left it, still moving */
+.tab-tray--rise[data-drag='away']:not(.is-open) {
+  transition:
+    translate var(--dur-fold) var(--ease),
+    visibility 0s linear var(--tray-leave);
+}
+
+/* ---------- The sheet ---------- */
+
+/* The shared paper, square at the screen's foot, its pages clear of the phone's home bar. The
+   head's line takes the top of the sheet (below), so the whole top edge is there to pull */
+.tab-tray--rise .tab-tray__paper {
+  padding: 0 var(--gutter) calc(14px + env(safe-area-inset-bottom));
+  border-radius: var(--tray-r) var(--tray-r) 0 0;
+  box-shadow:
+    0 -1px 0 var(--edge-soft),
+    0 -14px 36px -18px color-mix(in srgb, var(--shade) 40%, transparent);
+}
+
+/* The head's line, across the sheet's whole width on its own paper, held at the top while a
+   long list scrolls beneath it, so its × and its pull stay to hand */
+.tab-tray--rise .tab-tray__top {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  gap: 8px;
+  margin: 0 calc(-1 * var(--gutter)) 4px;
+  padding: 14px var(--gutter) 6px;
+  background: var(--paper-grain), var(--paper-sheet);
+  /* Pulled down by the finger, not scrolled or selected */
+  touch-action: none;
+  user-select: none;
+}
+
+/* The tab's own drawing heading the sheet, in clay as its tab is while the sheet is open, and
+   flat on the paper: the sheen the bar paints over gold on a dark ground would read as a
+   smudge here (tabbar-brush.css paints the drawing; a line drawing takes the colour) */
+.tab-tray--rise .tab-tray__icon {
+  --brush-fill: var(--clay-600);
+  --brush-sheen-lit: transparent;
+  --brush-sheen-deep: transparent;
+  color: var(--clay-600);
+}
+
+.tab-tray--rise .tab-tray__icon > * {
+  width: var(--rise-icon-w);
+  height: calc(var(--rise-icon-w) * 266 / 340);
+  fill: currentColor;
+}
+
+/* Its way to close: the Menu's brushed ×, painted through the traced cross as the header's ×
+   is (menu-button.css), at the line's end. Quiet ink, clay as you reach for it */
+.tray-rise__close {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  margin: -4px -10px -4px auto;
+  border-radius: 50%;
+  color: var(--ink-3);
+  -webkit-tap-highlight-color: transparent;
+}
+
+.tray-rise__close:is(:hover, :focus-visible) {
+  color: var(--clay-600);
+}
+
+.tray-rise__close:active {
+  color: var(--clay-700);
+}
+
+/* Geometry: the artboard drawn a little wider than the box, as the header's is; a little
+   smaller than the header's, so it sits quietly at the end of a line of small capitals */
+.tray-rise__x {
+  display: block;
+  width: 22px;
+  height: 22px;
+  background-color: currentColor;
+  mask: url('../../../assets/icons/tabbar/menu-logo-waves-close.svg') center / 128% auto no-repeat;
+  transition: scale var(--dur-release) var(--ease);
+}
+
+.tray-rise__x > path {
+  visibility: hidden;
+}
+
+.tray-rise__close:active .tray-rise__x {
+  scale: calc(1 - 0.1 * var(--motion));
+  transition-duration: var(--dur-press);
+}
+
+/* ---------- Arrival: the head, then the pages one by one ----------
+   Each line's moment (--at): the drawing's, the name's and the ×'s; then a page's by its place
+   (--i) and its group's (--g, its title arriving with its first page), the helpful line after
+   them. Each fades in and rises a little into place (--rise-by); leaving, they fade where they
+   are, at once, then reset unseen once the sheet has gone. Their hover colours keep their own
+   pace */
+.tab-tray--rise .tab-tray__icon {
+  --at: var(--icon-at);
+  --rise-by: 4px;
+  scale: calc(1 - 0.06 * var(--motion));
+}
+
+.tab-tray--rise .tab-tray__head {
+  --at: var(--head-at);
+  --rise-by: 4px;
+}
+
+.tab-tray--rise .tray-rise__close {
+  --at: var(--aside-at);
+  --rise-by: 0px;
+}
+
+.tab-tray--rise :is(.tab-tray__label, .tab-tray__links li, .tab-tray__more) {
+  --at: calc(var(--rows-at) + var(--i, 0) * var(--row-gap) + var(--g, 0) * var(--group-pause));
+}
+
+.tab-tray--rise :is(.tab-tray__icon, .tab-tray__head, .tray-rise__close, .tab-tray__label, .tab-tray__links li, .tab-tray__more) {
+  opacity: 0;
+  translate: 0 calc(var(--rise-by, 6px) * var(--motion));
+  transition:
+    color var(--dur) var(--ease),
+    opacity var(--word-out) var(--ease-tone),
+    translate 0s linear var(--tray-leave),
+    scale 0s linear var(--tray-leave);
+}
+
+.tab-tray--rise.is-open :is(.tab-tray__icon, .tab-tray__head, .tray-rise__close, .tab-tray__label, .tab-tray__links li, .tab-tray__more) {
+  opacity: 1;
+  translate: none;
+  scale: none;
+  transition:
+    color var(--dur) var(--ease),
+    opacity var(--word-in) var(--ease-tone) var(--at),
+    translate var(--dur-slow) var(--ease) var(--at),
+    scale var(--dur-slow) var(--ease) var(--at);
+}
+
+/* The dot by the page you're on, last of all: a drop of ink landing once every line is in */
+.tab-tray--rise .arrow-list__here {
+  opacity: 0;
+  scale: calc(1 - 0.5 * var(--motion));
+  transition:
+    opacity var(--word-out) var(--ease-tone),
+    scale 0s linear var(--tray-leave);
+}
+
+.tab-tray--rise.is-open .arrow-list__here {
+  --dot-at: calc(var(--rows-at) + (var(--n) + 1) * var(--row-gap) + var(--groups) * var(--group-pause));
+  opacity: 1;
+  scale: none;
+  transition:
+    opacity var(--word-in) var(--ease-tone) var(--dot-at),
+    scale var(--dur-slow) var(--ease-icon) var(--dot-at);
+}
+
+/* Reduced motion: nothing travels (--motion). The sheet fades in where it rests, and out once
+   its words have gone; its words only fade. A pull still follows the finger; let go, the sheet
+   is back in place at once, or fades where it was left */
+@media (prefers-reduced-motion: reduce) {
+  .tab-tray--rise {
+    opacity: 0;
+    transition:
+      opacity var(--dur-fold) var(--ease-tone) var(--sink-at),
+      visibility 0s linear var(--tray-leave);
+  }
+  .tab-tray--rise.is-open {
+    opacity: 1;
+    transition:
+      opacity var(--dur-slow) var(--ease-tone),
+      visibility 0s;
+  }
+  .tab-tray--rise.is-open[data-drag='back'] {
+    transition: visibility 0s;
+  }
+  .tab-tray--rise[data-drag='away']:not(.is-open) {
+    translate: 0 var(--drag, 0px);
+    transition:
+      opacity var(--dur-fold) var(--ease-tone),
+      visibility 0s linear var(--tray-leave);
+  }
+}

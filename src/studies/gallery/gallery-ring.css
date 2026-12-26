@@ -1,0 +1,123 @@
+/* The gallery as a ring turned by the scroll (GalleryRing.jsx). */
+
+@property --ring-at {
+  syntax: '<number>';
+  inherits: true;
+  initial-value: 0;
+}
+
+.gallery-ring {
+  overflow: clip;
+}
+
+.gallery-ring__track {
+  --card-w: clamp(11rem, 24vw, 19rem);
+  --card-h: calc(var(--card-w) * 1.25);
+  /* The room between two neighbours: little */
+  --card-gap: 0.25rem;
+  /* The ring's radius, so that n cards of this width and gap just stand round it */
+  --radius: calc((var(--card-w) + var(--card-gap)) / (2 * tan(180deg / var(--n))));
+  /* How far the page runs while the ring turns: a little more than a screen for each photo */
+  --run: calc(var(--steps) * 45svh);
+  position: relative;
+  height: calc(100svh + var(--run));
+  margin-top: calc(-1 * var(--section-head-gap) / 2);
+  /* The turn, from the scroll (set by script only where the browser cannot) */
+  animation: gallery-ring-turn linear both;
+  animation-timeline: view();
+}
+
+@keyframes gallery-ring-turn {
+  from {
+    --ring-at: 0;
+  }
+
+  to {
+    --ring-at: 1;
+  }
+}
+
+/* Pinned while the track runs under it */
+.gallery-ring__stage {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  display: grid;
+  place-items: center;
+  perspective: 1600px;
+  overflow: clip;
+}
+
+.gallery-ring__ring {
+  position: relative;
+  width: var(--card-w);
+  height: var(--card-h);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  transform-style: preserve-3d;
+  /* The front card at the screen's plane; the ring turns through all its photos once */
+  transform: translateZ(calc(-1 * var(--radius))) rotateY(calc(var(--ring-at) * -1 * var(--steps) * 360deg / var(--n)));
+  will-change: transform;
+}
+
+.gallery-ring__card {
+  position: absolute;
+  inset: 0;
+  border-radius: 8px;
+  overflow: hidden;
+  background: var(--night-deep);
+  transform: rotateY(calc(var(--i) * 360deg / var(--n))) translateZ(var(--radius));
+  /* Round the back, a card is not drawn */
+  backface-visibility: hidden;
+}
+
+.gallery-ring__photo {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.gallery-ring__label {
+  position: absolute;
+  inset: auto 0 0;
+  padding: 2.5rem 0.75rem 0.75rem;
+  background: linear-gradient(transparent, color-mix(in srgb, var(--night-deep) 85%, transparent));
+  color: var(--section-ink);
+  text-align: center;
+}
+
+/* Reduced motion: nothing turns, so the photos lie together in a wrapped grid */
+@media (prefers-reduced-motion: reduce) {
+  .gallery-ring__track {
+    height: auto;
+    margin-top: 0;
+    animation: none;
+  }
+
+  .gallery-ring__stage {
+    position: static;
+    height: auto;
+    perspective: none;
+  }
+
+  .gallery-ring__ring {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--card-gap);
+    justify-content: center;
+    width: auto;
+    height: auto;
+    transform: none;
+    will-change: auto;
+  }
+
+  .gallery-ring__card {
+    position: relative;
+    inset: auto;
+    width: var(--card-w);
+    height: var(--card-h);
+    transform: none;
+  }
+}

@@ -1,0 +1,63 @@
+/* Gold dust in a light (GoldDust.jsx).
+
+   A field, centred on its parent, the size it sets (--dust-w, --dust-h; the parent's own by
+   default), with the specks laid over it where GoldDust scattered them. Each is a point of
+   gold with a little orange light round it (--dust, --dust-glow). Lit, the field comes up after
+   what it lights (--dust-kindle), and each speck drifts slowly up and aside while it glints
+   in and out, over a life of its own, already part way through when it arrives. Unlit, the
+   field fades and the specks hold where they are, so nothing jumps as it goes.
+   Reduced motion: the drift's play ends at once (base.css), so each speck stands still at its
+   place and its glint. */
+
+.gold-dust {
+  --dust: color-mix(in srgb, var(--pigment-gold), var(--cream-light) 12%);
+  --dust-glow: color-mix(in srgb, var(--pigment-ember) 80%, transparent);
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: var(--dust-w, 100%);
+  height: var(--dust-h, 100%);
+  translate: -50% -50%;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity var(--dur-slow) var(--ease-tone);
+}
+
+.gold-dust.is-lit {
+  opacity: 1;
+  transition: opacity var(--dust-kindle, var(--dur-bloom) var(--ease-bloom) var(--dur-slow));
+}
+
+.gold-dust__mote {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  width: var(--size);
+  height: var(--size);
+  margin: calc(var(--size) / -2);
+  border-radius: 50%;
+  background: var(--dust);
+  box-shadow: 0 0 calc(var(--size) * 2) var(--dust-glow);
+  opacity: var(--glint);
+  animation: gold-dust-drift var(--life) var(--ease-tone) var(--delay) infinite paused;
+}
+
+.gold-dust.is-lit .gold-dust__mote {
+  animation-play-state: running;
+}
+
+/* A speck's life: glints in, drifts up and aside, and goes out at the end of its rise */
+@keyframes gold-dust-drift {
+  0% {
+    opacity: 0;
+    translate: 0 0;
+  }
+  30%,
+  70% {
+    opacity: var(--glint);
+  }
+  100% {
+    opacity: 0;
+    translate: calc(var(--drift) * var(--motion)) calc(var(--rise) * -1 * var(--motion));
+  }
+}

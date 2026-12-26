@@ -1,0 +1,56 @@
+/* Donate's pulse (MenuPulse.jsx): two circles centred on the pill (--px, --py), widening
+   past the farthest corner (--pr), as the menu spread from ☰: first clay, then the
+   paper, which leaves a fresh page. Their pace is the menu's (--pulse-pace, starting at
+   --pulse-clay-at and --pulse-paper-at: menu.css), where its levels time themselves by
+   it too.
+   Their edges are soft, like water (--pulse-edge), and a fine clay line runs just ahead
+   of the clay, as the menu's own ripple has (.menu-rim). The clay is the paper's grain
+   over clay that deepens behind its crest, so it reads as clay soaking through handmade
+   paper rather than a flat fill. The paper stays flat: it must become the page.
+   The wave itself only holds the two (and their centre and reach), laying them out as if
+   it weren't there, so they pass between the menu's levels just as they would alone. */
+.menu-pulse {
+  display: contents;
+}
+
+.menu-pulse__clay,
+.menu-pulse__paper {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  --rip: 0px;
+  -webkit-mask: radial-gradient(circle at var(--px) var(--py), #000 calc(var(--rip) - var(--pulse-edge)), transparent var(--rip));
+  mask: radial-gradient(circle at var(--px) var(--py), #000 calc(var(--rip) - var(--pulse-edge)), transparent var(--rip));
+  animation: ripple-out var(--pulse-pace) var(--pulse-at) both;
+}
+
+.menu-pulse__clay {
+  --pulse-at: var(--pulse-clay-at);
+  background:
+    var(--paper-grain),
+    radial-gradient(circle at var(--px) var(--py), var(--clay-700) 0, var(--clay-600) calc(var(--rip) * 0.72), var(--clay-500) var(--rip));
+  background-blend-mode: multiply, normal;
+  -webkit-mask: radial-gradient(
+    circle at var(--px) var(--py),
+    #000 calc(var(--rip) - var(--pulse-edge)),
+    transparent var(--rip),
+    transparent calc(var(--rip) + 5px),
+    rgb(0 0 0 / 0.3) calc(var(--rip) + 6px),
+    rgb(0 0 0 / 0.3) calc(var(--rip) + 7.5px),
+    transparent calc(var(--rip) + 8.5px)
+  );
+  mask: radial-gradient(
+    circle at var(--px) var(--py),
+    #000 calc(var(--rip) - var(--pulse-edge)),
+    transparent var(--rip),
+    transparent calc(var(--rip) + 5px),
+    rgb(0 0 0 / 0.3) calc(var(--rip) + 6px),
+    rgb(0 0 0 / 0.3) calc(var(--rip) + 7.5px),
+    transparent calc(var(--rip) + 8.5px)
+  );
+}
+
+.menu-pulse__paper {
+  --pulse-at: var(--pulse-paper-at);
+  background: var(--paper);
+}

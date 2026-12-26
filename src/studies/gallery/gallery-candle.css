@@ -1,0 +1,243 @@
+/* A gallery as one lamp at a time, on the night (GalleryCandle.jsx): the head, a stage holding
+   one photo whole in a lamp's pool of light, its caption, then the count and a rail of small
+   frames. */
+
+.gallery-candle {
+  /* The stage's shape, across by down: square on a phone, between the landscapes and the
+     portraits it holds, so neither stands in a tall empty glow; across from a tablet up
+     (below) */
+  --candle-shape: 1;
+  /* Its widest: a little wider than a reading column, so a photo has presence without
+     outgrowing the words above it (geometry) */
+  --candle-max: 48rem;
+  /* What the screen keeps beside the stage's height, so the stage, its caption and its
+     controls can be seen at once under the header (geometry: the caption, the count and the
+     rail, with their gaps); but on a screen too low for that (a phone held sideways) the stage
+     keeps a height a photo can still be seen at */
+  --candle-room: 13rem;
+  --candle-least: 18rem;
+  --candle-w: min(
+    100%,
+    var(--candle-max),
+    max(var(--candle-least), 100svh - var(--nav-h) - var(--candle-room)) * var(--candle-shape)
+  );
+  /* How far the lamp's light reaches past the stage across and down, as shares of its width
+     and height, so a photo that fills the stage still stands in a glow (geometry) */
+  --candle-spill-x: 0.18;
+  --candle-spill-y: 0.16;
+  /* The change of photo: the one going dissolves a little quicker than the next comes up, so
+     they pass only briefly through the lamplight between them; the caption goes first, and
+     the next one's comes as the photo settles */
+  --candle-out: var(--dur-bloom);
+  --candle-in: var(--dur-settle);
+  --candle-words: var(--dur-slow);
+  --candle-words-wait: calc(var(--dur-slow) * 0.7);
+  /* The lamp is lit, then the photo comes into its light */
+  --candle-kindle: var(--dur-bloom) var(--ease-bloom);
+  --candle-light: var(--dur-settle) var(--ease-bloom) var(--dur-quick);
+  /* A frame in the rail: one height for every shape, and the room round it a finger can find
+     (geometry) */
+  --thumb-h: 40px;
+  --thumb-hit: 44px;
+  /* The rail's ends, where frames scrolled past dissolve into the night (geometry) */
+  --rail-fade: 1.5rem;
+  /* The light spills past the stage: cut at the screen's edge, never a sideways scroll */
+  overflow-x: clip;
+}
+
+.gallery-candle__head {
+  max-width: var(--measure);
+  margin-inline: auto;
+}
+
+/* Everything under the head keeps the stage's width, so the caption and controls stand on
+   its axis */
+.gallery-candle__show {
+  width: var(--candle-w);
+  margin-inline: auto;
+}
+
+/* ---------- The stage ---------- */
+
+/* One shape whatever is shown in it; a size container, so each photo fits itself inside it
+   in its own shape (below). A finger's sideways swipe is the stage's (useCandle): the page
+   keeps its scroll down and its zoom. Not a link: no pointer, nothing to select or drag */
+.gallery-candle__stage {
+  position: relative;
+  isolation: isolate;
+  aspect-ratio: var(--candle-shape);
+  container-type: size;
+  touch-action: pan-y pinch-zoom;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* The lamp's pool, behind the photos and reaching past the stage on every side; its glow
+   gathers round the photo, warmest at its edges, so a portrait's sides are lit, not barred */
+.gallery-candle__lamp {
+  position: absolute;
+  z-index: -1;
+  inset: calc(var(--candle-spill-y) * -100%) calc(var(--candle-spill-x) * -100%);
+  pointer-events: none;
+  --lamp-reach: 100%;
+  --lamp-shape: calc(var(--candle-shape) * (1 + 2 * var(--candle-spill-x)) / (1 + 2 * var(--candle-spill-y)));
+  --lamp-glow: 32%;
+  --lamp-glow-mid: 14%;
+  --lamp-mid-at: 52%;
+  --lamp-kindle: var(--candle-kindle);
+}
+
+/* Each photo lies on the stage, centred; only the one on show is seen. Changing, the one
+   going dissolves and the next comes up in its place: opacity alone, so nothing travels, and
+   reduced motion keeps it as it is */
+.gallery-candle__slide {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  opacity: 0;
+  transition: opacity var(--candle-out) var(--ease-tone);
+}
+
+.gallery-candle__slide.is-shown {
+  opacity: 1;
+  transition: opacity var(--candle-in) var(--ease-tone);
+}
+
+/* The photo in its own shape (--shape, from its size), as large as the stage allows: its
+   width, or its height, whichever it meets first. Not yet in its light until the stage
+   arrives */
+.gallery-candle__frame {
+  display: block;
+  width: min(100cqw, 100cqh * var(--shape));
+  aspect-ratio: var(--shape);
+  filter: var(--photo-unlit);
+}
+
+.gallery-candle__stage.is-lit .gallery-candle__frame {
+  filter: none;
+  transition: filter var(--candle-light);
+}
+
+/* Whole, even where its shape was a guess (a photo sent without its size) */
+.gallery-candle__photo {
+  display: block;
+  object-fit: contain;
+  border-radius: var(--r-sm);
+  -webkit-user-drag: none;
+}
+
+/* ---------- The caption ---------- */
+
+/* All in one place, the tallest setting the room, so the controls under them keep still;
+   the one on show seen. It dissolves first and the next comes as the photo settles */
+.gallery-candle__captions {
+  display: grid;
+  max-width: var(--measure);
+  margin: var(--section-text-gap) auto 0;
+  text-align: center;
+}
+
+.gallery-candle__caption {
+  grid-area: 1 / 1;
+  margin: 0;
+  color: var(--section-ink-2);
+  text-wrap: balance;
+  opacity: 0;
+  transition: opacity var(--candle-words) var(--ease-tone);
+}
+
+.gallery-candle__caption.is-shown {
+  opacity: 1;
+  transition: opacity var(--candle-words) var(--ease-tone) var(--candle-words-wait);
+}
+
+/* ---------- The count and the rail ---------- */
+
+.gallery-candle__count {
+  justify-content: center;
+  margin-top: calc(var(--section-text-gap) * 1.5);
+}
+
+/* The rail: as wide as its frames, in the middle, or, with more than fit, the stage's width,
+   scrolling sideways under a finger without a scrollbar. Its ends are padding the frames
+   dissolve into as they scroll past, which the focus and useCandle keep frames clear of;
+   above and below, room for a focus ring (geometry). Positioned, so its frames are measured
+   from it (useCandle) */
+.gallery-candle__rail {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  width: fit-content;
+  max-width: 100%;
+  margin: 4px auto 0;
+  padding: 6px var(--rail-fade);
+  scroll-padding-inline: var(--rail-fade);
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 var(--rail-fade), #000 calc(100% - var(--rail-fade)), transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 var(--rail-fade), #000 calc(100% - var(--rail-fade)), transparent);
+}
+
+.gallery-candle__rail::-webkit-scrollbar {
+  display: none;
+}
+
+.gallery-candle__rail-item {
+  flex: none;
+}
+
+/* A frame: the photo small in its own shape, in a target a finger can find, with room under
+   it for the flame (geometry) */
+.gallery-candle__thumb {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  min-width: var(--thumb-hit);
+  padding: 2px 3px 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Waiting unlit, as the photos do before the stage is lit; lit as it is hovered, focused or
+   on show */
+.gallery-candle__thumb-photo {
+  display: block;
+  width: auto;
+  height: var(--thumb-h);
+  aspect-ratio: var(--shape);
+  /* softened as the stage's photo is, in step with its small size (geometry) */
+  border-radius: 3px;
+  /* Its place in the rail shows while it loads */
+  background: color-mix(in srgb, var(--on-dark) 6%, transparent);
+  filter: var(--photo-unlit);
+  transition: filter var(--dur-slow) var(--ease-tone);
+  -webkit-user-drag: none;
+}
+
+.gallery-candle__thumb:hover .gallery-candle__thumb-photo,
+.gallery-candle__thumb:focus-visible .gallery-candle__thumb-photo,
+.gallery-candle__thumb.is-current .gallery-candle__thumb-photo {
+  filter: none;
+  transition: filter var(--dur) var(--ease-tone);
+}
+
+/* The flame under the frame on show: put down as it is shown, faded from the one before;
+   drawn small, under a small frame (geometry) */
+.gallery-candle__flame {
+  width: 8px;
+}
+
+/* ---------- From a tablet up: the stage lies across ---------- */
+@media (min-width: 40rem) {
+  .gallery-candle {
+    --candle-shape: 1.5;
+    --thumb-h: 48px;
+  }
+}

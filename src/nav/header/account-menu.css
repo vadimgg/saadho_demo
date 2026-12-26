@@ -1,0 +1,224 @@
+/* =========================================================
+   You (AccountMenu.jsx): the quiet figure in its circle, and your card: who you are,
+   your pages, Sign out.
+   ========================================================= */
+
+/* ---------- You: a quiet figure in a fine circle ----------
+   The same brush figure for everyone (the bottom bar's You), so it reads at a glance as
+   "your space"; your photo (or initial) waits inside the card. How it answers hover, a
+   press and your card opening is the Avatar's own (avatar.css, pressable), the same as
+   in the phone menu. Here it adds the header's light: Donate's pace, and frosted glass
+   over a photo. (Donate pours; You soaks: the two open differently.) */
+
+/* The same pace as Donate (donate.css): the two read as a pair */
+.nav__avatar {
+  transition:
+    color var(--tone-t),
+    border-color var(--tone-t),
+    background-color var(--tone-t),
+    text-shadow var(--tone-t),
+    backdrop-filter var(--tone-t),
+    -webkit-backdrop-filter var(--tone-t),
+    transform var(--dur-release) var(--ease);
+}
+
+/* Over a photo: frosted glass, as on Donate, with the faint glow behind cream marks */
+.nav--light .nav__avatar {
+  color: var(--on-dark);
+  border-color: var(--frost-edge);
+  background-color: var(--frost-fill);
+  backdrop-filter: var(--frost-filter);
+  -webkit-backdrop-filter: var(--frost-filter);
+  text-shadow: var(--glow-on-photo);
+}
+
+.nav--light .nav__avatar .avatar-figure {
+  filter: drop-shadow(0 1px 6px color-mix(in srgb, var(--shade) 40%, transparent));
+}
+
+/* …where hover and the open card firm its edge in cream rather than clay */
+.nav--light .nav__avatar:is(:hover, .is-open) {
+  border-color: color-mix(in srgb, var(--cream-light) 75%, transparent);
+  color: var(--on-dark);
+}
+
+/* Just signed in: once it has eased into place, it bows, a quiet greeting (the bow:
+   avatar.css) */
+.nav__item--account.is-arriving:not(.is-open) .nav__avatar .i-head {
+  animation: you-bow 1.2s var(--ease-calm) 700ms both;
+}
+
+.nav__item--account.is-arriving:not(.is-open) .nav__avatar .i-body {
+  animation: you-settle 1.2s var(--ease-calm) 700ms both;
+}
+
+/* The right end of the bar, close beside Donate so the two read as a pair. It hugs the
+   right edge, so while its width glides after signing in or out, your circle (or the
+   label) stays put at the end and the rest drifts over. */
+.nav__item--account {
+  position: relative;
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  margin-left: calc(var(--pair-gap) - var(--row-gap));
+  /* Back from stepping away (below) with the header's light */
+  transition: opacity var(--tone-t);
+}
+
+/* While the phone menu is open, its foot holds your space, so your circle steps away (away
+   in AccountMenu, which also takes it out of reach): it fades at the header's pace as the
+   menu's ripple comes, and returns with the header's light as the ripple drains */
+.nav__item--account.is-away {
+  opacity: 0;
+  transition: opacity var(--tone) var(--ease-tone);
+}
+
+/* Signing in or out, the two cross-fade: while the card folds away, the label (or your
+   initial) fades where it is; then, as the space glides to its new width, your initial
+   settles in (or, after signing out, the label fades back) */
+.nav__item--account.is-leaving .nav__avatar {
+  opacity: 0;
+  transition: opacity 320ms var(--ease-tone) 100ms;
+}
+
+.nav__item--account.is-arriving .nav__avatar {
+  animation: nav-arrive 760ms var(--ease-unfold) 60ms both;
+}
+
+@keyframes nav-arrive {
+  from {
+    opacity: 0;
+    transform: scale(0.86);
+  }
+}
+
+.nav__drop-links li {
+  --d: calc(170ms + var(--i, 0) * var(--stagger));
+}
+
+.nav__drop--account {
+  width: 300px;
+}
+
+.nav__drop-links {
+  margin-top: 10px;
+}
+
+/* ---------- Your card's head: who you are ----------
+   The same two lines for everyone: your name in the light serif (a long one wraps to a
+   second line, balanced), and "My Sadhana Space" in small capitals beneath, beside
+   your photo or initial. The photo opens in black and white and warms into colour once
+   the card has unfolded, as the section photos do. */
+.nav__drop-head {
+  --d: 100ms;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding-bottom: 6px;
+}
+
+/* The hairlines over your pages and over Sign out are drawn in from the left as the card
+   opens (lines rather than borders; the transparent borders keep the spacing) */
+.nav__drop-head + .nav__drop-links {
+  position: relative;
+  margin-top: 14px;
+  border-top: 1px solid transparent;
+  padding-top: 6px;
+}
+
+.nav__drop-head + .nav__drop-links::before,
+.nav__drop-signout::before {
+  content: '';
+  position: absolute;
+  top: -1px;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: var(--line);
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  transition: transform 0s linear 220ms;
+}
+
+.nav__item.is-open .nav__drop-head + .nav__drop-links::before {
+  transform: none;
+  transition: transform var(--dur-draw) var(--ease) 170ms;
+}
+
+/* …the one over Sign out arrives with it */
+.nav__item.is-open .nav__drop-signout::before {
+  transform: none;
+  transition: transform var(--dur-draw) var(--ease) var(--d);
+}
+
+/* The face: Avatar, size md (avatar.css) */
+.nav__drop-face img {
+  filter: grayscale(1);
+  /* Back to black and white only once the card has gone */
+  transition: filter 0s linear 460ms;
+}
+
+.nav__item.is-open .nav__drop-face img {
+  filter: grayscale(0);
+  transition: filter 1.4s var(--ease-bloom) 280ms;
+}
+
+.nav__drop-head > div {
+  min-width: 0;
+}
+
+/* Your name (.t-statement-s) */
+.nav__drop-name {
+  color: var(--ink);
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+  /* Two lines at most; a very long name ends softly rather than pushing the card */
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  overflow: hidden;
+}
+
+/* No name yet: the number or email you signed in with, in the quieter sans (.t-body-s), on
+   one line (a long email ends in "…"; the full one is in its tooltip) */
+.nav__drop-name--contact {
+  display: block;
+  color: var(--ink-2);
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.nav__drop-head .nav__drop-title {
+  margin-top: 8px;
+}
+
+/* Sign out (SignOutButton, sign-out.css), across the foot of the card under its hairline,
+   arriving last */
+.nav__drop-signout {
+  --d: 420ms;
+  position: relative;
+  width: 100%;
+  display: flex;
+  margin-top: 12px;
+  padding-top: 16px;
+  border-top: 1px solid transparent;
+}
+
+/* Reduced motion: the card's hairlines are simply there, arriving with what they divide
+   (the figure's own: avatar.css) */
+@media (prefers-reduced-motion: reduce) {
+  .nav__drop-head + .nav__drop-links::before,
+  .nav__drop-signout::before {
+    transform: none;
+  }
+}
+
+/* The compact layout: just left of ☰ at the top right (menu-button.css), with no Donate
+   beside it. Its card hangs from the row's end there (navbar.css, drop-card.css), so the
+   item stays unpositioned */
+:root[data-nav-layout='compact'] .nav__inner:not([data-measuring]) > .nav__item--account {
+  position: static;
+  margin-left: 0;
+}

@@ -1,0 +1,158 @@
+.hp-field {
+  position: relative;
+  grid-column: 1 / -1;
+  min-width: 0;
+}
+
+.hp-field--half {
+  grid-column: span 1;
+}
+
+/* The label (.t-meta, its name .t-strong), and on the same line what is still missing:
+   nothing moves to make room */
+.hp-field__top {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.hp-field label {
+  color: var(--ink-2);
+}
+
+.hp-field__messages {
+  display: grid;
+  min-width: 0;
+  text-align: right;
+}
+
+.hp-field__messages > span {
+  grid-area: 1 / 1;
+}
+
+.hp-field__space {
+  visibility: hidden;
+}
+
+.hp-field__error {
+  color: var(--clay-500);
+  opacity: 0;
+  transition: opacity var(--dur) var(--ease-tone);
+}
+
+.hp-field.is-wrong .hp-field__error {
+  opacity: 1;
+}
+
+/* The narrowest phones: a half-width field's name and its message must still share one
+   line, so the row steps down to the label's size (fitting, not a role of its own) */
+@media (max-width: 360px) {
+  .hp-field__top {
+    gap: 6px;
+    font-size: var(--type-label-size);
+  }
+}
+
+.hp-field__row {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.hp-field input,
+.hp-field select {
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  /* The words typed read in the body's voice, inherited (base.css) */
+  color: var(--ink);
+  outline: none;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.hp-field input,
+.hp-field select {
+  height: 42px;
+}
+
+.hp-field select {
+  padding-right: 20px;
+  text-overflow: ellipsis;
+  cursor: pointer;
+}
+
+.hp-field input::placeholder {
+  color: color-mix(in srgb, var(--ink-3) 70%, transparent);
+}
+
+/* A browser's filled-in fields keep the paper's colour */
+.hp-field input:autofill,
+.hp-field select:autofill {
+  box-shadow: inset 0 0 0 60px var(--paper-sheet);
+  -webkit-text-fill-color: var(--ink);
+}
+
+.hp-field__chevron {
+  position: absolute;
+  right: 2px;
+  top: 50%;
+  width: 11px;
+  height: 7px;
+  margin-top: -3px;
+  fill: none;
+  stroke: var(--ink-3);
+  stroke-width: 1.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  pointer-events: none;
+}
+
+/* The country's code: only "+91" shows, while its list names the countries */
+.hp-dial {
+  position: relative;
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 42px;
+  margin-right: 14px;
+  padding-right: 14px;
+  color: var(--ink-2);
+}
+
+.hp-dial::after {
+  content: '';
+  position: absolute;
+  right: 0;
+  top: 12px;
+  bottom: 12px;
+  width: 1px;
+  background: var(--line-strong);
+}
+
+.hp-dial .hp-field__chevron {
+  position: static;
+  margin: 0;
+}
+
+.hp-dial select {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+}
+
+.hp-dial:focus-within {
+  color: var(--clay-600);
+}
+
+.hp-field.is-wrong .l-base {
+  stroke: var(--clay-500);
+  opacity: 0.9;
+}

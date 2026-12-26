@@ -1,0 +1,50 @@
+/* The sign-in form and its code entry use these fields. Their words wear roles in the
+   JSX (a field's name .t-meta .t-strong, its help .t-meta); what's typed inherits. */
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+.field label {
+  color: var(--ink-2);
+}
+
+.field input {
+  width: 100%;
+  height: 50px;
+  padding: 0 16px;
+  border-radius: 14px;
+  border: 1.5px solid var(--line-strong);
+  background: var(--surface);
+  color: var(--ink);
+  transition:
+    border-color var(--dur) var(--ease),
+    box-shadow var(--dur) var(--ease);
+}
+
+.field input:focus {
+  outline: none;
+  border-color: var(--clay-500);
+  box-shadow: var(--ring-focus);
+}
+
+.field__help {
+  color: var(--ink-3);
+}
+
+.field__otp {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 8px;
+}
+
+/* A digit sized to its box: geometry, not a role (the serif, a touch firmer than its
+   light voice, so one figure holds its square) */
+.field__otp input {
+  height: 56px;
+  padding: 0;
+  text-align: center;
+  font: 500 1.375rem/1 var(--font-serif);
+}

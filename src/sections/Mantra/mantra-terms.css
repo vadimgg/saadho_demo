@@ -1,0 +1,49 @@
+/* A mantra's name, word by word (MantraTerms.jsx): equal columns between a rule above and
+   below, a fine rule between each two, every word centred over its meaning. However many
+   words, they share the line; a long meaning wraps inside its own column. */
+
+.mantra-terms {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  margin: 0;
+  border-block: 1px solid var(--section-line);
+  text-align: center;
+}
+
+.mantra-terms__term {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 14px 8px 16px;
+}
+
+.mantra-terms__term + .mantra-terms__term {
+  border-inline-start: 1px solid var(--section-line);
+}
+
+.mantra-terms__word {
+  color: var(--section-ink);
+}
+
+.mantra-terms__meaning {
+  margin: 0;
+  color: var(--section-accent);
+  text-wrap: balance;
+}
+
+/* From the left edge: the first column starts at the strip's own edge, the others a little in
+   from their rule */
+.mantra-terms--start {
+  text-align: start;
+}
+
+.mantra-terms--start .mantra-terms__term {
+  align-items: flex-start;
+  padding-inline: 16px 8px;
+}
+
+.mantra-terms--start .mantra-terms__term:first-child {
+  padding-inline-start: 0;
+}

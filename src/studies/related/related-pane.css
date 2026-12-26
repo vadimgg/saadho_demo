@@ -1,0 +1,199 @@
+/* Related, the page as a card that is its photograph (RelatedPane.jsx): the words, then the
+   card, upright, its name and link on a pane of milky glass at its foot. Under each other and
+   centred on a phone; side by side with room. */
+
+.related-pane__frame {
+  container-type: inline-size;
+}
+
+.related-pane__spread {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--section-head-gap);
+  max-width: 62rem;
+  margin-inline: auto;
+}
+
+.related-pane__words {
+  max-width: var(--measure);
+  text-align: center;
+}
+
+/* The head runs on into the line under it, so the words read as one passage */
+.related-pane__head {
+  margin-bottom: 0;
+}
+
+/* The line that stands out: the clay capitals of a label, on a line of its own */
+.related-pane__note {
+  margin-top: var(--section-item-gap);
+  color: var(--section-accent);
+  text-wrap: balance;
+}
+
+.related-pane__body {
+  margin-top: var(--section-text-gap);
+  color: var(--section-ink);
+  text-wrap: pretty;
+}
+
+.related-pane__body > * + * {
+  margin-top: var(--section-para-gap);
+}
+
+/* ---------- The card ----------
+   The whole of it the link; its own stacking context, so the print's blend and the glass stay
+   on it. Without a photograph, a sheet a shade lighter than the page with the words on it. */
+.related-pane__card {
+  /* The pane's margin from the card's edges, and the room round its words */
+  --pane-inset: clamp(10px, 3cqi, 14px);
+  --pane-pad: clamp(16px, 4.5cqi, 22px);
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 24rem;
+  overflow: hidden;
+  border-radius: var(--r-lg);
+  background: var(--paper-sheet);
+  box-shadow: 0 0 0 1px var(--edge-soft), var(--shadow-sm);
+  color: var(--section-ink);
+  text-align: start;
+  -webkit-tap-highlight-color: transparent;
+  transition: box-shadow var(--dur-slow) var(--ease-tone);
+}
+
+/* With its photograph the card stands upright, a portrait's shape, the pane on its foot; long
+   words make it taller rather than spill (an aspect ratio gives way to its content) */
+.related-pane__card--photo {
+  aspect-ratio: 4 / 5;
+  justify-content: flex-end;
+  padding: var(--pane-inset);
+}
+
+/* The photograph fills the card, printed on a plate of the card's own paper (BloomPhoto sizes
+   itself by its parent's box): the plate is what draws nearer, so the print keeps its paper */
+.related-pane__plate {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--paper-sheet);
+  transition: transform var(--dur-settle) var(--ease-settle);
+}
+
+.related-pane__photo {
+  position: absolute;
+  inset: 0;
+}
+
+.related-pane__pane {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: var(--pane-pad);
+}
+
+/* Over the photograph, the pane is the header's milky glass: the picture blurred and lightened
+   behind the words, with the glass's sheen and edges, its corners following the card's */
+.related-pane__card--photo .related-pane__pane {
+  border-radius: calc(var(--r-lg) - var(--pane-inset));
+  background-color: color-mix(in srgb, var(--glass-milky) 76%, transparent);
+  background-image: var(--glass-milky-sheen);
+  box-shadow: var(--glass-milky-edges);
+  -webkit-backdrop-filter: var(--glass-milky-filter);
+  backdrop-filter: var(--glass-milky-filter);
+  transition: background-color var(--dur-slow) var(--ease-tone);
+}
+
+.related-pane__title {
+  text-wrap: balance;
+}
+
+.related-pane__text {
+  margin-top: 6px;
+  color: var(--section-ink-2);
+}
+
+/* The link's words, as a MoreLink's: clay, with the brush arrow, which follows their last word
+   wherever long words turn over */
+.related-pane__link {
+  margin-top: var(--section-text-gap);
+  color: var(--section-accent);
+  text-wrap: balance;
+  transition: color var(--dur) var(--ease);
+}
+
+.related-pane__arrow {
+  display: inline-block;
+  margin-inline-start: 4px;
+  vertical-align: middle;
+}
+
+/* Hovered or focused, the photograph is drawn a little nearer, slowly (a movement, so only with
+   motion), the pane brightens, the card lifts by its shadow, the arrow leans on and the clay
+   deepens; pressed, the arrow pushes on */
+@media (hover: hover) {
+  .related-pane__card:hover {
+    --lean: 1;
+    box-shadow: 0 0 0 1px var(--edge-soft), var(--shadow-md);
+  }
+
+  .related-pane__card:hover .related-pane__plate {
+    transform: scale(calc(1 + 0.04 * var(--motion)));
+  }
+
+  .related-pane__card--photo:hover .related-pane__pane {
+    background-color: color-mix(in srgb, var(--glass-milky) 88%, transparent);
+  }
+
+  .related-pane__card:hover .related-pane__link {
+    color: var(--clay-700);
+  }
+}
+
+.related-pane__card:focus-visible {
+  --lean: 1;
+  border-radius: var(--r-lg);
+  box-shadow: 0 0 0 1px var(--edge-soft), var(--shadow-md);
+}
+
+.related-pane__card:focus-visible .related-pane__plate {
+  transform: scale(calc(1 + 0.04 * var(--motion)));
+}
+
+.related-pane__card--photo:focus-visible .related-pane__pane {
+  background-color: color-mix(in srgb, var(--glass-milky) 88%, transparent);
+}
+
+.related-pane__card:focus-visible .related-pane__link {
+  color: var(--clay-700);
+}
+
+.related-pane__card:active {
+  --push: 1;
+}
+
+/* ---------- Side by side, with room ----------
+   The words from one edge, the card on the other, as the reading ends on it; from where both
+   columns hold a comfortable line */
+@container (min-width: 52rem) {
+  .related-pane__spread {
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    gap: clamp(3rem, 8cqi, 6.5rem);
+  }
+
+  .related-pane__words {
+    flex: 1 1 0;
+    max-width: 30rem;
+    text-align: start;
+  }
+
+  .related-pane__card {
+    flex: 1 1 0;
+    max-width: 25rem;
+  }
+}

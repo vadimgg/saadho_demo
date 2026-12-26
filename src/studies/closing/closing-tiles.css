@@ -1,0 +1,134 @@
+/* A program page's last word as a few tiles on the paper (ClosingTiles.jsx): the invitation on
+   a sheet, the deadline and Gurudev's words on flat tiles of the sand beside it; on a laptop
+   (a container query from 48rem) the invitation left and the others stacked on its right. */
+
+.closing-tiles {
+  padding-block: var(--section-y);
+  color: var(--ink);
+}
+
+.closing-tiles__frame {
+  container-type: inline-size;
+}
+
+.closing-tiles__grid {
+  /* Close together, so the tiles read as one close in parts; their room grows with the screen */
+  --tile-gap: var(--section-text-gap);
+  --tile-pad: clamp(24px, 5cqi, 56px);
+  /* One tile after another, a third of a reveal apart */
+  --tile-pace: calc(var(--dur-slow) / 3);
+  display: grid;
+  gap: var(--tile-gap);
+}
+
+.closing-tiles__tile {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: var(--tile-pad);
+  border-radius: var(--r-lg);
+}
+
+/* The invitation: a sheet a shade lighter than the paper, its edge a faint warm line and a soft
+   shadow, as the page's other cards are, so it is the tile that lies on the page */
+.closing-tiles__tile--call {
+  background: var(--paper-sheet);
+  box-shadow: 0 0 0 1px var(--edge-soft), var(--shadow-sm);
+}
+
+/* The others: the sand, flat, set into the page beside it */
+.closing-tiles__tile--after,
+.closing-tiles__tile--word {
+  background: var(--paper-2);
+}
+
+/* Each tile's marker in its corner, as a panel's small mark: the content's at the invitation's
+   head, a dot by the deadline, a bead by his words. A little larger than drawn, so it holds
+   the corner above a line of the title's size (geometry); put down once its tile is laid */
+.closing-tiles__mark {
+  --delay: calc(var(--i) * var(--tile-pace) + var(--dur-slow));
+  width: 16px;
+  margin-bottom: var(--section-item-gap);
+  color: var(--clay-600);
+}
+
+/* The line, a few words a line so it reads as one breath */
+.closing-tiles__text {
+  max-width: 18ch;
+  text-wrap: balance;
+}
+
+.closing-tiles__note {
+  margin-top: var(--section-title-gap);
+  max-width: var(--measure);
+  color: var(--ink-2);
+  text-wrap: pretty;
+}
+
+/* The call at the sheet's foot, however tall the tiles beside it make it */
+.closing-tiles__cta {
+  display: flex;
+  margin-top: auto;
+  padding-top: var(--section-head-gap);
+}
+
+/* A tile's words at its foot, its marker in the corner above them, so a tile as tall as the
+   invitation beside it reads as one panel and the row ends level with the call */
+.closing-tiles__after,
+.closing-tiles__quote {
+  margin-top: auto;
+}
+
+.closing-tiles__after {
+  max-width: var(--measure);
+  color: var(--ink-2);
+  text-wrap: pretty;
+}
+
+.closing-tiles__quote {
+  max-width: 30rem;
+  --quote-rule: var(--clay-600);
+}
+
+/* Only the invitation: one sheet in the middle, its words on the axis */
+.closing-tiles__grid--0 {
+  max-width: 44rem;
+  margin-inline: auto;
+}
+
+.closing-tiles__grid--0 .closing-tiles__tile {
+  align-items: center;
+  text-align: center;
+}
+
+/* A laptop: the invitation left, the others stacked on its right, as tall as it is */
+@container (min-width: 48rem) {
+  .closing-tiles__grid--1,
+  .closing-tiles__grid--2 {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  }
+
+  .closing-tiles__grid--2 .closing-tiles__tile--call {
+    grid-row: span 2;
+  }
+}
+
+/* ---------- Laid ----------
+   Unlaid, the tiles are away, reset unseen; laid, each comes up in turn as the close comes
+   into view. Reduced motion: they fade in where they lie (--motion) */
+.closing-tiles__tile {
+  opacity: 0;
+  transform: translateY(calc(16px * var(--motion)));
+  transition:
+    opacity var(--dur) var(--ease-tone),
+    transform 0s linear var(--dur);
+}
+
+.closing-tiles__grid.is-laid .closing-tiles__tile {
+  --at: calc(var(--i) * var(--tile-pace));
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity var(--dur-bloom) var(--ease-bloom) var(--at),
+    transform var(--dur-settle) var(--ease-settle) var(--at);
+}

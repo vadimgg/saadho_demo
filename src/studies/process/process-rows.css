@@ -1,0 +1,162 @@
+/* Process as quiet rows (ProcessRows.jsx): the steps' words on the sand, a stroke of the brush
+   between one step and the next only, the flame before the outcome's label. Each step's name
+   over its words on a phone; beside them with room, the names in one column down the page
+   (a subgrid), the words in another. */
+
+.process-rows {
+  /* The rows' widest: a page of a book, opened, not the whole screen */
+  --rows-w: 54rem;
+  /* Room above and below a stroke: a contents page's leading */
+  --row-y: clamp(28px, 28px + 12 * var(--type-grow), 40px);
+  --rows-gap: clamp(20px, 20px + 36 * var(--type-grow), 56px);
+  /* The brush's stroke laid across a row: its breadth, the taper drawn out along the row's
+     width (geometry) */
+  --rule-h: 8px;
+  /* How far a stroke runs past the words at either end, so its tapering ends fall outside them
+     and it reads at its full breadth across them (geometry) */
+  --rule-over: 12px;
+  /* Ruled slower than a sign-off is written: a line drawn across the page */
+  --rule-pass: calc(var(--dur-draw) * 3);
+  /* From one row to the next when several are reached together */
+  --pace: var(--dur-slow);
+  /* Quieter than the words, so the strokes only part them */
+  --rule-ink: color-mix(in srgb, var(--section-ink-2) 35%, transparent);
+  /* A step's painted icon, at a size it reads at (geometry) */
+  --icon-h: 40px;
+}
+
+/* The opening line keeps a reading measure */
+.process-rows__head {
+  max-width: var(--measure);
+  margin-inline: auto;
+}
+
+.process-rows__frame {
+  container-type: inline-size;
+  max-width: var(--rows-w);
+  margin-inline: auto;
+}
+
+.process-rows__steps {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+/* ---------- A row ----------
+   Its lines trimmed to the capitals and the baseline (text-box), so the padding is the room
+   the eye sees; none above the first or under the last, where no stroke is */
+.process-rows__step {
+  --wait: calc(max(0, var(--i) - var(--from)) * var(--pace));
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas:
+    'name'
+    'text';
+  align-items: start;
+  padding-block: var(--row-y);
+}
+
+.process-rows__step:first-child {
+  padding-top: 0;
+}
+
+.process-rows__step:last-child {
+  padding-bottom: 0;
+}
+
+/* The stroke over a row after the first, across it and a little past, ruled as it is reached */
+.process-rows__rule {
+  --delay: var(--wait);
+  --ornament-paint: var(--rule-pass);
+  position: absolute;
+  top: 0;
+  left: calc(-1 * var(--rule-over));
+  width: calc(100% + 2 * var(--rule-over));
+  /* The page's reset holds images to their box; a stretched stroke is as wide as the row */
+  max-width: none;
+  height: var(--rule-h);
+  translate: 0 -50%;
+  color: var(--rule-ink);
+}
+
+.process-rows__name {
+  grid-area: name;
+}
+
+.process-rows__label,
+.process-rows__title,
+.process-rows__text {
+  text-box: trim-both cap alphabetic;
+}
+
+.process-rows__label {
+  margin-bottom: var(--section-text-gap);
+  color: var(--section-accent);
+}
+
+.process-rows__title {
+  color: var(--section-ink);
+  text-wrap: balance;
+  overflow-wrap: break-word;
+}
+
+.process-rows__text {
+  grid-area: text;
+  margin-top: calc(var(--section-text-gap) * 1.75);
+  color: var(--section-ink-2);
+  text-wrap: pretty;
+}
+
+/* The flame before the outcome's first line, standing on its baseline in the clay; put down
+   as the outcome is reached */
+.process-rows__flame {
+  --delay: var(--wait);
+  --ornament-gold: var(--section-accent);
+  display: inline-block;
+  margin-right: 0.9em;
+  vertical-align: baseline;
+}
+
+/* A step's painted icon over its label, multiplied into the sand, so its gold deepens instead
+   of washing out */
+.process-rows__icon {
+  display: block;
+  width: auto;
+  height: var(--icon-h);
+  margin-bottom: var(--section-text-gap);
+  mix-blend-mode: multiply;
+}
+
+.process-rows__note {
+  max-width: var(--measure);
+  margin: var(--section-item-gap) auto 0;
+  color: var(--section-ink-2);
+  text-align: center;
+  text-wrap: balance;
+}
+
+/* ---------- With room: the name beside the words ----------
+   Every row shares the list's columns (subgrid), so the names and the words each read
+   straight down */
+@container (min-width: 36rem) {
+  .process-rows__steps {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
+    column-gap: var(--rows-gap);
+  }
+
+  .process-rows__step {
+    grid-column: 1 / -1;
+    grid-template-columns: subgrid;
+    grid-template-areas: 'name text';
+  }
+
+  .process-rows__text {
+    margin-top: 0;
+  }
+
+  /* The words begin level with the label, under the icon over it */
+  .process-rows__step--icon .process-rows__text {
+    margin-top: calc(var(--icon-h) + var(--section-text-gap));
+  }
+}

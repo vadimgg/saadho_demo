@@ -1,0 +1,174 @@
+/* Related as a portrait (RelatedPortrait.jsx): the page's photograph large and unframed, from
+   edge to edge above the words on a phone; on a laptop on one side from the section's top to
+   its foot and out to the screen's edge, the words beside it from one edge. */
+
+.related-portrait {
+  /* How the photograph meets the paper: its top rising out of it over a short share of it,
+     as the section above has dissolved into the same paper; its foot on a phone, its inner
+     edge on a laptop, dissolving into it over a long one */
+  --portrait-rise: 10%;
+  --portrait-fade: 38%;
+  /* What the photograph stands against beside the words: the section, top to foot */
+  position: relative;
+}
+
+/* ---------- The photograph ---------- */
+
+/* From edge to edge of the screen, lying across it: the content's own framing */
+.related-portrait__frame {
+  --pos-now: var(--pos-across);
+  margin-inline: calc(50% - 50vw);
+  margin-bottom: var(--section-title-gap);
+}
+
+/* Printed on the paper (BloomPhoto: the paper's cream shows through its whites, so nothing
+   here may isolate it), square on a phone and never taller than most of a tablet's screen,
+   its foot dissolving into the paper the words stand on */
+.related-portrait__photo {
+  position: relative;
+  /* As wide as the screen, so on a tablet its height gives way rather than its width */
+  width: 100%;
+  aspect-ratio: 1;
+  max-height: 34rem;
+  -webkit-mask-image: linear-gradient(transparent, #000 var(--portrait-rise), #000 calc(100% - var(--portrait-fade)), transparent);
+  mask-image: linear-gradient(transparent, #000 var(--portrait-rise), #000 calc(100% - var(--portrait-fade)), transparent);
+}
+
+/* Until the sections stand in two columns (SECTION_SPLIT, lib/breakpoints.js) the photograph
+   opens the section, so the room over it is the photograph */
+@media (width < 64rem) {
+  .related-portrait--photo.program-section {
+    padding-top: 0;
+  }
+}
+
+/* ---------- The words ---------- */
+
+.related-portrait__words {
+  max-width: var(--measure);
+}
+
+/* The head runs on into the line under it, so the words read as one passage */
+.related-portrait__head {
+  margin-bottom: 0;
+}
+
+/* The line that stands out: the clay capitals of a label, on a line of its own */
+.related-portrait__note {
+  margin-top: var(--section-item-gap);
+  color: var(--section-accent);
+}
+
+.related-portrait__body {
+  margin-top: var(--section-text-gap);
+  color: var(--section-ink);
+}
+
+.related-portrait__body > * + * {
+  margin-top: var(--section-para-gap);
+}
+
+/* ---------- The page it points to ----------
+   One link under the words, as wide as its own: the name, its line, the link's words */
+.related-portrait__page {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  width: fit-content;
+  max-width: 100%;
+  margin-top: var(--section-head-gap);
+  color: var(--section-ink);
+  -webkit-tap-highlight-color: transparent;
+}
+
+.related-portrait__name {
+  text-wrap: balance;
+}
+
+.related-portrait__text {
+  margin-top: 4px;
+  color: var(--section-ink-2);
+}
+
+/* The link's words, as a MoreLink's: clay, with the brush arrow, which follows their last
+   word wherever long words turn over */
+.related-portrait__link {
+  margin-top: var(--section-text-gap);
+  color: var(--section-accent);
+  transition: color var(--dur) var(--ease);
+}
+
+.related-portrait__arrow {
+  display: inline-block;
+  margin-inline-start: 4px;
+  vertical-align: middle;
+}
+
+/* Hovered or focused, the arrow leans on and the clay deepens; pressed, it pushes on */
+@media (hover: hover) {
+  .related-portrait__page:hover {
+    --lean: 1;
+  }
+
+  .related-portrait__page:hover .related-portrait__link {
+    color: var(--clay-700);
+  }
+}
+
+.related-portrait__page:focus-visible {
+  --lean: 1;
+}
+
+.related-portrait__page:focus-visible .related-portrait__link {
+  color: var(--clay-700);
+}
+
+.related-portrait__page:active {
+  --push: 1;
+}
+
+/* ---------- Side by side: a laptop (SECTION_SPLIT, lib/breakpoints.js) ----------
+   The photograph on the right, from a little right of the middle out to the screen's edge and
+   from the section's top to its foot, so its height is the words' and the section's room
+   round them; upright there, so it takes the content's upright framing. Its inner edge
+   dissolves into the paper. The words on the left from the page's edge, kept clear of it */
+@media (min-width: 64rem) {
+  .related-portrait {
+    /* Where the photograph starts, from the middle of the screen, and the air between it and
+       the words */
+    --portrait-from: 2rem;
+    --portrait-gap: clamp(3rem, 6vw, 6rem);
+    --portrait-fade: 30%;
+  }
+
+  .related-portrait__frame {
+    --pos-now: var(--pos-upright);
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: calc(50% + var(--portrait-from));
+    right: 0;
+    margin: 0;
+  }
+
+  .related-portrait__photo {
+    position: absolute;
+    inset: 0;
+    aspect-ratio: auto;
+    max-height: none;
+    -webkit-mask-image:
+      linear-gradient(to right, transparent, #000 var(--portrait-fade)),
+      linear-gradient(transparent, #000 var(--portrait-rise));
+    -webkit-mask-composite: source-in;
+    mask-image:
+      linear-gradient(to right, transparent, #000 var(--portrait-fade)),
+      linear-gradient(transparent, #000 var(--portrait-rise));
+    mask-composite: intersect;
+  }
+
+  /* The middle of the section is the middle of its column, so the words end where the
+     photograph begins, less the air between them */
+  .related-portrait--photo .related-portrait__words {
+    max-width: min(var(--measure), 50% + var(--portrait-from) - var(--portrait-gap));
+  }
+}

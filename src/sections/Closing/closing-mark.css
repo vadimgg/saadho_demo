@@ -1,0 +1,27 @@
+/* A closing call's marker, lit over its words (ClosingMark.jsx). */
+
+/* The flame in its light: positioned and isolated, so the light lies beneath the flame and
+   stays on the paper here */
+.closing-mark {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  place-items: center;
+  /* Room for the light to gather around the flame */
+  padding-block: var(--section-item-gap);
+  /* Gathered close, rounder than a voice's light, since it lights one small flame */
+  --lamp-reach: 13rem;
+  --lamp-shape: 1.3;
+  --lamp-glow: 36%;
+  --lamp-glow-mid: 14%;
+  --lamp-mid-at: 42%;
+  /* The light comes up as the flame is put down, not long after */
+  --lamp-kindle: var(--dur-bloom) var(--ease-bloom) var(--dur-quick);
+}
+
+/* The marker: a little larger than drawn, so a single flame holds the middle of the paper
+   above a line of the title's size (geometry) */
+.closing-mark__mark {
+  width: var(--closing-mark, 24px);
+  color: var(--section-accent, var(--clay-600));
+}

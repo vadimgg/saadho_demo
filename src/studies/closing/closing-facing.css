@@ -1,0 +1,170 @@
+/* A program page's last word in two voices facing each other across one stroke of the brush
+   (ClosingFacing.jsx): on a laptop (a container query from 48rem) what is said left of a stroke
+   laid down the middle, set against it, and the invitation right of it, read from it; on a
+   phone, the said from the right edge, signed off there, the invitation from the left under it. */
+
+.closing-facing {
+  padding-block: var(--section-y);
+  color: var(--ink);
+}
+
+/* Named, as the stroke's run is a container of its own, and the stroke follows the frame's width */
+.closing-facing__frame {
+  container: facing / inline-size;
+}
+
+.closing-facing__spread {
+  /* How far the two sides come in to the stroke as they arrive */
+  --facing-drift: 12px;
+  display: flex;
+  flex-direction: column;
+}
+
+/* The said: set from the right edge, its lines even */
+.closing-facing__said {
+  align-self: flex-end;
+  text-align: end;
+  text-wrap: balance;
+}
+
+/* The line, a few words a line so it reads as one breath */
+.closing-facing__text {
+  max-width: 18ch;
+  text-wrap: balance;
+}
+
+.closing-facing__said .closing-facing__text {
+  margin-inline-start: auto;
+}
+
+/* His words, signed under the brush in the clay; held to a few words a line */
+.closing-facing__quote {
+  max-width: 26rem;
+  --quote-rule: var(--clay-600);
+}
+
+/* The stroke between them: down the middle on a laptop; on a phone, short, at the said's edge,
+   signing it off as his words are. In the clay a little thinned, so the words either side lead */
+.closing-facing__axis {
+  position: relative;
+  display: flex;
+  justify-content: flex-end;
+  margin-block: var(--section-item-gap);
+  color: color-mix(in srgb, var(--clay-600) 70%, transparent);
+}
+
+.closing-facing__stroke {
+  /* Laid down slowly, as a long stroke is, in one breath */
+  --ornament-paint: var(--dur-settle);
+}
+
+.closing-facing__stroke--down {
+  display: none;
+}
+
+/* The invitation, read from the left edge */
+.closing-facing__answer {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  max-width: 30rem;
+}
+
+.closing-facing__answer .closing-facing__text + .closing-facing__note {
+  margin-top: var(--section-title-gap);
+}
+
+.closing-facing__note {
+  color: var(--ink-2);
+  text-wrap: pretty;
+}
+
+.closing-facing__cta {
+  display: flex;
+}
+
+.closing-facing__answer > * + .closing-facing__cta {
+  margin-top: var(--section-head-gap);
+}
+
+/* The line under the call: smaller and quieter than the note */
+.closing-facing__after {
+  margin-top: var(--section-title-gap);
+  color: var(--ink-2);
+  text-wrap: pretty;
+}
+
+/* A laptop: the two sides face each other across the stroke laid down the middle, each held
+   to it, the said level with the middle of the invitation */
+@container facing (min-width: 48rem) {
+  .closing-facing__spread {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    align-items: center;
+    column-gap: clamp(2.5rem, 6cqi, 5rem);
+  }
+
+  .closing-facing__said {
+    align-self: center;
+    justify-self: end;
+  }
+
+  /* The stroke's run: as tall as the taller side, and the brush's thickness (geometry); a size
+     container, so the rule is laid down it (Ornament's stretch="down") */
+  .closing-facing__axis {
+    align-self: stretch;
+    width: 7px;
+    margin-block: 0;
+    container-type: size;
+  }
+
+  .closing-facing__stroke--down {
+    display: block;
+  }
+
+  .closing-facing__stroke--across {
+    display: none;
+  }
+}
+
+/* Nothing to answer it: the said alone, on the middle, at any width */
+.closing-facing__spread.closing-facing__spread--alone {
+  display: flex;
+}
+
+.closing-facing__spread--alone .closing-facing__said {
+  align-self: center;
+  text-align: center;
+}
+
+.closing-facing__spread--alone .closing-facing__text {
+  margin-inline: auto;
+}
+
+/* ---------- Meeting ----------
+   As the close comes into view, the two sides come in to the stroke from either side while it
+   is drawn; unmet, they are away, reset unseen. Reduced motion: they fade in where they stand
+   (--motion) */
+.closing-facing__said,
+.closing-facing__answer {
+  opacity: 0;
+  transition:
+    opacity var(--dur) var(--ease-tone),
+    transform 0s linear var(--dur);
+}
+
+.closing-facing__said {
+  transform: translateX(calc(var(--facing-drift) * -1 * var(--motion)));
+}
+
+.closing-facing__answer {
+  transform: translateX(calc(var(--facing-drift) * var(--motion)));
+}
+
+.closing-facing__spread.is-met :is(.closing-facing__said, .closing-facing__answer) {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity var(--dur-bloom) var(--ease-bloom) var(--dur-quick),
+    transform var(--dur-settle) var(--ease-settle) var(--dur-quick);
+}

@@ -1,0 +1,83 @@
+/* =========================================================
+   Donate (DonateMenu.jsx): the tint pill (Button) and its clay fill; it opens a
+   section panel like the links.
+   ========================================================= */
+
+/* ---------- Donate + you: a matched pair ----------
+   Same height, same surface, sitting close: a faint clay wash inside a fine clay
+   outline on the cream page, frosted glass over a photo. Signed out, a quiet
+   "Sign in" label sits in your place. Hover (or tap) opens a small card under
+   either: a quick sign-in, or your Sadhana Space. (The phone menu's foot holds the same
+   pair.) The pill itself is Button, variant tint, size sm (button.css), at the header's
+   pace. */
+.nav__donate {
+  position: relative;
+  flex: none;
+  transition:
+    color var(--tone-t),
+    border-color var(--tone-t),
+    background-color var(--tone-t),
+    text-shadow var(--tone-t),
+    backdrop-filter var(--tone-t),
+    -webkit-backdrop-filter var(--tone-t),
+    transform var(--dur-release) var(--ease);
+}
+
+/* Over a photo: frosted glass, with the faint glow behind cream text, as on the links */
+.nav--light .nav__donate {
+  color: var(--on-dark);
+  text-shadow: var(--glow-on-photo);
+  border-color: var(--frost-edge);
+  background-color: var(--frost-fill);
+  backdrop-filter: var(--frost-filter);
+  -webkit-backdrop-filter: var(--frost-filter);
+}
+
+/* Hover firms its outline. As its panel opens, the outline firms and clay pours into
+   the pill (below), as if one movement pours down through the pill and the sheet. */
+.nav--light .nav__donate:hover {
+  border-color: color-mix(in srgb, var(--cream-light) 75%, transparent);
+}
+
+.nav__item--donate.is-open .nav__donate {
+  border-color: var(--clay-600);
+  text-shadow: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+/* The clay pour is Button's (button.css, pour): here it pours in step with the sheet
+   unfolding below, and draws back up with it */
+.nav__donate {
+  --pour-in: var(--sheet-unfold);
+  --pour-out: var(--sheet-fold);
+}
+
+/* After Donate's ripple (navbar.css), the clay drains out of the pill once the ripple has
+   gone back into it */
+@media (prefers-reduced-motion: no-preference) {
+  .nav--ripple .nav__item--donate:not(.is-open) .nav__donate {
+    --pour-out: var(--fold) 520ms;
+  }
+}
+
+/* Donate's panel spans the whole header, so its item stays unpositioned;
+   the small cards under Sign in / your initial anchor to their own item */
+.nav__item--donate {
+  flex: none;
+  display: flex;
+  align-items: center;
+}
+
+/* Small laptops: a little tighter, so everything stays on one line */
+@media (max-width: 1180px) {
+  .nav__donate {
+    --type-label-track: var(--type-label-track-tight);
+    padding-inline: 16px;
+  }
+}
+
+/* The compact layout: Donate lives in the phone menu's foot (MenuRoot) */
+:root[data-nav-layout='compact'] .nav__inner:not([data-measuring]) > .nav__item--donate {
+  display: none;
+}

@@ -1,0 +1,22 @@
+---
+import { getCollection, render } from 'astro:content';
+import SiteLayout from '#layouts/SiteLayout.astro';
+import { TAGS } from '#sections/tags.js';
+
+/** Every page in content/pages, at the address of its file. */
+export async function getStaticPaths() {
+  const pages = await getCollection('pages');
+  return pages.map((page) => ({ params: { slug: page.id }, props: { page } }));
+}
+
+const { page } = Astro.props;
+const { Content } = await render(page);
+// For its sections (lib/readSection.js)
+Astro.locals.page = { id: page.id, ...page.data };
+---
+
+<SiteLayout page={page.data}>
+  <main id="main">
+    <Content components={TAGS} />
+  </main>
+</SiteLayout>

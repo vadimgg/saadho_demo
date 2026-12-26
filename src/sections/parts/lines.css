@@ -1,0 +1,26 @@
+/* A text of several lines (Lines.jsx): each stands apart from the next by most of a line, so
+   they are read one at a time */
+.lines__line {
+  display: block;
+  /* Balanced where lines stand on an axis; a parent setting them from an edge asks for `pretty` */
+  text-wrap: var(--lines-wrap, balance);
+}
+
+.lines__lead {
+  color: var(--section-ink);
+}
+
+.lines__line--accent {
+  color: var(--clay-600);
+  font-family: var(--font-italic);
+  font-style: italic;
+}
+
+.lines__line + .lines__line {
+  margin-top: 0.75em;
+}
+
+/* A strong line: the sans's strong weight (base.css), in the section's full ink */
+.lines__line strong {
+  color: var(--section-ink);
+}

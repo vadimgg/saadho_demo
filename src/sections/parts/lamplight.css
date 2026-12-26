@@ -1,0 +1,69 @@
+/* A lamp's light (Lamplight.jsx).
+
+   One warm pool, ochre through color-mix, no blur: gathered close around what it lights, so
+   it reads as a flame's reach, not a mist. It comes up when lit (--lamp-kindle), then breathes
+   (--lamp-breath). The parent tunes it on itself: how strong the light is at its heart and
+   at its middle (--lamp-glow, --lamp-glow-mid) and in what colour (--lamp-heart, --lamp-tone),
+   where it falls from its heart to its middle (--lamp-mid-at), where across its parent it sits (--lamp-x), how far it reaches and how
+   round it is (--lamp-reach, --lamp-shape), and where its heart sits (--lamp-at, a share of
+   the parent's height or a length from its top). Each has its default here.
+   Reduced motion: the light still comes up (a change of light), and the breathing stills
+   (keyframe plays end at once, on the lit state: base.css). */
+
+.lamplight {
+  position: absolute;
+  z-index: -1;
+  left: var(--lamp-x, 50%);
+  top: var(--lamp-at, 50%);
+  width: min(100%, var(--lamp-reach, 26rem));
+  aspect-ratio: var(--lamp-shape, 1.6);
+  translate: -50% -50%;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity var(--dur-slow) var(--ease-tone);
+}
+
+.lamplight.is-lit {
+  opacity: 1;
+  transition: opacity var(--lamp-kindle, var(--dur-bloom) var(--ease-bloom) var(--dur-slow));
+}
+
+.lamplight::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: radial-gradient(
+    closest-side,
+    color-mix(in srgb, var(--lamp-heart, var(--ochre)) var(--lamp-glow, 22%), transparent),
+    color-mix(in srgb, var(--lamp-tone, var(--ochre)) var(--lamp-glow-mid, 9%), transparent) var(--lamp-mid-at, 55%),
+    transparent
+  );
+}
+
+.lamplight.is-lit::before {
+  animation: lamp-breathe var(--lamp-breath, 7s) var(--ease-tone) infinite;
+}
+
+/* The flame's breath: a little dimmer and closer, then back. Starts and ends lit */
+@keyframes lamp-breathe {
+  50% {
+    opacity: 0.7;
+    scale: calc(1 - 0.05 * var(--motion));
+  }
+}
+
+/* Added: the light lifts the ground under it, as lamplight does, instead of washing it
+   with ochre; what it lights stays as crisp as without it */
+.lamplight--add {
+  mix-blend-mode: screen;
+}
+
+/* Archive: gilded is for the archived mantra row, swatches and mandala-gold (src/archive/program/mantra/).
+   Gilded: on a pale ground, ochre laid over it darkens it toward brown, and screen barely
+   shows; overlay keeps the ground's lightness and pushes its hue toward ochre, so the heart
+   reads as saturated gold light on paper. The parent tunes it strong (its ochre near full at
+   the heart), since overlay softens what it lays */
+.lamplight--gild {
+  mix-blend-mode: overlay;
+}

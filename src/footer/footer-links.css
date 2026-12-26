@@ -1,0 +1,213 @@
+/* The footer's words, on whatever ground the outer footer gives them. The outer footer sets
+   these on itself; the defaults are the painted footer's.
+   Archive: the hooks below are set only by the archived HimalayaFooter
+   (src/archive/footer/himalaya-footer.css); the painted footer takes the defaults.
+     --footer-ink            text and links
+     --footer-title          a column's section title
+     --footer-group          a group's small title inside a column
+     --footer-hover          a link under the pointer
+     --footer-line           the hairline over the base row
+     --footer-logo           the logo's colour
+     --footer-logo-w         the logo's width (--footer-logo-w-narrow on a narrow screen,
+                             which follows --footer-logo-w when only that is set)
+     --footer-top-gap        room above the brand and columns (--footer-top-gap-narrow likewise)
+     --footer-base-gap       room above the base row (--footer-base-gap-narrow likewise)
+     --footer-cols-top       room above the columns, beside the brand (none on a narrow screen) */
+.footer-links__top,
+.footer-links__base {
+  color: var(--footer-ink, var(--ink-2));
+}
+
+.footer-links__top {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  gap: 48px;
+  margin-top: var(--footer-top-gap, clamp(16px, 2vw, 40px));
+  /* A very long word in a label breaks rather than push the page wider */
+  overflow-wrap: anywhere;
+}
+
+.footer-links__logo {
+  width: var(--footer-logo-w, 168px);
+  color: var(--footer-logo, var(--clay-600));
+}
+
+.footer-links__brand p {
+  margin-top: 16px;
+  max-width: 30ch;
+}
+
+/* The marks under the quote, each in its own hairline tile, in the footer's ink; the tile and the
+   mark take the footer's hover colour under the pointer */
+.footer-links__social {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 16px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.footer-links__social a,
+.footer-links__social span {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border: 1px solid color-mix(in srgb, currentColor 28%, transparent);
+  border-radius: 50%;
+  color: var(--footer-ink, var(--ink-2));
+  transition:
+    color var(--dur) var(--ease),
+    border-color var(--dur) var(--ease),
+    background-color var(--dur) var(--ease);
+}
+
+.footer-links__social svg {
+  width: 22px;
+  height: 22px;
+}
+
+.footer-links__social :is(a, span):hover {
+  color: var(--footer-hover, var(--clay-600));
+  border-color: currentColor;
+  background: color-mix(in srgb, currentColor 8%, transparent);
+}
+
+/* Under the pointer a mark takes its own logo's colour (the email has none, and keeps the hover) */
+.footer-links__social :is(a, span):has([data-mark='youtube']):hover {
+  color: var(--brand-youtube);
+}
+
+.footer-links__social :is(a, span):has([data-mark='instagram']):hover {
+  color: var(--brand-instagram);
+}
+
+.footer-links__social :is(a, span):has([data-mark='facebook']):hover {
+  color: var(--brand-facebook);
+}
+
+.footer-links__social :is(a, span):has([data-mark='linkedin']):hover {
+  color: var(--brand-linkedin);
+}
+
+/* The quote, in the serif and the brand's own colour, a step above the note */
+.footer-links__quote {
+  color: var(--footer-title, var(--clay-600));
+  text-wrap: balance;
+}
+
+/* The control that unfolds the columns (a phone), under the brand's words, from their edge */
+.footer-links__more {
+  margin-top: 20px;
+}
+
+/* However many columns the content makes (one for the plain links, one per section with
+   pages), they share the width and wrap beneath each other when they no longer fit */
+.footer-links__cols {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 140px), 1fr));
+  gap: 36px 24px;
+  margin-top: var(--footer-cols-top, 12px);
+}
+
+/* A group's small title is the page's label, in the logo's rust: quieter than its section */
+.footer-links__groups {
+  --group-label: var(--footer-group, var(--clay-600));
+}
+
+/* A column's section, and the groups inside it (.t-label) */
+.footer-links__title,
+.footer-links__group {
+  margin-bottom: 14px;
+}
+
+.footer-links__title {
+  color: var(--footer-title, var(--clay-600));
+}
+
+.footer-links__cols li + li {
+  margin-top: 8px;
+}
+
+.footer-links__cols a,
+.footer-links__base a {
+  transition: color var(--dur) var(--ease);
+}
+
+/* Taller targets for a finger, reaching halfway into the space between the rows, so they meet
+   without overlapping (the rows don't move) */
+.footer-links__title a,
+.footer-links__cols li a,
+.footer-links__base a {
+  display: inline-block;
+  padding-block: 4px;
+  margin-block: -4px;
+}
+
+.footer-links__cols a:hover,
+.footer-links__base a:hover {
+  color: var(--footer-hover, var(--clay-600));
+}
+
+.footer-links__base {
+  margin-top: var(--footer-base-gap, 32px);
+  padding-top: 14px;
+  /* Hairline that respects the container's side padding */
+  --hairline: var(--footer-line, color-mix(in srgb, var(--ink-2) 24%, transparent));
+  background: linear-gradient(var(--hairline), var(--hairline)) center top / calc(100% - var(--gutter) * 2) 1px no-repeat;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+}
+
+.footer-links__base span {
+  margin-right: auto;
+}
+
+/* A laptop: the copyright alone in the row, centred */
+@media (min-width: 861px) {
+  .footer-links__base {
+    justify-content: center;
+  }
+
+  .footer-links__base span {
+    margin-right: 0;
+  }
+}
+
+@media (max-width: 860px) {
+  .footer-links__top {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 32px;
+    margin-top: var(--footer-top-gap-narrow, var(--footer-top-gap, 4px));
+  }
+
+  .footer-links__logo {
+    width: var(--footer-logo-w-narrow, var(--footer-logo-w, 132px));
+  }
+
+  .footer-links__cols {
+    margin-top: 0;
+  }
+
+  .footer-links__base {
+    margin-top: var(--footer-base-gap-narrow, var(--footer-base-gap, 24px));
+  }
+}
+
+/* Two columns on a phone. With exactly three, the middle one (the longest today) runs beside the
+   other two, so there is no hole under the first; any other number simply wraps. */
+@media (max-width: 560px) {
+  .footer-links__cols {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .footer-links__cols:has(> :nth-child(3):last-child) {
+    grid-template-rows: auto 1fr;
+  }
+
+  .footer-links__cols > :nth-child(2):nth-last-child(2) {
+    grid-row: span 2;
+  }
+}

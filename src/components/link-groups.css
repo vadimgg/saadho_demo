@@ -1,0 +1,11 @@
+/* A section's pages in groups (LinkGroups.jsx): each group's small title above its links,
+   with room between the groups. The parent can set --group-label to colour the titles. */
+
+.link-groups__group + .link-groups__group {
+  margin-top: 22px;
+}
+
+.link-groups__label {
+  margin-bottom: 6px;
+  color: var(--group-label, var(--ink-3));
+}

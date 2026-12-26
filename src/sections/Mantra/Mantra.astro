@@ -1,0 +1,13 @@
+---
+import { NEAR } from '#lib/near.js';
+import { readSection } from '#lib/readSection.js';
+import MantraMandala from './MantraMandala.jsx';
+import { mantra } from './mantra.js';
+
+const { design, content, props } = await readSection(Astro, mantra);
+const Study = Astro.locals.study;
+---
+
+<div class="page-part">
+  {Study ? <Study kind={mantra} design={design} content={content} /> : <MantraMandala client:visible={NEAR} {...props} />}
+</div>

@@ -1,0 +1,178 @@
+/* The gallery as a photo essay on the paper (GallerySpread.jsx): prints laid into spreads on
+   twelve columns by spreadRows.js, each whole in its own shape, its caption under it, the head
+   opening the first spread (a tablet on). On a phone, the head, then one column of photos. */
+
+.gallery-spread {
+  /* Between two photos side by side: wide enough that a pair reads as a spread, not a row of
+     a grid */
+  --spread-gap: clamp(12px, 12px + 20 * var(--type-grow), 32px);
+  /* Between one spread and the next: a pause, as a turned page */
+  --spread-row-gap: clamp(3.5rem, 3.5rem + 40 * var(--type-grow), 6.5rem);
+  /* How much lower one of a pair is set, so the two sit unevenly, as prints laid by hand */
+  --spread-step: clamp(2rem, 2rem + 48 * var(--type-grow), 5rem);
+  /* On a phone, how many of the twelve columns an upright photo covers: a little narrower than
+     the column, so it can step from one edge to the other */
+  --phone-span: 10;
+  /* A caption close under its photo, closer than a heading to its words, so the two read as one */
+  --caption-gap: calc(var(--section-text-gap) * 0.75);
+
+  /* Ink settling: a photo comes up out of a soft blur and into its light, rising a little */
+  --ink-blur: 14px;
+  --ink-rise: 10px;
+  /* From one photo to the next when several arrive together, and its caption after it */
+  --pace: calc(var(--dur-settle) / 3);
+  --beat: var(--dur-slow);
+}
+
+.gallery-spread__frame {
+  container-type: inline-size;
+}
+
+/* ---------- The photos ----------
+   One column on a phone: a wide photo across it, an upright one across ten of the twelve
+   columns, against the left and the right edge in turn (spreadRows' `side`) */
+.gallery-spread__photos {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--spread-gap);
+  row-gap: var(--spread-row-gap);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.gallery-spread__photo {
+  /* Its turn among the photos arriving with it (useArrivals) */
+  --wait: calc(max(0, var(--i) - var(--from)) * var(--pace));
+  grid-column: 1 / -1;
+  align-self: start;
+  min-width: 0;
+}
+
+.gallery-spread__photo--start {
+  grid-column: 1 / span var(--phone-span);
+}
+
+.gallery-spread__photo--end {
+  grid-column: span var(--phone-span) / -1;
+}
+
+.gallery-spread__figure {
+  margin: 0;
+}
+
+/* A print on the page: whole, in its own shape (its ratio, or 3:2 without a size), with no
+   frame, edge or shadow, so it lies on the paper rather than standing off it as a card */
+.gallery-spread__print {
+  width: 100%;
+  height: auto;
+  aspect-ratio: var(--ratio);
+}
+
+.gallery-spread__caption {
+  max-width: var(--measure);
+  margin-top: var(--caption-gap);
+  color: var(--section-ink-2);
+  overflow-wrap: break-word;
+}
+
+/* ---------- Spreads ----------
+   With room for two side by side (a tablet on): the head on the first five columns, beside
+   the first photo (spreadRows' opening), then each photo on its columns and in its spread's
+   row, one of a pair a step lower. The head and the photos share one grid, whose rows
+   and columns the photos take as their own (subgrid), so a long head makes its row taller
+   rather than run into the photos below. */
+@container (min-width: 40rem) {
+  .gallery-spread__layout {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: var(--spread-gap);
+    row-gap: var(--spread-row-gap);
+  }
+
+  /* Laid over the photos' grid, which spans its row too, so its words can still be selected;
+     kept a gutter clear of the photo beside it, so the words never crowd the print */
+  .gallery-spread__head {
+    position: relative;
+    grid-row: 1;
+    grid-column: 1 / span 5;
+    margin-bottom: 0;
+    padding-inline-end: var(--spread-gap);
+    overflow-wrap: break-word;
+  }
+
+  .gallery-spread__photos {
+    grid-row: 1 / span var(--rows);
+    grid-column: 1 / -1;
+    grid-template-columns: subgrid;
+    grid-template-rows: subgrid;
+  }
+
+  .gallery-spread__photo {
+    grid-row: var(--row);
+    grid-column: var(--col) / span var(--span);
+  }
+
+  .gallery-spread__photo--lower {
+    margin-top: var(--spread-step);
+  }
+
+  /* A last upright photo alone: its caption in the columns to its right, level with its foot
+     (each a subgrid of the photos' columns, so the caption keeps to them) */
+  .gallery-spread__photo--beside {
+    grid-column-end: span var(--cover);
+  }
+
+  .gallery-spread__photo--beside,
+  .gallery-spread__photo--beside .gallery-spread__figure {
+    display: grid;
+    grid-template-columns: subgrid;
+  }
+
+  .gallery-spread__photo--beside .gallery-spread__figure {
+    grid-column: 1 / -1;
+    align-items: end;
+  }
+
+  .gallery-spread__photo--beside .gallery-spread__print {
+    grid-row: 1;
+    grid-column: 1 / span var(--span);
+  }
+
+  .gallery-spread__photo--beside .gallery-spread__caption {
+    grid-row: 1;
+    grid-column: span var(--beside) / -1;
+    margin-top: 0;
+    text-box: trim-both cap alphabetic;
+  }
+}
+
+/* ---------- Ink settling ----------
+   Each photo arrives once, as the reader comes down to it: out of a soft blur and into its
+   light (--photo-unlit), rising a little; the light comes first and the focus clears more
+   evenly after it, as ink settles into paper; its caption follows a beat later. Only the arriving is drawn: nothing leaves. Reduced motion: nothing
+   rises (× --motion); the fade and the blur clearing stay. */
+.gallery-spread__print {
+  opacity: 0;
+  filter: blur(var(--ink-blur)) var(--photo-unlit);
+  translate: 0 calc(var(--ink-rise) * var(--motion));
+}
+
+.gallery-spread__caption {
+  opacity: 0;
+}
+
+.gallery-spread__photo.is-lit .gallery-spread__print {
+  opacity: 1;
+  filter: none;
+  translate: none;
+  transition:
+    opacity var(--dur-bloom) var(--ease-tone) var(--wait),
+    filter var(--dur-settle) var(--ease-calm) var(--wait),
+    translate var(--dur-settle) var(--ease-settle) var(--wait);
+}
+
+.gallery-spread__photo.is-lit .gallery-spread__caption {
+  opacity: 1;
+  transition: opacity var(--dur-slow) var(--ease-tone) calc(var(--wait) + var(--beat));
+}

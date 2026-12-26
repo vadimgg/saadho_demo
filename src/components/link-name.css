@@ -1,0 +1,7 @@
+/* A page's note after its name (LinkName.jsx, .t-meta). Its colour is the line's own, softened,
+   so it steps back, turns clay or is written in gold along with its name, in every list.
+   Kept whole: where the line runs out, the note moves under the name rather than breaking. */
+.link-name__note {
+  display: inline-block;
+  color: color-mix(in srgb, currentColor 64%, transparent);
+}

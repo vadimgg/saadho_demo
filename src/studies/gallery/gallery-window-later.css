@@ -1,0 +1,259 @@
+/* The window gallery told as the night goes on (GalleryWindowLater.jsx): the head, its title
+   settling like ink; the stage (WindowStage, window-stage.css); and one line under it, the
+   caption between Earlier and Later. */
+
+.gallery-window-later {
+  /* The title settling like ink: each word comes into sight over --later-ink-light, and its
+     blur and little rise settle over the longer --later-ink-settle, so the ink settles after
+     it appears. A word follows the one before by --later-ink-step, and a long title starts its
+     last word within --later-ink-span, so it never drags */
+  --later-ink-light: var(--dur-bloom);
+  --later-ink-settle: calc(var(--dur-settle) * 4 / 3);
+  --later-ink-step: calc(var(--stagger) * 3);
+  --later-ink-span: var(--dur-settle);
+  --later-ink-blur: 8px;
+  --later-ink-rise: 0.1em;
+  /* The opening line clears from a lighter blur, once the title is under way */
+  --later-intro-at: var(--dur-slow);
+  --later-intro: var(--dur-settle);
+  --later-intro-blur: 4px;
+  /* The caption: going, it softens as it fades, quickly; the next waits out most of the
+     stage's move (--dur-settle, window-stage.css), then sharpens out of a deeper blur as it
+     fades in, more slowly, so it settles with its photo */
+  --later-caption-out: var(--dur);
+  --later-caption-wait: calc(var(--dur-settle) / 2);
+  --later-caption-in: calc(var(--dur-slow) * 1.25);
+  --later-caption-blur: 6px;
+  /* The caption's longest line: shorter than reading text, as a note under a plate */
+  --later-caption-w: 28em;
+  /* Between the caption and the ways either side of it */
+  --later-way-gap: clamp(1.5rem, 1rem + 24 * var(--type-grow), 2.5rem);
+  /* The section is the stage's measure (WindowStage), and the stage runs past the page's
+     edges, cut at the screen's */
+  container-type: inline-size;
+  overflow-x: clip;
+}
+
+/* ---------- The head ---------- */
+
+/* The head and its opening line, drawn apart (SectionIntro) so the line clears on its own */
+.gallery-window-later__top {
+  max-width: var(--measure);
+  margin: 0 auto var(--section-head-gap);
+  text-align: center;
+}
+
+.gallery-window-later__head {
+  margin-bottom: 0;
+}
+
+/* Before it arrives: in its place, holding its room, unseen */
+.gallery-window-later__unlit {
+  opacity: 0;
+}
+
+/* A word of the title, settling: it comes out of a soft blur and a little below, fading in,
+   and its ink goes on settling after it is seen. Never rewrapped: the words break where the
+   plain title does, which they become again once all have settled (useInkWords).
+   Reduced motion: the rise is left out (--motion); the blur and the fade, a change of light,
+   stay */
+.gallery-window-later__word {
+  --later-word-at: calc(var(--word) * min(var(--later-ink-step), var(--later-ink-span) / var(--words)));
+  display: inline-block;
+  transition:
+    opacity var(--later-ink-light) var(--ease-tone) var(--later-word-at),
+    filter var(--later-ink-settle) var(--ease-calm) var(--later-word-at),
+    translate var(--later-ink-settle) var(--ease-calm) var(--later-word-at);
+}
+
+@starting-style {
+  .gallery-window-later__word {
+    opacity: 0;
+    filter: blur(var(--later-ink-blur));
+    translate: 0 calc(var(--later-ink-rise) * var(--motion));
+  }
+}
+
+.gallery-window-later__intro {
+  opacity: 0;
+  filter: blur(var(--later-intro-blur));
+}
+
+.gallery-window-later__intro.is-shown {
+  opacity: 1;
+  filter: none;
+  transition:
+    opacity var(--later-intro) var(--ease-tone) var(--later-intro-at),
+    filter var(--later-intro) var(--ease-calm) var(--later-intro-at);
+}
+
+/* ---------- The line: ← Earlier · the caption · Later → ---------- */
+
+/* The caption in the middle, as wide as the longest (up to a short line), the ways either
+   side of it, a gap away; all on one baseline, the ways' words with the caption's first line */
+.gallery-window-later__line {
+  display: grid;
+  grid-template-columns: 1fr fit-content(var(--later-caption-w)) 1fr;
+  grid-template-areas: 'earlier plate later';
+  align-items: baseline;
+  column-gap: var(--later-way-gap);
+  margin-top: var(--section-text-gap);
+}
+
+/* On a phone the three can't share a line: the caption takes its own, and the ways sit under
+   it at either end */
+@container (width < 40rem) {
+  .gallery-window-later__line {
+    grid-template-columns: 1fr 1fr;
+    grid-template-areas:
+      'plate plate'
+      'earlier later';
+    row-gap: calc(var(--section-text-gap) / 2);
+    margin-top: calc(var(--section-text-gap) * 1.25);
+  }
+}
+
+/* Every caption in one place, the longest setting its room, so the ways beside it keep still;
+   only the centre photo's is seen */
+.gallery-window-later__plates {
+  grid-area: plate;
+  display: grid;
+  text-align: center;
+}
+
+/* Going, a caption softens as it fades (its blur runs on past the fade, so it is half blurred
+   as it goes, and rests at the deeper blur the next coming sharpens from); coming, as the stage
+   settles, it sharpens as it fades in. Held while a hand holds the stage. It never moves */
+.gallery-window-later__plate {
+  grid-area: 1 / 1;
+  color: var(--section-ink);
+  text-wrap: balance;
+  opacity: 0;
+  filter: blur(var(--later-caption-blur));
+  transition:
+    opacity var(--later-caption-out) var(--ease-tone),
+    filter calc(var(--later-caption-out) * 2) linear;
+}
+
+.gallery-window-later__plate.is-shown {
+  opacity: 1;
+  filter: none;
+  transition:
+    opacity var(--later-caption-in) var(--ease-tone) var(--later-caption-wait),
+    filter var(--later-caption-in) var(--ease-calm) var(--later-caption-wait);
+}
+
+/* The plate's number, as in a photo book: small figures of one width, in the accent */
+.gallery-window-later__index {
+  color: var(--section-accent);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* Between the number and the words, a dab of the brush (geometry: a full stop's size) */
+.gallery-window-later__dot {
+  display: inline-block;
+  width: 4px;
+  margin-inline: 0.6em;
+  vertical-align: middle;
+  color: var(--section-accent);
+}
+
+/* ---------- Earlier, Later ---------- */
+
+/* A way: the brush arrow beside its word, pointing outwards, in a target a finger can find
+   (44px tall, its word centred: geometry), its word on the caption's baseline. A little room
+   either side, taken back outside, so its focus ring clears the ink and the ink keeps its place */
+.gallery-window-later__way {
+  --later-way-room: 8px;
+  position: relative;
+  display: inline-flex;
+  align-items: baseline;
+  justify-self: var(--later-side);
+  gap: 10px;
+  margin-inline: calc(var(--later-way-room) * -1);
+  padding: calc((44px - 1lh) / 2) var(--later-way-room);
+  color: var(--section-ink-2);
+  transition: color var(--dur) var(--ease-tone);
+}
+
+/* Each way keeps to its side of the caption (--later-side), and on a phone to its end of the
+   row; its sign-off with it */
+.gallery-window-later__way--earlier {
+  --later-side: end;
+  grid-area: earlier;
+}
+
+.gallery-window-later__way--later {
+  --later-side: start;
+  grid-area: later;
+}
+
+@container (width < 40rem) {
+  .gallery-window-later__way--earlier {
+    --later-side: start;
+  }
+
+  .gallery-window-later__way--later {
+    --later-side: end;
+  }
+}
+
+.gallery-window-later__arrow {
+  align-self: center;
+}
+
+.gallery-window-later__way--earlier .gallery-window-later__arrow {
+  transform: scaleX(-1);
+}
+
+/* Hovered or focused, a way comes into the ink and its arrow leans on (brush-icons.css); a
+   press steps it a little further */
+.gallery-window-later__way:hover,
+.gallery-window-later__way:focus-visible {
+  --lean: 1;
+  color: var(--section-ink);
+}
+
+.gallery-window-later__way:active {
+  --push: 1;
+}
+
+/* Its arrow and word, which give way to the sign-off at the row's end */
+.gallery-window-later__arrow,
+.gallery-window-later__name {
+  transition:
+    opacity var(--dur-slow) var(--ease-tone),
+    filter var(--dur-slow) var(--ease-tone);
+}
+
+/* At the row's end the way goes nowhere: its arrow and word soften away (they keep their room,
+   so the caption keeps still) and a brush sign-off is painted on in their place */
+.gallery-window-later__way[aria-disabled='true'] {
+  --lean: 0;
+  --push: 0;
+  cursor: default;
+}
+
+.gallery-window-later__way[aria-disabled='true'] :is(.gallery-window-later__arrow, .gallery-window-later__name) {
+  opacity: 0;
+  filter: blur(var(--later-caption-blur));
+  transition:
+    opacity var(--later-caption-out) var(--ease-tone),
+    filter calc(var(--later-caption-out) * 2) linear;
+}
+
+/* The sign-off lies where the way was, at its side nearest the caption (on a phone, at the
+   row's end), so the line keeps its balance */
+.gallery-window-later__sign {
+  position: absolute;
+  inset: 0 var(--later-way-room);
+  display: flex;
+  align-items: center;
+  justify-content: var(--later-side);
+  pointer-events: none;
+}
+
+.gallery-window-later__rule {
+  color: var(--section-ink-2);
+}

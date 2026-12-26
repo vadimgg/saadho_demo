@@ -1,0 +1,13 @@
+---
+import { NEAR } from '#lib/near.js';
+import { readSection } from '#lib/readSection.js';
+import RelatedSheet from './RelatedSheet.jsx';
+import { related } from './related.js';
+
+const { design, content, props } = await readSection(Astro, related);
+const Study = Astro.locals.study;
+---
+
+<div class="page-part">
+  {Study ? <Study kind={related} design={design} content={content} /> : <RelatedSheet client:visible={NEAR} {...props} />}
+</div>

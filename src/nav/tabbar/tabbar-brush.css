@@ -1,0 +1,493 @@
+/* =========================================================
+   The bottom bar's painted look (barLook.js: 'brush-contrast'), put on <html> as data-tabbar.
+   Glass across the screen with a paper grain in it, taking the colour of what passes beneath
+   (cream, teal, rust, the night), the client's own icons brushed in ink on the light and in
+   gold on the dark, the words in the serif, and the current tab's drawing on a painted coin
+   of deep sindoor set against what passes beneath: its edge a quiet lip, a warm light about
+   it that glows over whatever dark lies behind it and doesn't show on the cream, its icons a
+   luminous gold streaked by the brush, and a paper's fibres in its dark glass.
+
+   The drawings are masks traced from the client's brush (brush/, scripts/trace-tab-brush.py),
+   painted in the bar's colours, so they follow its tone. Menu is the logo's two waves in the
+   same brush, closing as the x those strokes cross into.
+
+   The rules keyed on [data-tabbar^='brush'] are the painted bars' common ground; the
+   archive's 'brush' and 'brush-orb' looks (archive/nav/tabbar-looks.css) build on them too,
+   and the rest of this file is the coin's.
+
+   A disc is the icon itself (an outer <svg> takes a background, and its drawing keeps to
+   its padding), held to the icon's place by negative margins so every label stays on one
+   line; translate lifts it, and composes with the press's transforms.
+   ========================================================= */
+
+/* The painted bars (brush-contrast, and the archive's brush and brush-orb on the same ground):
+   their drawings (--brush-w across; they share one artboard, 340 x 266, made by
+   scripts/trace-tab-brush.py, so each keeps its painted size and line) at a set height in their
+   place (--brush-top), so the current one can be set on a disc, lifted (--brush-lift) so that
+   rises over the bar's edge. Each reaches above the bar by its places, 8px taller than the
+   bar's (56px), its foot, 4px deeper (below), and as far as its disc stands over the bar's edge */
+:root[data-tabbar^='brush'] {
+  --brush-w: 42px;
+  --brush-h: calc(var(--brush-w) * 266 / 340);
+  --brush-top: 4px;
+}
+
+/* The painted bars hold the menu (App.jsx: the header keeps no ☰), so they show from the top of
+   the page: what fills the first screen keeps clear of them (--tabbar-room-top, tabbar.css) */
+:root[data-tabbar^='brush'] {
+  --tabbar-room-top: var(--tabbar-room, 0px);
+}
+
+/* brush-contrast: the coin, half out of the bar, about 18px over its edge */
+:root[data-tabbar='brush-contrast'] {
+  --brush-lift: 17px;
+  --disc-d: 58px;
+  --tabbar-reach: 30px;
+}
+
+/* ---------- The painted bar ---------- */
+
+/* Its colours follow what passes beneath, as the bar's glass does: on the cream page (the
+   bar's light tone) the drawings are in ink, the current tab in the logo's rust; over a dark
+   section (.tabbar--dark: the night, the clay band, a teal ground, a photo) they turn to gold
+   and the words to cream.
+     --brush-paint    the icons                 --brush-ink       the words
+     --brush-lit      the current tab's icon    --brush-current   its words
+     --brush-enso     the ring round it         --brush-glow      the light it gives off
+     --brush-sheen-lit, --brush-sheen-deep   light across the paint, at its top and its foot (a
+                      gilded drawing's, or a little on ink: registered, so it eases with the tone)
+     --brush-rim      the bar's fine rim        --brush-live      Satsang's word while live */
+:root[data-tabbar^='brush'] .tabbar {
+  /* Warm browns (umber and sindoor, deepened toward black in oklab so they stay rich under the
+     paint's grain), not a grey ink */
+  --brush-paint: color-mix(in oklab, color-mix(in srgb, var(--pigment-umber) 50%, var(--pigment-sindoor)) 46%, black);
+  --brush-ink: color-mix(in oklab, color-mix(in srgb, var(--pigment-umber) 60%, var(--pigment-sindoor)) 50%, black);
+  --brush-lit: color-mix(in srgb, var(--clay-500) 70%, var(--pigment-sindoor));
+  --brush-current: var(--clay-500);
+  --brush-enso: color-mix(in oklch, var(--pigment-sindoor) 90%, black);
+  --brush-glow: color-mix(in srgb, var(--pigment-apricot) 50%, transparent);
+  --brush-sheen-lit: color-mix(in srgb, var(--pigment-apricot) 6%, transparent);
+  --brush-sheen-deep: transparent;
+  --brush-rim: color-mix(in srgb, var(--pigment-umber) 24%, transparent);
+  --brush-live: var(--clay-500);
+}
+
+/* A gold light enough to hold on the night, on teal and on the clay alike */
+:root[data-tabbar^='brush'] .tabbar--dark {
+  --brush-paint: color-mix(in srgb, var(--pigment-gold) 84%, var(--cream-light));
+  --brush-ink: color-mix(in srgb, var(--pigment-gold) 55%, color-mix(in srgb, var(--pigment-rose) 55%, var(--cream-light)));
+  --brush-lit: color-mix(in srgb, var(--pigment-gold) 55%, var(--cream-light));
+  --brush-current: color-mix(in srgb, var(--cream-light) 45%, var(--pigment-ash));
+  --brush-enso: color-mix(in srgb, var(--pigment-gold) 85%, var(--pigment-ember));
+  --brush-glow: color-mix(in srgb, var(--pigment-gold) 55%, transparent);
+  --brush-sheen-lit: rgba(255, 255, 255, 0.34);
+  --brush-sheen-deep: rgba(60, 20, 0, 0.24);
+  --brush-rim: color-mix(in srgb, var(--pigment-gold) 34%, transparent);
+  --brush-live: var(--clay-300);
+}
+
+/* The glass, with a paper grain in it, tinted so lightly that it takes the colour of what
+   passes beneath (cream over the page, teal over a teal ground, rust over the clay, the night
+   over the night), deepened over a dark section so that colour comes through rich. It spans the
+   screen, as the bar does, with a fine rim along its top and only a faint shadow over the page
+   above it: a deeper one greyed the cream page in a band along the bar's edge, just where the
+   coin rises into it.
+   One pane (::before) is the glass in both tones, its blur, depth and tint (--brush-glass-*)
+   changing with the bar's tone at the bar's pace: two panes of glass cross-faded, as the plain
+   bar's are (tabbar.css), are each half clear midway, so what passes beneath would show through
+   sharp for a moment. Only the dark tone's paper (::after, no glass of its own) fades in over it */
+:root[data-tabbar^='brush'] .tabbar {
+  /* The dark glass's own recipe: more saturated and a touch dimmer than the header's, so a
+     colour beneath it reads as that colour, deepened */
+  --brush-smoky-filter: blur(22px) saturate(1.9) brightness(0.86);
+  /* The light tone's: the header's milky glass, its tint (--brush-glass) a little milkier at
+     the screen's foot (--brush-glass-foot) */
+  --brush-glass-filter: var(--glass-milky-filter);
+  --brush-glass: color-mix(in srgb, var(--paper) 42%, transparent);
+  --brush-glass-foot: color-mix(in srgb, var(--glass-milky) 42%, transparent);
+  /* Geometry: the places given a little more of the bar, for a label as long as Namo Abhyas
+     to be whole in a fifth of it on a 360px phone (and tracked tighter: below) */
+  --tab-side: 2px;
+  /* Room under the current tab's brush stroke */
+  padding-bottom: calc(8px + env(safe-area-inset-bottom));
+}
+
+:root[data-tabbar^='brush'] .tabbar--dark {
+  --brush-glass-filter: var(--brush-smoky-filter);
+  --brush-glass: color-mix(in srgb, var(--glass-smoky) 22%, transparent);
+  --brush-glass-foot: transparent;
+}
+
+:root[data-tabbar^='brush'] .tabbar::before {
+  background:
+    var(--paper-grain),
+    linear-gradient(0deg, var(--brush-glass-foot), transparent),
+    var(--brush-glass);
+  backdrop-filter: var(--brush-glass-filter);
+  -webkit-backdrop-filter: var(--brush-glass-filter);
+  box-shadow:
+    inset 0 1px 0 var(--brush-rim),
+    0 -8px 22px -16px rgba(40, 20, 6, 0.16);
+  transition:
+    backdrop-filter var(--dur-quick) var(--ease-tone),
+    background-color var(--dur-quick) var(--ease-tone),
+    box-shadow var(--dur-quick) var(--ease-tone),
+    --brush-glass-foot var(--dur-quick) var(--ease-tone),
+    translate var(--away),
+    opacity var(--away);
+}
+
+:root[data-tabbar^='brush'] .tabbar--dark::before {
+  opacity: 1;
+}
+
+/* Joined (a card's design that makes the bar its paper, as tide's and swell's do: TabBar's
+   joinsBar): while its card is open and until it has gone, the bar is the card's own paper, one
+   surface with it, solid, with no rim or shadow between them (as the client's panels sketch has
+   it: "the bar and the panel are one surface while open"); it keeps its light tone then */
+:root[data-tabbar^='brush'] .tabbar.is-joined {
+  --brush-glass: var(--paper-sheet);
+  --brush-glass-foot: transparent;
+  --brush-glass-filter: none;
+}
+
+:root[data-tabbar^='brush'] .tabbar.is-joined::before {
+  box-shadow: none;
+}
+
+/* The dark tone's paper over the glass: a soft light along its top and shade at its foot, and
+   a look's own paper (--brush-paper: brush-contrast) */
+:root[data-tabbar^='brush'] .tabbar::after {
+  background:
+    var(--brush-paper, none),
+    radial-gradient(130% 150% at 50% 0%, rgba(255, 255, 255, 0.06), transparent 55%, rgba(10, 4, 0, 0.22));
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  box-shadow: none;
+}
+
+/* A place: the drawing at its height (--brush-top, above), its words beneath in the serif
+   (words only, ?bar=text, keep the bar's own layout), --brush-gap below it. --brush-cy is the
+   drawing's centre, where the enso and the press's ring are centred, lifted with it on the
+   current tab */
+:root[data-tabbar^='brush'] .tabbar:not(.tabbar--text) .tabbar__item {
+  --brush-cy: calc(var(--brush-top) + var(--brush-h) / 2 - var(--brush-raised, 0px));
+  --brush-gap: 5px;
+  height: var(--tabbar-h);
+  gap: var(--brush-gap);
+  justify-content: flex-start;
+  padding-top: var(--brush-top);
+}
+
+:root[data-tabbar^='brush'] .tabbar__item {
+  /* Geometry: the serif's capitals are wider than the sans's, so they are tracked a little
+     tighter, for a label as long as Namo Abhyas to be whole in its place on a 360px phone */
+  --type-label-track: 0.02em;
+  color: var(--brush-ink);
+  /* Its words in the sans, at the body's weight (the label role's own is too heavy for five
+     words in a row; the current tab takes it, below) */
+  font-family: var(--font-sans);
+  font-weight: var(--type-body-weight);
+  transition:
+    color var(--dur-quick) var(--ease-tone),
+    filter var(--dur-slow) var(--ease-tone),
+    opacity var(--dur) var(--ease-tone),
+    translate var(--away);
+}
+
+/* A shortcut whose card of pages is open (TabTray): its drawing lit and its words in the
+   current tab's colours, without the coin (which stays the page you're on) */
+:root[data-tabbar^='brush'] .tabbar__item--pages[aria-expanded='true'] {
+  --brush-fill: var(--brush-lit);
+  color: var(--brush-current);
+}
+
+/* The current tab: its drawing lit and lifted into its enso or onto its disc (below), and
+   giving off a soft light with its words */
+:root[data-tabbar^='brush'] .tabbar__item[aria-current='page'] {
+  --brush-fill: var(--brush-lit);
+  --brush-raised: var(--brush-lift);
+  color: var(--brush-current);
+  filter: drop-shadow(0 0 8px var(--brush-glow));
+}
+
+/* Its words a step heavier (the label role's own weight) */
+:root[data-tabbar^='brush'] .tabbar__item[aria-current='page'] {
+  font-weight: var(--type-label-weight);
+  /* Geometry: untracked, so the heavier word stays whole in its place (as long as Namo Abhyas, 360px) */
+  --type-label-track: 0em;
+}
+
+:root[data-tabbar^='brush'] .tabbar__item.is-live {
+  color: var(--brush-live);
+}
+
+/* Every icon in the drawings' place, so the words stay on one line; the current one lifted */
+:root[data-tabbar^='brush'] .tabbar__item > .tab-icon {
+  width: var(--brush-w);
+  height: var(--brush-h);
+  translate: 0 calc(-1 * var(--brush-raised, 0px));
+}
+
+/* The client's drawings, painted through their own shapes (the SVG's opacity is the paint's
+   strength, its streaks and dry gaps the brush's own, along each stroke), over the bar's line
+   drawings, which step aside. The book (wisdom) has no painted drawing yet, so keeps its line drawing.
+   The same wherever the bar sets a tab's drawing: in its place, or heading the tab's card of pages
+   (TabTray's icon slot, a design that heads it so) */
+:root[data-tabbar^='brush'] :is(.tabbar__item, .tab-tray__icon) > :is([data-icon='home'], [data-icon='satsang'], [data-icon='sadhana'], [data-icon='namo'], .wave-icon) {
+  background-color: var(--brush-fill, var(--brush-paint));
+  background-image: linear-gradient(170deg, var(--brush-sheen-lit), transparent 45%, var(--brush-sheen-deep));
+  mask-position: center;
+  mask-size: contain;
+  mask-repeat: no-repeat;
+  transition:
+    transform 250ms var(--ease),
+    translate var(--dur-slow) var(--ease-icon),
+    scale var(--dur-slow) var(--ease-icon),
+    background-color var(--dur-quick) var(--ease-tone),
+    --brush-sheen-lit var(--dur-quick) var(--ease-tone),
+    --brush-sheen-deep var(--dur-quick) var(--ease-tone);
+}
+
+:root[data-tabbar^='brush'] :is(.tabbar__item, .tab-tray__icon) > :is([data-icon='home'], [data-icon='satsang'], [data-icon='sadhana'], [data-icon='namo'], .wave-icon) > * {
+  visibility: hidden;
+}
+
+:root[data-tabbar^='brush'] .tab-icon[data-icon='home'] {
+  mask-image: url('../../../assets/icons/tabbar/home.svg');
+}
+
+:root[data-tabbar^='brush'] .tab-icon[data-icon='satsang'] {
+  mask-image: url('../../../assets/icons/tabbar/sun.svg');
+}
+
+:root[data-tabbar^='brush'] .tab-icon[data-icon='sadhana'] {
+  mask-image: url('../../../assets/icons/tabbar/lotus.svg');
+}
+
+:root[data-tabbar^='brush'] .tab-icon[data-icon='namo'] {
+  mask-image: url('../../../assets/icons/tabbar/palms.svg');
+}
+
+/* Menu: the old menu icon, the logo's two waves (WaveIcon.jsx), painted in the client's brush
+   (two of Menu's strokes bent to its line and filling its shape: trace-tab-brush.py). It closes
+   as the x those strokes cross into, as the old icon crossed: as the menu opens, while the bar
+   steps away, and in the header's x while it is open (menu-button.css). The archive's menu
+   icons (archive/nav/menu-icons.css) swap these drawings by <html data-menu-icon> */
+:root[data-tabbar^='brush'] .tabbar__item > .wave-icon {
+  mask-image: url('../../../assets/icons/tabbar/menu-logo-waves.svg');
+}
+
+:root[data-tabbar^='brush'] .tabbar__item[aria-expanded='true'] > .wave-icon {
+  mask-image: url('../../../assets/icons/tabbar/menu-logo-waves-close.svg');
+}
+
+/* The press's ring spreads from the drawing */
+:root[data-tabbar^='brush'] .tabbar:not(.tabbar--text) .tabbar__item::after {
+  top: var(--brush-cy);
+}
+
+/* ---------- brush-contrast: the current tab on a coin ---------- */
+
+/* The coin, after the client's concept: the disc a coin of colour set against what passes
+   beneath rather than taken from it, the same deep sindoor over the night, teal, a photo, the clay
+   band or the cream page, its edge a lip a shade lighter than its face. Its face is sindoor laid
+   over gold, one pigment over another (multiplied), so it is deep and vivid at once, a shade
+   lighter where the light falls. Its light and shade take their colour from whatever lies behind
+   each part of it, pixel by pixel, not from the bar's tone: the coin rises over the page, which
+   may be dark above a light bar, light above a dark one, or a photo. Its light is warm light added
+   to what is behind it, so it glows gold over a dark ground, warms the clay band a little (no
+   pool of light: it never outshines the coin) and doesn't show on the cream page; its shade, a
+   warm umber beneath it, shows on the cream page and is lost on a dark ground. As the concept's:
+   on the cream a quiet lip and soft warm shading into the paper, over the night a golden glow.
+     --orb-face        the sindoor of its face, over its gold: --orb-face-lit at the top,
+                       --orb-face-deep at the foot
+     --orb-edge-lit    its lip, lit all round and most at the top left
+     --orb-lit         the drawing on it, a pale apricot, gilded toward cream at the top (its own
+                       sheen, the same over either tone, below)
+     --orb-light       the colour of its light (how it lights: below)
+     --orb-under       its shade beneath
+   Its bar is painted too: over a dark section its icons are a pale, luminous gold (apricot with
+   ash, lit toward cream at the top and warmed with ember at the foot) and its words a paler gold,
+   as the concept's are, bright on the clay band as on the night; and over a dark section the
+   bar's glass has a paper's fibres and soft mottling in it (--brush-paper), as the concept's has */
+:root[data-tabbar='brush-contrast'] .tabbar {
+  --orb-face: var(--pigment-sindoor);
+  --orb-face-lit: color-mix(in srgb, var(--pigment-gold) 82%, black);
+  --orb-face-deep: color-mix(in srgb, color-mix(in srgb, var(--pigment-gold), var(--pigment-ember)) 70%, black);
+  --orb-edge-lit: color-mix(in srgb, var(--pigment-sindoor) 80%, var(--pigment-apricot));
+  --orb-lit: color-mix(in srgb, var(--pigment-apricot) 55%, var(--cream-light));
+  --orb-light: color-mix(in srgb, var(--pigment-gold) 65%, var(--pigment-ash));
+  --orb-under: color-mix(in srgb, color-mix(in srgb, var(--pigment-umber) 60%, black) 30%, transparent);
+  /* Its dark glass deeper and richer than the archived painted bars', as the concept's is: the clay
+     band comes through a deep rust and the night near black, for the gold to read on */
+  --brush-smoky-filter: blur(22px) saturate(2.8) brightness(0.7);
+  /* The paper: pale fibres, and a soft dark mottle a few icons wide */
+  --brush-paper:
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='f' x='0' y='0' width='100%' height='100%'><feTurbulence type='fractalNoise' baseFrequency='.95' numOctaves='2' seed='4' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 .95  0 0 0 0 .86  .16 0 0 0 -.08'/></filter><rect width='100%' height='100%' filter='url(%23f)'/></svg>"),
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='400' height='120'><filter id='m' x='0' y='0' width='100%' height='100%'><feTurbulence type='fractalNoise' baseFrequency='.012 .03' numOctaves='3' seed='9' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .05  0 0 0 0 .03  0 0 0 0 .02  .5 0 0 0 -.2'/></filter><rect width='100%' height='100%' filter='url(%23m)'/></svg>");
+}
+
+:root[data-tabbar='brush-contrast'] .tabbar--dark {
+  --brush-paint: color-mix(in srgb, var(--pigment-apricot) 72%, var(--pigment-ash));
+  --brush-ink: color-mix(in srgb, var(--pigment-apricot) 50%, var(--pigment-ash));
+  --brush-enso: var(--brush-paint);
+  --brush-sheen-lit: color-mix(in srgb, var(--cream-light) 40%, transparent);
+  --brush-sheen-deep: color-mix(in srgb, var(--pigment-ember) 30%, transparent);
+}
+
+/* The coin is behind its drawing and its words (the place its own layer, in place of the glow).
+   On its flat paint the drawing is a little larger, filling the coin as the concept's lotus
+   does */
+:root[data-tabbar='brush-contrast'] .tabbar__item[aria-current='page'] {
+  --brush-fill: var(--orb-lit);
+  filter: none;
+  isolation: isolate;
+}
+
+/* The drawing on the coin keeps one gilding whatever the bar's tone, as the coin
+   keeps its paint */
+:root[data-tabbar='brush-contrast'] .tabbar__item[aria-current='page'] {
+  --brush-sheen-lit: color-mix(in srgb, var(--cream-light) 45%, transparent);
+  --brush-sheen-deep: color-mix(in srgb, var(--pigment-apricot) 30%, transparent);
+}
+
+:root[data-tabbar='brush-contrast'] .tabbar__item[aria-current='page'] > .tab-icon {
+  scale: 1.1;
+}
+
+/* The disc, and its light about it (the words' ::before: below). It swells into place as the tab
+   becomes current; leaving, it fades, then is set back unseen */
+:root[data-tabbar='brush-contrast'] .tabbar:not(.tabbar--text) .tabbar__item::before,
+:root[data-tabbar='brush-contrast'] .tabbar:not(.tabbar--text) .tabbar__item > span::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  left: 50%;
+  top: var(--brush-cy);
+  width: var(--disc-d);
+  height: var(--disc-d);
+  margin: calc(-0.5 * var(--disc-d)) 0 0 calc(-0.5 * var(--disc-d));
+  border-radius: 50%;
+  opacity: 0;
+  transform: scale(calc(1 - 0.3 * var(--motion)));
+  pointer-events: none;
+  transition:
+    opacity var(--dur-quick) var(--ease-tone),
+    background-color var(--dur-quick) var(--ease-tone),
+    backdrop-filter var(--dur-quick) var(--ease-tone),
+    box-shadow var(--dur-quick) var(--ease-tone),
+    transform 0s linear var(--dur-quick);
+}
+
+:root[data-tabbar='brush-contrast'] .tabbar:not(.tabbar--text) .tabbar__item[aria-current='page']::before,
+:root[data-tabbar='brush-contrast'] .tabbar:not(.tabbar--text) .tabbar__item[aria-current='page'] > span::before {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity var(--dur) var(--ease-tone) 80ms,
+    background-color var(--dur-quick) var(--ease-tone),
+    backdrop-filter var(--dur-quick) var(--ease-tone),
+    box-shadow var(--dur-quick) var(--ease-tone),
+    transform var(--dur-slow) var(--ease-icon) 80ms;
+}
+
+/* brush-contrast's disc is a painted coin and its shade, in one box: the box reaches past the
+   coin as far as its shade does (--shade-room, all round), and the coin is its padding box, a
+   circle (the box's rounded corners less its border). Its face is flat, with the paper's grain in
+   it, not lit as a sphere is: the sindoor multiplied over its gold, a shade lighter at the top.
+   Its lip is lit inside its edge, all round and most at the top left (Geometry: fine on a 58px
+   coin, as the concept's). Its shade lies under its foot */
+:root[data-tabbar='brush-contrast'] .tabbar:not(.tabbar--text) .tabbar__item::before {
+  --coin-r: calc(var(--disc-d) / 2);
+  --shade-room: 8px;
+  width: calc(var(--disc-d) + 2 * var(--shade-room));
+  height: calc(var(--disc-d) + 2 * var(--shade-room));
+  margin: calc(-1 * var(--coin-r) - var(--shade-room)) 0 0 calc(-1 * var(--coin-r) - var(--shade-room));
+  border: var(--shade-room) solid transparent;
+  background-image:
+    var(--paper-grain),
+    linear-gradient(var(--orb-face), var(--orb-face)),
+    linear-gradient(170deg, var(--orb-face-lit) 20%, var(--orb-face-deep)),
+    radial-gradient(calc(var(--coin-r) + 2px) calc(var(--coin-r) + 4px) at 50% calc(50% + 3px), var(--orb-under) 80%, transparent);
+  background-clip: padding-box, padding-box, padding-box, border-box;
+  background-origin: padding-box, padding-box, padding-box, border-box;
+  background-blend-mode: normal, multiply, normal, normal;
+  box-shadow:
+    inset 1px 1.5px 0.5px 0 color-mix(in srgb, var(--orb-edge-lit) 70%, transparent),
+    inset 0 0 0 1.5px color-mix(in srgb, var(--orb-edge-lit) 45%, transparent);
+}
+
+/* Its light, a layer of its own over what is behind the coin's edge (the current tab's words'
+   ::before, centred on the coin: --brush-cy, less the drawing and --brush-gap above the words).
+   Light added to whatever is behind it, as a glow adds it, from what CSS can do: what is behind is
+   brightened by a third (a backdrop filter, read from the page and the glass alike) under a veil
+   of --orb-light at a quarter, which takes the brightening back off (1 / (1 - 1/4)), so a dark
+   ground keeps its own colour with the gold added to it; a light one runs to white under the
+   brightening and the veil turns it back to the paper's cream, so on the cream page it doesn't
+   show. Brightest at the coin's edge and soon gone (by 19px), softer beneath the coin than above
+   it, as light from above; a hole where the coin is. Square, not round: a rounded backdrop's
+   edge shows as a faint ring */
+:root[data-tabbar='brush-contrast'] .tabbar:not(.tabbar--text) .tabbar__item > span::before {
+  --coin-r: calc(var(--disc-d) / 2);
+  --light-r: calc(var(--coin-r) + 20px);
+  top: calc(var(--brush-cy) - var(--brush-top) - var(--brush-h) - var(--brush-gap));
+  width: calc(2 * var(--light-r));
+  height: calc(2 * var(--light-r));
+  margin: calc(-1 * var(--light-r)) 0 0 calc(-1 * var(--light-r));
+  border-radius: 0;
+  mask:
+    radial-gradient(circle, transparent calc(var(--coin-r) - 0.5px), #000 calc(var(--coin-r) + 0.75px), rgb(0 0 0 / 0.5) calc(var(--coin-r) + 3px), rgb(0 0 0 / 0.2) calc(var(--coin-r) + 7px), rgb(0 0 0 / 0.06) calc(var(--coin-r) + 13px), transparent calc(var(--coin-r) + 19px)),
+    linear-gradient(#000 30%, rgb(0 0 0 / 0.45) 75%);
+  mask-composite: intersect;
+}
+
+/* The current tab's only: the others' are unseen, and a backdrop filter is costly. The veil and
+   the brightening come and go together, so neither shows on the cream page as the tab changes */
+:root[data-tabbar='brush-contrast'] .tabbar:not(.tabbar--text) .tabbar__item[aria-current='page'] > span::before {
+  background-color: color-mix(in srgb, var(--orb-light) 25%, transparent);
+  backdrop-filter: brightness(1.3333);
+  -webkit-backdrop-filter: brightness(1.3333);
+}
+
+/* The other places stack over the current one, so its light falls on the glass beneath them and
+   never on their paint, alike on either side of it */
+:root[data-tabbar='brush-contrast'] .tabbar__item:not([aria-current='page']) {
+  z-index: 1;
+}
+
+/* No halo under the icons and words: the colour alone gives the contrast (gold over the night,
+   teal and the clay alike). Only the current tab's words keep a faint ember glow, the coin's
+   light falling on them */
+:root[data-tabbar='brush-contrast'] .tabbar__label {
+  transition: text-shadow var(--dur-quick) var(--ease-tone);
+}
+
+:root[data-tabbar='brush-contrast'] .tabbar--dark .tabbar__item[aria-current='page'] .tabbar__label {
+  text-shadow: 0 0 10px color-mix(in srgb, var(--pigment-ember) 28%, transparent);
+}
+
+/* Rising with the bar on a page, it swells into place once the bar has risen most of the way */
+:root[data-tabbar='brush-contrast'] .tabbar.is-greeting:not(.tabbar--text) .tabbar__item[aria-current='page']::before,
+:root[data-tabbar='brush-contrast'] .tabbar.is-greeting:not(.tabbar--text) .tabbar__item[aria-current='page'] > span::before {
+  animation: coin-greet var(--dur-slow) var(--ease-icon) 520ms both;
+}
+
+@keyframes coin-greet {
+  from {
+    opacity: 0;
+    transform: scale(calc(1 - 0.3 * var(--motion)));
+  }
+}
+
+/* Reduced motion: the current drawing is simply in its place (the coin only fades, as it
+   doesn't swell: --motion) */
+@media (prefers-reduced-motion: reduce) {
+  :root[data-tabbar^='brush'] :is(.tabbar__item, .tab-tray__icon) > :is([data-icon='home'], [data-icon='satsang'], [data-icon='sadhana'], [data-icon='namo'], .wave-icon) {
+    transition:
+      transform 250ms var(--ease),
+      background-color var(--dur-quick) var(--ease-tone),
+      --brush-sheen-lit var(--dur-quick) var(--ease-tone),
+      --brush-sheen-deep var(--dur-quick) var(--ease-tone);
+  }
+}

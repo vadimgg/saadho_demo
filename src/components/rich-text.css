@@ -1,0 +1,16 @@
+/* A link inside running text (RichText.jsx): clay and underlined, so it reads as a link
+   without a button's weight. Where a section is dark it takes that section's accent. */
+
+.rich-text__link {
+  color: var(--section-accent, var(--clay-600));
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+  transition: text-decoration-thickness var(--dur) var(--ease);
+}
+
+@media (hover: hover) {
+  .rich-text__link:hover {
+    text-decoration-thickness: 2px;
+  }
+}

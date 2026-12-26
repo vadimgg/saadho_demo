@@ -1,0 +1,286 @@
+/* The gallery as a row round one lit photo, the night taking its light (GalleryGlow.jsx): the
+   head centred, the row with its centre photo lit and its neighbours dim at the screen's edges,
+   one caption and the count under it, and behind it all a wash of the centre photo's colour. */
+
+.gallery-glow {
+  /* The widest a photo may be: two thirds of the screen, so on a phone a sixth of it is left
+     either side, where the neighbours show at its edges. The section's width (cqw: it is the
+     container) stands for the screen's, without the scrollbar's */
+  --glow-max-w: 66cqw;
+  /* Between two photos: close, since a neighbour's step back already widens it (geometry) */
+  --glow-gap: clamp(0.75rem, 0.75rem + 8 * var(--type-grow), 1.25rem);
+  /* The page's margin, across which the row runs out to the screen's edges */
+  --glow-bleed: max(var(--gutter), (100cqw - var(--container)) / 2);
+  /* A neighbour's size: a step back from the centre, none under reduced motion */
+  --glow-far: calc(1 - 0.1 * var(--motion));
+  /* The wash: blurred while it is small (a tenth of the room), then drawn up to fill the room,
+     and a quarter more, so its blurred rim lies outside; the blur costs by the size it is
+     drawn at, so it stays cheap. Drawn up, this blur is about 100px: no shape survives it */
+  --glow-shrink: 10;
+  --glow-blur: 8px;
+  /* How much of the night lies over the wash: enough that it reads as a colour of light, never
+     a picture, and the words over it keep their contrast */
+  --glow-scrim: 62%;
+  /* Where the wash dissolves into the plain night: from the section's top down past its head,
+     and from its foot up past the count to the caption, so the words stand in a quieter light
+     than the photos */
+  --glow-top: calc(var(--section-y) * 2.5);
+  --glow-foot: calc(var(--section-y) * 2);
+  /* The light's pace: the room slowly taking a new photo's colour, the last one fading under it
+     over the latter part of that, and the first light coming up as the section arrives, slowest
+     of all */
+  --glow-in: calc(var(--dur-settle) * 1.5);
+  --glow-out: var(--dur-settle);
+  --glow-rise: calc(var(--dur-settle) * 2);
+  /* How far into the row's rest the caption begins to rise: after the photo lands */
+  --glow-caption-after: calc(var(--dur-settle) * 0.2);
+  /* The room's light lies behind everything in the section, and the row runs out to the
+     screen's edges, cut there */
+  position: relative;
+  isolation: isolate;
+  container-type: inline-size;
+  overflow-x: clip;
+}
+
+/* ---------- The room's light ---------- */
+
+/* The whole section, behind its content; the drawn-up wash is cut at its edges */
+.gallery-glow__room {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+/* A wash: the photo, small and very blurred, centred and drawn up past the room's edges. It
+   rises over the one before it, slowly */
+.gallery-glow__wash {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: calc(100% / var(--glow-shrink));
+  height: calc(100% / var(--glow-shrink));
+  object-fit: cover;
+  translate: -50% -50%;
+  scale: calc(var(--glow-shrink) * 1.25);
+  filter: blur(var(--glow-blur)) saturate(1.2);
+  transition: opacity var(--glow-in) var(--ease-bloom);
+}
+
+@starting-style {
+  .gallery-glow__wash {
+    opacity: 0;
+  }
+}
+
+/* The light the room is leaving stays a moment while the new one rises over it, then fades
+   under it, the two ending together, so the room never dims between them */
+.gallery-glow__wash.is-out {
+  opacity: 0;
+  transition: opacity var(--glow-out) var(--ease-tone) calc(var(--glow-in) - var(--glow-out));
+}
+
+/* Until the section arrives, the plain night over the washes; it lifts slowly, as a lamp's light
+   comes up in a dark room */
+.gallery-glow__veil {
+  position: absolute;
+  inset: 0;
+  background: var(--bark);
+}
+
+.gallery-glow__veil.is-lifted {
+  opacity: 0;
+  transition: opacity var(--glow-rise) var(--ease-bloom);
+}
+
+/* The night over it all: the plain night at the section's top and foot, dissolving into a veil
+   of the night across the middle, so the wash is drawn into the page's violet */
+.gallery-glow__room::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(var(--bark), transparent var(--glow-top), transparent calc(100% - var(--glow-foot)), var(--bark)),
+    color-mix(in srgb, var(--bark) var(--glow-scrim), transparent);
+}
+
+/* ---------- The head ---------- */
+
+/* A reading column, centred over the row */
+.gallery-glow__head {
+  max-width: var(--measure);
+  margin-inline: auto;
+}
+
+/* ---------- The row ---------- */
+
+/* As wide as the screen, with room at each end (useCentre: --centre-start, --centre-end) so the
+   first and last photos come to the centre too. One photo a swipe, snapped to the centre; it
+   scrolls only sideways, so a wheel or a swipe down always moves the page. A little air above
+   and below, taken back outside, so its focus ring clears the photos */
+.gallery-glow__row {
+  /* Its height: about half the screen's on a laptop, within a floor and a ceiling, and never
+     taller than --glow-max-w is wide, or than its widest shape is at that width if every photo
+     is a portrait (--glow-fit, GalleryGlow: a square at most), so on a phone a portrait stands
+     as large as a landscape and the landscape, held to that width, stands a little lower */
+  --glow-h: min(clamp(15rem, 50vh, 30rem), var(--glow-max-w) / var(--glow-fit));
+  --glow-ring-room: 12px;
+  display: flex;
+  align-items: end;
+  gap: var(--glow-gap);
+  margin: calc(var(--glow-ring-room) * -1) calc(var(--glow-bleed) * -1);
+  padding-block: var(--glow-ring-room);
+  padding-inline: var(--centre-start, 0) var(--centre-end, 0);
+  overflow-x: auto;
+  overflow-y: hidden;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+
+.gallery-glow__row::-webkit-scrollbar {
+  display: none;
+}
+
+/* Focused, the row is outlined inside its edges: they lie at the screen's */
+.gallery-glow__row:focus-visible {
+  outline-offset: -2px;
+  border-radius: 0;
+}
+
+/* An item: the photo's own width at the row's height, held to the widest a photo may be. It is
+   the place the row snaps to, so it never changes size; only what is in it does */
+.gallery-glow__item {
+  --glow-w: min(var(--glow-h) * var(--ratio), var(--glow-max-w));
+  flex: none;
+  width: var(--glow-w);
+  scroll-snap-align: center;
+  scroll-snap-stop: always;
+}
+
+/* A neighbour can be tapped to the centre */
+.gallery-glow__item:not([data-place='centre']) {
+  cursor: pointer;
+}
+
+.gallery-glow__figure {
+  margin: 0;
+}
+
+/* Its own shape, so nothing is cropped, standing on the row's foot line, so a photo held lower
+   (wider than the row's shape) keeps it, and the caption is always just under the centre photo.
+   The night's lifted dark holds its place while it loads */
+.gallery-glow__photo {
+  width: 100%;
+  height: auto;
+  aspect-ratio: var(--ratio);
+  border-radius: var(--r-sm);
+  background: var(--bark-2);
+}
+
+/* At the centre, a photo is in its full size and light; either side it steps back and dims,
+   growing smaller toward its foot and its edge nearest the centre, so it keeps the foot line,
+   the neighbours keep close and their cut edges stay in sight. Where the browser can, the row's own scroll drives it: full at
+   the very centre, and all the way back by the time the photo is a step from it (its half width
+   and a gap), so the change follows the reader's hand. Reduced motion: the light follows the
+   scroll the same, since it moves only with the reader; the size stays (--glow-far is 1) */
+@supports (animation-timeline: view()) {
+  .gallery-glow__photo {
+    --glow-reach: calc(var(--glow-w) / 2 + var(--glow-gap));
+    animation: glow-centre 1ms linear both;
+    animation-timeline: view(inline);
+    animation-range: cover calc(50% - var(--glow-reach)) cover calc(50% + var(--glow-reach));
+  }
+}
+
+/* Coming in from the right, at the centre, and gone by to the left */
+@keyframes glow-centre {
+  0% {
+    scale: var(--glow-far);
+    transform-origin: 0% 100%;
+    filter: var(--photo-unlit);
+  }
+
+  50% {
+    scale: 1;
+    transform-origin: 50% 100%;
+    filter: none;
+  }
+
+  100% {
+    scale: var(--glow-far);
+    transform-origin: 100% 100%;
+    filter: var(--photo-unlit);
+  }
+}
+
+/* Elsewhere, the same as a photo crosses the centre: it steps forward and lights over a moment,
+   and the one it replaces dims and steps back */
+@supports not (animation-timeline: view()) {
+  .gallery-glow__photo {
+    scale: var(--glow-far);
+    transform-origin: 50% 100%;
+    filter: var(--photo-unlit);
+    transition:
+      scale var(--dur-slow) var(--ease-settle),
+      transform-origin var(--dur-slow) var(--ease-settle),
+      filter var(--dur-bloom) var(--ease-tone);
+  }
+
+  [data-place='before'] > .gallery-glow__figure > .gallery-glow__photo {
+    transform-origin: 100% 100%;
+  }
+
+  [data-place='after'] > .gallery-glow__figure > .gallery-glow__photo {
+    transform-origin: 0% 100%;
+  }
+
+  [data-place='centre'] > .gallery-glow__figure > .gallery-glow__photo {
+    scale: 1;
+    filter: none;
+  }
+}
+
+/* ---------- Under the row: the caption and the count ---------- */
+
+/* One slot, centred under the centre photo, every caption laid in it, so it is as tall as the
+   longest and nothing under it jumps. In the night's full ink, not its quieter one: it stands
+   in the photo's light, which may be bright (the offering's gold) */
+.gallery-glow__caption {
+  display: grid;
+  max-width: var(--measure);
+  margin: var(--section-text-gap) auto 0;
+  color: var(--section-ink);
+  text-align: center;
+}
+
+/* Hidden, a caption fades quickly as the row moves, and sinks back invisibly once it has */
+.gallery-glow__line {
+  grid-area: 1 / 1;
+  text-wrap: balance;
+  opacity: 0;
+  visibility: hidden;
+  translate: 0 calc(6px * var(--motion));
+  transition:
+    opacity var(--dur) var(--ease-tone),
+    visibility 0s linear var(--dur),
+    translate 0s linear var(--dur);
+}
+
+/* The centre photo's, once the row rests: it rises into place after the photo lands */
+.gallery-glow__line.is-shown {
+  opacity: 1;
+  visibility: visible;
+  translate: none;
+  transition:
+    opacity var(--dur-slow) var(--ease-tone) var(--glow-caption-after),
+    translate var(--dur-slow) var(--ease) var(--glow-caption-after);
+}
+
+/* The count, centred under the caption, the arrows together */
+.gallery-glow__count {
+  justify-content: center;
+  width: fit-content;
+  margin: calc(var(--section-text-gap) * 0.75) auto 0;
+}

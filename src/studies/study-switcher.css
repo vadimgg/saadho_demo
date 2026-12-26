@@ -1,0 +1,72 @@
+/* Prototype: the study switcher (StudySwitcher.jsx), bottom left. Above the phone bottom bar
+   (--tabbar-room, 0 where there is none), in the bar's layer, so nothing of the page covers it. */
+
+.study-switcher {
+  position: fixed;
+  z-index: var(--z-tabbar);
+  left: var(--gutter);
+  bottom: calc(var(--gutter) + var(--tabbar-room, 0px));
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  color: var(--on-dark);
+}
+
+.study-switcher__pill,
+.study-switcher__sheet {
+  background: color-mix(in srgb, var(--glass-smoky) 82%, transparent);
+  -webkit-backdrop-filter: var(--glass-smoky-filter);
+  backdrop-filter: var(--glass-smoky-filter);
+  border: 1px solid var(--line-dark);
+}
+
+.study-switcher__pill {
+  padding: 10px 16px;
+  border-radius: var(--r-pill);
+}
+
+.study-switcher__sheet {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: min(20rem, calc(100vw - 2 * var(--gutter)));
+  max-height: 60vh;
+  overflow-y: auto;
+  padding: 16px;
+  border-radius: var(--r-md);
+}
+
+.study-switcher__row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+}
+
+.study-switcher__kind {
+  min-width: 5.5rem;
+  text-align: left;
+  text-transform: capitalize;
+}
+
+.study-switcher__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.study-switcher__chip {
+  padding: 4px 12px;
+  border: 1px solid var(--line-dark);
+  border-radius: var(--r-pill);
+  color: var(--on-dark-2);
+  transition:
+    background var(--dur-quick) var(--ease-tone),
+    color var(--dur-quick) var(--ease-tone);
+}
+
+.study-switcher__chip.is-current {
+  background: var(--on-dark);
+  color: var(--bark);
+}

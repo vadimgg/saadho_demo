@@ -1,0 +1,55 @@
+/* The gallery as opening windows on the night (GalleryWindow.jsx): the head, then the stage
+   (WindowStage, window-stage.css), the caption, and the count between its arrows. */
+
+.gallery-window {
+  /* How far the caption rises as it comes */
+  --window-rise: 6px;
+  /* The section is the stage's measure (WindowStage), and the stage runs past the page's
+     edges, cut at the screen's */
+  container-type: inline-size;
+  overflow-x: clip;
+}
+
+.gallery-window__head {
+  max-width: var(--measure);
+  margin-inline: auto;
+}
+
+/* ---------- The caption ---------- */
+
+/* Every caption in one place, the longest setting its room, so the count under it keeps still;
+   only the centre photo's is seen. It fades as a move begins, and the next one comes, rising a
+   little, once the stage has settled; reset unseen once gone */
+.gallery-window__captions {
+  display: grid;
+  max-width: var(--measure);
+  margin: var(--section-text-gap) auto 0;
+  text-align: center;
+}
+
+.gallery-window__caption {
+  grid-area: 1 / 1;
+  margin: 0;
+  color: var(--section-ink-2);
+  text-wrap: balance;
+  opacity: 0;
+  translate: 0 calc(var(--window-rise) * var(--motion));
+  transition:
+    opacity var(--dur) var(--ease-tone),
+    translate 0s linear var(--dur);
+}
+
+.gallery-window__caption.is-shown {
+  opacity: 1;
+  translate: none;
+  transition:
+    opacity var(--dur-slow) var(--ease-tone),
+    translate var(--dur-slow) var(--ease-calm);
+}
+
+/* ---------- The count ---------- */
+
+.gallery-window__count {
+  justify-content: center;
+  margin-top: calc(var(--section-text-gap) * 1.5);
+}

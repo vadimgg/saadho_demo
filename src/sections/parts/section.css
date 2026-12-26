@@ -1,0 +1,175 @@
+/* The shell of a program page's content section (Section.jsx): the padding, the surface and the
+   colours its parts read. The paper is the page's own, so it paints nothing. */
+
+.program-section {
+  position: relative;
+  --section-ink: var(--ink);
+  --section-ink-2: var(--ink-2);
+  /* The clay that passes contrast on cream (ochre does not) */
+  --section-accent: var(--clay-600);
+  --section-line: var(--line);
+  padding-block: var(--section-y);
+  color: var(--section-ink);
+  /* Anchors and "scroll to" land below the header */
+  scroll-margin-top: var(--nav-h);
+}
+
+.program-section {
+  /* Prototype (?breaks=, Section.jsx): the wave's colours: the section's own ground, a brush
+     line in the accent that reads on it, and a paler wash behind the wave */
+  --edge: var(--paper);
+  --edge-ink: var(--clay-600);
+  --edge-band: var(--paper-2);
+}
+
+.program-section--sand {
+  --edge: var(--paper-2);
+  --edge-band: var(--paper-3);
+  background: var(--paper-2);
+  --section-line: var(--line-strong);
+}
+
+/* The dawn's warm paper, which the dawn paintings are painted on */
+.program-section--dawn {
+  background: var(--paper-dawn);
+  --section-line: var(--line-strong);
+}
+
+/* After another section, the dawn reaches a pixel up under the end of it, as the night does
+   (below), so where a screen rounds the join between two pixels no line of the page shows */
+:where(.page-part):has(.program-section) + :where(.page-part) .program-section--dawn {
+  box-shadow: 0 -1px 0 var(--paper-dawn);
+}
+
+.program-section--night {
+  --edge: var(--bark);
+  --edge-ink: var(--ochre);
+  --edge-band: color-mix(in srgb, var(--bark) 80%, var(--on-dark));
+  --section-ink: var(--on-dark);
+  --section-ink-2: var(--on-dark-2);
+  --section-accent: var(--clay-300);
+  --section-line: var(--line-dark);
+  background: var(--bark);
+}
+
+/* After a section whose foot runs on into it (Section's `runsOn`: a painting already dissolving
+   into its surface), the breath between them is there: it keeps half its top padding */
+:where(.page-part):has(.program-section--runs-on) + :where(.page-part) .program-section {
+  padding-top: calc(var(--section-y) / 2);
+}
+
+/* After anything but the paper, the night reaches a pixel up, under whatever ends above it.
+   Where that is dark too (the hero, a band of night at the foot of the section before), the
+   two would each only part-cover the row of pixels they share whenever it falls on a fraction
+   of one, and the lighter ground behind would show between them as a hairline */
+:where(.page-part):not(:has(.program-section--paper)) + :where(.page-part) .program-section--night {
+  box-shadow: 0 -1px 0 var(--bark);
+}
+
+/* Under the hero, the same fine hairline as between two nights (flow-scenes.css) */
+:where(.page-part):has(.hero) + :where(.page-part) .program-section--night {
+  box-shadow:
+    0 -1px 0 var(--bark),
+    inset 0 0.5px 0 var(--night-seam);
+}
+
+.program-section__body--column {
+  max-width: var(--measure);
+  margin-inline: auto;
+}
+
+
+/* A painting along the foot (Section's `foot`), from edge to edge behind the content: its top
+   dissolves into the surface it is painted on and its foot into the section's own colour,
+   which then settles into the surface after the section (where it is one the section knows),
+   so it never meets the page at a line. The section keeps room at its foot for the painting's
+   lowest part (a share of its height, --foot-room: the dawn's mountains are its lowest third) */
+.program-section--footed {
+  --foot-h: clamp(20rem, 56.25vw, 36rem);
+  --foot-room: 0.34;
+  --foot-after: transparent;
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  /* The band's height: the design's, unless the painting's own shape says lower (below) */
+  --foot-band: var(--foot-h);
+  padding-bottom: calc(var(--section-y) + var(--foot-band) * var(--foot-room));
+}
+
+/* After a section with a painting along its foot, the painting is the breath between them (the
+   room under its words, and its own fade), so the next one keeps a third of its top padding */
+:where(.page-part):has(.program-section--footed) + :where(.page-part) .program-section {
+  padding-top: calc(var(--section-y) / 3);
+}
+
+/* A foot painting with a size (Section's `foot.width` / `height`): its band takes the
+   painting's shape across the screen, so a wide painting lies low on a laptop instead of
+   filling its height, never taller than the design's band nor lower than a phone's floor */
+.program-section--foot-shaped {
+  --foot-floor: 20rem;
+  --foot-band: min(var(--foot-h), max(var(--foot-floor), 100vw * var(--foot-shape)));
+}
+
+/* A foot painting with a focus (Section's `foot.focus`): the room reaches from its foot to a
+   breath above its subject (--foot-top, the focus's height as a share of the painting from
+   its top), so a sun risen high in the painting lies clear under the words */
+.program-section--foot-focused {
+  --foot-breath: 0.1;
+  --foot-room: calc(1 - var(--foot-top) + var(--foot-breath));
+}
+
+:where(.page-part):has(+ :where(.page-part) .program-section--paper) .program-section--footed {
+  --foot-after: var(--paper);
+}
+
+:where(.page-part):has(+ :where(.page-part) .program-section--sand) .program-section--footed {
+  --foot-after: var(--paper-2);
+}
+
+:where(.page-part):has(+ :where(.page-part) .program-section--dawn) .program-section--footed {
+  --foot-after: var(--paper-dawn);
+}
+
+:where(.page-part):has(+ :where(.page-part) .program-section--night) .program-section--footed {
+  --foot-after: var(--bark);
+}
+
+/* Before the night, the painting runs down to its foot rather than fading into its own paper,
+   and the night comes up over its last stretch, slowly at first: the mountains darken into the
+   night as at dusk. (Faded into the cream first, the join passed through a band of grey) */
+:where(.page-part):has(+ :where(.page-part) .program-section--night) .program-section--footed .program-section__foot {
+  -webkit-mask-image: linear-gradient(transparent, #000 30%);
+  mask-image: linear-gradient(transparent, #000 30%);
+}
+
+:where(.page-part):has(+ :where(.page-part) .program-section--night) .program-section--footed::after {
+  height: calc(var(--section-y) * 1.5);
+  background: linear-gradient(transparent, color-mix(in srgb, var(--bark) 70%, transparent) 55%, var(--bark));
+}
+
+.program-section__foot {
+  position: absolute;
+  z-index: -1;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  width: 100%;
+  height: var(--foot-band);
+  object-fit: cover;
+  object-position: var(--foot-x, 50%) 100%;
+  -webkit-mask-image: linear-gradient(transparent, #000 30%, #000 92%, transparent);
+  mask-image: linear-gradient(transparent, #000 30%, #000 92%, transparent);
+  pointer-events: none;
+}
+
+.program-section--footed::after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: calc(var(--section-y) * 0.75);
+  background: linear-gradient(transparent, var(--foot-after));
+  pointer-events: none;
+}

@@ -1,0 +1,13 @@
+---
+import { NEAR } from '#lib/near.js';
+import { readSection } from '#lib/readSection.js';
+import FaqAsk from './FaqAsk.jsx';
+import { faq } from './faq.js';
+
+const { design, content, props } = await readSection(Astro, faq);
+const Study = Astro.locals.study;
+---
+
+<div class="page-part">
+  {Study ? <Study kind={faq} design={design} content={content} /> : <FaqAsk client:visible={NEAR} {...props} />}
+</div>

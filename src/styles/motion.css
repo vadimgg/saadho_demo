@@ -1,0 +1,98 @@
+/*
+  Motion shared across components. Registered custom properties live here, once,
+  so any component can animate them no matter which stylesheets a page loads.
+*/
+
+/* The colour bloom's radius (nav panel photos and links, menu photos): registered so
+   it animates smoothly instead of jumping */
+@property --bloom {
+  syntax: '<percentage>';
+  inherits: false;
+  initial-value: 0%;
+}
+
+/* How far a held scene's light reaches across it (the transmission's steps): registered so
+   it eases as each step deepens the light */
+@property --reach {
+  syntax: '<percentage>';
+  inherits: false;
+  initial-value: 54%;
+}
+
+/* A ripple's radius (the phone menu opening from its button, Donate's sheet spreading
+   from the pill, Donate's pulse in the phone menu): registered so it widens smoothly */
+@property --rip {
+  syntax: '<length>';
+  inherits: false;
+  initial-value: 0px;
+}
+
+/* How far a brush wash has painted its way across a surface (the bar's ink card,
+   components/nav/tabbar/trays/tray-ink.css): registered so the wash travels smoothly */
+@property --wash {
+  syntax: '<percentage>';
+  inherits: false;
+  initial-value: 0%;
+}
+
+/* A second ripple following the first (Donate's paper behind its clay, where one
+   element needs both: the header marks' cream twins, PulseEcho) */
+@property --rip-trail {
+  syntax: '<length>';
+  inherits: false;
+  initial-value: 0px;
+}
+
+/* The bottom bar's painted look (tabbar-brush.css): colours that change with the
+   bar's tone inside a gradient, where only a registered colour can ease from one to the other.
+   The glass's milkier foot in the light tone; the light across the icons' paint, at their top
+   and their foot. Inherited: set on the bar, eased on the pane or icon that draws them */
+@property --brush-glass-foot {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: transparent;
+}
+
+@property --brush-sheen-lit {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: transparent;
+}
+
+@property --brush-sheen-deep {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: transparent;
+}
+
+/* A ripple widening to its reach (--pr), and one following it. Donate's pulse in the
+   phone menu (MenuPulse) and the header marks' cream twins (PulseEcho) play these same
+   ripples at the same pace, so they stay in step. */
+@keyframes ripple-out {
+  to {
+    --rip: var(--pr);
+  }
+}
+
+@keyframes ripple-trail {
+  to {
+    --rip-trail: var(--pr);
+  }
+}
+
+/* A line written in: it arrives in warm gold and a little soft, then settles, over most of the
+   play, to its own colour (the bar's cards: tray-ink.css and the layouts that write their lines
+   as it does). Played on the words, with fill-mode backwards, so once written a link's own
+   colour and hover are untouched; the blur stays on small words */
+@keyframes ink-write {
+  from {
+    opacity: 0;
+    color: var(--ink-gold);
+    filter: blur(2px);
+  }
+  22% {
+    opacity: 1;
+    color: var(--ink-gold);
+    filter: blur(1.2px);
+  }
+}

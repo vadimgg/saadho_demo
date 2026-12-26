@@ -1,0 +1,13 @@
+---
+import { NEAR } from '#lib/near.js';
+import { readSection } from '#lib/readSection.js';
+import VoicesCarousel from './VoicesCarousel.jsx';
+import { voices } from './voices.js';
+
+const { design, content, props } = await readSection(Astro, voices);
+const Study = Astro.locals.study;
+---
+
+<div class="page-part">
+  {Study ? <Study kind={voices} design={design} content={content} /> : <VoicesCarousel client:visible={NEAR} {...props} />}
+</div>

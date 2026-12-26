@@ -1,0 +1,13 @@
+---
+import { NEAR } from '#lib/near.js';
+import { readSection } from '#lib/readSection.js';
+import FlowScenes from './FlowScenes.jsx';
+import { flow } from './flow.js';
+
+const { design, content, props } = await readSection(Astro, flow);
+const Study = Astro.locals.study;
+---
+
+<div class="page-part">
+  {Study ? <Study kind={flow} design={design} content={content} /> : <FlowScenes client:visible={NEAR} {...props} />}
+</div>

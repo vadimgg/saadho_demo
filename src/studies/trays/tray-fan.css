@@ -1,0 +1,145 @@
+/* =========================================================
+   fan (TrayFan.jsx): the card's lines fan out from the tab and settle into the column.
+
+   A quick-select wheel opening into a list (Ghost of Tsushima's stance wheel, the ability
+   wheel in Zelda: Tears of the Kingdom, Sky's emote ring), toned right down; the card itself
+   opens as iOS menus do, scaled out of what you pressed.
+
+   Opening, the paper grows out of the tab (--rip-x, --rip-y: useTrayPlace) from a little
+   smaller, opaque early so the page never shows through it for long; its shadow, a layer of
+   its own, gathers once it is opaque. Its lines wait gathered toward the tab, each turned
+   about it (its pivot: useTrayFan), the farther from the tab the more (--fan-reach), and a
+   touch smaller. They swing up into the column one after another, nearest first, at a sheet's
+   pace: a soft start and a long settle, nothing passing its place. Closing, they fold back
+   toward the tab, the farthest first, fading as they go; then the card gathers into the tab.
+
+   They all lean one way, their tops to the right: toward the free end of their left-aligned
+   words (a row's arrow shows only as you reach for it), so no word is pushed past the card's
+   leading edge wherever the card stands. Over a tab right of the middle (Teachings, its card
+   against the gutter) that is toward the tab, so the lines seem to swing out of it.
+   The paper clips them (it scrolls), which keeps every line on the card: only a line as wide
+   as the card (an editor's long name) reaches its edge, and slides out from under it, still
+   faint, as it settles.
+
+   Reduced motion: every turn and change of size is scaled by --motion, so nothing turns,
+   shrinks or grows; the card fades where it stands, its lines fade in where they rest.
+   ========================================================= */
+
+.tab-tray--fan {
+  /* Geometry: how far the farthest line is turned while gathered (the nearer ones less:
+     --fan-reach) and how much smaller the lines and the card are then */
+  --fan-turn: 6deg;
+  --fan-line-shrink: 0.04;
+  --fan-card-shrink: 0.08;
+  /* Choreography: the lines swing in with the paper, nearest first (--stagger apart), and the
+     shadow gathers once the paper is opaque. Leaving, the lines fold farthest first, a little
+     quicker; the card gathers as the last of them go, its shadow lifting first, and its paper
+     clears only at the end (--clear-at). It is let go once it has */
+  --line-show: 360ms;
+  --shadow-at: 180ms;
+  --fold-gap: 20ms;
+  --line-fold: 360ms;
+  --line-hide: 260ms;
+  --gather-at: 120ms;
+  --clear-at: calc(var(--gather-at) + var(--dur-fold) - var(--dur-press));
+  --tray-leave: calc(var(--gather-at) + var(--dur-fold));
+}
+
+/* ---------- The card: its paper, and its shadow under it, grow out of the tab ---------- */
+.tab-tray--fan .tab-tray__paper,
+.tab-tray--fan::after {
+  transform-origin: var(--rip-x, 50%) var(--rip-y, 100%);
+  scale: calc(1 - var(--fan-card-shrink) * var(--motion));
+}
+
+.tab-tray--fan .tab-tray__paper {
+  /* Its lines measure their places from it (useTrayFan) */
+  position: relative;
+  opacity: 0;
+  /* Opaque while it gathers, clearing in a moment once it has: the page never lingers behind
+     it half seen, going as coming */
+  transition:
+    scale var(--fold) var(--gather-at),
+    opacity var(--dur-press) var(--ease-tone) var(--clear-at);
+}
+
+.tab-tray--fan.is-open .tab-tray__paper {
+  scale: 1;
+  opacity: 1;
+  transition:
+    scale var(--dur-slow) var(--ease-unfold),
+    opacity var(--dur-press) var(--ease);
+}
+
+/* The card's hairline edge and soft shadow (a drop card's), on a layer of its own: under a
+   paper still clearing, a shadow would show through it as a grey haze */
+.tab-tray--fan::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: var(--tray-r);
+  box-shadow: var(--shadow-pop);
+  opacity: 0;
+  transition:
+    scale var(--fold) var(--gather-at),
+    opacity var(--dur) var(--ease-tone) var(--gather-at);
+}
+
+.tab-tray--fan.is-open::after {
+  scale: 1;
+  opacity: 1;
+  transition:
+    scale var(--dur-slow) var(--ease-unfold),
+    opacity var(--dur-slow) var(--ease-tone) var(--shadow-at);
+}
+
+/* ---------- Its lines: gathered toward the tab, turned about it ----------
+   (--i: each line's place, the section's name -1 and a group's title its first row's; --n:
+   how many pages). Leaving, they fold back the farthest first, faded before the fold ends.
+   Each state names its own motion (--fan-lines); the section's name keeps its change of
+   colour as you reach for it (tab-tray.css) */
+.tab-tray--fan :is(.tab-tray__head, .tab-tray__label, .tab-tray__links li, .tab-tray__more) {
+  transform-origin: var(--pivot-x, 50%) var(--pivot-y, 100%);
+  rotate: calc(var(--fan-turn) * var(--fan-reach, 1) * var(--motion));
+  scale: calc(1 - var(--fan-line-shrink) * var(--motion));
+  opacity: 0;
+  --fan-go: calc((var(--i, 0) + 1) * var(--fold-gap));
+  --fan-lines:
+    rotate var(--line-fold) var(--ease-fold) var(--fan-go),
+    scale var(--line-fold) var(--ease-fold) var(--fan-go),
+    opacity var(--line-hide) var(--ease-tone) var(--fan-go);
+  transition:
+    var(--fan-lines),
+    color var(--dur) var(--ease);
+}
+
+/* Open: they swing up into the column, the nearest first (the helpful line, the last page),
+   the section's name last */
+.tab-tray--fan.is-open :is(.tab-tray__head, .tab-tray__label, .tab-tray__links li, .tab-tray__more) {
+  rotate: 0deg;
+  scale: 1;
+  opacity: 1;
+  --fan-go: calc((var(--n) - var(--i, 0)) * var(--stagger));
+  --fan-lines:
+    rotate var(--unfold) var(--fan-go),
+    scale var(--unfold) var(--fan-go),
+    opacity var(--line-show) var(--ease-tone) var(--fan-go);
+}
+
+/* ---------- Replaced: another tab's card opening straight over it ----------
+   (data-leave, useTrayFan). It gives way at once rather than folding beneath the new card, so
+   two fans never play together: its lines fade where they stand (turned back unseen, once
+   faded), and its paper, under the new one, clears once that is opaque */
+.tab-tray--fan[data-leave='switch']:not(.is-open) {
+  --gather-at: 0ms;
+  --clear-at: var(--dur-quick);
+  --tray-leave: calc(2 * var(--dur-quick));
+}
+
+.tab-tray--fan[data-leave='switch']:not(.is-open) :is(.tab-tray__head, .tab-tray__label, .tab-tray__links li, .tab-tray__more) {
+  --fan-lines:
+    rotate 0s linear var(--dur-quick),
+    scale 0s linear var(--dur-quick),
+    opacity var(--dur-quick) var(--ease-tone);
+}

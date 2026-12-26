@@ -1,0 +1,196 @@
+/*
+  Saadho colour theme: every colour the site wears, in one place.
+  Earth palette: cream paper, sand, clay (from the logo), ochre, moss, bark.
+
+  Two tiers live here:
+    palette  the raw colours (--clay-600, --paper, --ink…)
+    roles    what a colour or recipe is for (--on-clay, --clay-outline, --frost-*,
+             --glass-*…), built from the palette and shared by more than one component
+  Roles are built from the palette with var() and color-mix(), so a theme that changes the
+  palette (on :root, as these are) changes them with it.
+
+  Fixed by the brand and the pictures, whatever the theme:
+    --clay-600       the logo's rust
+    --paper-painted  the paper the footer's valley is painted on (its own colours are baked
+                     into the painting); a page whose --paper is this runs into it unseen
+    --night-painted  the dark a passage's painted backdrop is painted in, likewise
+
+  In component CSS, colours come from here. A one-off transparency is fine as
+  color-mix(in srgb, var(--token) N%, transparent).
+*/
+:root {
+  /* Surfaces */
+  --paper: #f7f1e7;        /* page background, warm cream */
+  --paper-2: #f0e6d6;      /* alternate section, sand */
+  --paper-3: #e8dbc6;      /* deeper sand, placeholders */
+  --paper-sheet: #faf6ef;  /* a sheet laid over the page: the header's open sheet, drop cards */
+  --paper-painted: #fef2dc; /* the sheet the footer's valley is painted on (PAPER in saadho-animations/footer/build.py) */
+  /* The warm peach paper the dawn paintings come to: the night's daybreak at the flow's foot
+     and the poem's mountains (Mahashivratri, ref/paintings), between their #FADDC3 and
+     #FDDEBF; the dawn surface (Section) is this, so the two meet on it unseen */
+  --paper-dawn: #fcdec1;
+  /* The air photos dissolve into and words rest on: the page itself */
+  --mist: var(--paper);
+  /* A faint grain, so flat colour feels like handmade paper (the page; Donate's clay wave) */
+  --paper-grain: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .45  0 0 0 0 .33  0 0 0 0 .22  0 0 0 .09 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  --surface: #fffcf7;      /* cards, form fields */
+  --bark: #2d221c;         /* dark, cozy evening section */
+  --bark-2: #3b2d25;
+  /* Prototype: the dark the Shivalinga backdrop is painted in (src/paintings/linga-glow.png,
+     ProseShrine); a ground of this runs into the painting unseen. A theme whose paintings are
+     painted on a night of their own sets its own (Page themes, below) */
+  --night-painted: #271407;
+  /* The same night in shadow, the deepest hour of a moonless night (mixed in oklab so it keeps
+     its hue: a warm shade would turn it brown): the night's flow falls to it, and the scenes
+     painted for its scenes design (ref/paintings) fade into it, #0D0713 on Mahashivratri */
+  --night-deep: color-mix(in oklab, var(--night-painted), black 32%);
+
+  /* Clay: the logo colour, used for actions and emphasis */
+  --clay-50: #fbede5;
+  --clay-100: #f4dacd;
+  --clay-300: #d99a82;
+  --clay-500: #a8492e;
+  --clay-600: #8e3b2a;
+  --clay-700: #74301f;
+  --clay-tint: color-mix(in srgb, var(--clay-600) 4%, transparent);     /* faint wash inside a clay outline */
+  --clay-outline: color-mix(in srgb, var(--clay-600) 34%, transparent); /* fine clay outline: Donate, avatar circles */
+
+  /* Accents, used sparingly */
+  --ochre: #c48a3a;
+  --ochre-soft: #f1e0bf;
+  --moss: #5e6a48;
+  --moss-soft: #e1e3d1;
+  /* Watercolour pigments, as each lies on white paper */
+  --pigment-violet: #8f7fc4;
+  --pigment-rose: #e5806f;
+  --pigment-apricot: #f2a24e;
+  /* and the drawn Shivalinga's (an archived closing, src/archive/program/closing/Shivalinga),
+     which the painted bottom bar paints with too: the gold of the pool it stands in; its stone,
+     a warm umber (which warms the ink of the process path's thread); the sindoor marked down
+     it; the ash of its three bands */
+  --pigment-gold: #eba640;
+  /* The social networks' own logo colours, for a mark's hover (the footer) */
+  --brand-youtube: #ff0000;
+  --brand-instagram: #e4405f;
+  --brand-facebook: #1877f2;
+  --brand-linkedin: #0a66c2;
+  --pigment-umber: #865a24;
+  --pigment-sindoor: #e4612b;
+  --pigment-ash: #f3e0bb;
+  /* and the client's lit gold icons (the list's carousel): the orange of the light they give
+     off, as their painting lights the ground round them */
+  --pigment-ember: #ea7012;
+  /* The warm gold a line is written in before it settles to its ink (the bar's cards: the
+     ink-write motion, styles/motion.css): legible on the paper, built from the two golds so a
+     theme's ochre warms it */
+  --ink-gold: color-mix(in srgb, var(--pigment-gold), var(--ochre));
+  /* The fine gold line where one dark section meets another (the hero and the night's first
+     section, the night's first and its flow), so the two part at a line found by looking */
+  --night-seam: color-mix(in srgb, var(--pigment-gold) 16%, transparent);
+
+  /* Text */
+  --ink: #2a2019;
+  --ink-2: #5c4b40;
+  --ink-3: #87756a;
+  --on-dark: #f6ede1;
+  --on-dark-2: #cdbba9;
+  --cream-light: #fff8f0;         /* the brightest cream */
+  --on-clay: var(--cream-light);  /* text on a clay fill */
+
+  /* Lines */
+  --line: #e7dccc;
+  --line-strong: #d2c1aa;
+  --line-dark: color-mix(in srgb, var(--on-dark) 16%, transparent);
+  --edge-soft: rgba(120, 90, 60, 0.08);  /* a faint warm edge where glass or a card meets the page */
+  --ring-focus: 0 0 0 4px color-mix(in srgb, var(--clay-500) 12%, transparent);  /* a form field you're typing in */
+
+  /* Over photos */
+  --shade: #140e0a;  /* deep warm shade: scrims and glows that lift cream text off a photo */
+  --glow-on-photo: 0 1px 12px color-mix(in srgb, var(--shade) 40%, transparent);
+  /* Frost: a small pane of frosted glass on a photo (light buttons, the header's pills) */
+  --frost-edge: color-mix(in srgb, var(--cream-light) 40%, transparent);
+  --frost-fill: color-mix(in srgb, var(--cream-light) 10%, transparent);
+  --frost-filter: blur(12px) saturate(1.2);
+
+  /* Glass: bars floating over the page (header, phone bottom bar);
+     milky over the cream page, smoky over photos and dark sections */
+  --glass-milky: #fdf9f2;
+  --glass-smoky: #1a120c;
+  --glass-milky-filter: blur(24px) saturate(1.5) brightness(1.04);
+  --glass-smoky-filter: blur(24px) saturate(1.4);
+  /* The pane's light: a soft sheen from the top left, and its edges (a highlight above and
+     below; the milky pane also a warm hairline and a soft shadow on the page). Shared by the
+     header's glass and the section navigator's, which carries it on while it shows */
+  --glass-milky-sheen: radial-gradient(70% 160% at 12% -60%, rgba(255, 255, 255, 0.55), transparent 60%);
+  --glass-smoky-sheen: radial-gradient(70% 160% at 12% -60%, rgba(255, 240, 215, 0.14), transparent 60%);
+  --glass-milky-edges:
+    inset 0 1px 0 rgba(255, 255, 255, 0.7),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.45),
+    0 1px 0 var(--edge-soft),
+    0 14px 34px -22px rgba(45, 30, 20, 0.3);
+  --glass-smoky-edges:
+    inset 0 1px 0 rgba(255, 255, 255, 0.12),
+    inset 0 -1px 0 rgba(255, 245, 230, 0.14);
+}
+
+/*
+  Page themes. A page names its theme in its content (`theme`, lib/pageTheme.js), and the page
+  puts that name on <html> as data-theme, so the header, the page and the footer all wear it.
+  A theme changes the palette only (the paper, the night, the gold, the lines), so the roles
+  above, built from it, follow. A page whose theme has no block here wears the palette above.
+*/
+
+/* Dusk: the evening sky over the peaks. The night is the slate blue of the far ranges, the
+   gold the last light on them; the paper and sand stay the valley's warm cream. The passage's
+   Shivalinga is repainted on a slate night of its own (src/study/study.js THEME_PAINTINGS), and
+   --night-painted is that night, the slate at its edges, so the passage's ground deepens from
+   the far ranges' slate into it and the painting dissolves into its own colour. The rhythm's
+   tripundra (its last step's backdrop) is repainted too, glowing gold through slate storm clouds */
+:root[data-theme='dusk'] {
+  --paper: var(--paper-painted);
+  --paper-2: #f7e6c9;
+  --paper-3: #efdbba;
+  --paper-sheet: #fff8ea;
+  --surface: #fffbf1;
+  --bark: #222a31;
+  --bark-2: #2e3841;
+  --night-painted: #172024;
+  --ochre: #e0a640;
+  --ochre-soft: #f4ddb0;
+  --on-dark: #f5efe5;
+  --on-dark-2: #bcc3c5;
+  --line: #eeddc1;
+  --line-strong: #d9c29f;
+  --glass-milky: #fff9ec;
+  --glass-smoky: #11161b;
+}
+
+/* Nightfall: the violet night after dusk, from the Mahashivratri poster, where the warm photo
+   dissolves through bronze into plum and then a deep violet. The night is that plum-violet,
+   kept as quiet as dusk's slate; its lighter dark the same, lifted. --night-painted is the
+   poster's deeper, cooler violet under it, the dark the page's paintings are painted on (their
+   prompts name this hex: ref/paintings/), so the passage's ground deepens into
+   it and a painting dissolves into its own colour. The gold is the poster's lettering, warm
+   enough to sing on the violet and never brassy; the words on the night are cream with a
+   breath of rose, and the quieter ones the night's own lilac. The paper stays the painted
+   paper, so the footer still joins seamlessly; the sand and lines take a faint rose, so the
+   light sections belong to the violet page and stay warm cream */
+:root[data-theme='nightfall'] {
+  --paper: var(--paper-painted);
+  --paper-2: #f6e4d4;
+  --paper-3: #eed5c2;
+  --paper-sheet: #fff8ef;
+  --surface: #fffaf3;
+  --bark: #2a1c34;
+  --bark-2: #382a43;
+  --night-painted: #1d1427;
+  --ochre: #dba955;
+  --ochre-soft: #f3dfb8;
+  --on-dark: #f7efe9;
+  --on-dark-2: #c7b9c8;
+  --line: #eedccc;
+  --line-strong: #d9c0ab;
+  --glass-milky: #fff8ee;
+  --glass-smoky: #150f1c;
+}
+

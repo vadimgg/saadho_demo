@@ -1,0 +1,26 @@
+/* The welcome above the sign-in form (SignInIntro.jsx): centred, the mark in the clay's gold */
+.signin-intro {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 22px;
+  text-align: center;
+}
+
+.signin-intro__mark {
+  width: 56px;
+  height: auto;
+  margin-bottom: 4px;
+  color: var(--pigment-gold);
+}
+
+.signin-intro__title {
+  color: var(--ink);
+}
+
+.signin-intro__lede {
+  max-width: 26ch;
+  color: var(--clay-600);
+  text-wrap: balance;
+}

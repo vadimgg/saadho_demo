@@ -1,0 +1,134 @@
+/* =========================================================
+   Section panel (SectionPanel.jsx): what unfolds under a section link or Donate.
+   ========================================================= */
+
+/* ---------- Section panel ----------
+   One quiet list under the logo; the section's photo rests on the right like a
+   landscape, printed onto the paper. Each link owns its panel (so Tab moves from a
+   link into its pages); all panels sit in the same place inside the sheet.
+   The panel itself never fades (an ancestor's opacity would isolate the photo's
+   blend); its photo and rows fade on their own. Height follows the list. */
+.nav__panel {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  /* Its height follows its contents (measured for the sheet: useNavSheet), with room
+     for the photo even under a short list */
+  min-height: 260px;
+  color: var(--ink);
+  visibility: hidden;
+  transition: visibility 0s linear 480ms;
+}
+
+.nav__item.is-open .nav__panel {
+  visibility: visible;
+  transition-delay: 0s;
+}
+
+/* A list longer than the screen below the bar (a short laptop screen, or an editor's many
+   pages) scrolls in place, the photo staying beside it, so every page stays in reach; the
+   page itself doesn't scroll on past it (which would fold the sheet away) */
+.nav__panel-inner {
+  position: relative;
+  max-height: calc(100dvh - var(--nav-h));
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  padding-top: 28px;
+  padding-bottom: 28px;
+}
+
+/* ---------- The photo (BloomPhoto.jsx, bloom-photo.css) ----------
+   Printed onto the sheet's cream; short feathered edges let it meet the cream without
+   a line. Its box begins where the list ends, so the photo never sits under text. */
+.nav__panel-media {
+  --content-left: max(var(--gutter), (100% - var(--container)) / 2);
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  right: 0;
+  left: calc(var(--content-left) + var(--list-w));
+  /* Its pace: it waits for the fold to pass beneath it, so its blend never lands on the
+     page; the zoom starts a touch earlier, the colour (--bloom-delay, on .nav) just after */
+  --photo-in: 900ms var(--ease-tone) calc(var(--enter) + 40ms);
+  --photo-out: 220ms var(--ease-tone);
+  --settle-delay: calc(var(--enter) - 60ms);
+  /* Short feathered edges only: about 200px where it meets the list, a thin feather
+     top and bottom, a touch at the screen edge. The photo itself stays clear. */
+  -webkit-mask-image:
+    linear-gradient(to right, transparent 0%, rgba(0, 0, 0, 0.25) 6%, rgba(0, 0, 0, 0.6) 13%, rgba(0, 0, 0, 0.88) 19%, #000 24%, #000 94%, rgba(0, 0, 0, 0.7) 100%),
+    linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.5) 5%, #000 12%, #000 88%, rgba(0, 0, 0, 0.5) 95%, transparent 100%);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    linear-gradient(to right, transparent 0%, rgba(0, 0, 0, 0.25) 6%, rgba(0, 0, 0, 0.6) 13%, rgba(0, 0, 0, 0.88) 19%, #000 24%, #000 94%, rgba(0, 0, 0, 0.7) 100%),
+    linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.5) 5%, #000 12%, #000 88%, rgba(0, 0, 0, 0.5) 95%, transparent 100%);
+  mask-composite: intersect;
+}
+
+/* ---------- The list: one column, read top to bottom ----------
+   Rows in the page's list voice, divided by hairlines like the lists on the page
+   (ArrowList.jsx, arrow-list.css). */
+.nav__panel-links {
+  position: relative;
+  width: var(--list-w);
+  max-width: 100%;
+}
+
+/* A group's small title, in the logo's rust */
+.nav__panel-links .nav__panel-label {
+  color: var(--clay-600);
+}
+
+/* Rows settle in one after another, just behind the fold's edge as it passes them.
+   Leaving, they simply fade where they are (no drift), then reset unseen. */
+.nav__panel-links li,
+.nav__panel-label,
+.nav__panel-more {
+  opacity: 0;
+  transform: translateY(calc(8px * var(--motion)));
+  transition:
+    opacity var(--dur-quick) var(--ease-tone),
+    transform 0s linear 200ms;
+}
+
+.nav__item.is-open .nav__panel-links li,
+.nav__item.is-open .nav__panel-label,
+.nav__item.is-open .nav__panel-more {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity 560ms var(--ease-tone) calc(var(--enter) + var(--i, 0) * var(--stagger)),
+    transform 800ms var(--ease) calc(var(--enter) + var(--i, 0) * var(--stagger));
+}
+
+/* A little room after the arrow */
+.nav__panel-links a {
+  padding-right: 4px;
+}
+
+/* Each hairline is drawn in from the left as its row arrives (the line above a row, half
+   a step ahead of it); leaving, it resets unseen once the rows have faded */
+.nav__panel-links li + li::before {
+  transform: scaleX(0);
+  transition: transform 0s linear 200ms;
+}
+
+.nav__item.is-open .nav__panel-links li + li::before {
+  transform: none;
+  transition: transform var(--dur-draw) var(--ease) calc(var(--enter) + (var(--i, 0) - 0.5) * var(--stagger));
+}
+
+/* The line under the list ("Not sure where to begin? Program Finder"): its look and its
+   hover are MoreLink's (more-link.css); here, only where it sits */
+.nav__panel-more {
+  position: relative;
+  margin-top: 14px;
+}
+
+/* Reduced motion: the hairlines are simply there, arriving with their rows' fade */
+@media (prefers-reduced-motion: reduce) {
+  .nav__panel-links li + li::before {
+    transform: none;
+  }
+}

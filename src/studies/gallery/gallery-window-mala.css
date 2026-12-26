@@ -1,0 +1,196 @@
+/* The window gallery with a mala for its count, the title written with light
+   (GalleryWindowMala.jsx): the head, the stage (WindowStage, window-stage.css), the caption,
+   and the mala between its arrows (MalaCount, mala-count.css). */
+
+.gallery-window-mala {
+  /* The head, as the section arrives. The brush paints the rule under the title (the
+     Ornament's own pace); the light sets off over the title once the brush is on its way and
+     passes over it slowly, on the curve ink is drawn with; the opening line fades in as the
+     light goes on */
+  --mala-title-at: var(--dur-draw);
+  --mala-title-sweep: calc(var(--dur-settle) * 1.5);
+  --mala-intro: var(--dur-bloom) var(--ease-tone) var(--dur-bloom);
+  /* The caption, on each move. The new one is written in part way through the stage's move,
+     so it arrives with its photo (after a hand lets the stage go, part way through what is
+     left of it: --mala-release); the light passes over it a little quicker than over the
+     title, the words drifting this far toward their place. The old one fades at once */
+  --mala-caption-at: calc(var(--dur-settle) * 0.6);
+  --mala-caption-in: calc(var(--dur-settle) * 0.66);
+  --mala-caption-out: var(--dur-quick);
+  --mala-drift: 6px;
+  /* The section is the stage's measure (WindowStage), and the stage runs past the page's
+     edges, cut at the screen's */
+  container-type: inline-size;
+  overflow-x: clip;
+}
+
+/* ---------- The head ---------- */
+
+.gallery-window-mala__head {
+  max-width: var(--measure);
+  margin: 0 auto var(--section-head-gap);
+  text-align: center;
+}
+
+/* The opening line is drawn under the rule, outside SectionHead, so the head's gap follows it */
+.gallery-window-mala__heading {
+  margin-bottom: 0;
+}
+
+/* The rule under the title, in the clay of the night's labels: painted on as the head arrives
+   (the Ornament's drawn) */
+.gallery-window-mala__rule {
+  margin: var(--section-title-gap) auto 0;
+  color: var(--section-accent);
+}
+
+/* The title, written with light. Dark until the head arrives; then a soft sweep of light
+   passes over it from the left: a mask whose feathered edge (a fifth of its length, a half of
+   the title's) crosses the title, so the words come up as the light reaches them, never cut.
+   The title is one span across its lines, so a title that wraps is lit line after line, in the
+   order it is read (its lines' boxes, which the mask is laid over, hold their letters whole, and
+   no padding: it would reach into the next line's) */
+.gallery-window-mala__title {
+  /* The light's own warmth where it is passing: the words written in gold at its edge, settling
+     to their ink behind it (ink-gold, as a line written in elsewhere), laid with the mask */
+  --mala-glint: linear-gradient(to right, var(--section-ink) 0 26%, var(--ink-gold) 42% 50%, var(--section-ink) 62%);
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+
+.gallery-window-mala__head:not(.is-lit) .gallery-window-mala__title {
+  opacity: 0;
+}
+
+.gallery-window-mala__head.is-lit .gallery-window-mala__title {
+  animation: gallery-window-mala-light var(--mala-title-sweep) var(--ease-calm) var(--mala-title-at) backwards;
+}
+
+.gallery-window-mala__intro {
+  opacity: 0;
+}
+
+.gallery-window-mala__head.is-lit .gallery-window-mala__intro {
+  opacity: 1;
+  transition: opacity var(--mala-intro);
+}
+
+/* Reached unseen, the head is shown as it is: transitions stop by the site's policy (base.css),
+   and the light's play with them */
+.gallery-window-mala__head[data-arrived='still'] .gallery-window-mala__title {
+  animation: none;
+}
+
+@keyframes gallery-window-mala-light {
+  from {
+    mask-image: linear-gradient(to right, #000 0 40%, transparent 60%);
+    mask-size: 250% 100%;
+    mask-repeat: no-repeat;
+    mask-position: 100% 0;
+    color: transparent;
+    background-image: var(--mala-glint);
+    background-size: 250% 100%;
+    background-repeat: no-repeat;
+    background-position: 100% 0;
+  }
+  to {
+    mask-image: linear-gradient(to right, #000 0 40%, transparent 60%);
+    mask-size: 250% 100%;
+    mask-repeat: no-repeat;
+    mask-position: 0 0;
+    color: transparent;
+    background-image: var(--mala-glint);
+    background-size: 250% 100%;
+    background-repeat: no-repeat;
+    background-position: 0 0;
+  }
+}
+
+/* ---------- The caption ----------
+   Every caption in one place, the longest setting its room, so the mala under it keeps still;
+   only the centre photo's is seen. The new one is written in, the light passing over it from
+   the side its photo came from, the words drifting the last few pixels into place; the old one
+   fades at once */
+.gallery-window-mala__captions {
+  display: grid;
+  max-width: var(--measure);
+  margin: var(--section-text-gap) auto 0;
+  text-align: center;
+}
+
+.gallery-window-mala__caption {
+  grid-area: 1 / 1;
+  margin: 0;
+  color: var(--section-ink-2);
+  text-wrap: balance;
+  opacity: 0;
+  transition: opacity var(--mala-caption-out) var(--ease-tone);
+}
+
+.gallery-window-mala__caption.is-shown {
+  --mala-caption-wait: calc(var(--mala-caption-at) * var(--mala-release, 1));
+  opacity: 1;
+  transition: opacity var(--mala-caption-in) var(--ease-tone) var(--mala-caption-wait);
+  animation: gallery-window-mala-write-on var(--mala-caption-in) var(--ease-calm) var(--mala-caption-wait) backwards;
+}
+
+.gallery-window-mala__caption.is-shown[data-from='back'] {
+  animation-name: gallery-window-mala-write-back;
+}
+
+/* Reached unseen, the first caption is simply there (its fade stops by the site's policy) */
+.gallery-window-mala__captions[data-arrived='still'] .gallery-window-mala__caption {
+  animation: none;
+}
+
+/* Going on: lit from the left, the words coming the last few pixels from the right with their
+   photo. Going back: the mirror */
+@keyframes gallery-window-mala-write-on {
+  from {
+    mask-image: linear-gradient(to right, #000 0 40%, transparent 60%);
+    mask-size: 250% 100%;
+    mask-repeat: no-repeat;
+    mask-position: 100% 0;
+    translate: calc(var(--mala-drift) * var(--motion)) 0;
+  }
+  to {
+    mask-image: linear-gradient(to right, #000 0 40%, transparent 60%);
+    mask-size: 250% 100%;
+    mask-repeat: no-repeat;
+    mask-position: 0 0;
+    translate: none;
+  }
+}
+
+@keyframes gallery-window-mala-write-back {
+  from {
+    mask-image: linear-gradient(to left, #000 0 40%, transparent 60%);
+    mask-size: 250% 100%;
+    mask-repeat: no-repeat;
+    mask-position: 0 0;
+    translate: calc(var(--mala-drift) * var(--motion) * -1) 0;
+  }
+  to {
+    mask-image: linear-gradient(to left, #000 0 40%, transparent 60%);
+    mask-size: 250% 100%;
+    mask-repeat: no-repeat;
+    mask-position: 100% 0;
+    translate: none;
+  }
+}
+
+/* ---------- The mala ---------- */
+
+.gallery-window-mala__count {
+  margin: calc(var(--section-text-gap) * 1.5) auto 0;
+}
+
+/* Reduced motion: the light can't simply stop part way over the words, so the title fades in
+   instead, over the same stretch (the caption's play already ends at once: base.css, leaving
+   its fade) */
+@media (prefers-reduced-motion: reduce) {
+  .gallery-window-mala__head.is-lit .gallery-window-mala__title {
+    animation: none;
+    transition: opacity var(--mala-title-sweep) var(--ease-tone) var(--mala-title-at);
+  }
+}

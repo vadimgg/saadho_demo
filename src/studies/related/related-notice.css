@@ -1,0 +1,221 @@
+/* Related as a notice (RelatedNotice.jsx): the passage held in one flat card on the sand, its
+   line that stands out a clay tag at the head, and at its foot a lighter row that is the link
+   to the page. One column on a phone; the title beside the words with room. */
+
+.related-notice__frame {
+  container-type: inline-size;
+}
+
+/* Flat on the page, a shade deeper than it: set in, where the page's other cards are sheets
+   laid over it */
+.related-notice__card {
+  /* The card's margin round its words: close on a phone, so the words keep their line */
+  --notice-pad: clamp(22px, 6.5cqi, 56px);
+  max-width: 60rem;
+  margin-inline: auto;
+  padding: var(--notice-pad);
+  border-radius: var(--r-lg);
+  background: var(--paper-2);
+}
+
+/* ---------- The head ----------
+   The label and the tag on one line, at its two ends, where both fit; else one under the other */
+.related-notice__top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 24px;
+  margin-bottom: var(--section-item-gap);
+}
+
+.related-notice__eyebrow {
+  color: var(--section-accent);
+}
+
+/* The line that stands out, as a tag: the sans in the clay on a wash of it, in sentence case,
+   so it reads apart from the label's capitals beside it; a long one turns over evenly */
+.related-notice__tag {
+  padding: 5px 14px;
+  border-radius: var(--r-md);
+  background: color-mix(in srgb, var(--clay-600) 10%, transparent);
+  color: var(--clay-700);
+  text-wrap: balance;
+}
+
+.related-notice__head {
+  margin-bottom: 0;
+}
+
+.related-notice__words {
+  margin-top: var(--section-title-gap);
+}
+
+/* Its opening lines lead the words here, so they keep no gap of their own over them */
+.related-notice__lede {
+  margin-top: 0;
+}
+
+.related-notice__body {
+  color: var(--section-ink);
+}
+
+.related-notice__lede + .related-notice__body {
+  margin-top: var(--section-text-gap);
+}
+
+.related-notice__body > * + * {
+  margin-top: var(--section-para-gap);
+}
+
+/* ---------- The link's row ----------
+   A lighter row at the card's foot, the whole of it the link: the photo in its circle, the
+   page's name and line, and the link's words; under the name on a phone, on the row's far edge
+   with room */
+.related-notice__page {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas:
+    'about'
+    'link';
+  align-items: center;
+  column-gap: 16px;
+  margin-top: var(--section-item-gap);
+  padding: 16px 18px;
+  border-radius: var(--r-md);
+  background: var(--paper-sheet);
+  color: var(--section-ink);
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color var(--dur-slow) var(--ease-tone);
+}
+
+.related-notice__page--photo {
+  grid-template-columns: auto minmax(0, 1fr);
+  grid-template-areas:
+    'photo about'
+    'photo link';
+}
+
+/* The page's photograph in a circle, a hairline round it so its light edge never melts into
+   the row (BloomPhoto sizes itself by its own box) */
+.related-notice__portrait {
+  grid-area: photo;
+  position: relative;
+  width: 64px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  outline: 1px solid color-mix(in srgb, var(--ink) 12%, transparent);
+  outline-offset: -1px;
+}
+
+.related-notice__about {
+  grid-area: about;
+  display: flex;
+  flex-direction: column;
+}
+
+.related-notice__name {
+  text-wrap: balance;
+}
+
+.related-notice__text {
+  color: var(--section-ink-2);
+}
+
+/* The link's words, as a MoreLink's: clay, with the brush arrow, which follows their last
+   word wherever long words turn over */
+.related-notice__link {
+  grid-area: link;
+  margin-top: 8px;
+  color: var(--section-accent);
+  text-wrap: balance;
+  transition: color var(--dur) var(--ease);
+}
+
+.related-notice__arrow {
+  display: inline-block;
+  margin-inline-start: 4px;
+  vertical-align: middle;
+}
+
+/* Hovered or focused, the row brightens, the arrow leans on and the clay deepens; pressed, the
+   arrow pushes on */
+@media (hover: hover) {
+  .related-notice__page:hover {
+    --lean: 1;
+    background-color: var(--surface);
+  }
+
+  .related-notice__page:hover .related-notice__link {
+    color: var(--clay-700);
+  }
+}
+
+.related-notice__page:focus-visible {
+  --lean: 1;
+  border-radius: var(--r-md);
+  background-color: var(--surface);
+}
+
+.related-notice__page:focus-visible .related-notice__link {
+  color: var(--clay-700);
+}
+
+.related-notice__page:active {
+  --push: 1;
+}
+
+/* ---------- With room ----------
+   A measured card: the title on one side, the words beside it from the same line, and the
+   link's row across both, its words on its far edge */
+@container (min-width: 46rem) {
+  .related-notice__card {
+    display: grid;
+    /* The title's column holds a few words of it a line, the words' a comfortable line */
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+    grid-template-areas:
+      'top top'
+      'head words'
+      'page page';
+    column-gap: clamp(2.5rem, 6cqi, 4.5rem);
+    align-items: start;
+  }
+
+  .related-notice__top {
+    grid-area: top;
+  }
+
+  .related-notice__head {
+    grid-area: head;
+  }
+
+  .related-notice__words {
+    grid-area: words;
+    margin-top: 0;
+  }
+
+  /* With no words beside it, the title takes the card's width */
+  .related-notice__head:has(+ .related-notice__page) {
+    grid-column: 1 / -1;
+  }
+
+  .related-notice__page {
+    grid-area: page;
+    margin-top: var(--section-head-gap);
+    padding: 18px 24px;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas: 'about link';
+    column-gap: 24px;
+  }
+
+  .related-notice__page--photo {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    grid-template-areas: 'photo about link';
+  }
+
+  /* A long one turns over within a few words' width, leaving the name its room */
+  .related-notice__link {
+    max-width: 16rem;
+    margin-top: 0;
+  }
+}

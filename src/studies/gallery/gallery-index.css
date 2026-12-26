@@ -1,0 +1,430 @@
+/* A gallery as an index of the night (GalleryIndex.jsx): a page of large photos as a loose
+   cluster on the night with an index of their names, the chosen one in its light, and the
+   pages' count; beside the index on a laptop, over the chosen name on narrower screens. */
+
+.gallery-index {
+  /* The photos waiting: dimmer and quieter than the chosen one, but still a gallery to look at.
+     The site's unlit (--photo-unlit) is for a photo at a row's edge; here the whole cluster
+     waits at once, and at that the night's photos went near black (geometry of light, local) */
+  --index-unlit: brightness(0.72) saturate(0.75);
+  /* The chosen photo's lamplight reaches past the cluster's edge: cut at the screen's, never a
+     sideways scroll */
+  overflow-x: clip;
+}
+
+.gallery-index__frame {
+  /* The dot before each name, and the room between it and the name (geometry: the brush dot at
+     its own size, a little wider apart than the reference's square, so it reads as a mark) */
+  --mark-w: 8px;
+  --mark-gap: 14px;
+  /* Between the names: wider than inside one (its caption to its label), so each reads as one */
+  --entry-gap: calc(var(--section-item-gap) * 0.75);
+  /* The chosen photo's lift off the night: a breath, no more (× --motion) */
+  --lift: 4px;
+  /* How far the chosen photo's lamplight reaches past it, as a share of its size, so it shows
+     in the gaps of night round it and fades before the next photo's far edge; round a large
+     photo no further than a small one's, a lamp's reach (geometry) */
+  --spill: 0.3;
+  --spill-most: 4.5rem;
+  /* How dark the night's veil lies on a photo before the section arrives, and on a page's
+     photos as it goes */
+  --veil: 0.7;
+  /* The arrival's wave, and a page coming in: how long each photo waits after the one before */
+  --pace: calc(var(--dur-bloom) / 5);
+  /* A page turning: how long the page going takes to sink into the night, before the next
+     comes up out of it; and when the names coming in begin to show, once the names going have
+     mostly faded, so the two are never read one over the other */
+  --out: var(--dur-slow);
+  --names-in: calc(var(--dur-slow) * 0.6);
+  /* The tallest the photos stand: a page's photos all in the screen at once under the header,
+     with a little room (geometry) */
+  --stage-most: calc(100svh - var(--nav-h) - 6rem);
+  container: gallery-index / inline-size;
+}
+
+.gallery-index__head {
+  max-width: var(--measure);
+}
+
+/* ---------- The photos ----------
+   Every page's cluster one over another on one stage, as tall as the tallest page (or the
+   screen allows: then narrower), so nothing round it moves as they turn. Each photo's place is
+   worked out from the photos' shapes (indexCluster.js) as shares of the stage's width, so it
+   only scales: the close lay under the index (--close-*), the loose beside it (below) */
+.gallery-index__stage {
+  --stage-h: var(--close-h);
+  position: relative;
+  isolation: isolate;
+  width: min(100%, var(--stage-most) / var(--stage-h));
+  margin-inline: auto;
+  aspect-ratio: 1 / var(--stage-h);
+  /* A finger swept across the photos turns the page (useIndexPages); up and down still scroll */
+  touch-action: pan-y;
+}
+
+.gallery-index__cluster {
+  position: absolute;
+  inset: 0;
+}
+
+/* Not a link: no pointer; a click, a tap or a rest of the mouse chooses it. A page not on show
+   has gone into the night: its photos faded out and out of reach (inert) */
+.gallery-index__place {
+  --x: var(--close-x);
+  --y: var(--close-y);
+  --w: var(--close-w);
+  position: absolute;
+  left: calc(var(--x) * 100%);
+  top: calc(var(--y) / var(--stage-h) * 100%);
+  width: calc(var(--w) * 100%);
+  opacity: 0;
+  visibility: hidden;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    opacity var(--out) var(--ease-tone),
+    visibility 0s linear var(--out);
+}
+
+/* On show: each comes up out of the night in its turn, once the page going has gone (the first
+   page is simply there, and the arrival brings it into the light) */
+.gallery-index__cluster.is-current .gallery-index__place {
+  --wait: calc(var(--out) + var(--i) * var(--pace));
+  opacity: 1;
+  visibility: visible;
+  transition:
+    opacity var(--dur-slow) var(--ease-tone) var(--wait),
+    visibility 0s;
+}
+
+/* Whatever arrives in the arrival's wave waits only its turn: its place on the page times the
+   pace */
+.gallery-index__frame[data-phase='wave'] :is(.gallery-index__place, .gallery-index__entry) {
+  --wait: calc(var(--i) * var(--pace));
+}
+
+/* Whole in its own shape (a photo sent without its size is taken as 3:2, framed by its
+   position); a plate of the night a shade lighter until it loads; unlit until chosen */
+.gallery-index__glimpse {
+  position: relative;
+  display: block;
+  transition: translate var(--dur-settle) var(--ease-settle);
+}
+
+.gallery-index__photo {
+  display: block;
+  height: auto;
+  aspect-ratio: var(--shape);
+  border-radius: var(--r-sm);
+  background: var(--bark-2);
+  filter: var(--index-unlit);
+  -webkit-user-drag: none;
+  transition: filter var(--dur-settle) var(--ease-tone);
+}
+
+/* Chosen, it comes into its light, standing a breath forward; in the arrival's wave, every
+   photo of the page comes into its light, one after another */
+.gallery-index__place.is-chosen .gallery-index__photo {
+  filter: none;
+  transition: filter var(--dur-bloom) var(--ease-bloom);
+}
+
+.gallery-index__place.is-chosen .gallery-index__glimpse {
+  translate: 0 calc(var(--lift) * -1 * var(--motion));
+}
+
+.gallery-index__frame[data-phase='wave'] .gallery-index__cluster.is-current .gallery-index__photo {
+  filter: none;
+  transition: filter var(--dur-bloom) var(--ease-bloom) var(--wait, 0s);
+}
+
+/* The night over a photo until the section arrives, and over a page's photos as it goes,
+   lifting as each comes into its light (lifted at once when reached unseen: data-arrived) */
+.gallery-index__veil {
+  position: absolute;
+  inset: 0;
+  border-radius: var(--r-sm);
+  background: var(--bark);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--dur-bloom) var(--ease-bloom) var(--wait, 0s);
+}
+
+.gallery-index__veil.is-veiled {
+  opacity: var(--veil);
+  transition: opacity var(--out) var(--ease-tone);
+}
+
+/* Its lamp: a warm pool behind it, about its own shape and reaching past it on every side, so
+   it shows in the gaps of night round it; lit only round the chosen photo. Beneath every photo
+   (the stage holds the stacking), so it never tints a neighbour */
+.gallery-index__lamp {
+  position: absolute;
+  inset: calc(min(var(--spill) * 100%, var(--spill-most)) * -1);
+  pointer-events: none;
+  --lamp-reach: 100%;
+  --lamp-shape: var(--shape);
+  --lamp-glow: 30%;
+  --lamp-glow-mid: 15%;
+  --lamp-mid-at: 62%;
+  --lamp-kindle: var(--dur-bloom) var(--ease-bloom);
+}
+
+/* ---------- The index ----------
+   Every page's names one over another in one place, as tall as the longest, so the count under
+   them holds still as the pages turn; the page going fading as the page coming shows */
+.gallery-index__leaves {
+  display: grid;
+}
+
+.gallery-index__leaf {
+  grid-area: 1 / 1;
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity var(--out) var(--ease-tone),
+    visibility 0s linear var(--out);
+}
+
+.gallery-index__leaf.is-current {
+  opacity: 1;
+  visibility: visible;
+  transition:
+    opacity var(--dur-slow) var(--ease-tone) var(--names-in),
+    visibility 0s;
+}
+
+/* Long words break rather than run past the column. Its dot is put down with its photo as the
+   section arrives (Ornament's --delay) */
+.gallery-index__entry {
+  overflow-wrap: break-word;
+  --delay: var(--wait, 0s);
+}
+
+/* A name: the dot, the caption beside it and the label under the caption. Choosing is all it
+   does, and resting on it does that: no pointer */
+.gallery-index__name {
+  display: grid;
+  grid-template-columns: var(--mark-w) minmax(0, 1fr);
+  column-gap: var(--mark-gap);
+  width: 100%;
+  text-align: start;
+  cursor: default;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* The focus ring clears the words on the night (its colour: base.css) */
+.gallery-index__name:focus-visible {
+  outline-offset: 6px;
+}
+
+/* One line of the name's role tall, so the dot stands on the middle of its first line */
+.gallery-index__mark {
+  display: grid;
+  place-items: center;
+  height: 1lh;
+  color: color-mix(in srgb, var(--section-ink-2) 55%, transparent);
+  transition: color var(--dur-slow) var(--ease-tone);
+}
+
+.gallery-index__dot .ornament {
+  width: var(--mark-w);
+}
+
+.gallery-index__caption {
+  color: var(--section-ink-2);
+  transition: color var(--dur-slow) var(--ease-tone);
+}
+
+.gallery-index__label {
+  grid-column: 2;
+  /* Close under its caption, as a part of the name */
+  margin-top: 6px;
+  color: color-mix(in srgb, var(--section-ink-2) 70%, transparent);
+  transition: color var(--dur-slow) var(--ease-tone);
+}
+
+/* Chosen: the dot lit in the accent, the name in the full ink, the label in the quieter */
+.gallery-index__entry.is-chosen .gallery-index__mark {
+  color: var(--section-accent);
+  transition: color var(--dur-bloom) var(--ease-bloom);
+}
+
+.gallery-index__entry.is-chosen .gallery-index__caption {
+  color: var(--section-ink);
+  transition: color var(--dur-bloom) var(--ease-bloom);
+}
+
+.gallery-index__entry.is-chosen .gallery-index__label {
+  color: var(--section-ink-2);
+  transition: color var(--dur-bloom) var(--ease-bloom);
+}
+
+/* ---------- Under the chosen name ----------
+   Its sentence, aligned with the name past the dot, unfolding under it as a sheet does; the
+   others folded away and out of reach (inert). Folding and unfolding in step, so the names
+   between the one closing and the one opening glide one way, once, rather than dipping and
+   coming back */
+.gallery-index__more {
+  display: grid;
+  grid-template-rows: 0fr;
+  padding-inline-start: calc(var(--mark-w) + var(--mark-gap));
+  visibility: hidden;
+  transition:
+    grid-template-rows var(--unfold),
+    visibility 0s linear var(--dur-unfold);
+}
+
+.gallery-index__entry.is-chosen .gallery-index__more {
+  grid-template-rows: 1fr;
+  visibility: visible;
+  transition:
+    grid-template-rows var(--unfold),
+    visibility 0s;
+}
+
+/* A page not on show keeps the room its first name's sentence will open into as it turns in,
+   so the names' place stands as tall before a turn as after, and nothing under it moves */
+.gallery-index__leaf:not(.is-current) .gallery-index__entry:first-child .gallery-index__more {
+  grid-template-rows: 1fr;
+}
+
+.gallery-index__more-inner {
+  min-height: 0;
+  overflow: hidden;
+  opacity: 0;
+  transition: opacity var(--dur-quick) var(--ease-tone);
+}
+
+.gallery-index__entry.is-chosen .gallery-index__more-inner {
+  opacity: 1;
+  transition: opacity var(--dur-slow) var(--ease-tone) var(--dur-quick);
+}
+
+.gallery-index__text {
+  /* A breath under the name, inside what unfolds, so it folds away with it */
+  padding-top: 10px;
+  color: var(--section-ink-2);
+  max-width: var(--measure);
+}
+
+/* The count of the pages, its first arrow drawn on the names' line: the arrow's target
+   reaches past it (StepButton's 44px round an 18px arrow; geometry) */
+.gallery-index__count {
+  margin-top: var(--section-text-gap);
+  margin-inline-start: calc(var(--mark-w) + var(--mark-gap) - 13px);
+}
+
+/* ---------- Under the photos (tablets, phones) ----------
+   The photos lead: the cluster across the column, and under it, quiet, only the chosen
+   photo's name, with its sentence, all the names in one place as tall as the longest, so the
+   count under them holds still as the light passes; the name going fades as the one coming
+   shows */
+@container gallery-index not (min-width: 56rem) {
+  .gallery-index__index {
+    margin-top: calc(var(--section-text-gap) * 1.5);
+  }
+
+  .gallery-index__leaf {
+    display: grid;
+  }
+
+  .gallery-index__entry {
+    grid-area: 1 / 1;
+    opacity: 0;
+    visibility: hidden;
+    transition:
+      opacity var(--dur-quick) var(--ease-tone),
+      visibility 0s linear var(--dur-quick);
+  }
+
+  .gallery-index__entry.is-chosen {
+    opacity: 1;
+    visibility: visible;
+    transition:
+      opacity var(--dur-slow) var(--ease-tone) var(--dur-quick),
+      visibility 0s;
+  }
+
+  /* Every sentence open where it stands, so the place keeps the longest's room; only the
+     chosen one's shows, with its name */
+  .gallery-index__entry .gallery-index__more {
+    grid-template-rows: 1fr;
+    visibility: inherit;
+    transition: none;
+  }
+
+  .gallery-index__entry .gallery-index__more-inner {
+    opacity: 1;
+    transition: none;
+  }
+
+  /* Small and quiet under the photos: a name in the serif's smallest statement (a layout
+     switching roles, so its tokens), a description in its sans as beside the index */
+  .gallery-index__entry--named :is(.gallery-index__mark, .gallery-index__caption) {
+    font: var(--font-statement-xs);
+    letter-spacing: var(--type-statement-xs-track);
+  }
+}
+
+/* ---------- Beside the index, where both fit ----------
+   The head over both; the cluster on the left, across most of the width, the photos laid
+   loose; the index on the right, from one top line, every name of the page listed */
+@container gallery-index (min-width: 56rem) {
+  .gallery-index__spread {
+    display: grid;
+    /* The index narrow, but never so narrow its names break word by word (geometry) */
+    grid-template-columns: minmax(0, 2.4fr) minmax(18rem, 1fr);
+    grid-template-areas:
+      'head head'
+      'stage index';
+    column-gap: clamp(2.5rem, 5cqi, 4.5rem);
+    align-items: start;
+  }
+
+  .gallery-index__head {
+    grid-area: head;
+  }
+
+  .gallery-index__stage {
+    --stage-h: var(--loose-h);
+    grid-area: stage;
+  }
+
+  .gallery-index__place {
+    --x: var(--loose-x);
+    --y: var(--loose-y);
+    --w: var(--loose-w);
+  }
+
+  .gallery-index__index {
+    grid-area: index;
+  }
+
+  .gallery-index__leaf {
+    display: flex;
+    flex-direction: column;
+    gap: var(--entry-gap);
+  }
+
+  .gallery-index__count {
+    margin-top: var(--section-item-gap);
+  }
+}
+
+/* Reduced motion: nothing lifts, and the sentence opens in place, fading in, rather than
+   unfolding (the names under it would travel). The arrival comes as one, and a page turning
+   is a plain cross-fade: the photos coming show as the photos going fade (the names still
+   wait for the names going to have mostly faded, so the two are never read one over the
+   other) */
+@media (prefers-reduced-motion: reduce) {
+  .gallery-index__cluster.is-current .gallery-index__place {
+    --wait: 0s;
+  }
+
+  .gallery-index__more,
+  .gallery-index__entry.is-chosen .gallery-index__more {
+    transition: visibility 0s;
+  }
+}

@@ -1,0 +1,77 @@
+/* A program page's last word as one card on the paper (ClosingCard.jsx): the invitation on a
+   sheet lit from its head, Gurudev's words under it on the page. */
+
+.closing-card {
+  padding-block: var(--section-y);
+  text-align: center;
+  color: var(--ink);
+}
+
+.closing-card__frame {
+  container-type: inline-size;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* The sheet, as the page's other cards are: a shade lighter than the paper, its edge a faint
+   warm line and a soft shadow, so it lies on the page rather than standing off it. Its room
+   grows with the screen; the light at its head stays on it (clipped) */
+.closing-card__card {
+  --card-pad: clamp(20px, 7cqi, 64px);
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  max-width: 44rem;
+  padding: var(--card-pad);
+  border-radius: var(--r-lg);
+  background: var(--paper-sheet);
+  box-shadow: 0 0 0 1px var(--edge-soft), var(--shadow-sm);
+}
+
+/* The marker at the card's head: as wide as the sheet, so its light has the room it reaches for;
+   its own room round the flame stands in for half the sheet's at the top */
+.closing-card__mark {
+  align-self: stretch;
+  margin-top: calc(var(--card-pad) / -2);
+  margin-bottom: var(--section-text-gap);
+}
+
+/* The line, a few words a line so it reads as one breath */
+.closing-card__text {
+  max-width: 18ch;
+  text-wrap: balance;
+}
+
+.closing-card__note {
+  margin-top: var(--section-title-gap);
+  max-width: var(--measure);
+  color: var(--ink-2);
+  /* A paragraph in a narrow sheet on a phone: its lines filled, only a lone last word avoided */
+  text-wrap: pretty;
+}
+
+.closing-card__cta {
+  display: flex;
+  margin-top: var(--section-item-gap);
+}
+
+/* The line under the call: smaller and quieter than the note above it */
+.closing-card__after {
+  margin-top: var(--section-title-gap);
+  max-width: var(--measure);
+  color: var(--ink-2);
+  text-wrap: balance;
+}
+
+/* His words, on the page under the card: set apart from it by a section's head gap, signed
+   under the brush in the clay */
+.closing-card__quote {
+  margin-top: var(--section-head-gap);
+  max-width: 34rem;
+  --quote-rule: var(--clay-600);
+}

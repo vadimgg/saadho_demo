@@ -1,0 +1,103 @@
+/* Verse as a chant (VerseChant.jsx): on the sand, the poem centred under its mark, each
+   line coming into full ink as it is read, the name signed between two strokes of the brush. */
+
+.verse-chant {
+  /* A line not yet read: a faint impression of its ink, there to be seen coming but not yet
+     read across the room */
+  --verse-faint: 0.22;
+  /* The breath between two lines of the poem, longer than the leading inside one, so a line
+     that wraps on a phone still reads as one line */
+  --verse-breath: 0.55em;
+  /* Wide enough that a line of verse holds one row on a laptop */
+  --verse-w: 44rem;
+  /* Where the scroll can't drive the ink: from one line coming up to the next */
+  --verse-pace: var(--dur);
+}
+
+/* The poem opens straight under its title, the standard room of a title to the line under it */
+.verse-chant__head {
+  margin-bottom: var(--section-title-gap);
+}
+
+/* ---------- The poem ---------- */
+
+.verse-chant__poem {
+  margin: 0;
+}
+
+.verse-chant__lines {
+  margin: 0;
+  color: var(--section-ink);
+  text-align: center;
+}
+
+/* A line that wraps does so evenly, two halves of one line rather than a line and a word */
+.verse-chant__line {
+  max-width: var(--verse-w);
+  margin-inline: auto;
+  text-wrap: balance;
+  overflow-wrap: break-word;
+}
+
+.verse-chant__line + .verse-chant__line {
+  margin-top: var(--verse-breath);
+}
+
+/* The first and the closing lines in the clay of the name signed under it */
+.verse-chant__line:is(:first-child, :last-child) {
+  color: var(--section-accent);
+}
+
+/* The name between the brush's two strokes, heavy beside it, drawn out from it once read */
+.verse-chant__name {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  margin-top: var(--quote-name-gap);
+  color: var(--section-accent);
+  text-align: center;
+}
+
+/* A long signature wraps in two even lines rather than pushing the strokes apart */
+.verse-chant__who {
+  min-width: 0;
+  max-width: 32em;
+  text-wrap: balance;
+}
+
+.verse-chant__rule {
+  color: color-mix(in srgb, var(--section-ink-2) 60%, transparent);
+}
+
+/* ---------- Inking the lines ----------
+   A change of light, not a movement, so it stays under reduced motion. */
+
+@supports (animation-timeline: view()) {
+  /* Driven by the reading: each line comes into full ink as it rises from low on the screen
+     to a little below its middle (VerseChant's READ_AT), and back to its impression if the
+     reader goes back up. A line is a block, so it is its own timeline's subject */
+  .verse-chant__line {
+    animation: verse-chant-ink linear both;
+    animation-timeline: view();
+    animation-range: cover 14% cover 38%;
+  }
+}
+
+@keyframes verse-chant-ink {
+  from {
+    opacity: var(--verse-faint);
+  }
+}
+
+/* Elsewhere: impressions until the poem is in view, then inked one after another */
+@supports not (animation-timeline: view()) {
+  .verse-chant__line {
+    opacity: var(--verse-faint);
+    transition: opacity var(--dur-slow) var(--ease-tone) calc(var(--i) * var(--verse-pace));
+  }
+
+  .verse-chant__lines.is-seen .verse-chant__line {
+    opacity: 1;
+  }
+}

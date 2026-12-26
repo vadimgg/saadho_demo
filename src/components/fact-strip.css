@@ -1,0 +1,111 @@
+/*
+  Facts on one hairline (FactStrip.jsx), each the same shape (value + one quiet line: .t-statement-s
+  over .t-meta).
+  Spread edge to edge with equal gaps, so the row reads evenly
+  whatever the length of each fact.
+*/
+
+.fact-strip {
+  /* The fine gold line the page's dark sections part at (theme.css) */
+  --line-c: var(--night-seam);
+  --value-c: var(--on-dark);
+  --sub-c: color-mix(in srgb, var(--on-dark) 62%, transparent);
+
+  position: relative;
+  margin: 0;
+  display: flex;
+  justify-content: space-between;
+  gap: 32px;
+  padding: 28px 0 36px;
+}
+
+/* The hairline, as its own layer so it can be drawn */
+.fact-strip::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 0.5px;
+  background: var(--line-c);
+  transform-origin: 0 50%;
+}
+
+/* Arriving (arrive): the hairline is drawn from the left, then the facts come one after
+   another. The parent says when it begins (--arrive), and may hold it at its first frame
+   until its scene is ready (--arrive-play: paused). */
+.fact-strip--arrive::before {
+  animation: fact-strip-draw var(--dur-bloom) var(--ease-calm) var(--arrive, 0s) both;
+  animation-play-state: var(--arrive-play, running);
+}
+
+.fact-strip--arrive > div {
+  animation: fact-strip-arrive var(--dur-bloom) var(--ease-bloom) both;
+  animation-delay: calc(var(--arrive, 0s) + 200ms + var(--i) * 120ms);
+  animation-play-state: var(--arrive-play, running);
+}
+
+@keyframes fact-strip-draw {
+  from {
+    opacity: 0;
+    transform: scaleX(calc(1 - var(--motion)));
+  }
+}
+
+@keyframes fact-strip-arrive {
+  from {
+    opacity: 0;
+    transform: translateY(calc(12px * var(--motion)));
+  }
+}
+
+.fact-strip > div {
+  min-width: 0;
+}
+
+.fact-strip dd {
+  margin: 0;
+  white-space: nowrap;
+}
+
+.fact-strip__value {
+  color: var(--value-c);
+}
+
+.fact-strip__sub {
+  margin-top: 6px !important;
+  color: var(--sub-c);
+}
+
+/* Phones: two rows of two, spread edge to edge. Each column is as wide as its longest fact,
+   so a fact that fits on one line keeps to it; a longer one still wraps */
+@media (max-width: 860px) {
+  .fact-strip {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, auto));
+    justify-content: space-between;
+    gap: 18px 20px;
+    padding: 20px 0 24px;
+  }
+
+  .fact-strip dd {
+    white-space: normal;
+  }
+
+  /* An odd number: the first fact, which leads, has the row to itself, so the rest pair up */
+  .fact-strip > div:first-child:nth-last-child(odd) {
+    grid-column: 1 / -1;
+  }
+
+  /* Two to a row, the values step down a size (.t-statement-xs) */
+  .fact-strip__value {
+    font-size: var(--type-statement-xs-size);
+    font-weight: var(--type-statement-xs-weight);
+    line-height: var(--type-statement-xs-lh);
+    letter-spacing: var(--type-statement-xs-track);
+  }
+
+  .fact-strip__sub {
+    margin-top: 3px !important;
+  }
+}

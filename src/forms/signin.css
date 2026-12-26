@@ -1,0 +1,219 @@
+/* Quick sign-in: compact, left-aligned fields (uses .field from satsang/form.css) */
+
+.signin {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  text-align: left;
+}
+
+/* Leaving a step: its lines fade where they are (the form itself stays, so a parent
+   that is fading the whole form in, like the header card, isn't disturbed) */
+.signin > * {
+  transition:
+    opacity 180ms var(--ease-tone),
+    transform 180ms var(--ease-tone);
+}
+
+.signin.is-leaving > * {
+  opacity: 0;
+  transform: translateY(calc(-3px * var(--motion)));
+}
+
+/* Arriving at a step: its lines settle in one after another. The last waits a little,
+   so a card growing to fit the new step has reached it first. */
+.signin--enter > * {
+  animation: signin-in 560ms var(--ease) backwards;
+}
+
+.signin--enter > :nth-child(2) {
+  animation-delay: 90ms;
+}
+
+.signin--enter > :nth-child(3) {
+  animation-delay: 260ms;
+}
+
+@keyframes signin-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+
+.signin .field input,
+.signin .field select {
+  height: 46px;
+  border-radius: 12px;
+  border-width: 1px;
+}
+
+/* Switching between them, the field settles in where the other was */
+.signin__swap {
+  animation: signin-in 460ms var(--ease) backwards;
+}
+
+/* ---------- Indian mobile: a +91 box beside the number's own ---------- */
+
+.signin__tel {
+  display: flex;
+  gap: 10px;
+}
+
+.signin__prefix {
+  display: flex;
+  align-items: center;
+  flex: none;
+  height: 46px;
+  padding: 0 18px;
+  border: 1px solid var(--line-strong);
+  border-radius: 12px;
+  background: var(--surface);
+  color: var(--ink-2);
+}
+
+/* The other way in, under the field, from its edge */
+.signin__switch {
+  align-self: flex-start;
+  margin-top: 2px;
+}
+
+.signin__switch svg {
+  transform: none;
+}
+
+.signin__link.signin__switch:hover svg {
+  transform: translateX(calc(3px * var(--motion)));
+}
+
+/* The terms, under the button */
+.signin__legal {
+  margin: 0;
+  color: var(--ink-3);
+  text-align: center;
+  text-wrap: balance;
+}
+
+.signin__legal a {
+  color: var(--clay-600);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+/* Something that can't be an Indian mobile: said kindly, with the way forward */
+.signin__hint {
+  color: var(--ink-2);
+  animation: signin-in 400ms var(--ease) backwards;
+}
+
+/* Where the code went, set a touch apart so it can be checked at a glance */
+.signin__to {
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+
+.signin .field__otp {
+  gap: 6px;
+}
+
+/* Smaller boxes, a smaller digit (geometry: satsang/form.css) */
+.signin .field__otp input {
+  height: 50px;
+  font-size: 1.25rem;
+  transition:
+    border-color 320ms var(--ease-tone),
+    box-shadow 320ms var(--ease-tone),
+    background-color 320ms var(--ease-tone);
+}
+
+/* A digit in its box: the outline firms and the box warms slightly */
+.signin .field__otp input.is-filled:not(:focus) {
+  border-color: var(--ink-3);
+  background-color: #fffaf3;
+}
+
+.signin__submit {
+  width: 100%;
+}
+
+.signin__links {
+  display: flex;
+  justify-content: space-between;
+}
+
+/* .t-meta .t-strong */
+.signin__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--clay-600);
+  border-radius: 4px;
+}
+
+.signin__link svg {
+  width: 14px;
+  height: 14px;
+  transition: transform 400ms var(--ease);
+}
+
+.signin__link:hover svg {
+  transform: translateX(calc(-3px * var(--motion)));
+}
+
+/* ---------- Signed in: a thin clay circle and check draw themselves ---------- */
+
+.signin--done {
+  flex-direction: row;
+  align-items: center;
+  gap: 14px;
+  padding-block: 6px 4px;
+}
+
+.signin__check {
+  width: 40px;
+  height: 40px;
+  flex: none;
+  fill: none;
+  stroke: var(--clay-600);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.signin__check circle {
+  stroke-width: 1;
+  stroke-dasharray: 1 1.1;
+  stroke-dashoffset: 1.02;
+  opacity: 0.55;
+  transform: rotate(-90deg);
+  transform-origin: center;
+  animation: signin-draw 900ms var(--ease-unfold) 80ms forwards;
+}
+
+.signin__check path {
+  stroke-width: 1.5;
+  stroke-dasharray: 1 1.1;
+  stroke-dashoffset: 1.02;
+  animation: signin-draw 520ms var(--ease-unfold) 520ms forwards;
+}
+
+@keyframes signin-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+/* .t-statement-s */
+.signin__done-text {
+  color: var(--ink);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .signin--enter > *,
+  .signin__swap,
+  .signin__hint,
+  .signin__check circle,
+  .signin__check path {
+    animation: none;
+    stroke-dashoffset: 0;
+  }
+}

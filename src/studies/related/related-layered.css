@@ -1,0 +1,174 @@
+/* Related, layered (RelatedLayered.jsx): the photograph as a plate on the paper and a sheet laid
+   over its edge, holding the passage and, at its foot, the page as one link. With room the
+   photograph on the far side and the sheet over its near edge, lower than it; on a phone the
+   photograph across above and the sheet over its foot. */
+
+.related-layered__frame {
+  container-type: inline-size;
+}
+
+.related-layered__spread {
+  /* The sheet's way in from the photograph's sides on a phone, and how far it lies over the
+     photograph's foot */
+  --inset: clamp(10px, 3.5cqi, 16px);
+  --overlap: clamp(2.5rem, 12cqi, 4rem);
+  max-width: 64rem;
+  margin-inline: auto;
+}
+
+.related-layered__spread--photo {
+  display: grid;
+  grid-template-columns: var(--inset) minmax(0, 1fr) var(--inset);
+}
+
+/* The plate: the photograph printed on the paper, rounded as the page's cards are (BloomPhoto
+   sizes itself by its own box) */
+.related-layered__photo {
+  grid-column: 1 / -1;
+  grid-row: 1;
+  align-self: start;
+  position: relative;
+  aspect-ratio: 4 / 3;
+  border-radius: var(--r-lg);
+}
+
+/* ---------- The sheet ----------
+   A shade lighter than the page and lifted off it by its shadow, in front of the photograph.
+   On a phone it starts its overlap above the photograph's foot (the plate is the frame's
+   width, so its height is known from it) */
+.related-layered__sheet {
+  --sheet-pad: clamp(22px, 6.5cqi, 52px);
+  position: relative;
+  max-width: 40rem;
+  margin-inline: auto;
+  padding: var(--sheet-pad);
+  border-radius: var(--r-lg);
+  background: var(--paper-sheet);
+  box-shadow: 0 0 0 1px var(--edge-soft), var(--shadow-md);
+}
+
+.related-layered__spread--photo .related-layered__sheet {
+  grid-column: 2;
+  grid-row: 1;
+  max-width: none;
+  margin-top: calc(100cqi * 3 / 4 - var(--overlap));
+}
+
+/* The head runs on into the line under it, so the words read as one passage */
+.related-layered__head {
+  margin-bottom: 0;
+}
+
+/* The line that stands out: the clay capitals of a label, on a line of its own */
+.related-layered__note {
+  margin-top: var(--section-item-gap);
+  color: var(--section-accent);
+  text-wrap: balance;
+}
+
+.related-layered__body {
+  margin-top: var(--section-text-gap);
+  color: var(--section-ink);
+  text-wrap: pretty;
+}
+
+.related-layered__body > * + * {
+  margin-top: var(--section-para-gap);
+}
+
+/* ---------- The page, at the sheet's foot ----------
+   One link: its name, its line and the link's words. Its own room reaches a little past the
+   words, so the faint wash of clay that answers the pointer has a margin round them */
+.related-layered__page {
+  /* The wash's margin round the words */
+  --page-pad: clamp(12px, 3cqi, 16px);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  margin: calc(var(--section-item-gap) + var(--section-text-gap) - var(--page-pad)) calc(var(--page-pad) * -1)
+    calc(var(--page-pad) * -1);
+  padding: var(--page-pad);
+  border-radius: var(--r-md);
+  color: var(--section-ink);
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color var(--dur-slow) var(--ease-tone);
+}
+
+.related-layered__name {
+  text-wrap: balance;
+}
+
+.related-layered__text {
+  margin-top: 4px;
+  color: var(--section-ink-2);
+}
+
+/* The link's words, as a MoreLink's: clay, with the brush arrow, which follows their last word
+   wherever long words turn over */
+.related-layered__link {
+  margin-top: var(--section-text-gap);
+  color: var(--section-accent);
+  text-wrap: balance;
+  transition: color var(--dur) var(--ease);
+}
+
+.related-layered__arrow {
+  display: inline-block;
+  margin-inline-start: 4px;
+  vertical-align: middle;
+}
+
+/* Hovered or focused, a faint wash of the clay comes up under it, the arrow leans on and the
+   clay deepens; pressed, the arrow pushes on */
+@media (hover: hover) {
+  .related-layered__page:hover {
+    --lean: 1;
+    background-color: var(--clay-tint);
+  }
+
+  .related-layered__page:hover .related-layered__link {
+    color: var(--clay-700);
+  }
+}
+
+.related-layered__page:focus-visible {
+  --lean: 1;
+  border-radius: var(--r-md);
+  background-color: var(--clay-tint);
+}
+
+.related-layered__page:focus-visible .related-layered__link {
+  color: var(--clay-700);
+}
+
+.related-layered__page:active {
+  --push: 1;
+}
+
+/* ---------- With room ----------
+   The photograph on the far side and the sheet coming in from the near one over its edge: the
+   two as tall as each other, the sheet set lower by as much as it passes below the photograph,
+   so the step between them is the same at the head and at the foot */
+@container (min-width: 52rem) {
+  .related-layered__spread--photo {
+    /* The step between the two planes */
+    --lift: clamp(3rem, 7cqi, 5rem);
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    grid-template-rows: var(--lift) auto var(--lift);
+  }
+
+  /* As tall as the sheet whatever its words, and never less than a picture's worth */
+  .related-layered__photo {
+    grid-column: 6 / -1;
+    grid-row: 1 / 3;
+    align-self: stretch;
+    aspect-ratio: auto;
+    min-height: 22rem;
+  }
+
+  .related-layered__spread--photo .related-layered__sheet {
+    grid-column: 1 / 8;
+    grid-row: 2 / 4;
+    margin-top: 0;
+  }
+}

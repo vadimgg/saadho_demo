@@ -1,0 +1,13 @@
+---
+import StudySection from './StudySection.jsx';
+
+/** A section of a study page (StudyPage.astro), in place of the page's own: its wrapper in
+    src/sections hands it the kind's definition, the design the page names and the content. */
+const { kind, design, content } = Astro.props;
+const { page } = Astro.locals;
+page.sections = (page.sections ?? 0) + 1;
+---
+
+{/* Only in the browser: what it shows is in the address, which the built page can't know, so a
+    design under study needn't match the page's HTML until it is picked */}
+<StudySection client:only="react" kind={kind.name.toLowerCase()} at={page.sections} picked={kind.designs} design={design} content={content} page={{ theme: page.theme, marks: page.marks }} />

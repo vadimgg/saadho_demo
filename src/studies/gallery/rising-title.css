@@ -1,0 +1,44 @@
+/* A title whose lines rise out of an invisible line, one after another (RisingTitle.jsx). The
+   pace between the lines, --rise-stagger, is its section's, so what follows can keep time
+   with them. */
+
+.rising-title {
+  display: block;
+}
+
+/* Before it arrives: in its place, holding its room, unseen */
+.rising-title[data-phase='waiting'] {
+  opacity: 0;
+}
+
+/* Shown whole: under reduced motion it is never split, and fades in */
+.rising-title[data-phase='shown'] {
+  transition: opacity var(--dur-bloom) var(--ease-tone);
+}
+
+/* A line, cut off just under itself, so its words rise out of an invisible line there; a
+   little room round it so no descender or overhang is cut */
+.rising-title__line {
+  display: block;
+  clip-path: inset(-0.1em -0.1em -0.2em);
+}
+
+/* Each line rises from most of its height below, at the pace of a breath (a soft start, so
+   its words are seen coming up through the line, and a long settle that never overshoots),
+   coming into its light a little ahead of its rise; the next a little after it. Never
+   rewrapped while it rises: it is the line the plain title broke at (useRisingLines) */
+.rising-title__words {
+  --rise-at: calc(var(--line) * var(--rise-stagger, 0ms));
+  display: block;
+  white-space: nowrap;
+  transition:
+    translate var(--dur-settle) var(--ease-calm) var(--rise-at),
+    opacity var(--dur-slow) var(--ease-tone) var(--rise-at);
+}
+
+@starting-style {
+  .rising-title__words {
+    opacity: 0;
+    translate: 0 calc(70% * var(--motion));
+  }
+}

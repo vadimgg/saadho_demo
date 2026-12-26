@@ -1,0 +1,9 @@
+/* The note under a schedule's call (ScheduleCall.jsx), on the section's centred axis, close
+   enough to read as the call's own */
+.schedule-call__note {
+  max-width: var(--measure);
+  margin: var(--cta-gap-below) auto 0;
+  color: var(--section-ink-2);
+  text-align: center;
+  text-wrap: balance;
+}

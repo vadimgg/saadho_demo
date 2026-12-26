@@ -1,0 +1,197 @@
+/* ---------- The question: ruled paper ----------
+   The first rule is the line that lay under Ask Gurudev; more are drawn in as you write.
+
+   Once asked, it folds: its words draw together into a line or two, on that one line, and
+   the details have the rest of the sheet. Pressing it opens the page again.
+     .is-folded    it reads as a quote (.hp-asked) instead of a page to write on
+     .is-turning   on the way between the two: both are there
+     .is-flying    its words are travelling (.hp-write__words), so neither shows its own */
+
+/* The writing is the light serif (.t-statement-s), sized to its ruled rows: geometry, so
+   its size and line-height are the page's own */
+.hp-write {
+  --hp-writing-size: 1.3125rem;
+  --row: 38px;
+  --row-asked: 32px;
+  position: relative;
+}
+
+/* One hand everywhere, so a word can leave one and land on the other */
+.hp-write textarea,
+.hp-write__mirror,
+.hp-write__words,
+.hp-asked__text {
+  font-size: var(--hp-writing-size);
+  line-height: var(--row);
+  text-wrap: wrap;
+}
+
+.hp-write textarea {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  color: var(--ink);
+  outline: none;
+  height: calc(var(--rows, 4) * var(--row));
+  overflow: hidden;
+  resize: none;
+}
+
+/* Longer than the page: no scrollbar across the rules, the words fade where there are more */
+.hp-write textarea.is-long {
+  overflow-y: auto;
+  scrollbar-width: none;
+  -webkit-mask-image: linear-gradient(transparent, #000 var(--above, 0px), #000 calc(100% - var(--below, 0px)), transparent);
+  mask-image: linear-gradient(transparent, #000 var(--above, 0px), #000 calc(100% - var(--below, 0px)), transparent);
+}
+
+.hp-write textarea.is-long::-webkit-scrollbar {
+  display: none;
+}
+
+/* Its first line lies exactly where the page's first line was */
+.hp-asked {
+  position: absolute;
+  top: 0;
+  left: 0;
+  visibility: hidden;
+  display: flex;
+  align-items: flex-end;
+  align-items: last baseline;
+  gap: 20px;
+  width: 100%;
+  padding: calc((var(--row) - var(--row-asked)) / 2) 0;
+  text-align: left;
+  border-radius: 4px;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.hp-asked:focus-visible {
+  outline-offset: 4px;
+}
+
+/* Room for a finger */
+.hp-asked::before {
+  content: '';
+  position: absolute;
+  inset: -6px 0;
+}
+
+.hp-asked__text {
+  flex: 1;
+  min-width: 0;
+  max-height: calc(2 * var(--row-asked));
+  overflow: hidden;
+  line-height: var(--row-asked);
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+
+.hp-asked__text.is-cut::after {
+  content: '…';
+}
+
+.hp-asked__edit {
+  flex: none;
+  color: var(--clay-600);
+  transition: color var(--dur) var(--ease);
+}
+
+@media (hover: hover) {
+  .hp-asked:hover .hp-asked__edit {
+    color: var(--clay-700);
+  }
+}
+
+.hp-write.is-folded textarea {
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+
+.hp-write.is-folded :is(textarea, .hp-rule) {
+  visibility: hidden;
+}
+
+.hp-write.is-folded .hp-asked {
+  position: relative;
+}
+
+.hp-write.is-folded .hp-asked,
+.hp-write.is-turning :is(textarea, .hp-asked) {
+  visibility: visible;
+}
+
+.hp-write.is-flying :is(textarea, .hp-asked__text) {
+  -webkit-text-fill-color: transparent;
+}
+
+.hp-write.is-flying .hp-asked__text::after {
+  -webkit-text-fill-color: var(--ink);
+}
+
+/* The page's words as the browser lays them out, to find where each one is */
+.hp-write__mirror {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  visibility: hidden;
+  white-space: pre-wrap;
+  overflow-wrap: break-word;
+}
+
+.hp-write__words {
+  position: absolute;
+  inset: 0;
+  color: var(--ink);
+  pointer-events: none;
+}
+
+.hp-write__words span {
+  position: absolute;
+  white-space: pre;
+}
+
+.hp-write textarea::placeholder {
+  color: var(--ink-3);
+  opacity: 1;
+}
+
+.hp-write .ink-line--writing,
+.hp-rule {
+  bottom: auto;
+  top: calc(var(--row) * (var(--i, 0) + 1) - 3px);
+}
+
+.hp-write.is-folded .ink-line--writing {
+  top: calc(100% - 3px);
+}
+
+.hp-rule {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: 1px;
+  background: var(--ink);
+  opacity: 0.16;
+  transform-origin: 0 0;
+  pointer-events: none;
+}
+
+.hp-write__error {
+  position: absolute;
+  right: 0;
+  /* On the last rule: it only shows while the page is empty */
+  bottom: 12px;
+  color: var(--clay-500);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity var(--dur) var(--ease-tone);
+}
+
+.hp-write.is-wrong .hp-write__error {
+  opacity: 1;
+}

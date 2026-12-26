@@ -1,0 +1,894 @@
+/* Flow as the night's scenes (FlowScenes.jsx): a painting glowing in the dark by each moment
+   (under it on a phone, beside it or across the thread from it with room), the moments on one
+   ember-lit thread, and the dawn at the foot running on into the section below. */
+
+.flow-scenes {
+  /* The ground: at the top the night above ends in (the passage's painted night), settling
+     across the head into the deepest hour, which holds through every moment, so each scene
+     dissolves into the one colour it is painted into (--night-deep) */
+  --scenes-dusk: var(--night-painted);
+  --scenes-night: var(--night-deep);
+  --scenes-settle: calc(var(--section-y) + 16rem);
+  /* What the dawn runs on into: the surface below (set below), the night's bark by default;
+     and the section's own ground at its very foot, under the dawn: the same, so where a
+     screen rounds the join between two pixels, the night never shows through as a line (the
+     night itself where there is no dawn) */
+  --scenes-after: var(--bark);
+  --scenes-foot: var(--scenes-night);
+
+  /* The marks' light, as in the concept: the thread and the embers are painted in their own
+     copper and gold (program/marks/), and give off the orange the lit gold icons give off; the flame
+     and a content's own marker are inked in the embers' apricot touched with it */
+  --section-accent: var(--ochre);
+  --ember: color-mix(in srgb, var(--pigment-apricot), var(--pigment-ember) 35%);
+  --ember-glow: color-mix(in srgb, var(--pigment-ember) 55%, transparent);
+
+  /* Geometry: the column the thread runs down; the thread's breadth (its painting, a few
+     pixels of paint in a little room); an ember about the heading's capitals across, a
+     content's marker a little smaller, the flame a line of the heading; the room between the
+     flame and the thread coming down to it */
+  --thread-col: 3.25rem;
+  /* A moment keyed with a drawing (`icon`) wears it on a coin: a ring round it, as wide as this */
+  --coin: 46px;
+  --stroke-w: 3px;
+  --ember-w: 28px;
+  --marker: 13px;
+  --flame: 22px;
+  --thread-clear: 1px;
+  /* How far an ember reaches along the thread either side of its middle (as it lies, slanted:
+     geometry of the painting); how long the thread takes to dim as it comes to a mark and
+     brighten as it leaves it, as the concept's does, and how far (its strength at a mark) */
+  --ember-reach: calc(var(--ember-w) * 0.2);
+  --thread-fade: 16px;
+  --thread-dim: 0.3;
+  /* The thread's painting tapers at its two ends (a share of its length: geometry of the
+     painting), which a run would show as a needle at every mark: they are cut off, so each run
+     is the stroke's even middle */
+  --thread-cut-top: 0.04;
+  --thread-cut-foot: 0.1;
+  /* The first line of a moment's name, which its mark stands beside, and a label's line */
+  --name-line: calc(var(--type-heading-l-size) * var(--type-heading-l-lh));
+  --label-line: calc(var(--type-label-size) * var(--type-label-lh) + var(--section-eyebrow-gap));
+  /* Between one moment and the next: an hour of the night apart */
+  --moment-gap: calc(var(--section-item-gap) * 1.5);
+
+  /* A scene (Prototype: the paintings' shape, 1672×941): how wide it is painted, and the share
+     of its height its subject keeps in the moment, mist to foot (geometry of the paintings).
+     On a phone about one and a half screens wide, so its subject reads at about the width of
+     the words; its subject stands a little right of the words' middle (--scene-at) */
+  --scene-shape: calc(941 / 1672);
+  --scene-w: clamp(34rem, 150vw, 44rem);
+  --scene-subject: 0.5;
+  --scene-at: 60%;
+
+  /* The dawn: how tall it rises at the foot, and how far up it reaches behind the culmination
+     (its scene, or its words), so its light rises straight out of the last moment rather than
+     after a band of night */
+  --dawn-h: clamp(30rem, 62vw, 46rem);
+  --dawn-lift: clamp(9rem, 16vw, 13rem);
+  /* How tall it is and how far it reaches up: the design's, unless the painting's own shape says
+     lower (.flow-scenes__dawn--shaped) */
+  --dawn-band: var(--dawn-h);
+  --dawn-reach: var(--dawn-lift);
+
+  /* How a moment comes as it is reached: its words up from the dark and its ember put down
+     together, then the thread runs on from the ember down toward the next moment over a long,
+     slow stroke of the brush, so the line leads the eye on rather than waiting for the reader;
+     moments reached together in sight come one after another (useArrivals), this far apart.
+     Until reached its words wait in the dark, barely seen */
+  --pace: var(--dur-draw);
+  --thread-paint: calc(var(--dur-settle) * 1.5);
+  --unlit: 0.3;
+
+  position: relative;
+  isolation: isolate;
+  /* The scenes and the dawn spread past the section's edges and are cut there, without a
+     scrollbar */
+  overflow: clip;
+  background: linear-gradient(
+    var(--scenes-dusk),
+    var(--scenes-night) var(--scenes-settle) calc(100% - var(--section-y)),
+    var(--scenes-foot)
+  );
+}
+
+.flow-scenes:has(.flow-scenes__dawn) {
+  --scenes-foot: var(--scenes-after);
+}
+
+/* The dawn runs on into the surface below it */
+:where(.page-part):has(+ :where(.page-part) .program-section--dawn) .flow-scenes {
+  --scenes-after: var(--paper-dawn);
+}
+
+:where(.page-part):has(+ :where(.page-part) .program-section--sand) .flow-scenes {
+  --scenes-after: var(--paper-2);
+}
+
+:where(.page-part):has(+ :where(.page-part) .program-section--paper) .flow-scenes {
+  --scenes-after: var(--paper);
+}
+
+/* Where the night above runs on into it, its reach a pixel up (section.css) is in its own top
+   colour, not the bark, which would underline the painted night */
+:where(.page-part):not(:has(.program-section--paper)) + :where(.page-part) .flow-scenes.program-section {
+  box-shadow: 0 -1px 0 var(--scenes-dusk);
+}
+
+/* After another night section (the passage above it, on Mahashivratri), a fine hairline along its
+   top (half a pixel, so the finest a screen can draw: one device pixel on a sharp screen): the
+   two rooms part at it */
+:where(.page-part):has(.program-section--night) + :where(.page-part) .flow-scenes.program-section {
+  /* The line stands midway between the two rooms' words: the room under it is the section's full
+     padding, as the room over it is */
+  padding-top: var(--section-y);
+  box-shadow:
+    0 -1px 0 var(--scenes-dusk),
+    inset 0 0.5px 0 var(--night-seam);
+}
+
+.flow-scenes__frame {
+  container: flow-scenes / inline-size;
+}
+
+/* ---------- The moments: a phone's, down one side ---------- */
+.flow-scenes__moments {
+  display: flex;
+  flex-direction: column;
+  gap: var(--moment-gap);
+  /* A narrow column, centred under the head, read from its left edge */
+  max-width: 28rem;
+  margin-inline: auto;
+}
+
+.flow-scenes__moment {
+  /* How long it waits once reached: a pace for each moment reached with it before it */
+  --wait: calc(max(0, var(--i) - var(--from)) * var(--pace));
+  /* Where its mark stands, down from its top: beside the middle of its name's first line
+     (below its label, when it has one); and the next moment's, for the thread to reach, and
+     how far short of it the thread stops */
+  --mark-at: calc(var(--name-line) / 2);
+  --next-at: calc(var(--name-line) / 2);
+  --next-stop: calc(var(--ember-reach) + var(--thread-clear));
+  position: relative;
+  display: grid;
+  grid-template-columns: var(--thread-col) minmax(0, 1fr);
+  grid-template-areas:
+    '.     time'
+    'mark  name'
+    '.     text'
+    'scene scene';
+  align-content: start;
+}
+
+.flow-scenes__moment:has(> .flow-scenes__time) {
+  --mark-at: calc(var(--label-line) + var(--name-line) / 2);
+}
+
+.flow-scenes__moment:has(+ .flow-scenes__moment > .flow-scenes__time) {
+  --next-at: calc(var(--label-line) + var(--name-line) / 2);
+}
+
+/* The thread runs into the culmination's flame from below its base, as a wick */
+.flow-scenes__moment:has(+ .flow-scenes__moment--culmination) {
+  --next-stop: calc(var(--flame) * 0.7 + var(--thread-clear));
+}
+
+/* ---------- The thread and its embers ----------
+   As in the concept, one line runs down from mark to mark: from a moment's ember, across the
+   moment and the gap after it, to the next one's, dimming as it comes to each mark and
+   brightening as it leaves it, so each ember sits in a little breath of night. The concept's
+   thread is stretched down that run (its painting stretches, its tapered tips cut off) and
+   painted on from the top once its moment is reached and its ember is going down */
+.flow-scenes__thread {
+  --delay: calc(var(--wait) + var(--dur-draw));
+  position: absolute;
+  left: calc(var(--thread-col) / 2 - var(--stroke-w) / 2);
+  top: calc(var(--mark-at) + var(--ember-reach) + var(--thread-clear));
+  bottom: calc(var(--next-stop) - var(--moment-gap) - var(--next-at));
+  width: var(--stroke-w);
+  overflow: clip;
+  filter: drop-shadow(0 0 3px var(--ember-glow));
+  --dim: rgb(0 0 0 / var(--thread-dim));
+  -webkit-mask-image: linear-gradient(var(--dim), #000 var(--thread-fade), #000 calc(100% - var(--thread-fade)), var(--dim));
+  mask-image: linear-gradient(var(--dim), #000 var(--thread-fade), #000 calc(100% - var(--thread-fade)), var(--dim));
+  pointer-events: none;
+}
+
+.flow-scenes__stroke {
+  display: block;
+  width: 100%;
+  height: calc(100% / (1 - var(--thread-cut-top) - var(--thread-cut-foot)));
+  max-height: none;
+  translate: 0 calc(-100% * var(--thread-cut-top));
+  opacity: 0;
+  clip-path: inset(0 0 100% 0);
+}
+
+.flow-scenes__stroke.is-drawn {
+  opacity: 1;
+  clip-path: inset(0);
+  transition:
+    clip-path var(--thread-paint) var(--ease-calm) var(--delay),
+    opacity var(--thread-paint) var(--ease-tone) var(--delay);
+}
+
+.flow-scenes__mark {
+  grid-area: mark;
+  /* Over the thread that runs through it */
+  position: relative;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  height: var(--name-line);
+  color: var(--ember);
+}
+
+/* A moment's mark: put down and lit as the moment is reached, with its words. A content's own
+   marker at its size beside a name (geometry) */
+.flow-scenes__ember {
+  --delay: var(--wait);
+  width: var(--marker);
+  filter: drop-shadow(0 0 4px var(--ember-glow));
+  --ornament-paint: var(--dur-slow);
+}
+
+/* The concept's ember, laid across the thread at its own slant: put down in one touch, as a
+   marker is */
+.flow-scenes__ember--painted {
+  width: var(--ember-w);
+  opacity: 0;
+  scale: calc(1 - 0.4 * var(--motion));
+}
+
+.flow-scenes__ember--painted.is-drawn {
+  opacity: 1;
+  scale: 1;
+  transition:
+    opacity var(--dur-slow) var(--ease-tone) var(--delay),
+    scale var(--dur-slow) var(--ease-icon) var(--delay);
+}
+
+.flow-scenes--coin {
+  /* The thread stops short of the coin, and starts clear of it, as it does the ember */
+  --ember-reach: calc(var(--coin) / 2 - 4px);
+}
+
+/* The bar's painted lotus (BarIcon) in a ring, the night's own dark within it so the thread
+   passes behind; it comes in as the ember does */
+.flow-scenes__coin {
+  display: grid;
+  place-items: center;
+  width: var(--coin);
+  aspect-ratio: 1;
+  border: 1px solid color-mix(in srgb, var(--ember) 65%, transparent);
+  border-radius: 50%;
+  background: color-mix(in oklab, var(--scenes-night), var(--ember) 12%);
+  box-shadow: 0 0 10px var(--ember-glow);
+  opacity: 0;
+  scale: calc(1 - 0.4 * var(--motion));
+}
+
+.flow-scenes__coin.is-drawn {
+  opacity: 1;
+  scale: 1;
+  transition:
+    opacity var(--dur-slow) var(--ease-tone) var(--wait),
+    scale var(--dur-slow) var(--ease-icon) var(--wait);
+}
+
+.flow-scenes__coin-icon {
+  --bar-icon-w: calc(var(--coin) * 0.8);
+}
+
+.flow-scenes__moment--culmination .flow-scenes__mark {
+  color: var(--section-accent);
+}
+
+.flow-scenes__moment--culmination .flow-scenes__ember {
+  width: var(--flame);
+  --ornament-gold: var(--ember);
+}
+
+/* In its ring, as the other moments' marks are, the flame fits the ring and the thread comes
+   to the ring as to theirs */
+.flow-scenes--coin .flow-scenes__coin .flow-scenes__ember {
+  width: calc(var(--coin) * 0.5);
+}
+
+.flow-scenes--coin .flow-scenes__moment:has(+ .flow-scenes__moment--culmination) {
+  --next-stop: calc(var(--ember-reach) + var(--thread-clear));
+}
+
+/* The culmination's words stand over the sunrise's glow, so they keep a halo of the night about
+   them to read on */
+.flow-scenes__moment--culmination :is(.flow-scenes__name, .flow-scenes__text) {
+  text-shadow: 0 0 0.75rem var(--scenes-night), 0 0 0.25rem var(--scenes-night);
+}
+
+/* ---------- The words ----------
+   A moment's time over its name, in the gold capitals of a label; its name in the serif; its
+   words close under it. Until it is reached they wait in the dark, barely seen, and come up
+   together as it is */
+.flow-scenes__time {
+  grid-area: time;
+  margin-bottom: var(--section-eyebrow-gap);
+  color: var(--section-accent);
+  text-wrap: balance;
+}
+
+.flow-scenes__name {
+  grid-area: name;
+  /* Written in the gold the page's lit marks are, golden against the night */
+  color: var(--pigment-gold);
+  text-wrap: balance;
+}
+
+.flow-scenes__text {
+  grid-area: text;
+  margin-top: var(--section-text-gap);
+  color: var(--section-ink-2);
+  text-wrap: pretty;
+}
+
+.flow-scenes__moment > :is(.flow-scenes__time, .flow-scenes__name, .flow-scenes__text) {
+  opacity: var(--unlit);
+  transition: opacity var(--dur-slow) var(--ease-tone);
+}
+
+.flow-scenes__moment.is-reached > :is(.flow-scenes__time, .flow-scenes__name, .flow-scenes__text) {
+  opacity: 1;
+  transition: opacity var(--dur-slow) var(--ease-tone) var(--wait);
+}
+
+/* ---------- A scene ----------
+   It keeps a room under the words as tall as its subject, and lies on it by its subject (its
+   focus, or its centre), spilling past it on every side, its mist rising behind the words;
+   it dissolves into the night from a little past its subject to its nearest edges, so no
+   edge of the picture is ever seen, and the section cuts it at the screen's edges. It comes up
+   slowly as it comes into view, as a lamp is lit; a change of light, so reduced motion keeps
+   it */
+.flow-scenes__scene {
+  grid-area: scene;
+  position: relative;
+  height: calc(var(--scene-w) * var(--scene-shape) * var(--scene-subject));
+  margin-top: var(--section-text-gap);
+}
+
+.flow-scenes__image {
+  position: absolute;
+  z-index: -1;
+  left: var(--scene-at);
+  top: 50%;
+  width: var(--scene-w);
+  max-width: none;
+  height: auto;
+  translate: calc(-1 * var(--focus-x, 50%)) calc(-1 * var(--focus-y, 50%));
+  -webkit-mask-image: radial-gradient(closest-side at var(--focus-x, 50%) var(--focus-y, 50%), #000 45%, transparent);
+  mask-image: radial-gradient(closest-side at var(--focus-x, 50%) var(--focus-y, 50%), #000 45%, transparent);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity var(--dur-slow) var(--ease-tone);
+}
+
+.flow-scenes__scene.is-lit .flow-scenes__image {
+  opacity: 1;
+  transition: opacity calc(var(--dur-settle) * 1.5) var(--ease-bloom);
+}
+
+/* ---------- The dawn ----------
+   The section's foot, edge to edge under the culmination: the night pales through violet and
+   mauve to a rose horizon, then apricot, and runs on into the surface below. Violet first,
+   then rose: rose laid on the night alone goes to brown. The section's painting of the
+   night's end lies over it, filling it and dissolving at its top into the night and at its
+   foot into that surface, so it always meets the section below. Its top is clear, so where it
+   reaches up behind the culmination, its scene and words stay over it and the night shows
+   between. Without the painting there is no dawn, and the night ends on its own */
+.flow-scenes__dawn {
+  --dawn-violet: color-mix(in oklab, var(--pigment-violet) 30%, var(--scenes-night));
+  --dawn-mauve: color-mix(in oklab, color-mix(in oklab, var(--pigment-rose), var(--pigment-violet) 45%) 62%, var(--scenes-night));
+  --dawn-rose: color-mix(in oklab, var(--pigment-rose) 70%, var(--pigment-apricot));
+  --dawn-apricot: color-mix(in oklab, var(--pigment-apricot) 50%, var(--scenes-after));
+  position: relative;
+  /* Under the scenes (theirs is -1), over the section's own ground */
+  z-index: -2;
+  height: var(--dawn-band);
+  margin-top: calc(-1 * var(--dawn-reach));
+  /* Down to the section's foot, and from edge to edge of the screen */
+  margin-bottom: calc(-1 * var(--section-y));
+  margin-inline: calc(50% - 50vw);
+  background: linear-gradient(
+    transparent,
+    var(--dawn-violet) 30%,
+    var(--dawn-mauve) 44%,
+    var(--dawn-rose) 60%,
+    var(--dawn-apricot) 78%,
+    var(--scenes-after)
+  );
+}
+
+/* Its foot settles into the surface below in a veil of that surface's own colour, so the
+   painting's last warm pixels never end at a line against a paper that is not quite theirs */
+.flow-scenes__dawn::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 0;
+  height: 45%;
+  background: linear-gradient(transparent, var(--scenes-after));
+  pointer-events: none;
+}
+
+.flow-scenes__daybreak {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  /* Framed on its subject: the focus falls at the same share of the dawn as of the painting */
+  object-position: var(--focus-x, 50%) var(--focus-y, 50%);
+  /* Its top, a flat night a little lighter than the section's, comes in over a long stretch,
+     so no edge shows where it begins, and is whole by the middle, where a sunrise may be */
+  -webkit-mask-image: linear-gradient(transparent, #000 34%, #000 82%, transparent);
+  mask-image: linear-gradient(transparent, #000 34%, #000 82%, transparent);
+}
+
+/* A painting with a size (the backdrop's `width` / `height`): the dawn takes the painting's
+   shape across the screen, so a wide painting shows nearly whole and lies low on a laptop
+   instead of filling the screen's height, never taller than the design's dawn nor lower than a
+   phone's floor (as Section's foot does). It reaches up behind the culmination by three quarters of its
+   height (0.78), so the sunrise stands well up the last moment, its top still dark and the words
+   over it, however low it lies */
+.flow-scenes__dawn--shaped {
+  --dawn-floor: 26rem;
+  --dawn-band: min(var(--dawn-h), max(var(--dawn-floor), 100vw * var(--dawn-shape)));
+  --dawn-reach: calc(var(--dawn-band) * 0.78);
+}
+
+/* On a laptop the culmination's words stand beside its photographs, so the light may not climb
+   as far behind them: they stay on the night */
+@media (min-width: 64rem) {
+  .flow-scenes__dawn--shaped {
+    --dawn-reach: calc(var(--dawn-band) * 0.5);
+  }
+}
+
+/* ---------- The sunrise (FlowScenes' `sunrise`) ----------
+   The dawn as a sunrise the reader scrolls through. One measure drives it, how far the sun has
+   risen (--dawn-at, 0 to 1), and every layer reads its own stretch of it:
+     the night  a veil of the night, violet toward the horizon, over the painting: whole as the
+                dawn comes up, then lifting off it from the horizon upward and thinning away;
+     the fold   the painting again, over the night, seen through a soft oval round its focus
+                (the sun in the fold of the mountains): the sun's own light comes up there
+                first, on the ridges nearest it, while the sky is still night;
+     the sun    a warm light added at the focus, first an ember, then swelling and spreading
+                along the ridges as it rises a little to its place over them.
+   The scroll drives the measure where the browser can (a view timeline: --dawn-rise, over the
+   stretch from --rise-from to --rise-to), and useSunrise holds the furthest it has come
+   (--dawn-risen), so going back up never sets it; once whole it is risen (is-risen) and stays
+   so. Elsewhere it rises by itself, slowly, as the dawn comes into view. What changes is opacity
+   or a move, each layer its own while it rises. Risen, the night and the fold are gone, so it
+   is the painting as painted with the sun's light added. The joins: the night reaches as far
+   down as it lifts, so where the dawn begins it is always the section's own night; it clears
+   the dawn's foot before that is on the screen, and the light never reaches it. */
+@property --dawn-rise {
+  syntax: '<number>';
+  inherits: true;
+  initial-value: 0;
+}
+
+.flow-scenes__dawn--sunrise {
+  /* Where it rises: from the horizon coming up over the screen's foot to the dawn standing high
+     on the screen, the sun about a third of the way down it and the section below coming into
+     view under it (the dawn's view timeline) */
+  --rise-from: entry 50%;
+  --rise-to: cover 62%;
+  /* Elsewhere, how long it takes to rise by itself */
+  --rise-pace: calc(var(--dur-settle) * 4);
+  --dawn-at: max(var(--dawn-rise), var(--dawn-risen, 0));
+
+  /* The night over it: whole night down past the horizon, then the violet before dawn, clear at
+     the dawn's foot. It lifts over this stretch of the rise, by as much as it is whole night
+     (so its top always meets the night above), and begins to thin once it has lifted this
+     share of the way */
+  --night-from: 0.12;
+  --night-to: 0.9;
+  --night-lift: 55%;
+  --night-thins: 0.35;
+
+  /* The fold's light: comes up over the first stretch of the rise, through an oval this far
+     across and up and down from the focus (the painting's scale: shares of the dawn's height) */
+  --fold-to: 0.5;
+  --fold-w: calc(var(--dawn-band) * 0.8);
+  --fold-h: calc(var(--dawn-band) * 0.26);
+
+  /* The sun's light: its stretch of the rise, and the share of it by which it is at its full
+     strength; how far it spreads along the horizon, and up and down; how small it begins, and
+     how far below its place; how strong it is; a gold heart, warming to apricot and fading out
+     slowly, as light does */
+  --sun-to: 0.9;
+  --sun-kindle: 0.45;
+  --sun-w: calc(var(--dawn-band) * 1.2);
+  --sun-h: calc(var(--dawn-band) * 0.42);
+  --sun-small: 0.3;
+  --sun-low: calc(var(--dawn-band) * 0.06);
+  --sun-light: 0.45;
+  --sun-core: color-mix(in oklab, var(--pigment-gold), var(--pigment-ash) 30%);
+  --sun-warm: color-mix(in srgb, var(--pigment-apricot) 60%, transparent);
+  --sun-haze: color-mix(in srgb, var(--pigment-rose) 22%, transparent);
+}
+
+.flow-scenes__night,
+.flow-scenes__sun {
+  position: absolute;
+  pointer-events: none;
+}
+
+.flow-scenes__night {
+  --t: clamp(0, (var(--dawn-at) - var(--night-from)) / (var(--night-to) - var(--night-from)), 1);
+  inset: 0;
+  background: linear-gradient(
+    var(--scenes-night) var(--night-lift),
+    var(--dawn-violet) calc(var(--night-lift) + 25%),
+    transparent
+  );
+  opacity: min(1, (1 - var(--t)) / (1 - var(--night-thins)));
+  translate: 0 calc(-1 * var(--night-lift) * var(--t) * var(--motion));
+}
+
+/* Its oval fades out slowly, as light does, so no edge of it shows on the night; it is gone once
+   the night has, when it lies on the painting unseen */
+.flow-scenes__daybreak--fold {
+  --fold: radial-gradient(
+    var(--fold-w) var(--fold-h) at var(--focus-x, 50%) var(--focus-y, 50%),
+    #000 10%,
+    rgb(0 0 0 / 0.55) 42%,
+    rgb(0 0 0 / 0.18) 70%,
+    transparent
+  );
+  -webkit-mask-image: var(--fold);
+  mask-image: var(--fold);
+  opacity: min(clamp(0, var(--dawn-at) / var(--fold-to), 1), clamp(0, (1 - var(--dawn-at)) / (1 - var(--night-to)), 1));
+}
+
+.flow-scenes__sun {
+  --t: clamp(0, var(--dawn-at) / var(--sun-to), 1);
+  left: var(--focus-x, 50%);
+  top: var(--focus-y, 50%);
+  width: var(--sun-w);
+  height: var(--sun-h);
+  margin: calc(var(--sun-h) / -2) 0 0 calc(var(--sun-w) / -2);
+  background: radial-gradient(closest-side, var(--sun-core), var(--sun-warm) 22%, var(--sun-haze) 55%, transparent);
+  mix-blend-mode: screen;
+  opacity: calc(min(1, var(--t) / var(--sun-kindle)) * var(--sun-light));
+  scale: calc(1 - (1 - var(--sun-small)) * (1 - var(--t)) * var(--motion));
+  translate: 0 calc(var(--sun-low) * (1 - var(--t)) * var(--motion));
+}
+
+/* While it rises each layer keeps its own layer, so a change of it is never a repaint */
+.flow-scenes__dawn--sunrise :is(.flow-scenes__night, .flow-scenes__daybreak--fold, .flow-scenes__sun) {
+  will-change: opacity, translate, scale;
+}
+
+.flow-scenes__dawn--sunrise.is-risen {
+  --dawn-rise: 1;
+}
+
+@supports (animation-timeline: view()) {
+  /* Risen, the night and the fold are gone and the sun's light holds still, so nothing more is
+     kept apart (elsewhere it is risen as it begins to rise, below) */
+  .flow-scenes__dawn--sunrise.is-risen :is(.flow-scenes__night, .flow-scenes__daybreak--fold) {
+    display: none;
+  }
+
+  .flow-scenes__dawn--sunrise.is-risen .flow-scenes__sun {
+    will-change: auto;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .flow-scenes__dawn--sunrise:not(.is-risen) {
+      animation: flow-scenes-sunrise linear both;
+      animation-timeline: view();
+      animation-range: var(--rise-from) var(--rise-to);
+    }
+  }
+}
+
+@keyframes flow-scenes-sunrise {
+  from {
+    --dawn-rise: 0;
+  }
+  to {
+    --dawn-rise: 1;
+  }
+}
+
+/* Elsewhere it rises by itself once the dawn comes into view (useSunrise) */
+@supports not (animation-timeline: view()) {
+  .flow-scenes__dawn--sunrise.is-risen {
+    transition: --dawn-rise var(--rise-pace) var(--ease-tone);
+  }
+}
+
+/* The closing line, centred under the night, before the dawn */
+.flow-scenes__coda {
+  max-width: var(--measure);
+  margin: var(--section-head-gap) auto 0;
+  color: var(--section-ink-2);
+  text-align: center;
+  text-wrap: balance;
+}
+
+/* ---------- With room: each scene beside its words ----------
+   From 48rem the words keep a column of their own by the thread, about 40 letters of the
+   body's sans, and the scene lies beside them, its subject in the middle of the room to their
+   right, as tall as the words' rows and so centred on them, the words standing in the middle of
+   its glow. A moment with a scene keeps a room as tall as the scene's glow (--scene-subject
+   here), the words at its top, and the moments stand well apart, so one glow ends well before
+   the next begins. The thread runs down the marks' column wherever it stands (an absolutely
+   placed grid item takes its grid area for its box; across, the moment's whole height) */
+@container flow-scenes (min-width: 48rem) {
+  .flow-scenes__moments {
+    --thread-col: 4.5rem;
+    --words-col: 24rem;
+    --moment-gap: calc(var(--section-item-gap) * 3);
+    max-width: 64rem;
+  }
+
+  .flow-scenes__moment {
+    --scene-w: min(42rem, 100cqi * 0.64);
+    --scene-at: 55%;
+    --scene-subject: 0.55;
+    grid-template-columns: var(--thread-col) minmax(0, var(--words-col)) minmax(0, 1fr);
+    grid-template-rows: auto auto auto 1fr;
+    grid-template-areas:
+      '.    time scene'
+      'mark name scene'
+      '.    text scene'
+      '.    .    .';
+  }
+
+  .flow-scenes__moment:has(> .flow-scenes__scene) {
+    min-height: calc(var(--scene-w) * var(--scene-shape) * var(--scene-subject));
+  }
+
+  .flow-scenes__thread {
+    grid-column: mark;
+  }
+
+  /* A name too long for the column breaks rather than running over the scene beside it */
+  .flow-scenes__name {
+    overflow-wrap: break-word;
+  }
+
+  .flow-scenes__scene {
+    height: auto;
+    margin-top: 0;
+  }
+}
+
+/* ---------- With more room: the scenes either side (FlowScenes' `layout`, 'alternate') ----------
+   From 58rem the thread and the words stand together under the head, and the scenes take turns
+   either side of them: one in the room right of the words, the next in the room left of the
+   thread (--left, every other painting: FlowScenes), each centred on its words. A scene's glow
+   has the width of its side to itself and the next on its side is two paintings down, so the
+   column of paintings becomes a slow rhythm and no half of the width is left empty. A scene
+   keeps its own composition on either side: its subject is placed by its focus and dissolves
+   into the night all round it, a little out from the middle of its room either way, so the
+   words keep a breath of night on both sides. Its size follows its room's width, up to a
+   laptop's */
+@container flow-scenes (min-width: 58rem) {
+  .flow-scenes__moments--alternate {
+    /* Wider words, but never so wide that the two columns and the thread outgrow the room */
+    --words-col: min(28rem, (100cqi - var(--thread-col)) * 0.42);
+    --moment-gap: calc(var(--section-item-gap) * 2.5);
+    max-width: 84rem;
+  }
+
+  /* The thread down the middle; the words take turns either side of it, the scene on the side
+     they leave: the words left of the thread (set toward it) with the scene to its right, then
+     the words right with the scene to its left (--left), and so on down */
+  .flow-scenes__moments--alternate > .flow-scenes__moment {
+    --scene-w: min(42rem, (100cqi - var(--thread-col)) * 0.75);
+    --scene-subject: 0.45;
+    grid-template-columns: minmax(0, 1fr) minmax(0, var(--words-col)) var(--thread-col) minmax(0, var(--words-col)) minmax(0, 1fr);
+    grid-template-areas:
+      '. time  .    scene scene'
+      '. name  mark scene scene'
+      '. text  .    scene scene'
+      '. .     .    .     .';
+  }
+
+  .flow-scenes__moments--alternate > .flow-scenes__moment:not(.flow-scenes__moment--left) > :is(.flow-scenes__time, .flow-scenes__name, .flow-scenes__text) {
+    text-align: end;
+  }
+
+  .flow-scenes__moments--alternate > .flow-scenes__moment--left {
+    --scene-at: 45%;
+    grid-template-areas:
+      'scene scene .    time .'
+      'scene scene mark name .'
+      'scene scene .    text .'
+      '.     .     .    .    .';
+  }
+}
+
+/* ---------- The night in photographs (`scenes-photos`) ----------
+   The same thread, rings and turns, each moment's photograph, framed, in the place its painting
+   took: under its words on a phone, across the thread from them with room. It comes up with its
+   words. */
+.flow-scenes__photos {
+  grid-area: scene;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.5rem;
+  /* Small, and on a phone in the words' column, clear of the thread */
+  width: min(100%, 20rem);
+  margin-top: var(--section-text-gap);
+  opacity: 0;
+  translate: 0 calc(1rem * var(--motion));
+}
+
+.flow-scenes__photos.is-lit,
+.flow-scenes__photos[data-arrived='still'] {
+  opacity: 1;
+  translate: 0 0;
+  transition:
+    opacity var(--dur-slow) var(--ease-tone) var(--wait),
+    translate var(--dur-slow) var(--ease-calm) var(--wait);
+}
+
+.flow-scenes__photos img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: 10px;
+  /* The same light hairline as the gallery's cards, so photographs side by side stand apart */
+  border: 1px solid color-mix(in srgb, var(--paper) 55%, transparent);
+  box-shadow: var(--shadow-sm);
+}
+
+/* One photograph across the frame; three, the first across the top */
+.flow-scenes__photos--1 {
+  grid-template-columns: 1fr;
+}
+
+.flow-scenes__photos--1 img,
+.flow-scenes__photos--3 img:first-child {
+  grid-column: 1 / -1;
+  aspect-ratio: 4 / 3;
+}
+
+/* On a phone, in the words' column: clear of the thread beside it */
+@container flow-scenes (max-width: 47.99rem) {
+  .flow-scenes__photos {
+    grid-column: 2;
+  }
+}
+
+/* A single photograph on a phone is the size of one of a pair's, not a wide frame of its own */
+@container flow-scenes (max-width: 47.99rem) {
+  .flow-scenes__photos--1 {
+    width: calc((min(100%, 20rem) - 0.5rem) / 2);
+  }
+
+  .flow-scenes__photos--1 img {
+    aspect-ratio: 1;
+  }
+}
+
+/* With room, beside its words, centred on them */
+@container flow-scenes (min-width: 48rem) {
+  /* Its words stand in the middle of the photographs' height: the room above and below them
+     is the same, and the marks are measured where they land (useMarkAt) */
+  .flow-scenes__moment--photo {
+    min-height: 0;
+    grid-template-rows: 1fr auto auto auto 1fr;
+    grid-template-areas:
+      '.    .    scene'
+      '.    time scene'
+      'mark name scene'
+      '.    text scene'
+      '.    .    scene';
+  }
+
+  .flow-scenes__moment--photo > .flow-scenes__photos {
+    align-self: center;
+    margin-top: 0;
+    width: min(26rem, 100%);
+    justify-self: start;
+  }
+
+  /* Three: the first a square on the left, the two small ones stacked on its right filling its
+     height, so the set is one row high */
+  .flow-scenes__photos--3 {
+    grid-template-columns: 2fr 1fr;
+  }
+
+  .flow-scenes__photos--3 img:first-child {
+    grid-column: 1;
+    grid-row: 1 / span 2;
+    aspect-ratio: 1;
+  }
+
+  .flow-scenes__photos--3 img:not(:first-child) {
+    height: 100%;
+    aspect-ratio: auto;
+  }
+}
+
+@container flow-scenes (min-width: 58rem) {
+  /* The photographs take more of the section: wider words and a wider frame */
+  .flow-scenes--photos .flow-scenes__moments--alternate {
+    --words-col: min(32rem, (100cqi - var(--thread-col)) * 0.42);
+    max-width: 96rem;
+  }
+
+  .flow-scenes--photos .flow-scenes__moment--photo > .flow-scenes__photos {
+    width: min(36rem, 100%);
+  }
+
+  /* A pair, a little smaller than the first moment's three; one alone, smaller still */
+  .flow-scenes--photos .flow-scenes__moment--photo > .flow-scenes__photos--2 {
+    width: min(30rem, 100%);
+  }
+
+  .flow-scenes--photos .flow-scenes__moment--photo > .flow-scenes__photos--1 {
+    width: min(24rem, 100%);
+  }
+
+  .flow-scenes__moments--alternate > .flow-scenes__moment--photo {
+    --scene-w: 0;
+    grid-template-areas:
+      '. .    .    scene scene'
+      '. time .    scene scene'
+      '. name mark scene scene'
+      '. text .    scene scene'
+      '. .    .    scene scene';
+  }
+
+  .flow-scenes__moments--alternate > .flow-scenes__moment--photo.flow-scenes__moment--left {
+    grid-template-areas:
+      'scene scene .    .    .'
+      'scene scene .    time .'
+      'scene scene mark name .'
+      'scene scene .    text .'
+      'scene scene .    .    .';
+  }
+
+  .flow-scenes__moments--alternate > .flow-scenes__moment--photo > .flow-scenes__photos {
+    margin-inline-start: 2.5rem;
+  }
+
+  .flow-scenes__moments--alternate > .flow-scenes__moment--photo.flow-scenes__moment--left > .flow-scenes__photos {
+    justify-self: end;
+    margin-inline: 0 2.5rem;
+  }
+}
+
+/* Reduced motion: every moment is reached at once (FlowScenes), so none waits its turn; a
+   wipe travels, so the thread fades in where it stands */
+@media (prefers-reduced-motion: reduce) {
+  .flow-scenes__moment {
+    --wait: 0s;
+    --pace: 0s;
+  }
+
+  .flow-scenes__stroke {
+    clip-path: none;
+  }
+}
+
+/* Without script no moment is reached, so each is lit from the start, with its photographs */
+@media (scripting: none) {
+  .flow-scenes {
+    --unlit: 1;
+  }
+
+  .flow-scenes__photos {
+    opacity: 1;
+    transform: none;
+    translate: none;
+  }
+}

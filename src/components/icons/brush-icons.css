@@ -1,0 +1,190 @@
+/* The brush-drawn icons (BrushIcons.jsx): their size, the points their groups move
+   around, and the one movement every arrow shares (leaning on). Anything else they do
+   belongs to where they're used (a list row draws its arrow on, the You figure bows). */
+
+.icon-arrow {
+  flex: none;
+  width: 18px;
+  height: 12px;
+  overflow: visible;
+  fill: currentColor;
+  --lean-x: 2px;
+}
+
+/* Small, beside small text (a line under a list, a call to action in a card) */
+.icon-arrow--sm {
+  width: 15px;
+  height: 10px;
+}
+
+.icon-arrow g {
+  transform-box: view-box;
+}
+
+/* The shaft reaches out from its tail, the start of the wave */
+.icon-arrow .a-shaft {
+  transform-origin: 1.3px 5.75px;
+}
+
+.icon-signout {
+  flex: none;
+  width: 21px;
+  height: 21px;
+  margin: -3px -2px -3px -3px;
+  overflow: visible;
+  fill: currentColor;
+  --lean-x: 2.4px;
+}
+
+.icon-signout g {
+  transform-box: view-box;
+}
+
+/* The shaft's tail sits inside the door */
+.icon-signout .a-shaft {
+  transform-origin: 8.4px 17px;
+}
+
+/* ---------- Leaning on: the arrows (ArrowIcon, and Sign out's) ----------
+   The control around an arrow says when, so every arrow moves alike:
+     --lean: 1   (hover or focus; a press on touch screens) the arrow leans forward,
+                 its head stepping on as the shaft reaches after it
+     --push: 1   (a press) it steps a little further, at once; letting go, it eases back
+   A push comes in at the speed of a press and goes back at the speed of a release: a
+   transition takes the duration of the state it's heading for, which --push sets. */
+:is(.icon-arrow, .icon-signout) .a-head {
+  transform: translateX(calc(var(--lean, 0) * var(--lean-x) * var(--motion)));
+  translate: calc(var(--push, 0) * 1.5px * var(--motion)) 0;
+}
+
+:is(.icon-arrow, .icon-signout) .a-shaft {
+  transform: scaleX(calc(1 + var(--lean, 0) * 0.16 * var(--motion)));
+  scale: calc(1 + var(--push, 0) * 0.1 * var(--motion)) 1;
+}
+
+:is(.icon-arrow, .icon-signout) g {
+  --push-t: calc(var(--dur-release) - var(--push, 0) * (var(--dur-release) - var(--dur-press)));
+  transition:
+    transform var(--dur-release) var(--ease),
+    translate var(--push-t) var(--ease),
+    scale var(--push-t) var(--ease);
+}
+
+.icon-you {
+  display: block;
+  width: 22px;
+  height: 22px;
+  overflow: visible;
+  fill: currentColor;
+}
+
+.icon-you g {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+}
+
+/* The ink a press or a hover leaves in the figure, and the ink that rises into it */
+.icon-you .i-fill {
+  opacity: 0;
+  transition: opacity var(--dur) var(--ease-tone);
+}
+
+.icon-you .i-soak {
+  clip-path: inset(100% 0 0 0);
+}
+
+.ink-line {
+  position: absolute;
+  left: 0;
+  top: calc(100% - 2px);
+  width: 100%;
+  height: 8px;
+  overflow: visible;
+  pointer-events: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1;
+}
+
+.ink-line path {
+  vector-effect: non-scaling-stroke;
+}
+
+/* The line itself */
+.ink-line--writing {
+  position: absolute;
+  left: 0;
+  top: auto;
+  bottom: -7px;
+  width: 100%;
+  height: 8px;
+  overflow: visible;
+  /* Room for the wave, none past the ends: nearly flat, Chrome draws it up to 17px too long */
+  clip-path: inset(-12px 0);
+  pointer-events: none;
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 1;
+}
+
+.ink-line--writing path {
+  vector-effect: non-scaling-stroke;
+}
+
+/* Flat (not 0: a flat-to-nothing transform would hide the line) */
+.ink-line--writing g {
+  transform-box: view-box;
+  transform-origin: 0 1.5px;
+  transform: scaleY(0.001);
+}
+
+.ink-line--writing .l-base {
+  opacity: 0.46;
+  transition: opacity var(--dur) var(--ease-tone);
+}
+
+.ink-line--writing .l-ink {
+  stroke: var(--clay-500);
+  stroke-width: 1.5;
+  transform-box: view-box;
+  transform-origin: 100% 0;
+  transform: scaleX(0.001);
+  opacity: 0;
+  transition:
+    transform var(--dur-draw) var(--ease-calm),
+    opacity 0s linear var(--dur-draw);
+}
+
+:focus-within > .ink-line--writing .l-ink {
+  transform-origin: 0 0;
+  transform: none;
+  opacity: 1;
+  transition:
+    transform 620ms var(--ease-calm),
+    opacity 0s;
+}
+
+:focus-within > .ink-line--writing g {
+  animation: hp-wave 900ms var(--ease-tone);
+}
+
+@keyframes hp-wave {
+  22% {
+    transform: scaleY(0.6);
+  }
+  48% {
+    transform: scaleY(-0.22);
+  }
+  72% {
+    transform: scaleY(0.08);
+  }
+}
+
+/* Reduced motion: the ink fades into place. */
+@media (prefers-reduced-motion: reduce) {
+  .ink-line--writing .l-ink,
+  :focus-within > .ink-line--writing .l-ink {
+    transform: none;
+    transition: opacity var(--dur) var(--ease-tone);
+  }
+}

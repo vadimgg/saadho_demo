@@ -1,0 +1,97 @@
+/* A program page's last word along a horizon (ClosingHorizon.jsx): one long stroke of the
+   brush across the page, the words under it from one edge; on a laptop (a container query
+   from 48rem) in two fields, the line and its note left, the call and Gurudev's words right. */
+
+.closing-horizon {
+  /* The brush's pass along the horizon: slow, as a long stroke is laid down in one breath */
+  --horizon-pass: calc(var(--dur-settle) * 1.2);
+  padding-block: var(--section-y);
+  color: var(--ink);
+}
+
+.closing-horizon__frame {
+  container-type: inline-size;
+}
+
+.closing-horizon__spread {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+/* The horizon: the brush's long rule laid across the whole width, its thickness the brush's
+   own (geometry), in the clay a little thinned, so the words under it lead */
+.closing-horizon__stroke {
+  --ornament-paint: var(--horizon-pass);
+  align-self: stretch;
+  width: 100%;
+  height: 7px;
+  margin-bottom: var(--section-head-gap);
+  color: color-mix(in srgb, var(--clay-600) 70%, transparent);
+}
+
+.closing-horizon__say {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+/* The line, a few words a line so it reads as one breath */
+.closing-horizon__text {
+  max-width: 18ch;
+  text-wrap: balance;
+}
+
+.closing-horizon__note {
+  margin-top: var(--section-title-gap);
+  max-width: var(--measure);
+  color: var(--ink-2);
+  text-wrap: pretty;
+}
+
+.closing-horizon__act {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  margin-top: var(--section-head-gap);
+}
+
+.closing-horizon__cta {
+  display: flex;
+}
+
+/* The line under the call: smaller and quieter than the note */
+.closing-horizon__after {
+  margin-top: var(--section-title-gap);
+  max-width: var(--measure);
+  color: var(--ink-2);
+  text-wrap: balance;
+}
+
+/* His words after the call, signed under the brush in the clay, set apart by a list's gap */
+.closing-horizon__quote {
+  max-width: var(--measure);
+  --quote-rule: var(--clay-600);
+}
+
+.closing-horizon__cta + .closing-horizon__quote,
+.closing-horizon__after + .closing-horizon__quote {
+  margin-top: var(--section-head-gap);
+}
+
+/* A laptop: the two fields side by side under the horizon, the call level with the line */
+@container (min-width: 48rem) {
+  .closing-horizon__spread {
+    display: grid;
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    column-gap: clamp(3rem, 8cqi, 8rem);
+  }
+
+  .closing-horizon__stroke {
+    grid-column: 1 / -1;
+  }
+
+  .closing-horizon__act {
+    margin-top: 0;
+  }
+}

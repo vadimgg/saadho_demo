@@ -1,0 +1,27 @@
+/*
+  Prototype: the colour theme still under study (?theme=valley, or the Theme row of ?study=1),
+  a set of palette values over the base palette in styles/theme.css. A program page puts the
+  chosen theme's name on <html> as data-theme (lib/pageTheme.js), so the header, the page and
+  the footer all wear it; the roles in theme.css are built from the palette, so they follow.
+  Dusk and Nightfall, the themes pages wear, are in theme.css (Page themes); this one is still
+  under study, over the base. Once decided, its values go into theme.css, or, if set aside,
+  into src/archive/themes.css.
+
+  It keeps the logo's rust (--clay-600 and its family) and makes the page the paper the
+  footer's valley is painted on (--paper-painted), so the page runs into the painting with no
+  change of colour; it then takes its other colours from the painting itself. It keeps the
+  night (--bark), so the hero is exactly as it is.
+*/
+
+/* Valley: only the page's paper changes, to the footer's; the sand, sheets and lines move
+   with it, a step apart as they are now. The smallest change */
+:root[data-theme='valley'] {
+  --paper: var(--paper-painted);
+  --paper-2: #f7e6c9;
+  --paper-3: #efdbba;
+  --paper-sheet: #fff8ea;
+  --surface: #fffbf1;
+  --line: #eeddc1;
+  --line-strong: #d9c29f;
+  --glass-milky: #fff9ec;
+}

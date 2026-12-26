@@ -1,0 +1,74 @@
+/* A program page's closing call, with its painting or marker lit over the line
+   (ProgramClosing.jsx). */
+
+/* The marker (closing/ClosingMark): as wide as the column, so its light has the room it
+   reaches for, with air between it and the line */
+.program-closing__mark {
+  align-self: stretch;
+  margin-bottom: var(--section-title-gap);
+}
+
+/* A painting in its light: positioned and isolated, so the light lies beneath the painting and
+   stays on the paper here. The light is the painting's own paper, gathered round it and
+   thinning into the page's, so the sheet's edge never shows and the warm paper reads as
+   lamplight */
+.program-closing__lamp {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  place-items: center;
+  /* As wide as the column, so the light has the room it reaches for */
+  align-self: stretch;
+  /* The painting's paper above and below its subject is the air round it */
+  margin-bottom: 0;
+  /* The painting's width: a small thing at the end, never wider than the column (geometry) */
+  --closing-w: min(40rem, 100vw - 2 * var(--gutter));
+  /* The stone stands close under the section before it: its own paper above is already air */
+  --icon-gap-above: 0.5rem;
+  --icon-gap-below: 0rem;
+  --lamp-heart: var(--paper-painted);
+  --lamp-tone: var(--paper-painted);
+  --lamp-reach: 34rem;
+  --lamp-shape: 1.6;
+  --lamp-glow: 100%;
+  --lamp-glow-mid: 60%;
+  --lamp-mid-at: 45%;
+  /* The light comes up as the painting does */
+  --lamp-kindle: var(--dur-bloom) var(--ease-bloom) var(--dur-quick);
+}
+
+/* As wide as the column on a phone, which sets its stone over the line about as the flame
+   was; no wider with room, as it is a small thing at the end. Its paper fades out from the
+   middle, past the ring and the pool, into the light round it. It comes up as the close
+   comes into view, settling a little; unlit, it is reset unseen. Reduced motion: it fades in
+   where it rests (--motion). */
+.program-closing__painting {
+  display: block;
+  width: var(--closing-w);
+  height: auto;
+  /* The sheet's paper above and below the stone (`blank`, shares of its height) is air
+     already, its mask fading it out, so it is taken back from the page's space: the stone
+     itself stands the page's icon gaps from the section's edge and from the words under it */
+  margin-block:
+    calc(var(--icon-gap-above) - var(--painting-blank-top, 0) * var(--painting-ratio, 0) * var(--closing-w))
+    calc(var(--icon-gap-below) - var(--painting-blank-bottom, 0) * var(--painting-ratio, 0) * var(--closing-w));
+  mask-image: radial-gradient(closest-side, #000 72%, transparent);
+  opacity: 0;
+  transform: translateY(calc(6px * var(--motion)));
+  transition:
+    opacity var(--dur) var(--ease-tone),
+    transform 0s linear var(--dur);
+}
+
+.program-closing__painting.is-lit {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity var(--dur-bloom) var(--ease-bloom),
+    transform var(--dur-settle) var(--ease-settle);
+}
+
+/* A painting leads the close: it stands --icon-gap-above from the section's edge, not a section's padding */
+.program-closing:has(.program-closing__lamp) {
+  padding-top: 0;
+}

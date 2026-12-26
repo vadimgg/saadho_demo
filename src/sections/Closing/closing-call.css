@@ -1,0 +1,66 @@
+/* The closing call (ClosingCall.jsx): no card and no rule, just the words held in the middle
+   of the paper. The space below is its own, and short: the painted footer's sky begins on bare
+   paper, so the page runs on into the painting with no edge.
+
+   It is the page's last section, and reads as one: its line in the title's voice and its note
+   in the lede's, at a section head's gap; the call at the room a section keeps above its call
+   (SectionCta), and the quiet line under it as close as a schedule's note is (ScheduleCall) */
+
+.closing-call {
+  padding-block: var(--section-y) calc(var(--section-y) * 0.35);
+  text-align: center;
+  color: var(--ink);
+}
+
+.closing-call__inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* The line, kept to a few words a line so it reads as one breath */
+.closing-call__text {
+  max-width: 20ch;
+  text-wrap: balance;
+}
+
+.closing-call__note {
+  margin-top: var(--section-title-gap);
+  max-width: var(--measure);
+  color: var(--ink-2);
+  /* A vow said to oneself: upright, in the page's serif, a size above the paragraph's highlight */
+  font-family: var(--font-serif);
+  font-size: var(--type-heading-size);
+  text-wrap: balance;
+}
+
+/* Its accent line keeps the clay but is upright like the rest (lines.css sets it in italics elsewhere) */
+.closing-call__note .lines__line--accent {
+  font-family: inherit;
+  font-style: normal;
+}
+
+/* The five lines read as one paragraph of the page's own line height, without the gap that sets
+   separate lines apart elsewhere */
+.closing-call__note .lines__line + .lines__line {
+  margin-top: 0;
+}
+
+.closing-call__cta {
+  display: flex;
+  margin-top: var(--cta-gap-above);
+}
+
+/* The line under the call: smaller and quieter than the note above it */
+.closing-call__after {
+  margin-top: var(--cta-gap-below);
+  max-width: var(--measure);
+  color: var(--ink-2);
+  text-wrap: balance;
+}
+
+/* Someone's words that sign the page off: set apart from the call by a section's head gap */
+.closing-call__quote {
+  margin-top: var(--section-head-gap);
+  max-width: var(--measure);
+}

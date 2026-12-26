@@ -1,0 +1,45 @@
+/* Words in a lamp's light (LampVoice.jsx).
+
+   The light is the shared Lamplight (../lamplight.css), which a parent tunes with --lamp-*
+   on this root: here it sits a little above the middle of the words (--lamp-at). The diya
+   is tuned here too: its size, ink, flame and room (--diya, --diya-ink, --diya-gold,
+   --diya-rise above it, --diya-gap below). */
+
+.lamp-voice {
+  --lamp-at: 46%;
+  /* The diya: small, the size of a few letters, so the words stay first */
+  --diya: var(--icon-diya);
+  --diya-ink: var(--section-ink-2);
+  --diya-gold: var(--ochre);
+  /* It rises a little into the room above the voice, which is air a flame wants over it
+     anyway (geometry) */
+  --diya-rise: -8px;
+  --diya-gap: var(--quote-name-gap);
+  position: relative;
+  isolation: isolate;
+}
+
+/* Archive: the additive voice serves the archived ProseUnion and ProseBand (src/archive/program/prose/).
+   Additive: not isolated, so the light's blend reaches the parent's ground (it holds the
+   stacking context); the light still sits beneath the words */
+.lamp-voice--additive {
+  isolation: auto;
+}
+
+.lamp-voice__diya {
+  width: var(--diya);
+  height: var(--diya);
+  margin: var(--diya-rise) auto var(--diya-gap);
+  color: var(--diya-ink);
+  --emblem-gold: var(--diya-gold);
+}
+
+/* From the left edge: the diya stands over the first letter, not the middle */
+.lamp-voice--start .lamp-voice__diya {
+  margin-inline: 0;
+}
+
+/* Prototype (?serif=newsreader, fontPreview.js): in Newsreader the quote is set in italics */
+:root[data-serif='newsreader'] .lamp-voice blockquote p {
+  font-style: italic;
+}

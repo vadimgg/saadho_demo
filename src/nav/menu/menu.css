@@ -1,0 +1,696 @@
+/* =========================================================
+   Full-screen menu (phones & tablets). Sits under the header (50) and bottom bar (60).
+
+   One quiet, centred list at a time, like a book's contents page. Air instead of
+   lines, no chevrons. The first level rests in the middle of the page with Donate
+   and the account at the foot; a section's level centres its pages above its photo,
+   which runs edge to edge along the bottom, printed onto the paper.
+   Between levels only the word you tapped travels (see "Moving between levels");
+   everything else fades where it is.
+
+   Opening (from the design in saadho-animations/menu): a ripple spreads from the
+   button you pressed, like the drop in the logo's mark falling onto its waves. It is
+   solid paper from the first moment (only its soft rim is a shade darker), so the page
+   never shows through. The header's glass clears and its logo turns to clay as the
+   ripple passes beneath them. Lines rise in once the ripple has passed them.
+   Closing: the lines fade and sink a little first, then the ripple drains back into
+   the button.
+   ========================================================= */
+
+/* The ripple: the menu (its paper and everything on it) shows through a circle centred
+   on the button (--rx, --ry; set in MenuOverlay.jsx) that widens to past the farthest
+   corner (--rr). Nothing of the menu exists outside that circle, so its lines can never
+   appear over the page, and the edge stays crisp at every size. (A scaled-up circle
+   blurs: phones can't draw one that large sharply.) */
+/* Only the circle's size moves (--rip, registered in styles/motion.css); its centre is
+   wherever you pressed, at once */
+
+/* The ripple's pace (--ripple-open, --ripple-drain) is shared by the paper and its rim,
+   and the header times itself by it: tokens.css */
+
+.menu {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-menu);
+  overflow: hidden;
+  background: var(--paper);
+  --rip: 0px;
+  clip-path: circle(var(--rip) at var(--rx, 100%) var(--ry, 0));
+  visibility: hidden;
+  /* Draining back: after the lines have gone, gathering speed into the button */
+  transition:
+    --rip var(--ripple-drain),
+    visibility 0s linear 620ms;
+}
+
+/* Focus rests on the menu itself as it opens (MenuOverlay); no ring around the screen */
+.menu:focus {
+  outline: none;
+}
+
+.menu.is-open {
+  --rip: var(--rr, 150vmax);
+  visibility: visible;
+  transition:
+    --rip var(--ripple-open),
+    visibility 0s;
+}
+
+/* The ripple's edge: a fine clay line travelling just outside the paper, on the same
+   curve, so the wave reads even where the page beneath is cream too */
+.menu-rim {
+  position: fixed;
+  inset: 0;
+  z-index: calc(var(--z-menu) - 1);
+  pointer-events: none;
+  background: color-mix(in srgb, var(--clay-600) 26%, transparent);
+  --rip: 2px;
+  clip-path: circle(var(--rip) at var(--rx, 100%) var(--ry, 0));
+  visibility: hidden;
+  transition:
+    --rip var(--ripple-drain),
+    visibility 0s linear 620ms;
+}
+
+.menu-rim.is-open {
+  --rip: calc(var(--rr, 150vmax) + 2px);
+  visibility: visible;
+  transition:
+    --rip var(--ripple-open),
+    visibility 0s;
+}
+
+/* The levels scroll over the ripple (on short screens, or a long list) */
+.menu__scroll {
+  position: absolute;
+  inset: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  /* No scrollbar: it would narrow the menu against the header above it */
+  scrollbar-width: none;
+}
+
+.menu__scroll::-webkit-scrollbar {
+  display: none;
+}
+
+/* All levels share one place on the page. The level on show sets the height (so the
+   page scrolls only as far as it needs); the others lie over it, out of the flow, at
+   the same size they had, so nothing shifts while they fade. */
+.menu__inner {
+  position: relative;
+  overflow: clip;
+}
+
+.menu__level {
+  position: relative;
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  /* Below the header, with a little air */
+  padding: calc(var(--nav-h) + 24px) var(--gutter) 0;
+  visibility: hidden;
+  /* Once everything leaving has faded */
+  transition: visibility 0s linear 440ms;
+}
+
+.menu__level:not(.is-shown) {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+}
+
+.menu__level.is-shown {
+  visibility: visible;
+  transition-delay: 0s;
+}
+
+/* ---------- Arrival: each line rises in once the ripple has passed it ----------
+   Leaving, lines fade and sink a little before the ripple drains. A level's lines
+   unfold down from its name instead, and fold back up into it. */
+
+.menu {
+  --rise-at: 270ms; /* once the ripple has passed the first line… */
+  --rise-gap: 50ms; /* …and each line after it */
+  --rise: 850ms cubic-bezier(0.16, 1, 0.3, 1); /* a quick lift that settles long */
+}
+
+.menu__rise {
+  opacity: 0;
+  transform: translateY(calc(14px * var(--motion)));
+  transition:
+    opacity 160ms ease,
+    transform 300ms ease-in;
+}
+
+.menu__pages .menu__rise {
+  transform: translateY(calc(-10px * var(--motion)));
+}
+
+.menu.is-open .menu__level.is-shown .menu__rise {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity 500ms ease calc(var(--rise-at) + var(--i, 0) * var(--rise-gap)),
+    transform var(--rise) calc(var(--rise-at) + var(--i, 0) * var(--rise-gap));
+}
+
+/* ---------- Moving between levels (data-step on .menu; useMenuSteps.js) ----------
+   in:  the word you tapped stays and travels up to head its level as everything else
+        fades; the logo's wave opens beneath it, pointing down, and its pages unfold
+        one after another; then the photo prints in.
+   out: the photo, pages and wave fold away into the word, which travels back down to
+        its place as the sections return around it.
+   Only the word travels. Everything else fades where it is, the pages drifting just
+   enough to seem to come out of (and go back into) the word above them. */
+
+.menu {
+  --travel: 900ms var(--ease-unfold);
+  --lift: 80ms; /* in: the others have begun to fade before the word sets off */
+  --unveil: 700ms; /* in: the pages, once the wave has begun to open… */
+  --unveil-gap: 80ms; /* …one after another */
+  --gather: 300ms; /* out: the word sets off once its pages and wave have folded away */
+  --return: 680ms; /* out: the sections, as the word comes down among them */
+  /* When the wave opens under a level's name, and when the photo prints in: first, as
+     the ripple opens */
+  --wave-at: 620ms;
+  --photo-at: 320ms;
+}
+
+.menu[data-step='in'] {
+  --travel-wait: var(--lift);
+  --wave-at: calc(var(--lift) + 540ms); /* as the word comes to rest */
+  --photo-at: calc(var(--unveil) + 500ms);
+}
+
+/* A level opened from a small label (Sign in, your space), or under reduced motion: no
+   word travels, so its lines needn't wait for one */
+.menu[data-step='in']:not(:has([data-flight])) {
+  --unveil: 420ms;
+  --wave-at: calc(var(--unveil) + 300ms);
+}
+
+.menu[data-step='out'] {
+  --travel-wait: var(--gather);
+}
+
+/* Donate (a pulse, useMenuSteps): its clay spills out of the pill as a wave and the
+   paper follows close behind it, so the clay is one band rolling out and thinning, like
+   a ring on water: a quick burst from the tap that slows as it spreads. Then its level
+   arrives on the fresh page, one thing after another: the name (as the paper passes
+   over it: --head-at, set by MenuOverlay), its wave, the pages, the photo.
+   The pulse's pace (read by useMenuSteps too):
+     --pulse-pace       each ripple, from the pill to past the farthest corner
+     --pulse-clay-at    when the clay sets off after the tap
+     --pulse-paper-at   when the paper follows
+     --pulse-edge       how soft the ripples' edges are */
+.menu {
+  --pulse-pace: 950ms cubic-bezier(0.3, 0.45, 0.35, 1);
+  --pulse-clay-at: 60ms;
+  --pulse-paper-at: 300ms;
+  --pulse-edge: 14px;
+}
+
+.menu[data-step='in'][data-pulse] {
+  --wave-at: calc(var(--head-at) + 200ms);
+  --unveil: calc(var(--wave-at) + 80ms);
+  --unveil-gap: 70ms;
+  --photo-at: calc(var(--unveil) + 360ms);
+}
+
+/* Leaving: lines fade where they are, a level's folding up into its name; the sections
+   keep their places while hidden, so they can simply return */
+.menu.is-open[data-step] .menu__level:not(.is-shown) .menu__rise {
+  transition:
+    opacity 320ms var(--ease-tone),
+    transform 400ms var(--ease-fold);
+}
+
+.menu[data-step] .menu__root:not(.is-shown) .menu__rise {
+  transform: none;
+}
+
+.menu.is-open[data-step='in'] .menu__level.is-shown .menu__rise {
+  transition:
+    opacity 700ms var(--ease-tone) calc(var(--unveil) + var(--i, 0) * var(--unveil-gap)),
+    transform 900ms var(--ease-unfold) calc(var(--unveil) + var(--i, 0) * var(--unveil-gap));
+}
+
+.menu.is-open[data-step='out'] .menu__level.is-shown .menu__rise {
+  transition: opacity 700ms var(--ease-tone) calc(var(--return) + var(--i, 0) * var(--stagger));
+}
+
+/* The word: the arriving one starts where the leaving one was seen (--fly-x, --fly-y),
+   above everything fading around it, and travels home; the leaving one hides at once,
+   so the eye only ever sees one word. */
+@keyframes menu-travel {
+  from {
+    transform: translate(var(--fly-x), var(--fly-y));
+  }
+}
+
+/* Back among the sections, it settles to their quieter tone as it lands… */
+@keyframes menu-travel-tone {
+  from {
+    opacity: 1;
+  }
+}
+
+/* …having first folded away the wave it wore at the head of its level */
+@keyframes menu-wave-fold {
+  from {
+    opacity: var(--wave-tone);
+    transform: none;
+  }
+}
+
+.menu.is-open[data-step] .menu__level .menu__rise[data-flight='from'] {
+  opacity: 0;
+  transition: none;
+}
+
+.menu.is-open[data-step] .menu__level.is-shown .menu__rise[data-flight='to'] {
+  position: relative;
+  z-index: 1;
+  opacity: 1;
+  transform: none;
+  transition: none;
+  animation: menu-travel var(--travel) var(--travel-wait) backwards;
+}
+
+.menu.is-open[data-step] .menu__level.is-shown [data-flight='to'] .menu__section {
+  animation: menu-travel-tone var(--travel) var(--travel-wait) backwards;
+}
+
+.menu.is-open[data-step='out'] .menu__level.is-shown [data-flight='to'] .menu__word::after {
+  animation: menu-wave-fold var(--gather) var(--ease-fold);
+}
+
+/* Donate's pulse itself: MenuPulse (menu-pulse.css). It passes over the sections, which
+   wait beneath it, covered, and under the level arriving on top (leaving for Donate's
+   page instead, usePulseExit, nothing arrives: it simply covers them): */
+.menu[data-pulse] .menu__level.is-shown {
+  position: relative;
+  z-index: 1;
+}
+
+/* (the sections stay until the paper has covered them) */
+.menu.is-open[data-step='in'][data-pulse] .menu__root:not(.is-shown),
+.menu.is-open[data-step='in'][data-pulse] .menu__root:not(.is-shown) .menu__rise {
+  transition-delay: calc(var(--pulse-paper-at) + 1000ms);
+}
+
+/* The name comes first, on its own, before its wave and pages */
+.menu.is-open[data-step='in'][data-pulse] .menu__level.is-shown .menu__head {
+  transition-delay: var(--head-at);
+}
+
+/* ---------- First level: the sections, in the middle of the page ---------- */
+
+/* The bottom bar steps away while the menu is open, so the foot sits near the edge */
+.menu__root {
+  padding-bottom: calc(36px + env(safe-area-inset-bottom));
+}
+
+.menu__sections {
+  /* Centred in the room between header and foot; a touch above true centre reads as centred */
+  margin-block: auto;
+  padding-bottom: 4vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* The menu's large type (.t-title): a section's name, among the sections and at the head
+   of its level, so the word you tap is the word that travels. Among the sections it's a
+   button (opens its level) or, for a section without pages, a link. */
+.menu__word {
+  position: relative;
+  display: block;
+  padding-block: 0.36em;
+  color: var(--ink);
+}
+
+/* Among the sections, as in the header, the current one is simply the brightest */
+.menu__section {
+  opacity: 0.62;
+  transition: opacity 400ms var(--ease);
+}
+
+.menu__section.is-current,
+.menu__section:active {
+  opacity: 1;
+}
+
+/* The current section takes the logo's clay, as in the header and the bottom bar (and
+   Donate's name heads its level in clay, the colour of its pill) */
+.menu__word:is(.is-current, .menu__word--clay) {
+  color: var(--clay-600);
+}
+
+/* Sunday morning: a small clay word (.t-label) beside Satsang */
+.menu__live {
+  position: absolute;
+  left: calc(100% + 10px);
+  top: 0.55em;
+  color: var(--clay-600);
+}
+
+/* ---------- The next Satsang, above the foot (preview: ?menu=next) ----------
+   One quiet doorway, the way brand menus feature a single campaign: a small label,
+   the day in the light serif (.t-statement-m), its time and language (.t-meta), and the
+   way in. */
+
+.menu__next {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  width: min(100%, 320px);
+  padding-top: 26px;
+  border-top: 1px solid var(--line);
+}
+
+.menu__next-label {
+  color: var(--clay-600);
+}
+
+.menu__next-day {
+  margin-top: 6px;
+  color: var(--ink);
+}
+
+.menu__next-meta {
+  color: var(--ink-3);
+}
+
+.menu__next-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 10px;
+  color: var(--clay-600);
+}
+
+/* Its brush arrow leans on as you press (or hover), as on the buttons (brush-icons.css) */
+.menu__next:active {
+  --lean: 1;
+}
+
+@media (hover: hover) {
+  .menu__next:hover {
+    --lean: 1;
+  }
+  .menu__section:hover {
+    opacity: 1;
+  }
+}
+
+/* ---------- The foot: Donate + account ----------
+   The header's pair, as it is there (Button tint sm, Avatar pressable), side by side at
+   the same distance; here your circle has its words beside it. */
+
+.menu__foot {
+  padding-top: 40px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 16px var(--pair-gap);
+}
+
+/* Donate fills with clay at once here (in the header it moves with the sheet), the clay
+   that then spills out over the menu (its pulse, above) */
+.menu__donate {
+  --pour-in: 300ms var(--ease-tone);
+  --pour-out: 520ms var(--ease-fold);
+}
+
+.menu__account {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 44px;
+  color: var(--ink-2);
+}
+
+/* Signed out, "Sign in" alone: as in the header, the words keep more air from Donate
+   than your circle does (and a wider target) */
+.menu__account--label {
+  padding-inline: 14px;
+}
+
+/* ---------- Your space: who you are, then your pages ----------
+   Your photo (or initial) above your name (.t-statement-m), centred like everything in
+   the menu; if there's no name yet, the number or email you signed in with (.t-body). */
+
+.menu__who {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.menu__who-name {
+  max-width: min(100%, 320px);
+  color: var(--ink);
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+
+.menu__who-name--contact {
+  color: var(--ink-2);
+}
+
+/* ---------- A level: its name, with its contents beneath ----------
+   A section's name heads the page near the top (it travels up to here from the
+   sections), its pages beneath it, and the photo along the bottom takes the room left. */
+
+.menu__group {
+  margin-bottom: auto;
+  padding-block: clamp(8px, 5vh, 56px) 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* The level's name; tap it to fold the level away again. A section's is its name in
+   the large type (.menu__word); the others keep the small label you tapped at the foot. */
+.menu__head {
+  margin-bottom: 14px;
+}
+
+.menu__head--word {
+  margin-bottom: 6px;
+}
+
+.menu__back {
+  position: relative;
+  color: var(--ink);
+}
+
+.menu__back.t-label {
+  display: inline-flex;
+  align-items: center;
+  height: 44px;
+  padding-inline: 12px;
+}
+
+/* The logo's lower wave in clay, under an open level's name, pointing down to its
+   pages: the one sign that it's open, and that the name folds it away again. It opens
+   from its middle as the name comes to rest, and draws in as you press. The words
+   among the sections carry it too, unseen, so the word travelling back can fold it. */
+.menu__word::after,
+.menu__back::after {
+  --wave-tone: 0.8;
+  content: '';
+  position: absolute;
+  left: 50%;
+  bottom: calc(0.02em - 2px);
+  width: 30px;
+  height: 8px;
+  margin-left: -15px;
+  background: var(--clay-600);
+  opacity: 0;
+  transform: translateY(calc(-4px * var(--motion))) scaleX(calc(1 - var(--motion)));
+  -webkit-mask: var(--logo-wave) center / contain no-repeat;
+  mask: var(--logo-wave) center / contain no-repeat;
+  transition:
+    opacity 200ms var(--ease-tone),
+    transform 240ms var(--ease-fold);
+}
+
+.menu__back.t-label::after {
+  bottom: 4px;
+  width: 22px;
+  height: 6px;
+  margin-left: -11px;
+}
+
+.menu.is-open .menu__level.is-shown .menu__back::after {
+  opacity: var(--wave-tone);
+  transform: none;
+  transition:
+    opacity 500ms var(--ease-tone) var(--wave-at),
+    transform 800ms var(--ease-unfold) var(--wave-at);
+}
+
+.menu.is-open .menu__level.is-shown .menu__back:active::after {
+  transform: scaleX(calc(1 - 0.35 * var(--motion)));
+  transition: transform var(--dur) var(--ease);
+}
+
+@media (hover: hover) {
+  .menu.is-open .menu__level.is-shown .menu__back:hover::after {
+    transform: scaleX(calc(1 - 0.2 * var(--motion)));
+    transition: transform var(--dur) var(--ease);
+  }
+}
+
+/* The way back to the sections, plainly at the top left under the header (the level's name
+   folds it too, but nothing says so), a left-pointing arrow and its word */
+.menu__return {
+  position: absolute;
+  top: calc(var(--nav-h) - 6px);
+  left: calc(var(--gutter) - 12px);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 44px;
+  padding-inline: 12px;
+  color: var(--clay-600);
+}
+
+.menu__return-arrow {
+  transform: scaleX(-1);
+}
+
+.menu__links {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* A page: a line in the light serif (.t-statement-l), with air above and below for a finger */
+.menu__links a {
+  display: block;
+  padding-block: 0.4em;
+  color: var(--ink-2);
+  transition: color var(--dur) var(--ease);
+}
+
+.menu__links a:active,
+.menu__links a:focus-visible {
+  color: var(--ink);
+}
+
+/* The page you're on: in the logo's clay, as the section you're in is among the sections */
+.menu__links a[aria-current='page'] {
+  color: var(--clay-600);
+}
+
+@media (hover: hover) {
+  .menu__links a:hover {
+    color: var(--ink);
+  }
+}
+
+/* A group's small title over its lines, centred like them (LinkGroups) */
+.menu__group-label {
+  margin-top: 10px;
+  color: var(--clay-600);
+  text-align: center;
+}
+
+/* The line under a section's pages: MoreLink (more-link.css), centred here */
+.menu__more {
+  justify-content: center;
+  margin-top: 22px;
+  padding: 6px 0;
+}
+
+/* ---------- Sign in / My Sadhana Space levels: no photo, so the group sits in the middle ---------- */
+
+.menu__pages--plain {
+  padding-bottom: calc(48px + env(safe-area-inset-bottom));
+}
+
+.menu__pages--plain .menu__group {
+  margin-top: auto;
+  padding-top: 24px;
+}
+
+/* .t-statement-m */
+.menu__form {
+  width: min(100%, 340px);
+}
+
+/* Signed in: the drawn check and its words sit on the menu's centre line */
+.menu__form .signin--done {
+  justify-content: center;
+}
+
+/* Sign out (SignOutButton, sign-out.css), as in the header's card */
+.menu__signout {
+  min-height: 44px;
+  margin-top: 28px;
+}
+
+/* ---------- The photo, edge to edge along the bottom (BloomPhoto.jsx) ----------
+   Printed onto the paper, as in the header: only a short feather where it meets the
+   page; the photo itself stays crisp. */
+
+.menu__photo {
+  position: relative;
+  align-self: stretch;
+  /* The room the pages leave, up to about half the screen; gives way (down to 150px)
+     when a long list needs it */
+  flex: 1 1 0;
+  min-height: 150px;
+  max-height: min(46vh, 520px);
+  margin-inline: calc(-1 * var(--gutter));
+  /* Its pace: from --photo-at (once the level has settled in), slower than the header's */
+  --photo-in: 900ms var(--ease-tone) var(--photo-at);
+  --photo-out: 200ms var(--ease-tone);
+  --photo-reset: 320ms;
+  --settle: 2.4s var(--ease-settle);
+  --settle-delay: calc(var(--photo-at) - 120ms);
+  --bloom-pace: 1.8s var(--ease-bloom);
+  --bloom-delay: calc(var(--photo-at) + 200ms);
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.55) 8%, #000 18%);
+  mask-image: linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.55) 8%, #000 18%);
+}
+
+/* The menu belongs to the compact layout: with the full header it never shows, even for
+   the moment before App.jsx closes it (useNavLayout sets data-nav-layout on <html>) */
+:root:not([data-nav-layout='compact']) .menu,
+:root:not([data-nav-layout='compact']) .menu-rim {
+  display: none;
+}
+
+/* Reduced motion: no ripple; the paper simply fades in and out, and its lines fade
+   in where they rest (--motion). The ripple's opening takes no time (tokens.css). */
+@media (prefers-reduced-motion: reduce) {
+  .menu,
+  .menu.is-open {
+    clip-path: none;
+  }
+  .menu-rim {
+    display: none;
+  }
+  .menu {
+    opacity: 0;
+    transition:
+      opacity 200ms var(--ease-tone),
+      visibility 0s linear 200ms;
+  }
+  .menu.is-open {
+    opacity: 1;
+    transition: opacity 200ms var(--ease-tone);
+  }
+}

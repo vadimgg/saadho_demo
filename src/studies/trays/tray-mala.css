@@ -1,0 +1,295 @@
+/* =========================================================
+   mala (TrayMala.jsx): the bar's mark threads its beads.
+
+   The japa mala: the meru (the guru bead, where the string is tied and where you turn back
+   rather than cross it) is the tab you pressed, the coin itself when it is on one; a brush
+   thread rises from it at the tab's centre, each page a small bead with its name beside it,
+   each titled group a larger marker bead, as marker beads divide the round, and the section's
+   name where the thread ends. Journey's scarf: the one mark of the bar grows into the way on.
+   No card: the beads and names lie on the page stilled into paper (the bar's veil, tabbar.css),
+   spaced at a mala's even rhythm, the names on the side of the thread with more room
+   (useTrayMala: data-side), right-aligned on its left, left-aligned on its right.
+
+   Opening, the thread is painted up from the meru, the beads put down one by one as the brush
+   passes them (--rise: how far up the thread each is), each name written in beside its bead in
+   gold settling to ink (ink-write), the section's name last. Closing, the names and the beads
+   fade fast, and the thread with them, while the bar's band rises back.
+   ========================================================= */
+
+.tab-tray--mala {
+  /* Geometry. The rhythm: from bead to bead, a tap's height and air enough for a name wrapped
+     onto two lines, so the beads stay evenly spaced; a little closer on a short screen, so a
+     section's beads still fit under the header there */
+  --mala-step: clamp(52px, 7dvh, 60px);
+  /* The beads' column, centred on the thread, and the air between a bead and its name */
+  --bead-room: 16px;
+  --name-gap: 8px;
+  /* The brush's thickness laid down the thread (its rule is a third as heavy as that): a fine
+     string, so the beads and names carry the column */
+  --thread-w: 6px;
+  /* The card's own meru, when the tab isn't on the coin: smaller than the coin, a little air
+     between it and the tab's drawing */
+  --meru-d: 14px;
+  --meru-gap: 4px;
+  /* The card stands on the meru: on the coin, the top of the bar's room (tabbar.css), which
+     reaches as high as the coin does */
+  --mala-foot: var(--tabbar-room, 0px);
+  /* Air between the top of a long thread and the header, and how softly a long one's lines
+     leave its ends as it scrolls */
+  --mala-air: 16px;
+  --mala-fade: 16px;
+
+  /* Choreography. The meru is put down at once; the brush touches down on it a moment later
+     and paints the thread up in one breath. Each bead is put down as the brush passes it
+     (--rise, through the brush's soft start and long finish: --bead-at), its name written in
+     just after it, the section's name once the brush has nearly reached it. Leaving, the names
+     fade at once (lift), the beads and the thread with the Ornament's own fade (--dur) */
+  --thread-at: 80ms;
+  --thread-paint: 760ms;
+  --name-lag: 60ms;
+  --head-at: calc(var(--thread-at) + 0.62 * var(--thread-paint));
+  --mala-write: 640ms;
+  --mala-lift: 140ms;
+  --tray-leave: var(--dur);
+
+  /* Across the screen, standing on the meru, as tall as the thread needs */
+  left: 0;
+  right: 0;
+  width: auto;
+  min-width: 0;
+  max-width: none;
+  bottom: var(--mala-foot);
+  max-height: calc(100dvh - var(--nav-h) - var(--mala-foot) - var(--mala-air));
+  /* Only its links take a tap: beside them, it falls through to the veil and closes the card */
+  pointer-events: none;
+
+  /* Where the lines run: from the gutter to the thread (names on its left, the default), or
+     from the thread to the gutter (on its right) */
+  --line-from: var(--gutter);
+  --line-to: calc(var(--tab-x, 50%) + var(--bead-room) / 2);
+}
+
+.tab-tray--mala[data-side='right'] {
+  --line-from: calc(var(--tab-x, 50%) - var(--bead-room) / 2);
+  --line-to: calc(100% - var(--gutter));
+}
+
+/* The tab isn't on the coin: the card stands on its own meru, seated over the tab's drawing
+   (--mala-seat: useTrayMala), and the thread is tied into it (the meru lies over its end) */
+.tab-tray--mala:has(> .tray-mala__meru) {
+  --mala-foot: calc(var(--mala-seat, 0px) + var(--meru-gap) + var(--meru-d));
+}
+
+.tab-tray--mala:has(> .tray-mala__meru) .tray-mala__thread {
+  bottom: calc(-0.5 * var(--meru-d));
+}
+
+/* No paper: the lines lie on the veil. The paper is still what scrolls a long thread (its
+   lines fading out at its ends rather than cut off there: the section's name and the last bead
+   sit clear of the fade), and the lines' offset parent (useTrayMala). Under the last bead, the
+   thread runs on half a step more to the meru, one even interval */
+.tab-tray--mala .tab-tray__paper {
+  position: relative;
+  padding: 0 0 calc(var(--mala-step) / 2);
+  border-radius: 0;
+  background: none;
+  -webkit-mask: linear-gradient(transparent, #000 var(--mala-fade), #000 calc(100% - var(--mala-fade)), transparent);
+  mask: linear-gradient(transparent, #000 var(--mala-fade), #000 calc(100% - var(--mala-fade)), transparent);
+}
+
+/* ---------- The thread ----------
+   From the section's name down to the meru, at the tab's centre (--thread-top: useTrayMala).
+   A size container, so the brush's rule is laid down it (Ornament's stretch="down"), and
+   turned over, so the brush's heavy start is at the meru and it is painted upward */
+.tray-mala__thread {
+  --delay: var(--thread-at);
+  position: absolute;
+  top: var(--thread-top, 0px);
+  bottom: 0;
+  left: calc(var(--tab-x, 50%) - var(--thread-w) / 2);
+  width: var(--thread-w);
+  container-type: size;
+  scale: 1 -1;
+  color: color-mix(in srgb, var(--ink-3) 70%, transparent);
+}
+
+.tray-mala__string {
+  --ornament-paint: var(--thread-paint);
+}
+
+/* The card's own meru: a brush bead in the coin's sindoor, under the card's foot, the thread
+   tied to its top */
+.tray-mala__meru {
+  position: absolute;
+  top: 100%;
+  left: calc(var(--tab-x, 50%) - var(--meru-d) / 2);
+  width: var(--meru-d);
+  color: var(--pigment-sindoor);
+}
+
+.tray-mala__meru-bead {
+  width: 100%;
+  /* Put down in one touch, before the brush leaves it */
+  --ornament-paint: var(--dur-release);
+}
+
+/* ---------- The lines ----------
+   The section's name, each page and each group's title, laid along the thread on the names'
+   side; a bead's place (the seat) on the thread, its name beside it. Each line is a step
+   tall at least; a long name wraps, balanced, and the line grows with it */
+.tab-tray--mala :is(.tab-tray__top, .tray-mala__page, .tray-mala__marker, .tab-tray__more) {
+  margin-left: var(--line-from);
+  width: calc(var(--line-to) - var(--line-from));
+  text-align: right;
+  text-wrap: balance;
+  overflow-wrap: break-word;
+}
+
+.tab-tray--mala[data-side='right'] :is(.tab-tray__top, .tray-mala__page, .tray-mala__marker, .tab-tray__more) {
+  text-align: left;
+}
+
+/* Its links take a tap (the card lets taps beside them through to the veil) */
+.tab-tray--mala :is(.tab-tray__head, .tray-mala__page, .tab-tray__more) {
+  pointer-events: auto;
+}
+
+/* The lines with no bead: the section's name, at the thread's top (the thread ends there), and
+   the helpful line. They keep clear of the beads' column, so their words stand in line with the
+   names; the helpful line lays out its words itself (a hint, then its link), so it is set to
+   the thread's side as a whole */
+.tab-tray--mala :is(.tab-tray__top, .tab-tray__more) {
+  justify-content: flex-end;
+  padding-right: calc(var(--bead-room) + var(--name-gap));
+}
+
+.tab-tray--mala[data-side='right'] :is(.tab-tray__top, .tab-tray__more) {
+  justify-content: flex-start;
+  padding-right: 0;
+  padding-left: calc(var(--bead-room) + var(--name-gap));
+}
+
+.tab-tray--mala .tab-tray__top {
+  min-height: var(--mala-step);
+  margin-bottom: 0;
+}
+
+.tab-tray--mala .tab-tray__head {
+  min-height: 44px;
+}
+
+.tray-mala__page,
+.tray-mala__marker {
+  display: flex;
+  flex-direction: row-reverse;
+  align-items: center;
+  gap: var(--name-gap);
+  min-height: var(--mala-step);
+  padding-block: 2px;
+}
+
+.tab-tray--mala[data-side='right'] :is(.tray-mala__page, .tray-mala__marker) {
+  flex-direction: row;
+}
+
+.tray-mala__name {
+  flex: 1;
+  min-width: 0;
+}
+
+.tray-mala__seat {
+  --delay: var(--bead-at);
+  flex: none;
+  display: flex;
+  justify-content: center;
+  width: var(--bead-room);
+}
+
+/* When each bead is put down: once the brush has passed it, read through the brush's soft
+   start and long finish (the higher, the later, and the more slowly they come). Before it is
+   measured, its place in the list stands in (--i of --n) */
+.tray-mala__line {
+  --bead-at: calc(var(--thread-at) + (0.1 + 0.5 * var(--rise, calc(1 - (var(--i, 0) + 1) / (var(--n, 1) + 1)))) * var(--thread-paint));
+}
+
+/* A page: in the light serif, in ink; the page you're on in clay, its bead a little larger.
+   Reaching for one, it turns clay with its bead */
+.tray-mala__page {
+  color: var(--ink-2);
+  transition: color var(--dur) var(--ease);
+}
+
+.tray-mala__page[aria-current='page'],
+.tray-mala__page:is(:hover, :focus-visible) {
+  color: var(--clay-600);
+}
+
+.tray-mala__page:active {
+  color: var(--clay-700);
+}
+
+.tray-mala__bead {
+  width: 8px;
+}
+
+.tray-mala__page[aria-current='page'] .tray-mala__bead {
+  width: 10px;
+}
+
+/* A group's title: small capitals, quiet, on a larger marker bead in ink */
+.tray-mala__marker {
+  color: var(--ink-3);
+}
+
+.tray-mala__marker .tray-mala__seat {
+  color: var(--ink-2);
+}
+
+.tray-mala__marker .tray-mala__bead {
+  width: 12px;
+}
+
+/* ---------- Written in ----------
+   Each name in warm gold as its bead is put down, settling to its own ink, the section's name
+   last. A keyframe play, not a transition, so once written its colour and hover are its own
+   (--own-tone: a page's name has none, its colour changes on its link; the section's name keeps
+   its own change as you reach for it, tab-tray.css). Leaving, they fade where they are, at once */
+.tab-tray--mala :is(.tab-tray__head, .tray-mala__name, .tab-tray__more) {
+  --own-tone: color 0s;
+  opacity: 0;
+  transition:
+    opacity var(--mala-lift) var(--ease-tone),
+    var(--own-tone);
+}
+
+.tab-tray--mala.is-open :is(.tab-tray__head, .tray-mala__name, .tab-tray__more) {
+  opacity: 1;
+  transition: var(--own-tone);
+  animation: ink-write var(--mala-write) var(--ease-tone) var(--write-at) backwards;
+}
+
+.tray-mala__name {
+  --write-at: calc(var(--bead-at) + var(--name-lag));
+}
+
+.tab-tray--mala .tab-tray__head {
+  --own-tone: color var(--dur) var(--ease);
+  --write-at: var(--head-at);
+}
+
+/* A helpful line, by the meru: written as the brush sets off */
+.tab-tray--mala .tab-tray__more {
+  --write-at: var(--thread-at);
+}
+
+/* Reduced motion: nothing is painted along or grows (the Ornament fades its rule and its
+   beads in place, at their moments); the names fade in at theirs, from the meru up, with no
+   keyframe play (one that ends at once would hold them back from fading in) */
+@media (prefers-reduced-motion: reduce) {
+  .tab-tray--mala.is-open :is(.tab-tray__head, .tray-mala__name, .tab-tray__more) {
+    animation: none;
+    transition:
+      opacity var(--dur-slow) var(--ease-tone) var(--write-at),
+      var(--own-tone);
+  }
+}

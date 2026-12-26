@@ -1,0 +1,174 @@
+/* Related as a diptych (RelatedDiptych.jsx): the head centred, then one card in two leaves, the
+   words on one, the photograph printed to the card's edges on the other; the paragraphs under
+   it. Side by side from a phone up; on the narrowest, the photograph over the words. */
+
+.related-diptych__frame {
+  container-type: inline-size;
+}
+
+.related-diptych__head {
+  max-width: var(--measure);
+  margin-inline: auto;
+}
+
+/* ---------- The card ----------
+   A sheet a shade lighter than the page, its own stacking context so the print's blend stays
+   on it, and the box the link's reach is stretched over */
+.related-diptych__card {
+  /* The room round the words on their leaf */
+  --leaf-pad: clamp(18px, 5cqi, 52px);
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas: 'leaf';
+  /* Without a photograph, the leaf alone, a measured card */
+  max-width: 32rem;
+  margin-inline: auto;
+  overflow: hidden;
+  border-radius: var(--r-lg);
+  background: var(--paper-sheet);
+  box-shadow: 0 0 0 1px var(--edge-soft), var(--shadow-sm);
+  color: var(--section-ink);
+  -webkit-tap-highlight-color: transparent;
+  transition: box-shadow var(--dur-slow) var(--ease-tone);
+}
+
+/* On the narrowest, the photograph a band over the words */
+.related-diptych__card--photo {
+  max-width: 54rem;
+  grid-template-areas:
+    'photo'
+    'leaf';
+}
+
+/* The photograph's leaf: printed to the card's edges, as tall as the words beside it and
+   never less than a picture's worth (BloomPhoto sizes itself by its own box) */
+.related-diptych__photo {
+  grid-area: photo;
+  position: relative;
+  min-height: 11rem;
+}
+
+/* The words held in the middle of their leaf, however tall the photograph beside them */
+.related-diptych__leaf {
+  grid-area: leaf;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  padding: var(--leaf-pad);
+}
+
+/* What the page asks, first, as a status: the clay capitals of a label after a dab of the
+   brush, which sits by their first line however the words turn over */
+.related-diptych__status {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin-bottom: var(--section-text-gap);
+  color: var(--section-accent);
+  text-wrap: balance;
+}
+
+.related-diptych__dab {
+  flex: none;
+  width: 8px;
+  /* Lifted to the capitals' middle from the baseline it is set on */
+  translate: 0 -1px;
+}
+
+.related-diptych__title {
+  text-wrap: balance;
+}
+
+.related-diptych__text {
+  margin-top: 6px;
+  color: var(--section-ink-2);
+}
+
+/* The link's words, as a MoreLink's: clay, with the brush arrow; a long one turns over with
+   the arrow on its last word */
+.related-diptych__link {
+  margin-top: var(--section-text-gap);
+  color: var(--section-accent);
+  text-wrap: balance;
+  transition: color var(--dur) var(--ease);
+}
+
+/* Its reach, stretched over the whole card, so the card answers the pointer anywhere */
+.related-diptych__link::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+
+.related-diptych__arrow {
+  display: inline-block;
+  margin-inline-start: 4px;
+  vertical-align: middle;
+}
+
+/* Hovered, or its link focused, the card lifts by its shadow (a change of light, not a
+   movement), the arrow leans on and the clay deepens; pressed, the arrow pushes on */
+@media (hover: hover) {
+  .related-diptych__card:hover {
+    --lean: 1;
+    box-shadow: 0 0 0 1px var(--edge-soft), var(--shadow-md);
+  }
+
+  .related-diptych__card:hover .related-diptych__link {
+    color: var(--clay-700);
+  }
+}
+
+.related-diptych__card:has(.related-diptych__link:focus-visible) {
+  --lean: 1;
+  box-shadow: 0 0 0 1px var(--edge-soft), var(--shadow-md);
+}
+
+.related-diptych__link:focus-visible {
+  color: var(--clay-700);
+}
+
+.related-diptych__card:active {
+  --push: 1;
+}
+
+/* The paragraphs, a quiet word under the card */
+.related-diptych__body {
+  max-width: var(--measure);
+  margin: var(--section-item-gap) auto 0;
+  color: var(--section-ink-2);
+  text-align: center;
+  text-wrap: pretty;
+}
+
+.related-diptych__body > * + * {
+  margin-top: var(--section-para-gap);
+}
+
+/* ---------- Side by side ----------
+   From a phone's width: the words' leaf first, the photograph a narrower strip beside it */
+@container (min-width: 20rem) {
+  .related-diptych__card--photo {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 0.7fr);
+    grid-template-areas: 'leaf photo';
+  }
+
+  .related-diptych__photo {
+    min-height: 13rem;
+  }
+}
+
+/* With room, the two leaves alike, the photograph a picture's worth however short the words */
+@container (min-width: 40rem) {
+  .related-diptych__card--photo {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+
+  .related-diptych__photo {
+    min-height: 20rem;
+  }
+}

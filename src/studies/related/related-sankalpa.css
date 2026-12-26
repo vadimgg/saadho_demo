@@ -1,0 +1,109 @@
+/* Related as a sankalpa (RelatedSankalpa.jsx): one centred passage on the paper, in type alone;
+   the tripundra over the resolve, then the page it points to as one quiet link. */
+
+.related-sankalpa__passage {
+  max-width: var(--measure);
+  margin-inline: auto;
+  text-align: center;
+}
+
+/* ---------- The resolve ----------
+   Shiva's mark, painted on in the clay, a little narrower than a short word of the line under
+   it and growing with it (geometry, as the hymn's), then the line as the resolve itself, close
+   under it, and its gloss */
+.related-sankalpa__mark {
+  color: var(--section-accent);
+}
+
+.related-sankalpa__tripundra {
+  width: clamp(56px, 56px + 16 * var(--type-grow), 72px);
+  margin-inline: auto;
+}
+
+.related-sankalpa__resolve {
+  margin-top: var(--section-title-gap);
+  color: var(--section-accent);
+  text-wrap: balance;
+}
+
+.related-sankalpa__body {
+  margin-top: var(--section-text-gap);
+  color: var(--section-ink-2);
+}
+
+/* Centred, a short gloss turns over in even halves, never on a lone word */
+.related-sankalpa__body > * {
+  text-wrap: balance;
+}
+
+.related-sankalpa__body > * + * {
+  margin-top: var(--section-para-gap);
+}
+
+/* ---------- The page it points to ----------
+   One link, as wide as its words: the name in the serif, then its line and the link's words
+   in clay with the brush arrow, side by side where they fit and under each other where not */
+.related-sankalpa__page {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  width: fit-content;
+  max-width: 100%;
+  margin: var(--section-head-gap) auto 0;
+  color: var(--section-ink);
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Without the resolve or its gloss, the mark leads to the page as it would to them */
+.related-sankalpa__mark + .related-sankalpa__page {
+  margin-top: var(--section-item-gap);
+}
+
+.related-sankalpa__name {
+  text-wrap: balance;
+}
+
+.related-sankalpa__line {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: baseline;
+  gap: 2px 1.25em;
+}
+
+.related-sankalpa__text {
+  color: var(--section-ink-2);
+}
+
+/* The link's words, as a MoreLink's: clay, with the brush arrow */
+.related-sankalpa__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--section-accent);
+  transition: color var(--dur) var(--ease);
+}
+
+/* Hovered or focused, the arrow leans on and the clay deepens; pressed, it pushes on */
+@media (hover: hover) {
+  .related-sankalpa__page:hover {
+    --lean: 1;
+  }
+
+  .related-sankalpa__page:hover .related-sankalpa__link {
+    color: var(--clay-700);
+  }
+}
+
+.related-sankalpa__page:focus-visible {
+  --lean: 1;
+}
+
+.related-sankalpa__page:focus-visible .related-sankalpa__link {
+  color: var(--clay-700);
+}
+
+.related-sankalpa__page:active {
+  --push: 1;
+}

@@ -1,0 +1,42 @@
+/* A step through a row (StepButton.jsx). A comfortable target for a finger or a mouse
+   around a small arrow (geometry); the arrow's lean is its own (brush-icons.css) */
+.step-button {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+}
+
+.step-button svg {
+  transition: opacity var(--dur) var(--ease-tone);
+}
+
+.step-button:hover,
+.step-button:focus-visible {
+  --lean: 1;
+}
+
+.step-button:active {
+  --push: 1;
+}
+
+/* At the row's end: the arrow dimmed and still, though the button keeps its focus
+   (aria-disabled), and its focus ring stays clear */
+.step-button[aria-disabled='true'] {
+  cursor: default;
+  --lean: 0;
+  --push: 0;
+}
+
+.step-button[aria-disabled='true'] svg {
+  opacity: 0.3;
+}
+
+.step-button--back svg {
+  transform: scaleX(-1);
+}

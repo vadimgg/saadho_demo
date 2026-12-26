@@ -1,0 +1,146 @@
+/* Related as a print (RelatedPrint.jsx): the words, then the page they point to, its photograph
+   printed onto the paper with its caption under it, one link and no card. Under each other and
+   centred on a phone; side by side with room. */
+
+.related-print__frame {
+  container-type: inline-size;
+}
+
+.related-print__spread {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--section-head-gap);
+  max-width: 56rem;
+  margin-inline: auto;
+}
+
+.related-print__words {
+  max-width: var(--measure);
+  text-align: center;
+}
+
+/* The head runs on into the line under it, so the words read as one passage */
+.related-print__head {
+  margin-bottom: 0;
+}
+
+/* The line that stands out: the clay capitals of a label, on a line of its own */
+.related-print__note {
+  margin-top: var(--section-item-gap);
+  color: var(--section-accent);
+  text-wrap: balance;
+}
+
+.related-print__body {
+  margin-top: var(--section-text-gap);
+  color: var(--section-ink);
+}
+
+.related-print__body > * + * {
+  margin-top: var(--section-para-gap);
+}
+
+/* ---------- The print and its caption ----------
+   One link: the photograph, then its caption close under it, as wide as the reading column
+   on a phone and as the print beside the words */
+.related-print__page {
+  /* A small print in a book: a little narrower than half the reading column, upright */
+  --print-w: clamp(14rem, 46cqi, 17rem);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  max-width: min(100%, var(--measure));
+  color: var(--section-ink);
+  text-align: center;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.related-print__print {
+  width: var(--print-w);
+  max-width: 100%;
+  margin-bottom: var(--section-title-gap);
+}
+
+/* The photograph on the page's own paper (BloomPhoto multiplies it into what lies beneath, so
+   nothing here may isolate it): its edges dissolve into the paper over a margin of the print,
+   as ink thins at the edge of a block, so no edge is ever cut (geometry) */
+.related-print__photo {
+  --print-feather: 14%;
+  position: relative;
+  aspect-ratio: 4 / 5;
+  -webkit-mask-image:
+    linear-gradient(to right, transparent, #000 var(--print-feather), #000 calc(100% - var(--print-feather)), transparent),
+    linear-gradient(transparent, #000 var(--print-feather), #000 calc(100% - var(--print-feather)), transparent);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    linear-gradient(to right, transparent, #000 var(--print-feather), #000 calc(100% - var(--print-feather)), transparent),
+    linear-gradient(transparent, #000 var(--print-feather), #000 calc(100% - var(--print-feather)), transparent);
+  mask-composite: intersect;
+}
+
+.related-print__name {
+  text-wrap: balance;
+}
+
+.related-print__text {
+  margin-top: 6px;
+  color: var(--section-ink-2);
+}
+
+/* The link's words, as a MoreLink's: clay, with the brush arrow */
+.related-print__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: var(--section-text-gap);
+  color: var(--section-accent);
+  transition: color var(--dur) var(--ease);
+}
+
+/* Hovered or focused, the arrow leans on and the clay deepens; pressed, it pushes on */
+@media (hover: hover) {
+  .related-print__page:hover {
+    --lean: 1;
+  }
+
+  .related-print__page:hover .related-print__link {
+    color: var(--clay-700);
+  }
+}
+
+.related-print__page:focus-visible {
+  --lean: 1;
+}
+
+.related-print__page:focus-visible .related-print__link {
+  color: var(--clay-700);
+}
+
+.related-print__page:active {
+  --push: 1;
+}
+
+/* ---------- Side by side, with room ----------
+   The words from one edge beside the print, both on one middle line, from where the words
+   hold a comfortable line beside a print of its size */
+@container (min-width: 48rem) {
+  .related-print__spread {
+    flex-direction: row;
+    justify-content: center;
+    gap: clamp(3rem, 9cqi, 7rem);
+  }
+
+  .related-print__words {
+    flex: 1 1 0;
+    max-width: 30rem;
+    text-align: start;
+  }
+
+  .related-print__page {
+    flex: none;
+    width: var(--print-w);
+    align-items: flex-start;
+    text-align: start;
+  }
+}

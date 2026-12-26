@@ -1,0 +1,118 @@
+/* =========================================================
+   ripple (TrayRipple.jsx): the card opens as the menu's ripple, in miniature (menu.css).
+
+   The card shows through a circle centred on the tab (--rip-x, --rip-y), widening from where
+   it first touches the card's foot (--rip-from) to past its far corner (--rip-to), at a
+   sheet's unfolding pace. A fine clay rim travels just outside it, on the same curve, so the
+   wave reads on cream over cream. The lines rise in as it passes them, from the foot up, and
+   the card's shadow gathers under it once it has nearly filled (a layer of its own: inside the
+   circle, a shadow cut to the ripple's curve would show as a grey dome under the card).
+   Closing, the lines and the shadow fade where they are, then the ripple drains back into
+   the tab.
+   ========================================================= */
+
+.tab-tray--ripple {
+  /* Choreography: the first line rises once the ripple has reached it, the rest one after
+     another up the card, and the shadow gathers once it has nearly filled; leaving, the
+     ripple drains once they have begun to fade, and the card is let go once it has drained */
+  --rise-at: 90ms;
+  --rise-gap: 40ms;
+  --shadow-at: 260ms;
+  --drain-at: 90ms;
+  --tray-leave: calc(var(--drain-at) + var(--dur-fold));
+}
+
+/* Going from one tab's card straight to the other's, the one opening lies over the one draining
+   away, so the new card's lines are never covered by the old card's paper */
+.tab-tray--ripple.is-open {
+  z-index: 1;
+}
+
+/* The ripple's edge, under the paper and 2px wider, so it shows only at the wave */
+.tab-tray--ripple::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: var(--tray-r);
+  background: color-mix(in srgb, var(--clay-600) 26%, transparent);
+  --rip: var(--rip-from, 0px);
+  clip-path: circle(calc(var(--rip) + 2px) at var(--rip-x, 50%) var(--rip-y, 100%));
+  transition: --rip var(--fold) var(--drain-at);
+}
+
+.tab-tray--ripple .tab-tray__paper {
+  --rip: var(--rip-from, 0px);
+  clip-path: circle(var(--rip) at var(--rip-x, 50%) var(--rip-y, 100%));
+  transition: --rip var(--fold) var(--drain-at);
+}
+
+/* Open: a little past the far corner, so no edge of it is left on the wave */
+.tab-tray--ripple.is-open::before {
+  --rip: calc(var(--rip-to, 100vmax) + 4px);
+  transition: --rip var(--unfold);
+}
+
+.tab-tray--ripple.is-open .tab-tray__paper {
+  --rip: calc(var(--rip-to, 100vmax) + 4px);
+  transition: --rip var(--unfold);
+}
+
+/* The card's hairline edge and soft shadow (a drop card's), under the rim and the paper */
+.tab-tray--ripple::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  border-radius: var(--tray-r);
+  box-shadow: var(--shadow-pop);
+  opacity: 0;
+  transition: opacity 140ms var(--ease-tone);
+}
+
+.tab-tray--ripple.is-open::after {
+  opacity: 1;
+  transition: opacity var(--dur-slow) var(--ease-tone) var(--shadow-at);
+}
+
+/* ---------- Arrival: each line rises in as the ripple passes it, from the foot up ----------
+   (--n: how many pages; --i: each line's place, the head before the first). Leaving, they
+   fade where they are, then reset unseen */
+.tab-tray--ripple :is(.tab-tray__head, .tab-tray__label, .tab-tray__links li, .tab-tray__more) {
+  opacity: 0;
+  transform: translateY(calc(8px * var(--motion)));
+  transition:
+    opacity 140ms var(--ease-tone),
+    transform 0s linear var(--tray-leave);
+}
+
+.tab-tray--ripple.is-open :is(.tab-tray__head, .tab-tray__label, .tab-tray__links li, .tab-tray__more) {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity 480ms var(--ease-tone) calc(var(--rise-at) + (var(--n) - var(--i, 0)) * var(--rise-gap)),
+    transform 760ms var(--ease) calc(var(--rise-at) + (var(--n) - var(--i, 0)) * var(--rise-gap));
+}
+
+/* Reduced motion: no ripple; the card fades in and out where it stands, and its lines fade in
+   where they rest (--motion) */
+@media (prefers-reduced-motion: reduce) {
+  .tab-tray--ripple::before {
+    display: none;
+  }
+  .tab-tray--ripple.is-open::after {
+    transition-delay: 0s;
+  }
+  .tab-tray--ripple .tab-tray__paper,
+  .tab-tray--ripple.is-open .tab-tray__paper {
+    clip-path: none;
+  }
+  .tab-tray--ripple .tab-tray__paper {
+    opacity: 0;
+    transition: opacity var(--dur-fold) var(--ease-tone) var(--drain-at);
+  }
+  .tab-tray--ripple.is-open .tab-tray__paper {
+    opacity: 1;
+    transition: opacity var(--dur) var(--ease-tone);
+  }
+}

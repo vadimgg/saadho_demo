@@ -1,0 +1,236 @@
+/* Where the reader is in a gallery, as a mala (MalaCount.jsx): one bead a photo on a thread
+   hanging in a very slight arc between the two brush arrows, the figures under it. Every bead,
+   the lit stretch of thread and the light are laid along the thread by how far along it they
+   are (--t, 0 at the first hand, 1 at the last), so they stay on it at any width. */
+
+/* How far along the thread the light is: the bead on show's place, eased there on a move, so
+   the light, the lit stretch of thread and a sliding bead all travel along the arc together */
+@property --mala-t {
+  syntax: '<number>';
+  inherits: true;
+  initial-value: 0;
+}
+
+.mala-count {
+  /* The lamp's gold on the bead on show; the rudraksha's warm clay on those told, the same
+     sunk into the dark on those ahead; the thread quieter than the beads, so they lead, and
+     lit gold as far as the bead on show */
+  --mala-lit: var(--ochre);
+  --mala-warm: var(--section-accent);
+  --mala-dim: color-mix(in srgb, var(--section-accent) 34%, transparent);
+  --mala-string: color-mix(in srgb, var(--section-ink-2) 30%, transparent);
+  --mala-string-lit: color-mix(in srgb, var(--mala-lit) 55%, transparent);
+  --mala-halo: color-mix(in srgb, var(--mala-lit) 42%, transparent);
+  --mala-halo-edge: color-mix(in srgb, var(--mala-lit) 12%, transparent);
+
+  /* Geometry. A bead and the step from one to the next: small on a phone, so twenty fit across
+     its width with air between them, a little larger on a laptop. The thread runs on past the
+     first and last beads to the hands (in steps), and sags this far at its middle. The guru
+     bead is this much larger, the bead on show swells this much, and its glow is this many
+     beads across */
+  --mala-bead: clamp(6px, 6px + 4 * var(--type-grow), 10px);
+  --mala-pitch: clamp(14px, 14px + 10 * var(--type-grow), 24px);
+  --mala-run: 0.75;
+  --mala-sag: clamp(6px, 6px + 3 * var(--type-grow), 9px);
+  --mala-guru: 1.4;
+  --mala-swell: 0.3;
+  --mala-glow: 5;
+  /* With one sliding bead: the thread's length, and how far in from each hand it stops */
+  --mala-reach: clamp(13rem, 13rem + 96 * var(--type-grow), 19rem);
+  --mala-end: 0.05;
+
+  /* Choreography. The light passes from bead to bead at the pace of ink being drawn, a little
+     slower; each bead changes as it is reached (--pass, along the way) and the new one swells
+     as the light settles on it. Strung as the gallery arrives, once its photo is coming into
+     its light: the brush draws the thread across, each bead put down as it passes */
+  --mala-pass: var(--dur-slow);
+  --mala-change: var(--dur) var(--ease-tone);
+  --mala-settle: var(--dur-slow) var(--ease-calm);
+  --mala-string-at: var(--dur-slow);
+  --mala-paint: calc(var(--dur-draw) * 2.5);
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  max-width: 100%;
+  color: var(--section-ink);
+}
+
+.mala-count__row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  /* Room for an arrow's focus ring (outside its target) to clear the thread's end (geometry) */
+  gap: 6px;
+  max-width: 100%;
+}
+
+/* ---------- The mala ----------
+   As long as its beads need, narrowing with the room it has (a container, so its beads can
+   read its width). As tall as the arrows; the thread's ends are tied a little above their
+   middle, so the arc hangs centred on them */
+.mala-count__mala {
+  --mala-t: calc((var(--mala-run) + var(--mala-at) + 0.5) / (2 * var(--mala-run) + var(--mala-n)));
+  --mala-ends: calc(50% - var(--mala-sag) / 2);
+  /* A bead's size, read in its own place: smaller where the beads stand closer than their
+     step, so they never touch */
+  --mala-size: min(var(--mala-bead), 0.6 * 100cqi / (var(--mala-n) + 2 * var(--mala-run)));
+  position: relative;
+  flex: 0 1 auto;
+  min-width: 0;
+  width: calc((var(--mala-n) + 2 * var(--mala-run)) * var(--mala-pitch));
+  /* StepButton's target (geometry) */
+  height: 44px;
+  container-type: inline-size;
+  transition: --mala-t var(--mala-pass) var(--ease-calm);
+}
+
+/* Past STRUNG_AT_MOST: a thread of its own length, the one bead sliding along it */
+.mala-count__mala[data-mode='slide'] {
+  --mala-t: calc(var(--mala-end) + (1 - 2 * var(--mala-end)) * var(--mala-at) / max(1, var(--mala-n) - 1));
+  --mala-size: var(--mala-bead);
+  width: var(--mala-reach);
+}
+
+/* ---------- The thread ----------
+   InkLine's wave sags like a held string: its ends 1.5 and its middle 5 of the drawing's 8
+   high, so it is drawn 8/3.5 times the sag tall, its ends on the tie line. Drawn on as the
+   mala is strung, from the first hand to the last.
+   Reduced motion: the drawing can't simply stop part way, so the thread fades in instead */
+.mala-count__string {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  clip-path: inset(-50% 100% -50% 0);
+}
+
+.mala-count.is-strung .mala-count__string {
+  opacity: 1;
+  clip-path: inset(-50% 0);
+  transition:
+    opacity var(--dur) var(--ease-tone) var(--mala-string-at),
+    clip-path var(--mala-paint) var(--ease-calm) var(--mala-string-at);
+}
+
+.mala-count__thread {
+  top: calc(var(--mala-ends) - var(--mala-sag) * 1.5 / 3.5);
+  height: calc(var(--mala-sag) * 8 / 3.5);
+  color: var(--mala-string);
+}
+
+/* One stroke of the wave is enough: its ink stroke stays unused */
+.mala-count__thread .l-ink {
+  display: none;
+}
+
+/* Lit, as far as the light has come */
+.mala-count__thread--told {
+  color: var(--mala-string-lit);
+  stroke-width: 1.5;
+  clip-path: inset(-50% calc((1 - var(--mala-t)) * 100%) -50% 0);
+}
+
+/* ---------- The beads ----------
+   Each at its place along the thread (--t), hanging on the arc there: the curve the wave's
+   drawing follows, sin(πt)^1.7, to within a fraction of a pixel */
+.mala-count__seat {
+  --t: calc((var(--mala-run) + var(--i) + 0.5) / (2 * var(--mala-run) + var(--mala-n)));
+  /* Put down as the brush stringing the mala passes it (the Ornament's own --delay) */
+  --delay: calc(var(--mala-string-at) + var(--t) * var(--mala-paint));
+  position: absolute;
+  left: calc(var(--t) * 100%);
+  top: var(--mala-ends);
+  width: var(--mala-size);
+  translate: -50% calc(-50% + var(--mala-sag) * pow(sin(var(--t) * 0.5turn), 1.7));
+  color: var(--mala-dim);
+  /* Changed as the light reaches it, on its way from the old bead to the new */
+  transition:
+    color var(--mala-change) calc(var(--pass, 0) * var(--mala-pass)),
+    scale var(--mala-settle) calc(var(--pass, 0) * var(--mala-pass));
+}
+
+.mala-count__seat--slide {
+  --t: var(--mala-t);
+}
+
+.mala-count__seat[data-guru] {
+  width: calc(var(--mala-size) * var(--mala-guru));
+}
+
+.mala-count__seat[data-state='told'] {
+  color: var(--mala-warm);
+}
+
+.mala-count__seat[data-state='at'] {
+  color: var(--mala-lit);
+  scale: calc(1 + var(--mala-swell) * var(--motion));
+}
+
+.mala-count__bead {
+  width: 100%;
+}
+
+/* ---------- The light ----------
+   A soft glow of lamplight round the bead on show, travelling along the arc with --mala-t (a
+   layer as wide as the mala, carried along by its own width). It comes up once the mala is
+   strung, as the brush passes its bead */
+.mala-count__light {
+  position: absolute;
+  top: var(--mala-ends);
+  left: 0;
+  width: 100%;
+  height: 0;
+  translate: calc(var(--mala-t) * 100%) calc(var(--mala-sag) * pow(sin(var(--mala-t) * 0.5turn), 1.7));
+  opacity: 0;
+  pointer-events: none;
+}
+
+.mala-count__light::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: calc(var(--mala-size) * var(--mala-glow));
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, var(--mala-halo), var(--mala-halo-edge) 55%, transparent);
+}
+
+.mala-count.is-strung .mala-count__light {
+  opacity: 1;
+  transition: opacity var(--dur-bloom) var(--ease-tone) calc(var(--mala-string-at) + var(--mala-t) * var(--mala-paint));
+}
+
+/* ---------- The figures ----------
+   Under the arc's lowest point, small and quiet, the place on show in the section's ink;
+   figures of one width, and the place as wide as the count's, so nothing shifts as it changes */
+.mala-count__figures {
+  margin: 0;
+  color: var(--section-ink-2);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.mala-count__at {
+  display: inline-block;
+  min-width: calc(var(--digits) * 1ch);
+  color: var(--section-ink);
+  text-align: end;
+}
+
+/* Reduced motion: the light simply changes: it doesn't travel along the thread, and each bead
+   changes at once (the swell is already still: --motion) */
+@media (prefers-reduced-motion: reduce) {
+  .mala-count__mala {
+    transition: none;
+  }
+
+  .mala-count__string {
+    clip-path: none;
+  }
+
+  .mala-count__seat {
+    transition: color var(--mala-change);
+  }
+}

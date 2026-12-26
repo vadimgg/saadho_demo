@@ -1,0 +1,45 @@
+---
+import favicon from '#assets/brand/favicon.svg?url';
+import { NAV_COMPACT } from '#lib/breakpoints.js';
+import '#styles/theme.css';
+import '#styles/tokens.css';
+import '#styles/base.css';
+import '#styles/motion.css';
+
+/**
+ * Every page's frame: its head, its look (on <html>, so the header, the menus and the footer wear
+ * it too), the navigation and the footer.
+ * page: { title, description?, theme?, marks?, section?, draft? }, as a page's content says them
+ */
+const { page } = Astro.props;
+const { title, description, theme = 'dusk', draft } = page;
+---
+
+<!doctype html>
+<html lang="en" data-theme={theme} data-tabbar="brush-contrast" data-tray="ink">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#F7F1E7" />
+    <title>{title} · Saadho</title>
+    {description && <meta name="description" content={description} />}
+    {draft && <meta name="robots" content="noindex" />}
+    <link rel="icon" type="image/svg+xml" href={favicon} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,200..900;1,7..72,200..900&family=Plus+Jakarta+Sans:wght@400..700&family=Noto+Serif+Devanagari:wght@300;700&family=Newsreader:ital,opsz,wght@1,6..72,400&family=Italianno&display=swap"
+    />
+    {/* The navigation's layout, before the first paint (nav/useNavLayout.js takes it from here) */}
+    <script is:inline define:vars={{ NAV_COMPACT }}>
+      document.documentElement.dataset.navLayout = matchMedia(NAV_COMPACT).matches ? 'compact' : 'full';
+    </script>
+  </head>
+  <body>
+    <div class="site">
+      <a class="skip-link" href="#main">Skip to content</a>
+      <slot />
+    </div>
+  </body>
+</html>

@@ -1,0 +1,268 @@
+/* =========================================================
+   grow (TrayGrow.jsx): the tab itself becomes the card.
+
+   A paper pill forms behind the tab you pressed, under its drawing and words, and stretches up
+   into the card: it widens, its top rises and its foot lifts off the tab, each edge a beat
+   after the last (iOS's pull-down menus grow so from the point they hang from; Material's
+   container transform keeps it one container throughout, its shadow with it). Over the bar the
+   paper is a thin film, the bar's glass showing through it, and it thickens to the sheet as it
+   rises off the bar (Liquid Glass: a button morphing into its menu, the material gathering as it
+   goes). Once the shape has mostly settled its lines come into focus, the head first and the
+   helpful line last, with a pause between groups (apple.com's menus). Closing is calmer than
+   opening: the lines fade, then the card gathers back into its tab and the pill melts away.
+
+   Opened straight from another tab's card, it starts as that card and reshapes into its own
+   (Family's trays), while the card it replaces gives way at once: its paper and shadow leave
+   the moment the new ones lie exactly over them, and its lines fade out on top, so only one
+   paper is seen moving.
+
+   The paper is a layer of its own (.tray-grow__sheet), reaching from the card down over its
+   tab, since a clip can't paint past its element's box; the lines are clipped to the same
+   shape, so none show outside the paper. Every shape is a set of insets from the card's edges:
+   the tab's box (--tab-*, useTrayPlace) or the card it reshapes from (--grow-from-*,
+   useTrayGrowFrom). Which of those it is doing, the sheet says (data-switch: from, to).
+   ========================================================= */
+
+/* How far the card has grown, edge by edge (0: the pill at its tab, 1: the card), and how far
+   the pill has formed: registered, so each eases on its own curve */
+@property --grow-form {
+  syntax: '<number>';
+  inherits: false;
+  initial-value: 0;
+}
+
+@property --grow-rise {
+  syntax: '<number>';
+  inherits: false;
+  initial-value: 0;
+}
+
+@property --grow-spread {
+  syntax: '<number>';
+  inherits: false;
+  initial-value: 0;
+}
+
+@property --grow-lift {
+  syntax: '<number>';
+  inherits: false;
+  initial-value: 0;
+}
+
+.tab-tray--grow {
+  /* Over the bar's glass and under its places, so the pill forms behind the tab's drawing and
+     words (the current tab's coin among them) */
+  z-index: -1;
+  /* Geometry: the pill, a little narrower than the tab's place so it never meets a neighbour's,
+     rounded nearly to a capsule; it forms from a size smaller on every side (iOS: 0.8, from
+     where it hangs) */
+  --grow-pill-x: 4px;
+  --grow-pill-r: 26px;
+  --grow-pill-in: 8px;
+  /* How thin the paper is over the bar, and how far into the bar it thins */
+  --grow-thin: 45%;
+  --grow-thin-in: 12px;
+  /* What it grows from: the tab's box, as a pill */
+  --grow-from-t: var(--tab-t, 100%);
+  --grow-from-r: calc(var(--tab-r, 0px) + var(--grow-pill-x));
+  --grow-from-b: var(--tab-b, 0px);
+  --grow-from-l: calc(var(--tab-l, 0px) + var(--grow-pill-x));
+  --grow-from-round: var(--grow-pill-r);
+  /* Choreography. Opening: the pill forms, then it widens, its top rises and its foot lifts
+     off, a beat apart; the lines come into focus once the shape has mostly settled. Closing:
+     the lines fade at once, the card gathers back (foot, top, sides: the opening undone), and
+     the pill melts once it is nearly home */
+  --grow-at: 60ms;
+  --grow-edge-gap: 30ms;
+  --grow-lines-at: 300ms;
+  --grow-group-gap: 80ms;
+  --grow-lines-out: 140ms;
+  --grow-gather-at: 100ms;
+  --grow-home: calc(var(--grow-gather-at) + 2 * var(--grow-edge-gap) + var(--dur-fold));
+  --grow-melt-at: calc(var(--grow-home) - 120ms);
+  --tray-leave: calc(var(--grow-melt-at) + var(--dur-quick));
+}
+
+/* The shape now, as insets from the card's edges: each edge on its way from where it grows from
+   to the card's own (0), the pill smaller still while it forms. The paper, its shadow and the
+   lines each follow it */
+.tab-tray--grow::after,
+.tab-tray--grow .tray-grow__sheet,
+.tab-tray--grow .tab-tray__paper {
+  --grow-in: calc((1 - var(--grow-form)) * var(--grow-pill-in));
+  --grow-t: calc(var(--grow-from-t) * (1 - var(--grow-rise)) + var(--grow-in));
+  --grow-r: calc(var(--grow-from-r) * (1 - var(--grow-spread)) + var(--grow-in));
+  --grow-b: calc(var(--grow-from-b) * (1 - var(--grow-lift)) + var(--grow-in));
+  --grow-l: calc(var(--grow-from-l) * (1 - var(--grow-spread)) + var(--grow-in));
+  --grow-round: calc(var(--grow-from-round) + (var(--tray-r) - var(--grow-from-round)) * var(--grow-spread));
+  transition:
+    --grow-lift var(--fold) var(--grow-gather-at),
+    --grow-rise var(--fold) calc(var(--grow-gather-at) + var(--grow-edge-gap)),
+    --grow-spread var(--fold) calc(var(--grow-gather-at) + 2 * var(--grow-edge-gap)),
+    --grow-form var(--dur-quick) var(--ease-tone) var(--grow-melt-at);
+}
+
+.tab-tray--grow.is-open::after,
+.tab-tray--grow.is-open .tray-grow__sheet,
+.tab-tray--grow.is-open .tab-tray__paper {
+  --grow-form: 1;
+  --grow-rise: 1;
+  --grow-spread: 1;
+  --grow-lift: 1;
+  transition:
+    --grow-form var(--dur-quick) var(--ease),
+    --grow-spread var(--dur-slow) var(--ease-unfold) var(--grow-at),
+    --grow-rise var(--dur-slow) var(--ease-unfold) calc(var(--grow-at) + var(--grow-edge-gap)),
+    --grow-lift var(--dur-slow) var(--ease-unfold) calc(var(--grow-at) + 2 * var(--grow-edge-gap));
+}
+
+/* The paper: its box reaches over the tab and over the card it may reshape from, and the
+   shape is cut from it (in its own coordinates: the card's insets less its own reach). It is
+   solid above the bar and thins to a film inside it (--grow-bar-y: the bar's top edge, from
+   the sheet's top), so the paper gathers as it rises out of the bar, and only the bar's glass,
+   never the page, shows through it */
+.tab-tray--grow .tray-grow__sheet {
+  --grow-st: min(0px, var(--grow-from-t));
+  --grow-sr: min(0px, var(--grow-from-r));
+  --grow-sb: min(0px, var(--grow-from-b));
+  --grow-sl: min(0px, var(--grow-from-l));
+  --grow-bar-y: calc(var(--tray-h, 100%) + var(--tray-gap) + var(--tabbar-reach, 0px) - var(--grow-st));
+  position: absolute;
+  inset: var(--grow-st) var(--grow-sr) var(--grow-sb) var(--grow-sl);
+  z-index: -1;
+  pointer-events: none;
+  background:
+    var(--paper-grain),
+    linear-gradient(
+      var(--paper-sheet) var(--grow-bar-y),
+      color-mix(in srgb, var(--paper-sheet) calc(100% - var(--grow-thin)), transparent) calc(var(--grow-bar-y) + var(--grow-thin-in))
+    );
+  opacity: var(--grow-form);
+  clip-path: inset(
+    calc(var(--grow-t) - var(--grow-st)) calc(var(--grow-r) - var(--grow-sr)) calc(var(--grow-b) - var(--grow-sb))
+      calc(var(--grow-l) - var(--grow-sl)) round var(--grow-round)
+  );
+}
+
+/* The lines lie on the sheet, not on paper of their own, and keep to its shape */
+.tab-tray--grow .tab-tray__paper {
+  background: none;
+  clip-path: inset(var(--grow-t) var(--grow-r) var(--grow-b) var(--grow-l) round var(--grow-round));
+}
+
+/* The card's hairline edge and soft shadow (a drop card's), under the paper on a box of its own
+   that keeps to the shape: cut to it, a shadow would show as a grey dome inside the paper. It
+   gives the pill its edge on the cream bar, and the shape its edge on the cream page; and a
+   card switched to from this one reads the shape it has reached from it (useTrayGrowFrom) */
+.tab-tray--grow::after {
+  content: '';
+  position: absolute;
+  inset: var(--grow-t) var(--grow-r) var(--grow-b) var(--grow-l);
+  z-index: -2;
+  border-radius: var(--grow-round);
+  box-shadow: var(--shadow-pop);
+  opacity: var(--grow-form);
+  pointer-events: none;
+}
+
+/* ---------- The lines come into focus: a fade, a few px of drift and a soft blur clearing ----------
+   (--i: each line's place, the head before the first row and the helpful line after the last;
+   --g: its group's, a pause between groups). Leaving, they fade where they are, then reset
+   unseen */
+.tab-tray--grow :is(.tab-tray__head, .tab-tray__label, .tab-tray__links li, .tab-tray__more) {
+  opacity: 0;
+  translate: 0 calc(6px * var(--motion));
+  filter: blur(calc(3px * var(--motion)));
+  transition:
+    opacity var(--grow-lines-out) var(--ease-tone),
+    translate 0s linear var(--tray-leave),
+    filter 0s linear var(--tray-leave);
+}
+
+.tab-tray--grow.is-open :is(.tab-tray__head, .tab-tray__label, .tab-tray__links li, .tab-tray__more) {
+  --grow-line-at: calc(var(--grow-lines-at) + (var(--i, 0) + 1) * var(--stagger) + var(--g, 0) * var(--grow-group-gap));
+  opacity: 1;
+  translate: none;
+  filter: none;
+  transition:
+    opacity var(--dur-slow) var(--ease-tone) var(--grow-line-at),
+    translate var(--dur-unfold) var(--ease) var(--grow-line-at),
+    filter var(--dur-slow) var(--ease-tone) var(--grow-line-at);
+}
+
+/* ---------- Switching straight from one tab's card to another's ---------- */
+
+/* Reshaping (from): it starts as the card it replaces, as that card is now (useTrayGrowFrom),
+   and every edge moves at once, one paper changing its shape */
+.tab-tray--grow.is-open:has(> [data-switch='from'])::after,
+.tab-tray--grow.is-open:has(> [data-switch='from']) .tray-grow__sheet,
+.tab-tray--grow.is-open:has(> [data-switch='from']) .tab-tray__paper {
+  transition:
+    --grow-form 0s,
+    --grow-rise var(--unfold),
+    --grow-spread var(--unfold),
+    --grow-lift var(--unfold);
+}
+
+/* Replaced (to): its paper and shadow leave at once, as the new card starts exactly over them,
+   and its lines fade out on top of the new one, whichever side of it its tab lies (raised over
+   it); then it is set back to its tab unseen */
+.tab-tray--grow:has(> [data-switch='to']) {
+  --grow-lines-out: 120ms;
+  --tray-leave: var(--grow-lines-out);
+  z-index: 0;
+}
+
+.tab-tray--grow:has(> [data-switch='to'])::after,
+.tab-tray--grow .tray-grow__sheet[data-switch='to'] {
+  opacity: 0;
+}
+
+.tab-tray--grow:has(> [data-switch='to'])::after,
+.tab-tray--grow:has(> [data-switch='to']) .tray-grow__sheet,
+.tab-tray--grow:has(> [data-switch='to']) .tab-tray__paper {
+  transition:
+    --grow-form 0s linear var(--tray-leave),
+    --grow-rise 0s linear var(--tray-leave),
+    --grow-spread 0s linear var(--tray-leave),
+    --grow-lift 0s linear var(--tray-leave);
+}
+
+/* Reduced motion: no growing; the card fades in and out where it stands (a card replaced by
+   another fades quickly over it as the new one fades in), and its lines fade in where they
+   rest, without drift or blur (--motion) */
+@media (prefers-reduced-motion: reduce) {
+  .tab-tray--grow {
+    --grow-lines-at: 0ms;
+    --tray-leave: var(--dur-fold);
+  }
+  .tab-tray--grow:has(> [data-switch='to']) {
+    --tray-leave: var(--dur-quick);
+  }
+  .tab-tray--grow .tray-grow__sheet,
+  .tab-tray--grow .tab-tray__paper {
+    clip-path: none;
+  }
+  .tab-tray--grow::after,
+  .tab-tray--grow .tray-grow__sheet {
+    inset: 0;
+    border-radius: var(--tray-r);
+  }
+  .tab-tray--grow .tray-grow__sheet {
+    background: var(--paper-grain), var(--paper-sheet);
+  }
+  .tab-tray--grow::after,
+  .tab-tray--grow .tray-grow__sheet,
+  .tab-tray--grow:has(> [data-switch='to'])::after,
+  .tab-tray--grow:has(> [data-switch='to']) .tray-grow__sheet {
+    opacity: 0;
+    transition: opacity var(--tray-leave) var(--ease-tone);
+  }
+  .tab-tray--grow.is-open::after,
+  .tab-tray--grow.is-open .tray-grow__sheet,
+  .tab-tray--grow.is-open:has(> [data-switch='from'])::after,
+  .tab-tray--grow.is-open:has(> [data-switch='from']) .tray-grow__sheet {
+    opacity: 1;
+    transition: opacity var(--dur) var(--ease-tone);
+  }
+}

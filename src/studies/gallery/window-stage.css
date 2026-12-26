@@ -1,0 +1,206 @@
+/* The stage of opening windows (WindowStage.jsx), which the window gallery and its variants
+   share: one photo whole in the middle, slivers of its neighbours either side, to the screen's
+   edges. Its section is its measure (a container clipped sideways: the design's own CSS). A
+   hand can hold it (a finger, a trackpad's swipe: useWindow): the windows follow the hand, and
+   let go, ease on or back from where it left them. */
+
+/* The stage's measures, which useWindow reads to lay the windows: registered, so they read in px */
+@property --window-h {
+  syntax: '<length>';
+  inherits: false;
+  initial-value: 0px;
+}
+
+@property --window-max {
+  syntax: '<length>';
+  inherits: false;
+  initial-value: 0px;
+}
+
+@property --window-gap {
+  syntax: '<length>';
+  inherits: false;
+  initial-value: 0px;
+}
+
+@property --window-least {
+  syntax: '<length>';
+  inherits: false;
+  initial-value: 0px;
+}
+
+/* As wide as the screen, with one height for every photo (--window-h): about half the
+   screen's on a laptop, within a floor and a ceiling, and never so tall that the gallery's
+   widest shape (--window-widest: a landscape at most) would be wider than --window-max, the
+   most of the screen the centre may take: about three quarters of a phone's, so a sliver
+   stands either side. A little air above and below, taken back outside, so its focus ring
+   clears the photos. A finger drawn across it, or a trackpad's sideways swipe, is the stage's
+   (useWindow): the page keeps its scroll down and its zoom. Nothing on it to select or drag,
+   and no drag cursor (a mouse has the arrows, and the slivers to click) */
+.window-stage {
+  /* The page's margin, which the stage runs out across to the screen's edges: measured against
+     the section (its container) */
+  --window-bleed: max(var(--gutter), (100cqw - var(--container)) / 2);
+  --window-max: min(72cqw, 56rem);
+  --window-h: min(clamp(15rem, 52vh, 32rem), var(--window-max) / var(--window-widest));
+  /* Between the windows: a hair on a phone, a little more on a laptop (geometry) */
+  --window-gap: clamp(0.5rem, 0.5rem + 12 * var(--type-grow), 1.25rem);
+  /* The narrowest sliver worth showing, so the slivers stand only as many deep as can be told
+     apart: one on a phone, up to three on a laptop (geometry) */
+  --window-least: 2.5rem;
+  /* The focus ring's air (geometry) */
+  --window-ring-room: 12px;
+  /* A move: the windows travel, open and close as one, at the pace of a breath (a soft start
+     that answers the hand at once, no snap at the end); the new centre's light rises as it
+     opens, a little after it starts, and goes on rising after it lands */
+  --window-move: var(--dur-settle) var(--ease-calm);
+  --window-light: var(--dur-settle) var(--ease-bloom) calc(var(--dur-settle) * 0.25);
+  /* Held, the light follows the hand: drawn all the way, the photo coming in is lifted to a lit
+     photo's brightness (its colour comes as it lands), and the centre dims to an unlit one's */
+  --window-drag-lift: 1;
+  --window-drag-dim: 0.5;
+  /* A window going out of sight fades sooner than it travels, so a long move never drags
+     ghosts across the centre */
+  --window-gone: var(--dur) var(--ease-tone);
+  /* The stage crossfading (a jump; every move under reduced motion) */
+  --window-fade: var(--dur-bloom) var(--ease-tone);
+  /* Each sliver further out stands further from the lamp: the second at this light, the third
+     at its square (useWindow reads it, and gives each window its --fade) */
+  --window-far: 0.55;
+  position: relative;
+  height: calc(var(--window-h) + var(--window-ring-room) * 2);
+  margin: calc(var(--window-ring-room) * -1) calc(var(--window-bleed) * -1);
+  overflow: clip;
+  touch-action: pan-y pinch-zoom;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Focused, the stage is outlined inside its edges: they lie at the screen's */
+.window-stage:focus-visible {
+  outline-offset: -2px;
+  border-radius: 0;
+}
+
+/* One state of the stage. Usually there is one, whose windows move in place; when the stage
+   crossfades, the next comes up over the last, which fades away beneath it.
+   Reduced motion: every move is such a crossfade (useWindow), so nothing travels or opens;
+   only the light changes */
+.window-stage__layer {
+  position: absolute;
+  inset: 0;
+}
+
+.window-stage__layer.is-new {
+  transition: opacity var(--window-fade);
+}
+
+@starting-style {
+  .window-stage__layer.is-new {
+    opacity: 0;
+  }
+}
+
+.window-stage__layer.is-leaving {
+  opacity: 0;
+  transition: opacity var(--window-fade);
+}
+
+/* A window: the photo at its own width (--w) and shape, its middle at --x from the stage's,
+   seen through a window --win wide cut out of its middle, --fade of it showing (useWindow lays
+   them, in px). A hand holding the stage draws each from there: --drag-x further along,
+   --drag-win wider, --drag-fade more showing (unset at rest). Unlit until it is the centre and
+   the stage is lit */
+.window-stage__pane {
+  --window-pane-light: filter var(--dur-bloom) var(--ease-tone);
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: var(--w);
+  aspect-ratio: var(--ratio);
+  translate: calc(var(--x) + var(--drag-x, 0px) - var(--w) / 2) -50%;
+  clip-path: inset(0 calc((var(--w) - var(--win) - var(--drag-win, 0px)) / 2) round var(--r-sm));
+  opacity: calc(var(--fade) + var(--drag-fade, 0));
+  /* The night's lifted dark holds its place while it loads */
+  background: var(--bark-2);
+  filter: var(--photo-unlit);
+  transition: var(--window-pane-light);
+}
+
+/* The centre comes into its light as its window opens; going (above), it dims a little
+   quicker */
+.window-stage.is-lit .window-stage__pane[data-place='centre'] {
+  --window-pane-light: filter var(--window-light);
+  filter: none;
+}
+
+.window-stage__pane[data-place='sliver'] {
+  cursor: pointer;
+}
+
+/* Out of sight (--fade 0), nothing to tap */
+.window-stage__pane[data-place='out'] {
+  pointer-events: none;
+}
+
+/* A sliver under a mouse comes a little toward its light, as one that can be brought in */
+@media (hover: hover) {
+  .window-stage__pane[data-place='sliver']:hover {
+    filter: var(--photo-unlit) brightness(1.3);
+  }
+}
+
+/* A control that goes one way, hovered or focused (WindowStage's `hint`), lifts the nearest
+   sliver on that side toward its light, as the photo it would bring */
+.window-stage[data-hint='before'] .window-stage__pane[data-side='before'][data-rank='1'],
+.window-stage[data-hint='after'] .window-stage__pane[data-side='after'][data-rank='1'] {
+  filter: var(--photo-unlit) brightness(1.5);
+}
+
+/* Moving: the windows travel, open and close together, on one curve, so the gaps between
+   them hold. Only while the stage moves, so a change of the screen's size just redraws it */
+.window-stage.is-moving .window-stage__pane {
+  transition:
+    var(--window-pane-light),
+    translate var(--window-move),
+    clip-path var(--window-move),
+    opacity var(--window-move);
+}
+
+.window-stage.is-moving .window-stage__pane[data-place='out'] {
+  transition:
+    var(--window-pane-light),
+    translate var(--window-move),
+    clip-path var(--window-move),
+    opacity var(--window-gone);
+}
+
+/* Let go by a hand (data-move='release'), the stage goes on from where the hand left it, a
+   motion already under way: easing out, over a reveal's pace for the last of the way up to a
+   breath's for all of it (--window-left, the share of a step it has left: useWindow). The light
+   goes on rising at once, without the step's wait */
+.window-stage[data-move='release'] {
+  --window-move: calc(var(--dur-slow) + (var(--dur-settle) - var(--dur-slow)) * var(--window-left, 1)) var(--ease-settle);
+  --window-light: var(--dur-settle) var(--ease-bloom);
+}
+
+/* Held (is-dragging): the windows follow the hand at once, with nothing easing behind it */
+.window-stage.is-dragging .window-stage__pane {
+  transition: none;
+}
+
+/* …and their light follows it: the photo it draws in lifts toward its light (--drag-light up to
+   1), the centre dims as its window closes (down to -1). Letting go finishes the change */
+.window-stage.is-lit.is-dragging .window-stage__pane[data-place='centre'] {
+  filter: brightness(calc(1 + var(--drag-light, 0) * var(--window-drag-dim)));
+}
+
+.window-stage.is-dragging .window-stage__pane[data-place='sliver'][data-rank='1'] {
+  filter: var(--photo-unlit) brightness(calc(1 + var(--drag-light, 0) * var(--window-drag-lift)));
+}
+
+.window-stage__photo {
+  display: block;
+  -webkit-user-drag: none;
+}

@@ -1,0 +1,32 @@
+import { z } from 'astro/zod';
+import { paintingNamed } from '#lib/images.js';
+import { toLines } from '#lib/readSection.js';
+import { callIn, noteIn } from '../call.js';
+
+/** Steps taken in order towards an outcome: each ### a step, "### Step 1 | Submit Your Intent". */
+export const process = {
+  name: 'Process',
+  designs: {
+    // On one line of the brush, over the painting behind the whole section
+    'line-misty': { ground: true },
+    // The same line on the plain page, standing on one centred axis on a phone
+    'line-centred': { stacked: 'centred' },
+  },
+  attrs: { painting: z.string().optional() },
+  async read({ opening, items, parts }, { painting }, page) {
+    if (!items.length) throw new Error('needs a step: a line that starts with ###');
+    return {
+      intro: toLines(opening),
+      steps: items.map((s) => ({
+        title: s.text,
+        label: s.label,
+        text: s.paragraphs[0]?.text,
+        // An amount the step asks for: <Figure value="₹13000/sadhak" />
+        figure: s.parts.find((p) => p.is === 'Figure')?.attrs,
+      })),
+      cta: callIn(parts, page),
+      note: noteIn(parts),
+      backdrop: painting && (await paintingNamed(painting)),
+    };
+  },
+};

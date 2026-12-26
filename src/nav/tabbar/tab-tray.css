@@ -1,0 +1,105 @@
+/* =========================================================
+   A bar shortcut's pages, in a card above the bar (TabTray.jsx): what every design shares.
+
+   The header's drop card, risen from the bar: the sheet's paper with the bar's grain in it,
+   the section's name in small capitals over its pages in the light serif. It stands just above
+   the bar's reach (the current tab's coin), over its tab as far as the screen's gutters allow
+   (useTrayPlace measures; the CSS places). A design may stand it elsewhere (rise: along the
+   screen's foot).
+
+   How it appears, moves and leaves is each design's (trays/tray-<design>.css, on
+   .tab-tray--<design>): its paper's reveal, its shadow, its lines' arrival, and how long it
+   takes to leave (--tray-leave: the card is hidden once that has passed).
+   ========================================================= */
+
+.tab-tray {
+  /* Geometry: its corners (the drop card's), the air between it and the bar's reach, and the
+     narrowest it gets (a section of short page names still reads as a card) */
+  --tray-r: 18px;
+  --tray-gap: 12px;
+  --tray-min-w: 13.5rem;
+  position: absolute;
+  bottom: calc(100% + var(--tabbar-reach, 0px) + var(--tray-gap));
+  left: clamp(var(--gutter), var(--tab-x, 50%) - var(--tray-w, 0px) / 2, 100% - var(--gutter) - var(--tray-w, 0px));
+  width: max-content;
+  min-width: var(--tray-min-w);
+  max-width: calc(100% - 2 * var(--gutter));
+  /* A long list scrolls inside the card, which keeps the same air under the header as over
+     the bar's reach (100%: the bar's own height) */
+  max-height: calc(100dvh - var(--nav-h) - 100% - var(--tabbar-reach, 0px) - 2 * var(--tray-gap));
+  display: flex;
+  flex-direction: column;
+  isolation: isolate;
+  text-align: left;
+  color: var(--ink);
+  /* Its links answer a tap with their own ink, not the browser's grey box */
+  -webkit-tap-highlight-color: transparent;
+  visibility: hidden;
+  /* Once the design has let it go */
+  transition: visibility 0s linear var(--tray-leave, 0s);
+}
+
+.tab-tray.is-open {
+  visibility: visible;
+  transition-delay: 0s;
+}
+
+.tab-tray__paper {
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  padding: 16px 22px 12px;
+  border-radius: var(--tray-r);
+  background: var(--paper-grain), var(--paper-sheet);
+}
+
+/* The name's line: the tab's drawing before it and a way to close after it, where a design
+   sets them there */
+.tab-tray__top {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 2px;
+}
+
+.tab-tray__icon {
+  flex: none;
+  display: flex;
+}
+
+/* The section's own page, over its pages: its name in small capitals, quiet, with the arrow
+   that says where it leads; clay as you reach for it, the arrow leaning on */
+.tab-tray__head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 32px;
+  color: var(--ink-3);
+  transition: color var(--dur) var(--ease);
+}
+
+.tab-tray__head .icon-arrow {
+  color: var(--clay-600);
+}
+
+.tab-tray__head:is(:hover, :focus-visible) {
+  --lean: 1;
+  color: var(--clay-600);
+}
+
+.tab-tray__head:active {
+  --push: 1;
+  color: var(--clay-700);
+}
+
+/* A group's title (LinkGroups) keeps a little air above it, so it reads with the pages under it
+   rather than with the section's name over them (as in the phone menu) */
+.tab-tray__label {
+  margin-top: 10px;
+}
+
+.tab-tray__more {
+  margin-top: 10px;
+  padding-block: 6px;
+}

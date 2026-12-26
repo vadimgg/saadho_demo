@@ -1,0 +1,176 @@
+/* =========================================================
+   ink (TrayInk.jsx): one wide brush stroke paints the card in from the bar upward.
+
+   The ink reveals of Ghost of Tsushima and Sekiro, Hermès's painted motion and the painted-mask
+   transitions of Codrops and CodyHouse: the card's paper shows only where the wash has been, its
+   leading edge the client's own dry-brush stroke (brush/stroke.svg), never a straight wipe. A
+   clay copy of the stroke rides just above the edge, the pigment on the brush, and thins away as
+   it reaches the top. Journey's light first, then ink: each line is written in warm gold, soft,
+   as the wash passes it, from the foot up, and settles to its own ink; the section's name comes
+   last, then the dot by the page you're on, in one touch. The page behind stills into paper (the
+   bar's veil, Ōkami's brush: tabbar.css). Closing, the lines fade where they are and the wash
+   withdraws down into the bar.
+   ========================================================= */
+
+.tab-tray--ink {
+  /* The brush: its stroke laid across 130% of the card, so its thin ends fall outside and only
+     its body crosses it, and how tall it is drawn there (the file is 254 × 52 and keeps its
+     proportions) */
+  --ink-brush: calc(var(--tray-w, 18rem) * 1.3 * 52 / 254);
+  /* Each mask layer is drawn over twice the card's height and more, and slid up through it by
+     --wash, so the stroke and the paint under it move as one whatever the card's height: at 0%
+     the stroke lies just under the card's foot, at 100% the paint has passed its top (reach:
+     how far beyond the card, enough to hide the whole stroke) */
+  --ink-reach: calc(var(--ink-brush) * 0.75);
+  --ink-mask-h: calc(200% + var(--ink-reach));
+  /* The stroke is solid only along its top, dry streaks below it: under them the paint soaks
+     in, from clear a little above the stroke's middle to solid a little under it, so its body
+     never shows a straight line through the gaps and its ragged top is the only edge you see */
+  --ink-wet: calc(50% - var(--ink-brush) * 0.12);
+  --ink-solid: calc(50% + var(--ink-brush) * 0.16);
+  /* The clay stroke rides this far ahead of the paint's edge */
+  --ink-lead: calc(var(--ink-brush) * 0.15);
+
+  /* Choreography. The wash takes a breath to cross the card. The lines are written in its wake,
+     the foot's first and the top's last spread over the same span whatever their number (the
+     wash crosses a short card as long as a tall one), the name after them; the dot is put down
+     once the wash has settled; the shadow gathers as it nears the top. Leaving, the lines and
+     the shadow lift away at once (lift), the wash withdraws once they have begun to, and the
+     card is let go once it has */
+  --ink-paint: 760ms var(--ease-calm);
+  --ink-write: 640ms;
+  --write-at: 80ms;
+  --write-span: 290ms;
+  --dot-at: 600ms;
+  --shadow-at: 400ms;
+  --ink-lift: 140ms;
+  --recede-at: 100ms;
+  --tray-leave: calc(var(--recede-at) + var(--dur-fold));
+}
+
+/* Going from one tab's card straight to the other's, the one being painted lies over the one
+   withdrawing, so the new card's lines are never covered by the old card's bare paper */
+.tab-tray--ink.is-open {
+  z-index: 1;
+}
+
+/* ---------- The wash: the paper, and everything on it, shows only where it has painted ---------- */
+.tab-tray--ink .tab-tray__paper {
+  --wash: 0%;
+  -webkit-mask:
+    url('../../../assets/icons/tabbar/stroke.svg') 50% var(--wash) / 130% var(--ink-mask-h) no-repeat,
+    linear-gradient(transparent var(--ink-wet), #000 var(--ink-solid)) 0 var(--wash) / 100% var(--ink-mask-h) no-repeat;
+  mask:
+    url('../../../assets/icons/tabbar/stroke.svg') 50% var(--wash) / 130% var(--ink-mask-h) no-repeat,
+    linear-gradient(transparent var(--ink-wet), #000 var(--ink-solid)) 0 var(--wash) / 100% var(--ink-mask-h) no-repeat;
+  transition: --wash var(--fold) var(--recede-at);
+}
+
+.tab-tray--ink.is-open .tab-tray__paper {
+  --wash: 100%;
+  transition: --wash var(--ink-paint);
+}
+
+/* The pigment on the brush: the same stroke in clay, under the paper and just ahead of it, so
+   it shows as a fringe before the edge and in the dry gaps behind it, travelling with the paint
+   (its own --wash, kept in step). It touches down softly over the first tenth of the way and
+   thins away over the last third as it reaches the top, read from the wash itself so it always
+   fades where the card ends. Closing, it is gone before the wash withdraws: the brush only
+   paints on the way up */
+.tab-tray--ink::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: var(--tray-r);
+  background: color-mix(in srgb, var(--clay-600) 55%, transparent);
+  --wash: 0%;
+  -webkit-mask: url('../../../assets/icons/tabbar/stroke.svg') 50% calc(var(--wash) - var(--ink-lead)) / 130% var(--ink-mask-h) no-repeat;
+  mask: url('../../../assets/icons/tabbar/stroke.svg') 50% calc(var(--wash) - var(--ink-lead)) / 130% var(--ink-mask-h) no-repeat;
+  opacity: 0;
+  transition:
+    --wash var(--fold) var(--recede-at),
+    opacity var(--ink-lift) var(--ease-tone);
+}
+
+.tab-tray--ink.is-open::before {
+  --wash: 100%;
+  opacity: min(var(--wash) * 10, (100% - var(--wash)) * 3, 100%);
+  transition: --wash var(--ink-paint);
+}
+
+/* The card's hairline edge and soft shadow (a drop card's), on a layer of its own under the
+   paper and the clay, so the mask never cuts it into the stroke's shape; it gathers as the wash
+   nears the top, and goes first when the card closes */
+.tab-tray--ink::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  border-radius: var(--tray-r);
+  box-shadow: var(--shadow-pop);
+  opacity: 0;
+  transition: opacity var(--ink-lift) var(--ease-tone);
+}
+
+.tab-tray--ink.is-open::after {
+  opacity: 1;
+  transition: opacity var(--dur-slow) var(--ease-tone) var(--shadow-at);
+}
+
+/* ---------- The lines: written in gold as the wash passes, settling to their ink ----------
+   (--n: how many pages; --i: each line's place, the name before the first, a group's title with
+   its first row). A keyframe play, not a transition, so once written each line's own colour and
+   hover (arrow-list.css) are untouched; the blur stays on the words, small. Leaving, they fade
+   where they are, at once */
+.tab-tray--ink :is(.tab-tray__head, .tab-tray__label, .tab-tray__links li, .tab-tray__more) {
+  opacity: 0;
+  transition: opacity var(--ink-lift) var(--ease-tone);
+}
+
+.tab-tray--ink.is-open :is(.tab-tray__head, .tab-tray__label, .tab-tray__links li, .tab-tray__more) {
+  opacity: 1;
+  transition: none;
+}
+
+.tab-tray--ink.is-open :is(.tab-tray__head, .tab-tray__label, .tab-tray__links a > span, .tab-tray__more) {
+  animation: ink-write var(--ink-write) var(--ease-tone)
+    calc(var(--write-at) + (var(--n) - var(--i, 0)) * var(--write-span) / var(--n)) backwards;
+}
+
+/* The page you're on: its dot put down last, in one touch */
+.tab-tray--ink.is-open .arrow-list__here {
+  animation: tray-ink-dot var(--dur-release) var(--ease-icon) var(--dot-at) backwards;
+}
+
+@keyframes tray-ink-dot {
+  from {
+    opacity: 0;
+    scale: 0.3;
+  }
+}
+
+/* Reduced motion: no wash travels and no clay stroke; the card fades in and out where it
+   stands, its shadow with it, and its lines with the paper (their keyframe plays end at once:
+   base.css) */
+@media (prefers-reduced-motion: reduce) {
+  .tab-tray--ink::before {
+    display: none;
+  }
+  .tab-tray--ink.is-open::after {
+    transition-delay: 0s;
+  }
+  .tab-tray--ink .tab-tray__paper,
+  .tab-tray--ink.is-open .tab-tray__paper {
+    -webkit-mask: none;
+    mask: none;
+  }
+  .tab-tray--ink .tab-tray__paper {
+    opacity: 0;
+    transition: opacity var(--dur-fold) var(--ease-tone) var(--recede-at);
+  }
+  .tab-tray--ink.is-open .tab-tray__paper {
+    opacity: 1;
+    transition: opacity var(--dur) var(--ease-tone);
+  }
+}

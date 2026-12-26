@@ -1,0 +1,310 @@
+/* The window gallery with a legend, on the night (GalleryWindowLegend.jsx): the opening (its
+   title's lines rising: LegendLines), the stage (WindowStage, window-stage.css), and under it
+   one band across the column: the centre photo's legend from its start edge, and at its end
+   the count over its brush stroke and the two round arrows. */
+
+.gallery-window-legend {
+  /* The legend's choreography, from the moment its photo is moved to (or the band arrives):
+     the old one drifts up a little and fades, quickly; once it has gone the label comes, then
+     the name's lines rise one after another, the last arriving as the photo comes to rest, and
+     the sentence follows them */
+  --legend-gone: var(--dur);
+  --legend-lift: 6px;
+  --legend-in: calc(var(--dur-settle) * 0.3);
+  --legend-name-at: calc(var(--legend-in) + var(--dur-quick));
+  --legend-line-gap: calc(var(--stagger) * 4);
+  --legend-text-at: calc(var(--legend-name-at) + var(--dur-slow));
+  /* How far under its place each line of a name or the title starts: a small rise, out of an
+     invisible line just under it (LegendLines) */
+  --legend-line-rise: 0.45em;
+  /* The opening: the line under the title comes once its lines are on their way */
+  --legend-intro-at: calc(var(--legend-line-gap) * 2 + var(--dur-slow));
+  /* The stroke's length and breadth (geometry: the brush's taper drawn out along it), how
+     long it takes to be painted on as the band arrives (then the place is lit on it), and the
+     least of it a place lights, so among many photos it is still seen */
+  --legend-track-w: 9rem;
+  --legend-track-h: 10px;
+  --legend-paint: calc(var(--dur-draw) * 2);
+  --legend-lit-least: 6px;
+  /* The round arrows: a finger's target and more (geometry), a little apart */
+  --legend-step: clamp(3rem, 3rem + 4 * var(--type-grow), 3.25rem);
+  --legend-ways-gap: 12px;
+  /* The section is the stage's measure (WindowStage), and the stage runs past the page's
+     edges, cut at the screen's. Its width also lays the band out (a phone's, below) */
+  container-type: inline-size;
+  overflow-x: clip;
+}
+
+/* ---------- The opening ---------- */
+
+/* From the column's start edge, as the legend under the stage */
+.gallery-window-legend__opening {
+  --lines-gap: var(--legend-line-gap);
+  --lines-rise: var(--legend-line-rise);
+  max-width: var(--measure);
+  margin-bottom: var(--section-head-gap);
+}
+
+/* The opening keeps the gap to the stage, whether a line follows the title or not */
+.gallery-window-legend__head {
+  margin-bottom: 0;
+}
+
+/* The line under the title waits unseen, a little low, and comes up into its light once the
+   title's lines are on their way */
+.gallery-window-legend__intro {
+  opacity: 0;
+  translate: 0 calc(var(--legend-lift) * var(--motion));
+}
+
+.gallery-window-legend__intro.is-shown {
+  opacity: 1;
+  translate: none;
+  transition:
+    opacity var(--dur-bloom) var(--ease-tone) var(--legend-intro-at),
+    translate var(--dur-settle) var(--ease-settle) var(--legend-intro-at);
+}
+
+/* ---------- The band: the legend and the controls ---------- */
+
+/* Across the column under the stage: the legend from its start edge, the controls at its end,
+   both hung from one line, so the count stands level with the label */
+.gallery-window-legend__band {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas: 'legend controls';
+  align-items: start;
+  column-gap: var(--section-item-gap);
+  margin-top: calc(var(--section-text-gap) * 2);
+}
+
+/* Every legend in one place, the tallest setting its room, so nothing beside or under it moves */
+.gallery-window-legend__legends {
+  grid-area: legend;
+  display: grid;
+}
+
+/* A legend. The one going drifts up a little and fades, quickly; the one coming is there at
+   once, its parts coming in turn (below) */
+.gallery-window-legend__legend {
+  --lines-at: var(--legend-name-at);
+  --lines-gap: var(--legend-line-gap);
+  --lines-rise: var(--legend-line-rise);
+  --lines-gone: var(--legend-gone);
+  grid-area: 1 / 1;
+  opacity: 0;
+  translate: 0 calc(var(--legend-lift) * -1 * var(--motion));
+  transition:
+    opacity var(--legend-gone) var(--ease-tone),
+    translate var(--legend-gone) var(--ease-tone);
+}
+
+.gallery-window-legend__legend.is-shown {
+  opacity: 1;
+  translate: none;
+  transition: none;
+}
+
+/* The label: small capitals in the night's clay. Its line is kept where another photo has a
+   label, so every name starts on one line */
+.gallery-window-legend__label {
+  min-height: 1lh;
+  margin-bottom: var(--section-eyebrow-gap);
+  color: var(--section-accent);
+}
+
+/* The photo's name, set large in the serif; its lines rise (LegendLines) */
+.gallery-window-legend__name {
+  color: var(--section-ink);
+}
+
+/* Its sentence, in the quieter ink, a short reading line */
+.gallery-window-legend__text {
+  max-width: 38ch;
+  margin-top: var(--section-title-gap);
+  color: var(--section-ink-2);
+}
+
+/* The label and the sentence wait a little low, unseen; once their legend has gone they are
+   set back there unseen. Coming, each rises a little into its light: the label first, the
+   sentence after the name */
+.gallery-window-legend__label,
+.gallery-window-legend__text {
+  opacity: 0;
+  translate: 0 calc(var(--legend-lift) * var(--motion));
+  transition:
+    opacity 0s linear var(--legend-gone),
+    translate 0s linear var(--legend-gone);
+}
+
+.gallery-window-legend__legend.is-shown .gallery-window-legend__label {
+  opacity: 1;
+  translate: none;
+  transition:
+    opacity var(--dur-slow) var(--ease-tone) var(--legend-in),
+    translate var(--dur-slow) var(--ease-settle) var(--legend-in);
+}
+
+.gallery-window-legend__legend.is-shown .gallery-window-legend__text {
+  opacity: 1;
+  translate: none;
+  transition:
+    opacity var(--dur-bloom) var(--ease-tone) var(--legend-text-at),
+    translate var(--dur-settle) var(--ease-settle) var(--legend-text-at);
+}
+
+/* ---------- The controls: the count, its stroke, the round arrows ---------- */
+
+/* At the column's end edge: the count, the stroke under it, the arrows under that */
+.gallery-window-legend__controls {
+  grid-area: controls;
+  display: grid;
+  justify-items: end;
+  row-gap: calc(var(--section-text-gap) * 1.5);
+}
+
+.gallery-window-legend__place {
+  display: grid;
+  justify-items: end;
+  row-gap: 10px;
+}
+
+/* The place on show in the ink, the whole count quieter; figures of one width, so it keeps
+   its width as it changes, and the new figure fades in where the old stood (.arrive) */
+.gallery-window-legend__count {
+  color: var(--section-ink-2);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.gallery-window-legend__at {
+  color: var(--section-ink);
+}
+
+/* The stroke: one stroke of the brush (Ornament), laid along the track's length, faint, and
+   painted on as the band arrives. The brush, not a drawn hairline: its taper shows even this
+   small, and the place lit on it takes the stroke's own shape */
+.gallery-window-legend__track {
+  position: relative;
+  display: block;
+  width: var(--legend-track-w);
+  height: var(--legend-track-h);
+  color: color-mix(in srgb, var(--section-ink) 28%, transparent);
+}
+
+.gallery-window-legend__stroke {
+  --ornament-paint: var(--legend-paint);
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  /* The page's reset holds images to their box; a stretched stroke is as long as its track */
+  max-width: none;
+}
+
+/* The place, lit on the stroke: a window onto the same stroke in the ink, one count-th of its
+   length (never less than a touch of it), at the place's share of the way along. It comes
+   once the stroke is painted, and glides to each new place with the windows on the stage */
+.gallery-window-legend__lit {
+  --lit-w: max(100% / var(--count), var(--legend-lit-least));
+  --lit-from: calc((100% - var(--lit-w)) * var(--at) / max(var(--count) - 1, 1));
+  position: absolute;
+  inset: 0;
+  color: var(--section-ink);
+  clip-path: inset(-50% calc(100% - var(--lit-from) - var(--lit-w)) -50% var(--lit-from));
+  opacity: 0;
+}
+
+.gallery-window-legend__lit.is-lit {
+  opacity: 1;
+  transition:
+    clip-path var(--dur-settle) var(--ease-calm),
+    opacity var(--dur-bloom) var(--ease-tone) var(--legend-paint);
+}
+
+/* Reduced motion: the light doesn't glide along the stroke; it is drawn anew at each place
+   (GalleryWindowLegend) and fades in there */
+@media (prefers-reduced-motion: reduce) {
+  .gallery-window-legend__lit.is-lit {
+    transition: opacity var(--dur-slow) var(--ease-tone);
+  }
+
+  @starting-style {
+    .gallery-window-legend__lit.is-lit {
+      opacity: 0;
+    }
+  }
+}
+
+.gallery-window-legend__ways {
+  display: flex;
+  gap: var(--legend-ways-gap);
+}
+
+/* A round arrow (StepButton): the brush arrow in a circle of the deeper night, rimmed faintly
+   in the night's ink; under a mouse or the keyboard's focus the rim brightens as the arrow
+   leans on. Its arrow dimmed where the row ends (StepButton) */
+.gallery-window-legend__step {
+  --legend-rim: color-mix(in srgb, var(--section-ink) 22%, transparent);
+  --legend-rim-lit: color-mix(in srgb, var(--section-ink) 50%, transparent);
+  width: var(--legend-step);
+  height: var(--legend-step);
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--night-deep) 45%, transparent);
+  box-shadow: inset 0 0 0 1px var(--legend-rim);
+  color: var(--section-ink);
+  transition:
+    box-shadow var(--dur) var(--ease-tone),
+    background-color var(--dur) var(--ease-tone);
+}
+
+@media (hover: hover) {
+  .gallery-window-legend__step:not([aria-disabled='true']):hover {
+    --legend-rim: var(--legend-rim-lit);
+    background-color: color-mix(in srgb, var(--section-ink) 6%, transparent);
+  }
+}
+
+/* Where the row ends, its rim dims with the arrow (StepButton dims the arrow, never the
+   button, so a keyboard reader's focus ring, kept there, stays clear) */
+.gallery-window-legend__step[aria-disabled='true'] {
+  --legend-rim: color-mix(in srgb, var(--section-ink) 8%, transparent);
+}
+
+.gallery-window-legend__step:focus-visible {
+  border-radius: 50%;
+}
+
+.gallery-window-legend__step:not([aria-disabled='true']):focus-visible {
+  --legend-rim: var(--legend-rim-lit);
+}
+
+/* ---------- On a phone ---------- */
+
+/* The legend takes the column, its name a size smaller, and the controls make one row under
+   it: the count over its stroke at the start, the arrows at the end */
+@container (width < 40rem) {
+  /* The name in the title's role: the display's, even at its smallest, sets a name over three
+     lines across a phone (a state that switches roles: its tokens) */
+  .gallery-window-legend__name {
+    font: var(--font-title);
+    letter-spacing: var(--type-title-track);
+    font-variation-settings: var(--serif-axes);
+  }
+
+  .gallery-window-legend__band {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: 'legend' 'controls';
+    row-gap: calc(var(--section-text-gap) * 2);
+  }
+
+  .gallery-window-legend__controls {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .gallery-window-legend__place {
+    justify-items: start;
+  }
+}

@@ -1,0 +1,298 @@
+/* Steps as verses, each led by its time (StepsVerses.jsx): on the sand, one centred axis on a phone and a
+   row on a laptop, then the last verse on a band of night from edge to edge. */
+
+.steps-verses {
+  /* From one verse to the next when several are reached together (a laptop's row) */
+  --pace: var(--dur);
+  /* Room between two verses: the divider stands in its middle */
+  --verse-gap: var(--section-item-gap);
+  /* Room inside the night band, above and below its verse: a held moment, as the
+     invitation's band is */
+  --band-y: calc(var(--section-head-gap) * 1.25);
+  /* The lamp of the last verse, where its time would be: a flame about as tall as a line of
+     its title (geometry) */
+  --flame: 34px;
+  /* The band's colour runs past the page's edges and is cut there, without a scrollbar */
+  overflow-x: clip;
+}
+
+.steps-verses__frame {
+  container-type: inline-size;
+}
+
+.steps-verses__steps {
+  display: flex;
+  flex-direction: column;
+  gap: var(--verse-gap);
+  max-width: var(--measure);
+  margin-inline: auto;
+  text-align: center;
+}
+
+.steps-verses__step {
+  --wait: calc(max(0, var(--i) - var(--from)) * var(--pace));
+  position: relative;
+}
+
+/* Stroke, dab, stroke: drawn out from the dab as the verse under it is reached */
+.steps-verses__divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: var(--verse-gap);
+  color: var(--section-accent);
+}
+
+.steps-verses__dot {
+  --delay: var(--wait);
+}
+
+.steps-verses__rule {
+  --delay: calc(var(--wait) + var(--dur-quick));
+  color: color-mix(in srgb, var(--section-ink-2) 60%, transparent);
+}
+
+.steps-verses__lamp {
+  position: relative;
+  isolation: isolate;
+}
+
+/* When it happens, where a verse's number would be: clay capitals over the title, as a section's
+   label is over its own, coming up once the divider before it has been drawn. A line of its own
+   so a long one ("Five Sundays") wraps with grace */
+.steps-verses__when {
+  color: var(--section-accent);
+  opacity: 0;
+  text-wrap: balance;
+  transition: opacity var(--dur-slow) var(--ease-tone) calc(var(--wait) + var(--dur-draw));
+}
+
+.steps-verses__when.is-read {
+  opacity: 1;
+}
+
+/* The title close under its time, and its words close under it, at the gaps every item on
+   the page keeps between its parts */
+.steps-verses__title {
+  margin-top: var(--section-eyebrow-gap);
+  color: var(--section-ink);
+  text-wrap: balance;
+}
+
+.steps-verses__text {
+  margin-top: var(--section-text-gap);
+  color: var(--section-ink-2);
+  text-wrap: pretty;
+}
+
+.steps-verses__note {
+  max-width: var(--measure);
+  margin: var(--section-item-gap) auto 0;
+  color: var(--section-ink-2);
+  text-align: center;
+  text-wrap: balance;
+}
+
+/* ---------- The last verse: the Great Night ----------
+   Night from edge to edge (a layer behind it, as wide as any screen, which the section clips
+   at its sides), its parts in the night's colours; its lamp in gold, lit. */
+.steps-verses__step--night {
+  --section-ink: var(--on-dark);
+  --section-ink-2: var(--on-dark-2);
+  isolation: isolate;
+  margin-top: var(--verse-gap);
+  padding-block: var(--band-y);
+  /* The light stays on the night: it ends at the band's edges */
+  overflow-y: clip;
+}
+
+/* The band is the section's foot: no sand under it */
+.steps-verses--night-foot {
+  padding-bottom: 0;
+}
+
+/* A night alone follows the steps of another design, whose own room above it is enough */
+.steps-verses--lone {
+  padding-top: 0;
+}
+
+.steps-verses--lone .steps-verses__step--night {
+  margin-top: 0;
+}
+
+/* The night's name is set on the lines the content breaks it into */
+.steps-verses--lone .steps-verses__title {
+  white-space: pre-line;
+}
+
+.steps-verses__step--night::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 0 -100vmax;
+  /* The night sections' own ground, so where the band runs on into one they are one night */
+  background: var(--bark);
+}
+
+/* Archive: the flame and its light (to `.steps-verses__glow`) are the archived 'verses' design
+   (src/archive/program/steps/designs.js); live, only a last step with no painting draws them. */
+/* The lamp, where the time would be */
+.steps-verses__flame {
+  width: var(--flame);
+  margin-inline: auto;
+}
+
+/* Its light: a pool round the flame that reaches the title under it, and stays on the night.
+   Lamplight fills its parent, so this sizes it */
+.steps-verses__glow {
+  position: absolute;
+  z-index: -1;
+  left: 50%;
+  top: 50%;
+  width: 18rem;
+  aspect-ratio: 1.6;
+  translate: -50% -50%;
+  --lamp-shape: 1.6;
+  --lamp-glow: 34%;
+  --lamp-glow-mid: 11%;
+}
+
+/* ---------- The night in its painting (figure="painting") ----------
+   The painting lies behind the band's words with its subject on the lamp's place, spilling
+   past it on every side; the band cuts it at its top and foot, the section at its sides. Its
+   width sets its subject's size: about twice a phone's width, so the tripundra reads at the
+   size of a short word of the title, and the screen's on a laptop, so its mist fills the band */
+.steps-verses__step--painted {
+  --mist-w: clamp(720px, 100vw, 1360px);
+  /* The room the subject keeps where the flame stood: its three bands and the light close
+     round them (geometry of the painting; Prototype: the PNG's) */
+  --mist-subject: calc(var(--mist-w) * 0.06);
+  /* How far the painting fades into the night at the band's foot, so no edge of it shows
+     where the band ends (and runs on into a dark section below). Long: the painting's mist is
+     a little warmer than the night, and a short fade would show where it stops */
+  --mist-fade: min(50%, 13rem);
+}
+
+/* The painting, its light and the fade at the foot share the band's layer behind its words */
+.steps-verses__lamp--painted {
+  isolation: auto;
+  height: var(--mist-subject);
+  /* Its light: a small pool over the tripundra's own glow, added to it, that breathes */
+  --lamp-reach: calc(var(--mist-subject) * 4);
+  --lamp-glow: 22%;
+  --lamp-glow-mid: 6%;
+  --lamp-shape: 2.4;
+}
+
+/* Its focus on the lamp's place; it dissolves into the night toward each edge, so no edge of
+   the picture is ever seen. It comes up slowly as it is reached, as a lamp is lit: a change
+   of light, so reduced motion keeps it */
+.steps-verses__painting {
+  position: absolute;
+  z-index: -1;
+  left: 50%;
+  top: 50%;
+  width: var(--mist-w);
+  max-width: none;
+  height: auto;
+  translate: calc(-1 * var(--focus-x, 50%)) calc(-1 * var(--focus-y, 50%));
+  /* Eased fades (a half-way stop), so their ends don't show as a line */
+  --mist-sides: linear-gradient(to right, transparent, rgb(0 0 0 / 0.5) 9%, #000 20%, #000 80%, rgb(0 0 0 / 0.5) 91%, transparent);
+  --mist-ends: linear-gradient(transparent, rgb(0 0 0 / 0.5) 6%, #000 13%, #000 66%, rgb(0 0 0 / 0.5) 82%, transparent);
+  -webkit-mask-image: var(--mist-sides), var(--mist-ends);
+  -webkit-mask-composite: source-in;
+  mask-image: var(--mist-sides), var(--mist-ends);
+  mask-composite: intersect;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity var(--dur-slow) var(--ease-tone);
+}
+
+.steps-verses__painting.is-lit {
+  opacity: 1;
+  transition: opacity var(--dur-settle) var(--ease-bloom);
+}
+
+.steps-verses__step--painted::after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: auto -100vmax 0;
+  height: var(--mist-fade);
+  background: linear-gradient(
+    transparent,
+    color-mix(in srgb, var(--bark) 35%, transparent) 40%,
+    color-mix(in srgb, var(--bark) 80%, transparent) 75%,
+    var(--bark)
+  );
+  pointer-events: none;
+}
+
+/* ---------- A laptop: the verses before the night in a row ----------
+   Between two, only the dab, standing at the height of the times. The columns keep the room
+   between items, not a head's: the times are small, and each title has the room for a short
+   one to hold one line at the heading's size */
+@container (min-width: 46rem) {
+  .steps-verses__steps {
+    --verse-col-gap: var(--section-item-gap);
+    flex-flow: row wrap;
+    column-gap: var(--verse-col-gap);
+    row-gap: var(--section-head-gap);
+    max-width: none;
+  }
+
+  .steps-verses__step {
+    flex: 1 1 0;
+  }
+
+  .steps-verses__step--night {
+    flex-basis: 100%;
+    margin-top: 0;
+  }
+
+  /* The night's words keep a reading measure across the band */
+  .steps-verses__step--night > :not(.steps-verses__lamp) {
+    max-width: var(--measure);
+    margin-inline: auto;
+  }
+
+  /* The times on one line, as a timeline: a fine rule under each, run on across the room to the
+     next verse (the first starts, the last ends, with its own column), and the dab marking the
+     turn from one verse to the next on it */
+  .steps-verses__when {
+    --rule-y: var(--section-eyebrow-gap);
+    position: relative;
+    padding-bottom: var(--rule-y);
+  }
+
+  .steps-verses__when::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    inset-inline: calc(var(--verse-col-gap) / -2);
+    height: 1px;
+    background: color-mix(in srgb, var(--section-accent) 45%, transparent);
+  }
+
+  .steps-verses__step:first-child .steps-verses__when::after {
+    inset-inline-start: 0;
+  }
+
+  .steps-verses__step:nth-last-child(2) .steps-verses__when::after {
+    inset-inline-end: 0;
+  }
+
+  .steps-verses__divider {
+    position: absolute;
+    /* On the rule: under the time, which is a line of the label's leading and its padding (geometry) */
+    top: calc(var(--type-label-size) * var(--type-label-lh) + var(--rule-y, 0px));
+    left: calc(var(--verse-col-gap) / -2);
+    translate: -50% -50%;
+    margin: 0;
+  }
+
+  .steps-verses__rule {
+    display: none;
+  }
+}

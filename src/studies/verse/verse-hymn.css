@@ -1,0 +1,88 @@
+/* Verse as a hymn (VerseHymn.jsx): on the sand, the poem typeset as a book sets one, flush
+   left in a centred block, turnovers indented, the close set apart after the tripundra and
+   the name signed flush right; or on the dawn, over its painting (Section's foot). */
+
+.verse-hymn {
+  /* How far a turnover is indented under its line: plainly more than a word space, so a line
+     that turns over on a phone never reads as a line of its own */
+  --hymn-hang: 1.5em;
+  /* The breath between two lines of the poem, a little more than the leading inside one, so
+     the poem's rhythm is felt line by line */
+  --hymn-breath: 0.45em;
+  /* The page's widest: room for a long line of verse on one row on a laptop */
+  --hymn-w: 44rem;
+}
+
+/* The page: as wide as its longest line (or the title), centred in the band, so the poem
+   stands in the middle with its own ragged right edge, as on a book's page */
+.verse-hymn__page {
+  width: fit-content;
+  max-width: min(100%, var(--hymn-w));
+  margin-inline: auto;
+}
+
+.verse-hymn__poem {
+  margin: 0;
+}
+
+.verse-hymn__lines {
+  margin: 0;
+  color: var(--section-ink);
+}
+
+/* Flush left, with a hanging indent: the line starts at the page's edge and any turnover is
+   set in under it */
+.verse-hymn__line {
+  padding-left: var(--hymn-hang);
+  text-indent: calc(-1 * var(--hymn-hang));
+  overflow-wrap: break-word;
+}
+
+.verse-hymn__line + .verse-hymn__line {
+  margin-top: var(--hymn-breath);
+}
+
+/* ---------- The close ----------
+   After the lines, the tripundra, Shiva's mark, painted on in the clay where the poem turns to
+   address him; then the close, a step larger, in the clay */
+.verse-hymn__mark {
+  margin-block: calc(var(--section-item-gap) * 1.25) var(--section-title-gap);
+  color: var(--section-accent);
+}
+
+/* The first thing on the page: no room above it */
+.verse-hymn__mark:first-child {
+  margin-top: 0;
+}
+
+/* A little narrower than a short word of the close, growing with it (geometry) */
+.verse-hymn__tripundra {
+  width: clamp(56px, 56px + 16 * var(--type-grow), 72px);
+}
+
+.verse-hymn__line--close {
+  color: var(--section-accent);
+  text-wrap: balance;
+}
+
+/* ---------- The name ----------
+   Signed under the poem, flush right, after a stroke of the brush in place of a dash */
+.verse-hymn__name {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: var(--section-item-gap);
+  color: var(--section-ink-2);
+  text-align: end;
+}
+
+.verse-hymn__rule {
+  color: var(--section-accent);
+}
+
+/* A long signature wraps rather than pushing the stroke off the page */
+.verse-hymn__who {
+  min-width: 0;
+  text-wrap: balance;
+}

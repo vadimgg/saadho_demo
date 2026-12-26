@@ -1,0 +1,27 @@
+/* A mark's cream twin during Donate's pulse (PulseEcho.jsx). The menu's two ripples
+   (motion.css), centred on the pill (--px, --py, in the mark's own box) and widening to
+   --pr at the pulse's pace: the clay's (--rip, from --echo-clay-at) and the paper's
+   behind it (--rip-trail, from --echo-paper-at). The twin shows inside the first and
+   outside the second, with the same soft edge (--echo-edge), so it is cream exactly
+   where the clay is. */
+.pulse-echo {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: var(--on-clay);
+  pointer-events: none;
+  --rip: 0px;
+  --rip-trail: 0px;
+  -webkit-mask:
+    radial-gradient(circle at var(--px) var(--py), #000 calc(var(--rip) - var(--echo-edge)), transparent var(--rip)),
+    radial-gradient(circle at var(--px) var(--py), transparent calc(var(--rip-trail) - var(--echo-edge)), #000 var(--rip-trail));
+  -webkit-mask-composite: source-in;
+  mask:
+    radial-gradient(circle at var(--px) var(--py), #000 calc(var(--rip) - var(--echo-edge)), transparent var(--rip)),
+    radial-gradient(circle at var(--px) var(--py), transparent calc(var(--rip-trail) - var(--echo-edge)), #000 var(--rip-trail));
+  mask-composite: intersect;
+  animation:
+    ripple-out var(--echo-pace) var(--echo-clay-at) both,
+    ripple-trail var(--echo-pace) var(--echo-paper-at) both;
+}

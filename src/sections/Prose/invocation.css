@@ -1,0 +1,53 @@
+/* A sacred line (Invocation.jsx). The role is a felt serif line's (.t-statement-m, or -l for
+   a single word that leads; the title's or the display's for a syllable set as a figure) for
+   size and leading, a step up from the Latin beside it because Devanagari's letters sit lower
+   and lighter than a Latin line of the same size; the face is the Devanagari one, since
+   the serif has none (--font-devanagari). Its letters hang from one headline, so nothing is
+   letterspaced, even in a role whose Latin is tracked in.
+
+   Writing: a soft edge of ink passes along the line, left to right (a mask, on one short line
+   of text). Reduced motion: the line fades in over the same stretch instead. */
+
+.invocation {
+  --invocation-write: var(--dur-settle) var(--ease-calm);
+  margin: 0;
+  text-align: center;
+}
+
+.invocation__line {
+  display: inline-block;
+  font-family: var(--font-devanagari);
+  /* A long line wraps into even lines, on the axis */
+  text-wrap: balance;
+  font-variation-settings: normal;
+  letter-spacing: 0;
+  /* The mask covers the vowel signs that rise above the headline and hang below the line,
+     which the tight leading of the large roles leaves outside the box: room inside, taken
+     back outside, so the line sits where it did (geometry) */
+  padding-block: 0.3em;
+  margin-block: -0.3em;
+  /* The mask runs two and a half lines wide: the line, a soft edge, and the blank it starts on */
+  -webkit-mask: linear-gradient(90deg, #000 40%, transparent 60%) 100% 0 / 250% 100% no-repeat;
+  mask: linear-gradient(90deg, #000 40%, transparent 60%) 100% 0 / 250% 100% no-repeat;
+}
+
+.invocation__line.is-written {
+  -webkit-mask-position: 0 0;
+  mask-position: 0 0;
+  transition:
+    -webkit-mask-position var(--invocation-write) var(--delay, 0ms),
+    mask-position var(--invocation-write) var(--delay, 0ms);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .invocation__line {
+    -webkit-mask: none;
+    mask: none;
+    opacity: 0;
+  }
+
+  .invocation__line.is-written {
+    opacity: 1;
+    transition: opacity var(--invocation-write) var(--delay, 0ms);
+  }
+}

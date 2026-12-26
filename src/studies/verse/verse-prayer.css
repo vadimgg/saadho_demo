@@ -1,0 +1,84 @@
+/* Verse as a prayer (VersePrayer.jsx): the poem centred on the dawn's paper as a prayer card,
+   the title and the close in the clay, the lines in the sans, the name in spaced capitals, the
+   dawn's mountains along the foot (Section's foot). */
+
+.verse-prayer {
+  /* The lines' measure: short on a phone, so each line of verse wraps evenly into two halves
+     and the poem keeps a card's narrow column; on a laptop wide enough for a line to hold one
+     row */
+  --prayer-w: clamp(18.5rem, 52vw, 32rem);
+  /* The breath between two lines of the poem, plainly more than the leading inside one, so a
+     line's two halves read as one line */
+  --prayer-breath: 0.75em;
+  /* A line not yet reached: a faint impression, there to be seen coming */
+  --prayer-faint: 0.25;
+  /* Lines reached together come up this far apart */
+  --pace: var(--dur-draw);
+  /* The dawn's mountains along the foot taller than under the hymn, so they hold the bottom of
+     the card as in the client's concept (Section's foot) */
+  --foot-h: clamp(28rem, 66vw, 42rem);
+}
+
+/* The title in the clay, as the close it answers (the head reads the section's ink) */
+.verse-prayer__head {
+  --section-ink: var(--section-accent);
+}
+
+.verse-prayer__poem {
+  margin: 0;
+  text-align: center;
+}
+
+.verse-prayer__lines {
+  margin: 0;
+  color: var(--section-ink);
+}
+
+.verse-prayer__line {
+  max-width: var(--prayer-w);
+  margin-inline: auto;
+  text-wrap: balance;
+  overflow-wrap: break-word;
+}
+
+.verse-prayer__line + .verse-prayer__line {
+  margin-top: var(--prayer-breath);
+}
+
+/* The close, where the poem turns to address him: set apart, in the serif's voice and the clay,
+   on a measure of its own so it breaks into two even lines */
+.verse-prayer__line--close.verse-prayer__line {
+  max-width: 16em;
+  margin-top: var(--section-item-gap);
+  color: var(--section-accent);
+}
+
+/* Signed under it in spaced capitals, in the clay */
+.verse-prayer__name {
+  max-width: var(--prayer-w);
+  margin: var(--section-item-gap) auto 0;
+  color: var(--section-accent);
+  text-wrap: balance;
+}
+
+/* ---------- Coming up as it is read ----------
+   Each part waits in a faint impression until the reader reaches it, then comes into full ink,
+   waiting its turn when reached with others in sight (useArrivals); a part reached unseen is
+   simply there (data-arrived, base.css). A change of light, so it stays under reduced motion,
+   where every part is reached at once */
+.verse-prayer__poem :is(.verse-prayer__line, .verse-prayer__name) {
+  --wait: calc(max(0, var(--i) - var(--from)) * var(--pace));
+  opacity: var(--prayer-faint);
+  transition: opacity var(--dur-slow) var(--ease-tone);
+}
+
+.verse-prayer__poem :is(.verse-prayer__line, .verse-prayer__name).is-reached {
+  opacity: 1;
+  transition: opacity var(--dur-settle) var(--ease-bloom) var(--wait);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .verse-prayer__poem :is(.verse-prayer__line, .verse-prayer__name) {
+    --wait: 0s;
+  }
+}

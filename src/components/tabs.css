@@ -1,0 +1,79 @@
+/* A choice between a few short options (Tabs.jsx): the options as words in one segmented row,
+   a hairline round it, the current one held in a soft wash of clay. No bar slides between
+   them: the wash fades out of one and into the other, slowly, as a change of light (so it is
+   the same under reduced motion).
+
+   Colours follow the section around it; a surface tunes them here:
+     --tabs-ink           an option at rest
+     --tabs-ink-hover     an option under the pointer
+     --tabs-current       the current option's words
+     --tabs-current-fill  the wash behind them
+     --tabs-line          the hairline round the row
+     --tabs-focus         the keyboard's ring (a dark surface wants a lighter clay)
+     --tabs-gap           from the row to its panel */
+
+.tabs {
+  --tabs-ink: var(--section-ink-2, var(--ink-2));
+  --tabs-ink-hover: var(--section-ink, var(--ink));
+  --tabs-current: var(--section-accent, var(--clay-600));
+  --tabs-current-fill: color-mix(in srgb, var(--tabs-current) 10%, transparent);
+  --tabs-line: var(--section-line, var(--line));
+  --tabs-focus: var(--clay-500);
+  --tabs-gap: var(--section-head-gap);
+  /* The row's inner margin, round the options (geometry) */
+  --tabs-inset: 4px;
+}
+
+/* The options share the row equally, each as wide as the widest needs; on a narrow screen
+   they give up width together and wrap their words. The row stands centred over its panel */
+.tabs__list {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  width: fit-content;
+  max-width: 100%;
+  margin-inline: auto;
+  padding: var(--tabs-inset);
+  border: 1px solid var(--tabs-line);
+  border-radius: var(--r-pill);
+}
+
+.tabs__tab {
+  min-height: 44px;
+  padding: 6px 18px;
+  border-radius: var(--r-pill);
+  color: var(--tabs-ink);
+  text-wrap: balance;
+  /* Leaving the current place: the wash fades out at the same unhurried pace */
+  transition:
+    background-color var(--dur-slow) var(--ease-tone),
+    color var(--dur-slow) var(--ease-tone);
+}
+
+@media (hover: hover) {
+  .tabs__tab:hover {
+    color: var(--tabs-ink-hover);
+  }
+}
+
+.tabs__tab[aria-selected='true'] {
+  background-color: var(--tabs-current-fill);
+  color: var(--tabs-current);
+}
+
+.tabs__tab:focus-visible {
+  outline-color: var(--tabs-focus);
+  outline-offset: 2px;
+  border-radius: var(--r-pill);
+}
+
+.tabs__panel {
+  margin-top: var(--tabs-gap);
+}
+
+/* The panel is a stop of its own (it holds no links), so the ring shows where focus went */
+.tabs__panel:focus-visible {
+  outline-color: var(--tabs-focus);
+  outline-offset: 8px;
+  border-radius: var(--r-sm);
+}

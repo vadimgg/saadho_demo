@@ -1,0 +1,7 @@
+/* A section's call (SectionCta.jsx): centred, with the room the head-to-content gap gives. */
+
+.section-cta {
+  display: flex;
+  justify-content: center;
+  margin-top: var(--cta-gap-above);
+}

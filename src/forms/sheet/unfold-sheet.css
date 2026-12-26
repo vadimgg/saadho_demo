@@ -1,0 +1,324 @@
+.hp {
+  /* The paper, and all that travels with it */
+  --hp-open: 780ms var(--ease-unfold);
+  --hp-close: 560ms var(--ease-fold);
+  --hp-glide: 520ms var(--ease-unfold);
+  --hp-nudge: 280ms var(--ease);
+  /* Its lines: the first once the paper has opened over it, then one after another */
+  --hp-rise: 580ms var(--ease);
+  --hp-rise-at: 450ms;
+  --hp-rise-gap: 42ms;
+  --hp-leave: 170ms var(--ease-tone);
+  /* How far the paper's edges bow as it moves, like a sheet catching air (0: straight) */
+  --hp-bow: 1;
+  --hp-fade-in: 260ms var(--ease-tone);
+  --hp-fade-out: 220ms var(--ease-tone);
+
+  --hp-shadow: 0 0 0 1px var(--edge-soft), var(--shadow-lg);
+  --hp-width: 500px;
+  --hp-width-fraction: 1;
+  --hp-pad: 40px;
+  --hp-radius: 28px;
+  --hp-z-controls: 1;
+
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  /* The sheet's distance from the screen's edges (read by place() in the script) */
+  padding: 16px 16px 24px;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+.hp::backdrop {
+  background: none;
+}
+
+/* The mist: it gathers where the words were, and leaves Gurudev and the header clear */
+.hp__air {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(64% 76% at 18% 56%, color-mix(in srgb, var(--mist) 62%, transparent), transparent),
+    linear-gradient(0deg, color-mix(in srgb, var(--mist) 60%, transparent), transparent 40%);
+  opacity: 0;
+  touch-action: none;
+  transition: opacity 620ms var(--ease-tone);
+}
+
+.hp.is-on .hp__air {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hp__air {
+    transition: opacity var(--hp-fade-out);
+  }
+
+  .hp.is-on .hp__air {
+    transition: opacity var(--hp-fade-in);
+  }
+}
+
+/* Carries the sheet while a finger pulls it down */
+.hp__lift {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.hp__shadow {
+  position: absolute;
+  left: var(--hp-x);
+  top: var(--hp-y);
+  width: var(--hp-w);
+  height: var(--hp-h);
+  border-radius: var(--hp-radius);
+  box-shadow: var(--hp-shadow);
+  transform-origin: 0 0;
+}
+
+/* The paper: the whole screen of it, seen through an outline the script draws and moves.
+   So it is never scaled, and whatever lies on it stays crisp. */
+.hp__window {
+  position: absolute;
+  inset: 0;
+  pointer-events: auto;
+  background: var(--paper-sheet);
+}
+
+.hp__card {
+  position: absolute;
+  left: var(--hp-x);
+  top: var(--hp-y);
+  width: var(--hp-w);
+  max-height: var(--hp-max-h);
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  outline: none;
+}
+
+.hp__head {
+  position: relative;
+  z-index: var(--hp-z-controls);
+  flex: none;
+  padding: 34px calc(var(--hp-pad) + 40px) 0 var(--hp-pad);
+}
+
+/* Scrolls only when the screen is short; its lines fade out as they pass its edges */
+.hp__scroll {
+  flex: 0 1 auto;
+  min-height: 0;
+  overflow: hidden auto;
+  overscroll-behavior: contain;
+  scrollbar-width: none;
+  padding: 10px var(--hp-pad) 18px;
+  -webkit-mask-image: linear-gradient(transparent, #000 10px, #000 calc(100% - 18px), transparent);
+  mask-image: linear-gradient(transparent, #000 10px, #000 calc(100% - 18px), transparent);
+}
+
+.hp__scroll::-webkit-scrollbar {
+  display: none;
+}
+
+/* While the sheet moves, its travellers (the line) cross from one part to another */
+.hp:is(.is-moving, .is-gliding) .hp__scroll {
+  overflow: visible;
+  -webkit-mask-image: none;
+  mask-image: none;
+}
+
+.hp__foot {
+  position: relative;
+  z-index: var(--hp-z-controls);
+  flex: none;
+  padding: 6px var(--hp-pad) 34px;
+}
+
+/* ---------- Head: title, close, the grip ---------- */
+
+/* .t-heading, or .t-label (heading.variant) */
+.hp__title {
+  outline: none;
+}
+
+.hp__when {
+  margin-top: 8px;
+  /* Below the close button's row, so it may use the whole width */
+  margin-right: -40px;
+  color: var(--ink-2);
+}
+
+.hp__close {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  z-index: var(--hp-z-controls);
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  color: var(--ink-2);
+  transition:
+    background-color var(--dur) var(--ease),
+    color var(--dur) var(--ease);
+  -webkit-tap-highlight-color: transparent;
+}
+
+.hp__close svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  transition: transform var(--dur-release) var(--ease);
+}
+
+@media (hover: hover) {
+  .hp__close:hover {
+    color: var(--ink);
+    background: color-mix(in srgb, var(--ink) 5%, transparent);
+  }
+}
+
+.hp__close:active svg {
+  transform: scale(calc(1 - 0.12 * var(--motion)));
+  transition-duration: var(--dur-press);
+}
+
+.hp__close:focus-visible {
+  outline-offset: -2px;
+}
+
+.hp__error {
+  margin-top: 14px;
+  color: var(--ink-3);
+}
+
+.hp__grip {
+  display: none;
+}
+
+/* Match the hero layout: stacked screens put the sheet at the foot. */
+@media (max-width: 860px) and (min-height: 521px), (max-width: 600px) {
+  .hp {
+    --hp-width: 520px;
+    --hp-pad: 24px;
+    padding: 60px 8px max(8px, env(safe-area-inset-bottom));
+  }
+
+  .hp__air {
+    background: linear-gradient(0deg, color-mix(in srgb, var(--mist) 88%, transparent), color-mix(in srgb, var(--mist) 70%, transparent) 42%, transparent 72%);
+  }
+
+  .hp__head {
+    padding-top: 30px;
+    padding-right: calc(var(--hp-pad) + 32px);
+    /* A finger here pulls the sheet, not the page */
+    touch-action: none;
+  }
+
+  .hp__grip {
+    display: block;
+    position: absolute;
+    top: 9px;
+    left: 50%;
+    width: 36px;
+    height: 4px;
+    margin-left: -18px;
+    border-radius: 4px;
+    background: var(--line-strong);
+  }
+
+  .hp__close {
+    top: 14px;
+    right: 10px;
+  }
+
+  .hp__foot {
+    padding-bottom: 24px;
+  }
+}
+
+@media (max-height: 700px) {
+  .hp__head {
+    padding-top: 26px;
+  }
+
+  .hp__foot {
+    padding-bottom: 20px;
+  }
+}
+
+@media (max-width: 860px) and (max-height: 520px) and (min-width: 601px) {
+  .hp {
+    --hp-width-fraction: 0.55;
+    --hp-pad: 24px;
+  }
+}
+
+@media (max-height: 600px) {
+  .hp {
+    padding-top: 8px;
+  }
+
+  .hp__foot {
+    padding-bottom: 14px;
+  }
+}
+
+.hp [hidden] {
+  display: none;
+}
+
+/* A separate wrapper keeps this dissolve independent of the section's own animations. */
+[data-unfold-fade] {
+  transition:
+    opacity 620ms var(--ease-tone) 240ms,
+    filter 620ms var(--ease-tone) 240ms,
+    transform 760ms var(--ease) 240ms;
+}
+
+[data-unfold-scene] [data-unfold-fade]:not(:has([data-hp-from])) {
+  opacity: 0;
+  filter: blur(7px);
+  transform: translateY(calc(-8px * var(--motion)));
+  transition:
+    opacity 340ms var(--ease-tone),
+    filter 340ms var(--ease-tone),
+    transform 340ms var(--ease-tone);
+}
+
+[data-hp-from] {
+  visibility: hidden;
+}
+
+.hp-landed.btn--primary {
+  animation: unfold-land-pill 460ms var(--ease);
+}
+
+.hp-landed .ink-line g {
+  animation: unfold-land-ink 900ms var(--ease-tone);
+}
+
+@keyframes unfold-land-pill {
+  30% {
+    transform: translateY(calc(0.5px * var(--motion))) scale(calc(1 - 0.02 * var(--motion)));
+  }
+}
+
+@keyframes unfold-land-ink {
+  22% { transform: scaleY(0.6); }
+  48% { transform: scaleY(-0.22); }
+  72% { transform: scaleY(0.08); }
+}
