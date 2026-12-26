@@ -2,10 +2,12 @@ import { useRef } from 'react';
 import { cx } from '../../../lib/cx.js';
 import { useArrival, useArrivals, useMediaQuery } from '../../../lib/hooks.js';
 import { Ornament } from '../../icons/Ornament.jsx';
+import { BarIcon } from '../../icons/BarIcon.jsx';
 import { Section } from '../Section.jsx';
 import { SectionHead } from '../SectionHead.jsx';
 import emberMark from '../marks/ember.svg';
 import threadMark from '../marks/thread.svg';
+import { useMarkAt } from './useMarkAt.js';
 import { useSunrise } from './useSunrise.js';
 import './flow-scenes.css';
 
@@ -45,25 +47,29 @@ import './flow-scenes.css';
  * (`layout` 'alternate'), each centred on its words and placed by its own focus, so one on the
  * left reads as well as one on the right; until both sides have the room, and in `beside`, each
  * lies to the right of its words. A moment without a painting is its words alone. Same props as
- * the kind's typedef (pages/program/programContent.js); a moment's `mark` replaces its ember and
+ * the kind's typedef (pages/program/programContent.js); a moment's `mark` replaces its ember, and
+ * the section's `icon` (a painted drawing of the bottom bar's, icons/BarIcon) keys every moment in its place, and
  * its `time` is its label. `layout` is a design's prop, not the content's (`scenes-beside` in
  * sections.js).
  * Reduced motion: everything shown and lit, nothing travels.
  */
-export function FlowScenes({ id, eyebrow, title, intro, moments, coda, backdrop, sunrise = false, layout = 'alternate' }) {
+export function FlowScenes({ id, eyebrow, title, intro, icon, moments, coda, backdrop, sunrise = false, layout = 'alternate', startLeft = false }) {
   const items = useRef([]);
+  const marks = useRef([]);
   const reducedMotion = useMediaQuery('(prefers-reduced-motion: reduce)');
   const walk = useArrivals(items);
+  useMarkAt(items, marks, moments.length);
   const reached = reducedMotion ? moments.length : walk.reached;
   const last = moments.length - 1;
   // How a moment's parts are shown: at once, when it was reached unseen
   const arrived = (i) => (walk.still[i] ? 'still' : undefined);
-  // Where the scenes take turns either side, every other painting lies on the left: counted by
-  // painting, so moments without one never leave two in a row on the same side
+  // Where the scenes take turns either side, every other painting lies on the left (the first,
+  // with `startLeft`, its words then on the right): counted by painting, so moments without
+  // one never leave two in a row on the same side
   let painted = 0;
-  const onLeft = moments.map((m) => Boolean(m.backdrop) && painted++ % 2 === 1);
+  const onLeft = moments.map((m) => Boolean(m.backdrop || m.photos.length) && painted++ % 2 === (startLeft ? 0 : 1));
   return (
-    <Section id={id} surface="night" column={false} runsOn={Boolean(backdrop)} className="flow-scenes">
+    <Section id={id} surface="night" column={false} runsOn={Boolean(backdrop)} className={cx('flow-scenes', icon && 'flow-scenes--coin', moments.some((m) => m.photos.length) && 'flow-scenes--photos')}>
       <SectionHead id={id} eyebrow={eyebrow} title={title} intro={intro} align="center" />
       <div className="flow-scenes__frame">
         <ol className={cx('flow-scenes__moments', layout === 'alternate' && 'flow-scenes__moments--alternate')}>
@@ -76,6 +82,7 @@ export function FlowScenes({ id, eyebrow, title, intro, moments, coda, backdrop,
                 className={cx(
                   'flow-scenes__moment',
                   culmination && 'flow-scenes__moment--culmination',
+                  m.photos.length > 0 && 'flow-scenes__moment--photo',
                   onLeft[i] && 'flow-scenes__moment--left',
                   i < reached && 'is-reached',
                 )}
@@ -87,8 +94,16 @@ export function FlowScenes({ id, eyebrow, title, intro, moments, coda, backdrop,
                     <img className={cx('flow-scenes__stroke', i < reached && 'is-drawn')} src={threadMark} alt="" />
                   </span>
                 )}
-                <span className="flow-scenes__mark" aria-hidden="true" data-arrived={arrived(i)}>
-                  {m.mark || culmination ? (
+                <span ref={(el) => (marks.current[i] = el)} className="flow-scenes__mark" aria-hidden="true" data-arrived={arrived(i)}>
+                  {icon ? (
+                    <span className={cx('flow-scenes__coin', i < reached && 'is-drawn')}>
+                      {m.mark || culmination ? (
+                        <Ornament className="flow-scenes__ember" name={m.mark ?? 'flame'} drawn={i < reached} />
+                      ) : (
+                        <BarIcon name={icon} className="flow-scenes__coin-icon" />
+                      )}
+                    </span>
+                  ) : m.mark || culmination ? (
                     <Ornament className="flow-scenes__ember" name={m.mark ?? 'flame'} drawn={i < reached} />
                   ) : (
                     <img className={cx('flow-scenes__ember flow-scenes__ember--painted', i < reached && 'is-drawn')} src={emberMark} alt="" />
@@ -99,7 +114,7 @@ export function FlowScenes({ id, eyebrow, title, intro, moments, coda, backdrop,
                     {m.time}
                   </p>
                 )}
-                <h3 className="flow-scenes__name t-heading" data-arrived={arrived(i)}>
+                <h3 className="flow-scenes__name t-heading-l" data-arrived={arrived(i)}>
                   {m.name}
                 </h3>
                 {m.text && (
@@ -108,6 +123,7 @@ export function FlowScenes({ id, eyebrow, title, intro, moments, coda, backdrop,
                   </p>
                 )}
                 {m.backdrop && <Scene backdrop={m.backdrop} />}
+                {m.photos.length > 0 && <Photos photos={m.photos} arrived={i < reached} still={walk.still[i]} />}
               </li>
             );
           })}
@@ -155,6 +171,31 @@ function Dawn({ backdrop, sunrise }) {
           <span className="flow-scenes__sun" />
         </>
       )}
+    </div>
+  );
+}
+
+/** A moment's photographs, small, in one frame under its words or across from them: one,
+    two side by side, or three with the first across the top. They come up with their moment, or
+    are there at once when it was reached unseen. */
+function Photos({ photos, arrived, still }) {
+  return (
+    <div
+      className={cx('flow-scenes__photos', `flow-scenes__photos--${photos.length}`, arrived && 'is-lit')}
+      data-arrived={still ? 'still' : undefined}
+    >
+      {photos.map((p, k) => (
+        <img
+          key={k}
+          src={p.src}
+          alt={p.alt}
+          width={p.width}
+          height={p.height}
+          loading="lazy"
+          decoding="async"
+          style={p.position ? { objectPosition: p.position } : undefined}
+        />
+      ))}
     </div>
   );
 }

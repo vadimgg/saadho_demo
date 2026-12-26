@@ -117,19 +117,41 @@ export const DEFAULT_NAV = {
   },
 
   // Until someone signs in: the way in, and the line above the quick sign-in
-  signIn: { label: 'Sign in', lede: 'Welcome back to your Sadhana Space.' },
+  signIn: {
+    label: 'Sign in',
+    title: 'Welcome to Saadho',
+    lede: 'An evolutionary journey towards Truth, Awakening and Ananda.',
+    // Under the form: the words, and the pages they name
+    agree: 'By continuing, you agree to our',
+    links: [
+      { label: 'Terms', href: '#/terms' },
+      { label: 'Privacy Policy', href: '#/privacy' },
+    ],
+  },
 
   // The footer's words. Its columns are the sections (all of them unless `sections` names
   // some), and Donate: those without pages together in the first, each with pages in its own.
   footer: {
-    note: 'Sunday Satsang with Gurudev, every week at 8:00 AM IST.',
-    quote: 'Raising the consciousness of humanity one seeker at a time',
+    quote: 'Raising the consciousness of humanity one seeker at a time..',
+    // Under the quote, as marks. An empty `href` draws the mark without a link until it is given
+    social: [
+      { key: 'youtube', label: 'YouTube', href: '' },
+      { key: 'instagram', label: 'Instagram', href: '' },
+      { key: 'facebook', label: 'Facebook', href: '' },
+      { key: 'linkedin', label: 'LinkedIn', href: '' },
+      { key: 'email', label: 'Email', href: 'mailto:programs@saadho.org' },
+    ],
     moreLinks: 'More links',
     fewerLinks: 'Fewer links',
-    copyright: 'Saadho',
-    links: [
-      { label: 'Privacy', href: '#/privacy' },
-      { label: 'Contact', href: '#/contact' },
-    ],
+    copyright: 'Saadho Sangha Foundation',
+    // The footer's own group, in the column of the section it names, under that section's pages
+    terms: {
+      under: 'teachings',
+      label: 'Terms',
+      links: [
+        { label: 'Privacy', href: '#/privacy' },
+        { label: 'Terms & Conditions', href: '#/terms' },
+      ],
+    },
   },
 };

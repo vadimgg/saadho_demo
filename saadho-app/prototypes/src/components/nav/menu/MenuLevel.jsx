@@ -1,11 +1,15 @@
 import { cx } from '../../../lib/cx.js';
+import { ArrowIcon } from '../../icons/BrushIcons.jsx';
 import './menu.css';
+
+// The way back to the sections, named as the bottom bar names the menu (TabBar.jsx)
+const BACK_LABEL = 'Menu';
 
 /**
  * One level of the phone menu below the sections (a section's pages, Sign in, or
  * your Sadhana Space): its name above its contents, all centred. The logo's wave opens
- * under the name, pointing down to what it holds; tap the name to fold the level away
- * again, as you tapped it to open (menu.css).
+ * under the name, pointing down to what it holds; tap the name, or the "← Menu" line at the
+ * top left, to fold the level away again, as you tapped it to open (menu.css).
  *
  * id:      menu-<key>; the button that opens it points here (aria-controls)
  * shown:   the level on show (the others are inert)
@@ -22,6 +26,10 @@ import './menu.css';
 export function MenuLevel({ id, title, shown, word, clay = false, plain = false, headRef, onBack, media, children }) {
   return (
     <div id={id} className={cx('menu__level', 'menu__pages', plain && 'menu__pages--plain', shown && 'is-shown')} inert={!shown}>
+      <button type="button" className="menu__return menu__rise t-label" style={{ '--i': 0 }} onClick={onBack}>
+        <ArrowIcon className="menu__return-arrow" />
+        {BACK_LABEL}
+      </button>
       <div className="menu__group">
         <div
           className={cx('menu__head', 'menu__rise', word && 'menu__head--word')}

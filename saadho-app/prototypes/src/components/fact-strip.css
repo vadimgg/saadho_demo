@@ -6,7 +6,8 @@
 */
 
 .fact-strip {
-  --line-c: color-mix(in srgb, var(--on-dark) 22%, transparent);
+  /* The fine gold line the page's dark sections part at (theme.css) */
+  --line-c: var(--night-seam);
   --value-c: var(--on-dark);
   --sub-c: color-mix(in srgb, var(--on-dark) 62%, transparent);
 
@@ -25,7 +26,7 @@
   top: 0;
   left: 0;
   right: 0;
-  height: 1px;
+  height: 0.5px;
   background: var(--line-c);
   transform-origin: 0 50%;
 }

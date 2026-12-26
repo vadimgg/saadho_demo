@@ -4,7 +4,7 @@
    it reads as a flame's reach, not a mist. It comes up when lit (--lamp-kindle), then breathes
    (--lamp-breath). The parent tunes it on itself: how strong the light is at its heart and
    at its middle (--lamp-glow, --lamp-glow-mid) and in what colour (--lamp-heart, --lamp-tone),
-   where it falls from its heart to its middle (--lamp-mid-at), how far it reaches and how
+   where it falls from its heart to its middle (--lamp-mid-at), where across its parent it sits (--lamp-x), how far it reaches and how
    round it is (--lamp-reach, --lamp-shape), and where its heart sits (--lamp-at, a share of
    the parent's height or a length from its top). Each has its default here.
    Reduced motion: the light still comes up (a change of light), and the breathing stills
@@ -13,7 +13,7 @@
 .lamplight {
   position: absolute;
   z-index: -1;
-  left: 50%;
+  left: var(--lamp-x, 50%);
   top: var(--lamp-at, 50%);
   width: min(100%, var(--lamp-reach, 26rem));
   aspect-ratio: var(--lamp-shape, 1.6);

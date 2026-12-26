@@ -139,8 +139,7 @@
 
 /* .t-statement-s */
 .nav__drop-lede {
-  margin: 12px 0 20px;
-  color: var(--ink);
+  margin: 4px 0 0;
 }
 
 /* The compact layout: just left of ☰ at the top right (menu-button.css). Its card hangs

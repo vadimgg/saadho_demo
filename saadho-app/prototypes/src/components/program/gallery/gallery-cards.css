@@ -1,0 +1,196 @@
+/* The gallery as a row of cards on the night (GalleryCards.jsx): a photograph in a thin
+   outline, no space between them, the centre card full size, its neighbours smaller, drawn in to
+   it and cut by the screen's edges, a dot under the row for each. */
+
+.gallery-cards {
+  /* The section is the measure of the cards and of the row's reach to the screen's edges */
+  container-type: inline-size;
+  overflow-x: clip;
+}
+
+.gallery-cards--painted {
+  /* The room kept under the dots, as a share of the painting's height: more than the design's
+     0.34, so the painting lies low and the sun under the row is not hidden by the cards */
+  --foot-room: 0.5;
+  /* The painting is the section's end, so the room under the row is the painting's alone: no
+     further page margin, which would only be white between it and the next section */
+  padding-bottom: calc(var(--foot-band) * var(--foot-room));
+}
+
+.gallery-cards__head {
+  max-width: var(--measure);
+  margin-inline: auto;
+}
+
+.gallery-cards__gallery {
+  /* A card's width: three fifths of an upright screen, so a sliver of each neighbour shows */
+  --card-w: 62cqw;
+  --card-gap: 0px;
+  /* From one card's centre to the next's: how far the row moves between two rests */
+  --card-pitch: calc(var(--card-w) + var(--card-gap));
+  /* A neighbour's size; not under reduced motion */
+  --card-far: calc(1 - 0.3 * var(--motion));
+  /* How far a smaller neighbour is drawn in to the centre card, so they stand against each other
+     as it shrinks about its middle */
+  --card-pull: calc(var(--card-w) * (1 - var(--card-far)) / 2);
+  --card-bleed: max(var(--gutter), (100cqw - var(--container)) / 2);
+}
+
+@media (min-aspect-ratio: 1 / 1) {
+  @container (min-width: 40rem) {
+    .gallery-cards__gallery {
+      --card-w: min(30cqw, 28rem);
+    }
+  }
+}
+
+/* ---------- The row ----------
+   As wide as the screen, with room at either end for its first and last cards to come to the
+   centre (useCentre measures it); one card a swipe; only sideways, so a wheel or a swipe down
+   always moves the page */
+.gallery-cards__row {
+  display: flex;
+  align-items: center;
+  gap: var(--card-gap);
+  margin: 0 calc(var(--card-bleed) * -1);
+  padding-inline: var(--centre-start, var(--card-bleed)) var(--centre-end, var(--card-bleed));
+  overflow-x: auto;
+  overflow-y: hidden;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+
+.gallery-cards__row::-webkit-scrollbar {
+  display: none;
+}
+
+.gallery-cards__row:focus-visible {
+  border-radius: 0;
+}
+
+.gallery-cards__item {
+  flex: none;
+  width: var(--card-w);
+  scroll-snap-align: center;
+  scroll-snap-stop: always;
+}
+
+.gallery-cards__item:not(.is-centre) {
+  cursor: pointer;
+}
+
+/* ---------- A card ---------- */
+
+.gallery-cards__card {
+  margin: 0;
+  overflow: hidden;
+  border-radius: var(--r-md);
+  background: var(--night-deep);
+  /* A light hairline: the photographs are dark, so a dark one would vanish into them, and
+     where two cards touch it is the line between them */
+  border: 1px solid color-mix(in srgb, var(--paper) 55%, transparent);
+  /* Grows from its middle, so the cards stand on one line as they grow */
+  transform-origin: 50% 50%;
+}
+
+.gallery-cards__photo {
+  display: block;
+  width: 100%;
+  aspect-ratio: 5 / 6;
+  object-fit: cover;
+}
+
+/* The size along the row: each card grows as it nears the centre and shrinks as it leaves, by
+   the row's own scroll (each item's view of it): smaller from a card's width and a gap either
+   side of the centre, where a neighbour rests */
+@supports (animation-timeline: view()) {
+  .gallery-cards__item {
+    view-timeline: --card-item inline;
+  }
+
+  .gallery-cards__card {
+    animation: gallery-cards-size 1ms linear both;
+    animation-timeline: --card-item;
+    animation-range: cover calc(50% - var(--card-pitch)) cover calc(50% + var(--card-pitch));
+  }
+}
+
+@keyframes gallery-cards-size {
+  /* Right of the centre: smaller, drawn in to the left */
+  0% {
+    scale: var(--card-far);
+    translate: calc(-1 * var(--card-pull)) 0;
+  }
+
+  50% {
+    scale: 1;
+    translate: 0 0;
+  }
+
+  /* Left of it: drawn in to the right */
+  100% {
+    scale: var(--card-far);
+    translate: var(--card-pull) 0;
+  }
+}
+
+/* Where the browser can't follow the scroll: the card at the centre is full size, the rest
+   smaller, changing as one crosses the centre */
+@supports not (animation-timeline: view()) {
+  .gallery-cards__card {
+    scale: var(--card-far);
+    transition: scale var(--dur-slow) var(--ease);
+  }
+
+  .gallery-cards__item.is-centre .gallery-cards__card {
+    scale: 1;
+  }
+}
+
+/* ---------- The controls: the dots between two arrows ---------- */
+
+.gallery-cards__controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-top: var(--section-item-gap);
+  /* The arrows take the colour around them */
+  color: var(--section-accent);
+}
+
+.gallery-cards__dots {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-width: 0;
+}
+
+/* A dot, with a hit area of a finger's size round it (geometry) */
+.gallery-cards__dot {
+  position: relative;
+  width: 0.5rem;
+  height: 0.5rem;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--section-ink) 30%, transparent);
+  cursor: pointer;
+  transition:
+    width var(--dur) var(--ease),
+    background-color var(--dur) var(--ease-tone);
+}
+
+.gallery-cards__dot::after {
+  content: '';
+  position: absolute;
+  inset: -0.75rem -0.25rem;
+}
+
+.gallery-cards__dot.is-current {
+  width: 1.75rem;
+  background: var(--ochre);
+}

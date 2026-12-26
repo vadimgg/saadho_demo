@@ -6,6 +6,7 @@ import { Section } from '../Section.jsx';
 import { SectionHead } from '../SectionHead.jsx';
 import { SectionCta } from '../SectionCta.jsx';
 import { Lamplight } from '../Lamplight.jsx';
+import { ProcessFigure } from './ProcessFigure.jsx';
 import threadInk from '../marks/thread-1-ink.svg';
 import threadGoldInk from '../marks/thread-2-ink.svg';
 import threadDryInk from '../marks/thread-3-ink.svg';
@@ -166,7 +167,12 @@ export function ProcessPath({ id, eyebrow, title, intro, steps, cta, note, backd
                 </span>
                 {s.label && <p className="process-path__label t-label">{s.label}</p>}
                 <h3 className="process-path__title t-heading">{s.title}</h3>
-                {s.text && <p className="process-path__text t-body">{s.text}</p>}
+                {(s.text || s.figure) && (
+                  <div className="process-path__text">
+                    {s.figure && <ProcessFigure figure={s.figure} />}
+                    {s.text && <p className="t-body">{s.text}</p>}
+                  </div>
+                )}
               </li>
             );
           })}

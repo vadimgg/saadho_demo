@@ -9,14 +9,36 @@
   text-align: center;
 }
 
+/* A mark under the title (a stroke, an ornament, a strip): one gap above it, whatever it is, and,
+   where it ends the head, one gap below it, before what the head opens */
+.section-head__mark {
+  margin-top: var(--section-mark-gap-above);
+}
+
+.section-head--marked {
+  margin-bottom: var(--section-mark-gap-below);
+}
+
 .section-head__eyebrow {
   margin-bottom: var(--section-eyebrow-gap);
   color: var(--section-accent);
 }
 
+/* On the night the eyebrow is gold, as the theme's accent there; on light grounds it stays clay,
+   because ochre does not pass contrast on cream (section.css) */
+.program-section--night .section-head__eyebrow {
+  color: var(--ochre);
+}
+
 .section-head__title {
   color: var(--section-ink);
   text-wrap: balance;
+}
+
+/* The title's last words, in the section's accent (gold on the night) */
+.section-head__title-em {
+  font-style: normal;
+  color: var(--section-accent);
 }
 
 .section-head__intro {

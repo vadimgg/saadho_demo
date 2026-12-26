@@ -8,13 +8,13 @@
 .lamp-voice {
   --lamp-at: 46%;
   /* The diya: small, the size of a few letters, so the words stay first */
-  --diya: clamp(30px, 30px + 10 * var(--type-grow), 40px);
+  --diya: var(--icon-diya);
   --diya-ink: var(--section-ink-2);
   --diya-gold: var(--ochre);
   /* It rises a little into the room above the voice, which is air a flame wants over it
      anyway (geometry) */
   --diya-rise: -8px;
-  --diya-gap: 6px;
+  --diya-gap: var(--quote-name-gap);
   position: relative;
   isolation: isolate;
 }
@@ -32,4 +32,14 @@
   margin: var(--diya-rise) auto var(--diya-gap);
   color: var(--diya-ink);
   --emblem-gold: var(--diya-gold);
+}
+
+/* From the left edge: the diya stands over the first letter, not the middle */
+.lamp-voice--start .lamp-voice__diya {
+  margin-inline: 0;
+}
+
+/* Prototype (?serif=newsreader, fontPreview.js): in Newsreader the quote is set in italics */
+:root[data-serif='newsreader'] .lamp-voice blockquote p {
+  font-style: italic;
 }

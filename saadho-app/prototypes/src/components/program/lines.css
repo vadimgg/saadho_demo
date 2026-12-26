@@ -2,7 +2,18 @@
    they are read one at a time */
 .lines__line {
   display: block;
-  text-wrap: balance;
+  /* Balanced where lines stand on an axis; a parent setting them from an edge asks for `pretty` */
+  text-wrap: var(--lines-wrap, balance);
+}
+
+.lines__lead {
+  color: var(--section-ink);
+}
+
+.lines__line--accent {
+  color: var(--clay-600);
+  font-family: var(--font-italic);
+  font-style: italic;
 }
 
 .lines__line + .lines__line {

@@ -51,6 +51,17 @@
     translate var(--focus-in);
 }
 
+/* A Hindi word leads the experience, over its name: quieter than the name, in the cream's softer
+   shade, and close above it (Devanagari's line is tall, so it is drawn in a little over the name) */
+.list-focus__tag {
+  margin: 0 0 calc(var(--section-item-gap) / -4);
+  color: var(--section-ink-2);
+}
+
+.list-focus__tag .invocation__line {
+  font-weight: 300;
+}
+
 /* The emblem, across the light's width so the lamp has room to reach */
 .list-focus__light {
   position: relative;
@@ -140,6 +151,34 @@
   background: var(--focus-gold);
 }
 
+/* The arrows either side of the dots (a laptop's row, which is wider than it shows): the brush's
+   arrow, the left one turned about; a stop at either end of the row is dimmed and still */
+.list-focus__arrow {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--focus-gold);
+  cursor: pointer;
+  transition: opacity var(--dur) var(--ease-tone);
+}
+
+.list-focus__arrow--prev {
+  rotate: 180deg;
+}
+
+.list-focus__arrow:disabled {
+  opacity: 0.25;
+  cursor: default;
+}
+
+.list-focus__arrow .icon-arrow {
+  width: 22px;
+}
+
 /* ---------- The close ---------- */
 
 .list-focus__outro {
@@ -164,7 +203,7 @@
    scrolling would otherwise cut the lamps' light at. */
 @media (min-width: 64rem) {
   .list-focus__stage--row {
-    --row-gap: var(--section-head-gap);
+    --row-gap: var(--section-item-gap);
     display: flex;
     gap: var(--row-gap);
     max-width: 64rem;
@@ -180,8 +219,24 @@
     display: none;
   }
 
+  /* Each experience a card: three of one width and, standing in a row, one height, whatever is
+     said in them; a faint lift of the night's own ink, a fine gold edge, and the lamp's light
+     held inside it. The sentence fills its card, set in lines that end alike, not balanced to a
+     width of their own */
   .list-focus__stage--row .list-focus__panel {
     flex: 0 0 calc((100% - 2 * var(--row-gap)) / 3);
     scroll-snap-align: start;
+    justify-content: flex-start;
+    /* The emblems a step smaller in a card than on the stage (geometry) */
+    --focus-emblem: 72px;
+    padding: var(--section-head-gap) var(--section-item-gap);
+    border: 1px solid color-mix(in srgb, var(--focus-gold) 28%, transparent);
+    border-radius: var(--r-lg);
+    background: color-mix(in srgb, var(--section-ink) 4%, transparent);
+    overflow: hidden;
+  }
+
+  .list-focus__stage--row .list-focus__text {
+    text-wrap: pretty;
   }
 }

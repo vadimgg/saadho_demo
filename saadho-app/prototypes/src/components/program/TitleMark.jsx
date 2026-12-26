@@ -12,12 +12,13 @@ import './title-mark.css';
  *
  * name: the Ornament it draws ('tripundra', 'tripundra-bindu', 'moon-over-waves', or their
  *       '-gold' forms in the leaf's own colour)
+ * above: it stands over the title (SectionHead's `markAbove`), a gap below it, not above
  */
-export function TitleMark({ name, className }) {
+export function TitleMark({ name, above = false, className }) {
   const ref = useRef(null);
   const painted = useInView(ref, 1);
   return (
-    <div ref={ref} className={cx('title-mark', className)} aria-hidden="true">
+    <div ref={ref} className={cx('title-mark', above && 'title-mark--above', className)} aria-hidden="true">
       <Ornament className="title-mark__sign" name={name} drawn={painted} />
     </div>
   );

@@ -20,7 +20,12 @@
   /* As wide as the column, so the light has the room it reaches for */
   align-self: stretch;
   /* The painting's paper above and below its subject is the air round it */
-  margin-bottom: var(--section-title-gap);
+  margin-bottom: 0;
+  /* The painting's width: a small thing at the end, never wider than the column (geometry) */
+  --closing-w: min(40rem, 100vw - 2 * var(--gutter));
+  /* The stone stands close under the section before it: its own paper above is already air */
+  --icon-gap-above: 0.5rem;
+  --icon-gap-below: 0rem;
   --lamp-heart: var(--paper-painted);
   --lamp-tone: var(--paper-painted);
   --lamp-reach: 34rem;
@@ -39,8 +44,14 @@
    where it rests (--motion). */
 .program-closing__painting {
   display: block;
-  width: min(100%, 26rem);
+  width: var(--closing-w);
   height: auto;
+  /* The sheet's paper above and below the stone (`blank`, shares of its height) is air
+     already, its mask fading it out, so it is taken back from the page's space: the stone
+     itself stands the page's icon gaps from the section's edge and from the words under it */
+  margin-block:
+    calc(var(--icon-gap-above) - var(--painting-blank-top, 0) * var(--painting-ratio, 0) * var(--closing-w))
+    calc(var(--icon-gap-below) - var(--painting-blank-bottom, 0) * var(--painting-ratio, 0) * var(--closing-w));
   mask-image: radial-gradient(closest-side, #000 72%, transparent);
   opacity: 0;
   transform: translateY(calc(6px * var(--motion)));
@@ -55,4 +66,9 @@
   transition:
     opacity var(--dur-bloom) var(--ease-bloom),
     transform var(--dur-settle) var(--ease-settle);
+}
+
+/* A painting leads the close: it stands --icon-gap-above from the section's edge, not a section's padding */
+.program-closing:has(.program-closing__lamp) {
+  padding-top: 0;
 }

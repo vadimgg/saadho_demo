@@ -32,3 +32,18 @@
   color: var(--section-accent);
   text-wrap: balance;
 }
+
+/* From the left edge: the first column starts at the strip's own edge, the others a little in
+   from their rule */
+.mantra-terms--start {
+  text-align: start;
+}
+
+.mantra-terms--start .mantra-terms__term {
+  align-items: flex-start;
+  padding-inline: 16px 8px;
+}
+
+.mantra-terms--start .mantra-terms__term:first-child {
+  padding-inline-start: 0;
+}

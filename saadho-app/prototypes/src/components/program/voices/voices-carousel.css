@@ -1,0 +1,203 @@
+/* What the sangha says, as a carousel (VoicesCarousel.jsx). */
+
+.voices-carousel {
+  /* Cards lie close, and hold their words close to the edge, so more words fit a shorter card */
+  --voices-gap: 14px;
+  --voices-pad: 16px;
+  /* A card's width: on a phone most of the column, the next one showing past it; wider
+     screens (below) show whole cards and half of the next */
+  --voice-w: 84%;
+  --dot: 10px;
+  --dot-long: 22px;
+  /* The page's margin, worked out from the screen's width: the row runs out across it */
+  --bleed: max(var(--gutter), (100vw - var(--container)) / 2);
+  /* The row runs past the page's edges and is cut at the screen's, without a scrollbar */
+  overflow-x: clip;
+}
+
+/* The row: as wide as the screen, its first card on the page's margin (the padding and the
+   snap both keep that margin) and the next showing past the column's edge, in half or
+   more; it snaps to each card and fades across the margins instead of being cut */
+.voices-carousel__row {
+  display: flex;
+  gap: var(--voices-gap);
+  margin: 0 calc(var(--bleed) * -1);
+  padding: 0 var(--bleed);
+  list-style: none;
+  scroll-padding-inline: var(--bleed);
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 var(--bleed), #000 calc(100% - var(--bleed)), transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 var(--bleed), #000 calc(100% - var(--bleed)), transparent);
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+
+.voices-carousel__row::-webkit-scrollbar {
+  display: none;
+}
+
+.voices-carousel__row:focus-visible {
+  outline-offset: 4px;
+}
+
+/* A card: a hairline and a tint of the section's own ink; each as tall as the tallest */
+.voices-carousel__card {
+  flex: 0 0 var(--voice-w);
+  display: grid;
+  scroll-snap-align: start;
+  padding: var(--voices-pad);
+  border: 1px solid var(--section-line);
+  border-radius: var(--r-lg);
+  background: color-mix(in srgb, var(--section-ink) 4%, transparent);
+}
+
+/* A tablet: one whole card and half of the next */
+@media (min-width: 48rem) {
+  .voices-carousel {
+    --voice-w: calc((100% - var(--voices-gap)) / 1.5);
+  }
+}
+
+/* A laptop: two whole cards and half of the third */
+@media (min-width: 64rem) {
+  .voices-carousel {
+    --voice-w: calc((100% - var(--voices-gap) * 2) / 2.5);
+  }
+}
+
+.voices-carousel__card figure {
+  display: grid;
+  align-content: start;
+  grid-template-rows: auto 1fr auto;
+  gap: 10px;
+  margin: 0;
+}
+
+/* The mark, with more air under it than the card's other parts keep between them */
+.voices-carousel__icon {
+  width: 32px;
+  height: auto;
+  margin-bottom: 10px;
+  color: var(--section-accent);
+}
+
+/* A phone: a smaller mark */
+@media (max-width: 47.99rem) {
+  .voices-carousel__icon {
+    width: 22px;
+  }
+}
+
+.voices-carousel__quote {
+  margin: 0;
+  /* Reading text, so the paragraph ink (the page's paragraphs are all --section-ink-2) */
+  color: var(--section-ink-2);
+  text-wrap: pretty;
+}
+
+/* A quote in Devanagari: its own face, which sits smaller than the Latin body at the same size,
+   so it is set larger, with room between the lines for its tall marks */
+.voices-carousel__quote[lang='hi'] {
+  font-family: var(--font-devanagari);
+  font-weight: 300;
+  font-size: 1.12em;
+  line-height: 1.7;
+}
+
+.voices-carousel__name {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--section-accent);
+}
+
+.voices-carousel__name::before {
+  content: '';
+  flex: none;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--section-accent);
+}
+
+/* ---------- The controls: the dots between two arrows ---------- */
+
+.voices-carousel__controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: var(--section-item-gap);
+  color: var(--section-accent);
+}
+
+/* Not yet known whether the row needs them: the room is kept, nothing shows */
+.voices-carousel__controls.is-pending {
+  visibility: hidden;
+}
+
+/* A comfortable target for a finger or a mouse around a small arrow (geometry) */
+.voices-carousel__step {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+  transition: opacity var(--dur) var(--ease-tone);
+}
+
+.voices-carousel__step:disabled {
+  opacity: 0.3;
+  cursor: default;
+}
+
+.voices-carousel__step--back svg {
+  transform: scaleX(-1);
+}
+
+.voices-carousel__dots {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+}
+
+/* Each dot as tall as a finger's reach though drawn small; a ring at rest, those in view solid
+   and drawn out into a short stroke */
+.voices-carousel__dot {
+  position: relative;
+  width: calc(var(--dot) + 16px);
+  height: 44px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.voices-carousel__dot::before {
+  content: '';
+  position: absolute;
+  inset-block: calc(50% - var(--dot) / 2);
+  inset-inline: calc(50% - var(--dot) / 2);
+  border-radius: var(--dot);
+  border: 1.5px solid color-mix(in srgb, var(--section-accent) 70%, transparent);
+  background: transparent;
+  transition:
+    inset-inline var(--dur) var(--ease),
+    background-color var(--dur) var(--ease-tone),
+    border-color var(--dur) var(--ease-tone);
+}
+
+.voices-carousel__dot:hover::before {
+  border-color: var(--section-accent);
+}
+
+.voices-carousel__dot.is-current::before {
+  inset-inline: calc(50% - var(--dot-long) / 2);
+  border-color: var(--section-accent);
+  background: var(--section-accent);
+}

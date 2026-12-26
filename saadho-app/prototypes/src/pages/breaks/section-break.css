@@ -1,0 +1,25 @@
+/* Prototype: a break between two sections (SectionBreak.jsx), laid on the seam between them */
+
+.section-break {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  /* A break sits half over each section, so neither is crowded: its height is the seam's */
+  height: 0;
+  color: var(--section-accent, var(--clay-600));
+}
+
+.section-break > .ornament {
+  flex: none;
+}
+
+.section-break--flame .section-break__mark {
+  width: var(--icon-lamp);
+}
+
+.section-break--dot .section-break__mark {
+  width: var(--icon-dot);
+}

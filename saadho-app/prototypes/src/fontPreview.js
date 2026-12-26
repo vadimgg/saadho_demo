@@ -26,6 +26,14 @@ export const SERIF_CANDIDATES = {
     axes: 'normal',
     note: 'Calm editorial; a calm editorial serif.',
   },
+  librebaskerville: {
+    family: 'Libre Baskerville',
+    url: gf('Libre+Baskerville:ital,wght@0,400..700;1,400..700'),
+    stack: `'Libre Baskerville', ${FALLBACK}`,
+    axes: 'normal',
+    weights: lightest(400),
+    note: 'Classic Baskerville, sturdy and wide; made for screens.',
+  },
   playfair: {
     family: 'Playfair Display',
     url: gf('Playfair+Display:ital,wght@0,400..900;1,400..900'),
@@ -89,6 +97,8 @@ export function applySerifPreview(id) {
     if (import.meta.env.DEV) console.warn(`?serif=${id}: unknown. Try ${Object.keys(SERIF_CANDIDATES).join(', ')}`);
     return;
   }
+  // Lets a candidate's own touches be styled (lamp-voice.css: Newsreader's quote in italics)
+  document.documentElement.dataset.serif = id;
   const link = document.createElement('link');
   link.rel = 'stylesheet';
   link.href = c.url;

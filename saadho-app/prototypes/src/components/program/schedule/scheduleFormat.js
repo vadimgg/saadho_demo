@@ -70,9 +70,6 @@ export function leadOf(on) {
   return { lead: weekday ? `${weekday}s` : short.format(dates[0]), days: runOf(dates) };
 }
 
-/** How many days from the ISO day `first` to `last`, both counted (23 Jan to 5 Mar is 42). */
-export const daysAcross = (first, last) => Math.round((dateOf(last) - dateOf(first)) / DAY_MS) + 1;
-
 /**
  * One day: "Saturday, 23 January". Several: "Sundays: 31 Jan, 7, 14, 21, 28 Feb", the month
  * said once where the days run on within it, and the weekday only when they share it.

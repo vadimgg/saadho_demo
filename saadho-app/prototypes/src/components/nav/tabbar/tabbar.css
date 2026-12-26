@@ -350,38 +350,9 @@
   animation: tab-ring 650ms cubic-bezier(0.2, 0.7, 0.3, 1);
 }
 
-/* Selected (the page you're on): the label rests on the logo's lower wave, drawn out
-   from the left. Its colour eases with the bar's tone (a look may paint it a colour of its own,
-   tabbar-brush.css) */
+/* The label is the anchor its look's light is placed against (tabbar-brush.css) */
 .tabbar:not(.tabbar--text) .tabbar__item > span {
   position: relative;
-}
-
-.tabbar:not(.tabbar--text) .tabbar__item > span::after {
-  content: '';
-  position: absolute;
-  left: 50%;
-  top: calc(100% + 3.5px);
-  width: 30px;
-  height: 4.5px;
-  margin-left: -15px;
-  background: currentColor;
-  opacity: 0.8;
-  transform: scaleX(0);
-  /* stretched flatter so it reads as water, not a chevron */
-  transform-origin: 12% 50%;
-  -webkit-mask: var(--logo-wave) center / 100% 100% no-repeat;
-  mask: var(--logo-wave) center / 100% 100% no-repeat;
-  transition:
-    transform 220ms ease-in,
-    background-color var(--dur-quick) var(--ease-tone);
-}
-
-.tabbar:not(.tabbar--text) .tabbar__item[aria-current='page'] > span::after {
-  transform: none;
-  transition:
-    transform 700ms var(--ease-icon) 220ms,
-    background-color var(--dur-quick) var(--ease-tone);
 }
 
 /* The current page: the logo's clay, and its icon a touch heavier */
@@ -714,25 +685,12 @@
 }
 
 /* Reduced motion: the bar is simply there when shown, instead of rising (its
-   glass still changes tone gently); a selected tab's wave fades in instead of drawing
-   out. The press's spring, ring and play are keyframes, which end at once (base.css) */
+   glass still changes tone gently). The press's spring, ring and play are keyframes, which end
+   at once (base.css) */
 @media (prefers-reduced-motion: reduce) {
   .tabbar,
   .tabbar.is-shown {
     transform: none;
     transition: none;
-  }
-  .tabbar:not(.tabbar--text) .tabbar__item > span::after {
-    transform: none;
-    opacity: 0;
-    transition:
-      opacity 220ms var(--ease-tone),
-      background-color var(--dur-quick) var(--ease-tone);
-  }
-  .tabbar:not(.tabbar--text) .tabbar__item[aria-current='page'] > span::after {
-    opacity: 0.8;
-    transition:
-      opacity 450ms var(--ease-tone) 100ms,
-      background-color var(--dur-quick) var(--ease-tone);
   }
 }

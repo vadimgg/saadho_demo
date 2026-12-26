@@ -11,11 +11,11 @@
 .prose-night__voice {
   --lamp-glow: 36%;
   --lamp-glow-mid: 14%;
-  --lamp-reach: 34rem;
-  --lamp-at: 42%;
-  --diya: clamp(40px, 40px + 12 * var(--type-grow), 52px);
+  --lamp-reach: 30rem;
+  --diya: var(--icon-diya);
   /* Lit by its own flame: the diya's ink is the cream of the words, not their softer shade */
   --diya-ink: var(--on-dark);
+  --lamp-at: 36%;
   --quote-name: var(--ochre);
 }
 
@@ -32,9 +32,16 @@
 }
 
 /* A laptop: the head is set from the left (ProseLetter), and so is its stroke and the line
-   that closes the letter */
+   that closes the letter. The voice too, in the reading column: the lamp sits behind the diya,
+   over the first words */
 @media (min-width: 64rem) {
   .prose-night__rule {
     margin-inline: 0;
   }
+
+  .prose-night__voice {
+    --lamp-x: 24%;
+  }
 }
+
+

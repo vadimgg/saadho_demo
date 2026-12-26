@@ -2,7 +2,7 @@
    enough to read as the call's own */
 .schedule-call__note {
   max-width: var(--measure);
-  margin: var(--section-title-gap) auto 0;
+  margin: var(--cta-gap-below) auto 0;
   color: var(--section-ink-2);
   text-align: center;
   text-wrap: balance;

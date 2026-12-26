@@ -5,7 +5,7 @@
 
    .faq-ask__stage[data-hold]       the card holds its place on the screen (useAsk measures)
    .faq-ask__page[data-state]       'asked' (showing) | 'leaving' (turning away) | none (unseen)
-   .faq-ask__chip.is-read           asked before: its dab is down
+   .faq-ask__chip.is-read           asked before: it steps back into the sand
    .faq-ask__chip[aria-current]     the question on the card */
 
 .faq-ask {
@@ -37,13 +37,14 @@
 }
 
 /* On the night: a sheet of its lighter dark, lifted by a hairline of its light (a shadow alone
-   is lost on the dark), and the question asked held in the night's own clay, washed thinly */
+   is lost on the dark), and the question asked held in gold, washed thinly */
 .faq-ask--night {
   --ask-ground: var(--bark);
   --ask-sheet: var(--bark-2);
   --ask-edge: var(--section-line);
-  --ask-held-line: color-mix(in srgb, var(--section-accent) 45%, transparent);
-  --ask-held-fill: color-mix(in srgb, var(--section-accent) 14%, transparent);
+  --ask-held-ink: var(--ochre);
+  --ask-held-line: color-mix(in srgb, var(--ochre) 50%, transparent);
+  --ask-held-fill: color-mix(in srgb, var(--ochre) 14%, transparent);
   --ask-rule: var(--section-line);
 }
 
@@ -185,9 +186,8 @@
 /* A question to ask: its words on a pill of the sheet's colour (a rounded box once they wrap),
    tall enough for a finger. Its state changes as light does, unhurried */
 .faq-ask__chip {
-  /* The room either side of the words; a question's dab is put down in the room before them */
+  /* The room either side of the words */
   --chip-pad: var(--ask-pad);
-  --dab: 8px;
   display: flex;
   align-items: flex-start;
   min-height: 44px;
@@ -205,33 +205,23 @@
   -webkit-tap-highlight-color: transparent;
 }
 
-/* The dab: in the middle of the room before the words, beside their first line, taking none
-   of the room itself, so the words stay where they are when it is put down (geometry: the
-   role's own line and the dab's drawn size) */
-.faq-ask__dab {
-  width: var(--dab);
-  margin: calc((var(--type-body-s-size) * var(--type-body-s-lh) - var(--dab)) / 2)
-    calc((var(--chip-pad) - var(--dab)) / 2) 0 calc((var(--chip-pad) + var(--dab)) / -2);
-  color: var(--section-accent);
-}
-
-/* Asked before: the dab stays, and the chip steps back into the ground, its words softer */
+/* Asked before: the chip steps back into the ground, its words softer */
 .faq-ask__chip.is-read {
   background-color: transparent;
   color: var(--section-ink-2);
 }
 
-/* The question on the card: held in clay */
+/* The question on the card: held in clay (in gold on the night, --ask-held-ink) */
 .faq-ask__chip[aria-current='true'] {
   border-color: var(--ask-held-line);
   background-color: var(--ask-held-fill);
-  color: var(--section-accent);
+  color: var(--ask-held-ink, var(--section-accent));
 }
 
 @media (hover: hover) {
   .faq-ask__chip:hover {
     border-color: var(--ask-held-line);
-    color: var(--section-accent);
+    color: var(--ask-held-ink, var(--section-accent));
   }
 }
 

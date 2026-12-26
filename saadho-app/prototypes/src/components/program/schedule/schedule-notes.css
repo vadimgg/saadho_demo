@@ -2,9 +2,9 @@
    column narrower than reading text, so each note reads as an aside. */
 
 .schedule-notes {
-  --notes-w: 26em;
+  --notes-w: 34em;
   max-width: var(--notes-w);
-  margin: var(--section-head-gap) auto 0;
+  margin: var(--section-item-gap) auto 0;
   text-align: center;
 }
 
@@ -14,9 +14,47 @@
   gap: var(--section-item-gap);
 }
 
+/* A note stands on a quiet card, a hairline and a tint of the section's own ink */
+.schedule-notes__note {
+  padding: 0.875rem clamp(0.75rem, 3vw, 1.25rem);
+  border: 1px solid var(--section-line);
+  border-radius: var(--r-lg);
+  background: color-mix(in srgb, var(--section-ink) 4%, transparent);
+}
+
+/* Its question or heading in the serif, in the section's accent, a clock in front of it; the
+   words under it */
 .schedule-notes__label {
-  margin-bottom: var(--section-eyebrow-gap);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  margin-bottom: 0.5rem;
   color: var(--section-accent);
+  text-wrap: balance;
+}
+
+.schedule-notes__icon {
+  flex: none;
+  width: 1.3em;
+  height: 1.3em;
+  stroke-width: 1.5;
+}
+
+/* A phone: the clock stands over the question, centred, so the question's lines keep their own
+   centre; a laptop's wider room: the clock stands in front of it on one line, and the card is
+   wider, so its words keep to two lines */
+@media (max-width: 63.99rem) {
+  .schedule-notes__label {
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+}
+
+@media (min-width: 64rem) {
+  .schedule-notes {
+    --notes-w: 52rem;
+  }
 }
 
 .schedule-notes__text {

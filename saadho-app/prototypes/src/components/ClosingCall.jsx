@@ -1,12 +1,13 @@
 import { cx } from '../lib/cx.js';
 import { Button } from './Button.jsx';
 import { ArrowIcon } from './icons/BrushIcons.jsx';
+import { Lines } from './program/Lines.jsx';
 import { Quote } from './Quote.jsx';
 import './closing-call.css';
 
 /**
  * A page's last word, on the plain paper: one short line (in the title's voice, as the page's
- * last section), a quiet note (the lede's) and the call, with room above and below. It sits
+ * last section), a quiet note (the paragraph highlight's serif; a string, or a list of lines) and the call, with room above and below. It sits
  * between a dark section and the painted footer, so the painting's sky always follows paper.
  * text, note?, cta?: { label, href }, after?: a quiet line under the call (the deadline)
  * quote?: { text, name }: someone's words that sign the page off after the call and its line
@@ -19,7 +20,11 @@ export function ClosingCall({ text, note, cta, after, quote, mark, className }) 
       <div className="container closing-call__inner">
         {mark}
         <p className="closing-call__text t-title">{text}</p>
-        {note && <p className="closing-call__note t-lede">{note}</p>}
+        {note && (
+          <p className="closing-call__note t-highlight">
+            <Lines value={note} />
+          </p>
+        )}
         {cta && (
           <div className="closing-call__cta">
             <Button href={cta.href} iconAfter={<ArrowIcon />}>

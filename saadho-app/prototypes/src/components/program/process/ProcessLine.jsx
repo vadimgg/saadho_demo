@@ -6,6 +6,7 @@ import { Section } from '../Section.jsx';
 import { SectionHead } from '../SectionHead.jsx';
 import { SectionCta } from '../SectionCta.jsx';
 import { useRowFits } from './useRowFits.js';
+import { ProcessFigure } from './ProcessFigure.jsx';
 import './process-line.css';
 
 /**
@@ -25,18 +26,32 @@ import './process-line.css';
  * the way down: a step passed unseen, or reached in a leap, is simply there (data-arrived). The
  * words are always there to be read. Same props as the kind's typedef
  * (pages/program/programContent.js); a step's `icon` stands in its mark's place, larger.
+ * stacked: how it stands when it doesn't fit a row, 'line' (the default: the line running down
+ * beside the steps) or 'centred' (one centred axis, a step set off from the last by the
+ * brush's divider, the arrival's with its flame in the middle, the arrival's with its flame, as a phone reads a column of verses).
+ * ground: lays the section's `backdrop` (the content's: a very pale painting, the misty Himalaya)
+ *          behind the whole section from edge to edge, on the paper it is painted on, the steps
+ *          over its sky and peaks (line-misty). Without a backdrop there is none.
  * Reduced motion: nothing travels; the strokes fade in where they would be drawn.
  */
-export function ProcessLine({ id, eyebrow, title, intro, steps, cta, note }) {
+export function ProcessLine({ id, eyebrow, title, titleEm, intro, steps, cta, note, backdrop, ground = false, stacked = 'line' }) {
   const list = useRef(null);
   const items = useRef([]);
   const row = useRowFits(list);
   const walk = useArrivals(items);
   const last = steps.length - 1;
+  const centred = stacked === 'centred';
+  const painted = ground && Boolean(backdrop);
   const still = (i) => (walk.still[i] ? 'still' : undefined);
   return (
-    <Section id={id} surface="sand" column={false} className="process-line">
-      <SectionHead id={id} eyebrow={eyebrow} title={title} intro={intro} align="center" className="process-line__head" />
+    <Section
+      id={id}
+      surface="sand"
+      column={false}
+      foot={painted ? backdrop : undefined}
+      className={cx('process-line', centred && 'process-line--centred', painted && 'process-line--ground')}
+    >
+      <SectionHead id={id} eyebrow={eyebrow} title={title} titleEm={titleEm} intro={intro} align="center" className="process-line__head" />
       <ol
         ref={list}
         className={cx('process-line__steps', steps.some((s) => s.icon) && 'process-line__steps--icons')}
@@ -63,6 +78,14 @@ export function ProcessLine({ id, eyebrow, title, intro, steps, cta, note }) {
                   />
                 )}
               </span>
+              {/* Stacked and centred, the brush's divider stands in the marks' place between steps */}
+              {centred && i > 0 && (
+                <span className="process-line__divider" aria-hidden="true">
+                  <Ornament className="process-line__rule" name="rule-left" drawn={i < walk.reached} />
+                  <Ornament className={cx('process-line__dab', arrival && 'process-line__dab--arrival')} name={arrival ? 'flame' : 'dot'} drawn={i < walk.reached} />
+                  <Ornament className="process-line__rule" name="rule-right" drawn={i < walk.reached} />
+                </span>
+              )}
               {/* The stroke on to the next step's mark, drawn as that step is reached */}
               {!arrival && (
                 <span className="process-line__leg" data-arrived={still(i + 1)} aria-hidden="true">
@@ -71,7 +94,12 @@ export function ProcessLine({ id, eyebrow, title, intro, steps, cta, note }) {
               )}
               {s.label && <p className="process-line__label t-label">{s.label}</p>}
               <h3 className="process-line__title t-heading">{s.title}</h3>
-              {s.text && <p className="process-line__text t-body">{s.text}</p>}
+              {(s.text || s.figure) && (
+                <div className="process-line__text">
+                  {s.figure && <ProcessFigure figure={s.figure} />}
+                  {s.text && <p className="t-body">{s.text}</p>}
+                </div>
+              )}
             </li>
           );
         })}

@@ -48,142 +48,62 @@
   border-width: 1px;
 }
 
-/* ---------- How the code reaches you: Indian mobile | Email ----------
-   Two halves in the header's small-caps voice over a faint line; a clay line glides
-   under the chosen half. The halves are native radios (arrow keys move between them). */
-
-.signin__via {
-  position: relative;
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  margin: 0 0 2px;
-  padding: 0;
-  border: 0;
-  min-width: 0;
-}
-
-/* The faint track, and the clay line gliding along it */
-.signin__via::before,
-.signin__via::after {
-  content: '';
-  position: absolute;
-  left: 0;
-  bottom: 0;
-  height: 1px;
-  pointer-events: none;
-}
-
-.signin__via::before {
-  right: 0;
-  background: var(--line);
-}
-
-.signin__via::after {
-  width: 50%;
-  background: var(--clay-600);
-  transition: transform 520ms var(--ease-unfold);
-}
-
-.signin__via.is-email::after {
-  transform: translateX(100%);
-}
-
-.signin__via label {
-  position: relative;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  height: 38px;
-  cursor: pointer;
-}
-
-.signin__via input {
-  position: absolute;
-  inset: 0;
-  margin: 0;
-  opacity: 0;
-  cursor: pointer;
-}
-
-/* .t-label */
-.signin__via span {
-  /* Letterspacing leaves air after the last letter; take it back so words sit centred */
-  margin-right: calc(-1 * var(--type-label-track));
-  white-space: nowrap;
-  color: var(--ink-3);
-  border-radius: 4px;
-  transition: color 320ms var(--ease-tone);
-}
-
-.signin__via label:hover span {
-  color: var(--ink-2);
-}
-
-.signin__via input:checked + span {
-  color: var(--ink);
-}
-
-.signin__via input:focus-visible + span {
-  outline: 2px solid var(--clay-500);
-  outline-offset: 5px;
-}
-
 /* Switching between them, the field settles in where the other was */
 .signin__swap {
   animation: signin-in 460ms var(--ease) backwards;
 }
 
-/* ---------- Indian mobile: a fixed +91 inside the field ---------- */
+/* ---------- Indian mobile: a +91 box beside the number's own ---------- */
 
 .signin__tel {
   display: flex;
-  align-items: stretch;
-  height: 46px;
-  border: 1px solid var(--line-strong);
-  border-radius: 12px;
-  background: var(--surface);
-  transition:
-    border-color var(--dur) var(--ease),
-    box-shadow var(--dur) var(--ease);
-}
-
-.signin__tel:focus-within {
-  border-color: var(--clay-500);
-  box-shadow: var(--ring-focus);
+  gap: 10px;
 }
 
 .signin__prefix {
   display: flex;
   align-items: center;
-  padding: 0 12px 0 16px;
-  border-right: 1px solid var(--line);
+  flex: none;
+  height: 46px;
+  padding: 0 18px;
+  border: 1px solid var(--line-strong);
+  border-radius: 12px;
+  background: var(--surface);
   color: var(--ink-2);
 }
 
-.signin .signin__tel input,
-.signin .signin__tel input:focus {
-  height: 100%;
-  min-width: 0;
-  padding: 0 14px;
-  border: 0;
-  border-radius: 0 12px 12px 0;
-  background: transparent;
-  box-shadow: none;
+/* The other way in, under the field, from its edge */
+.signin__switch {
+  align-self: flex-start;
+  margin-top: 2px;
+}
+
+.signin__switch svg {
+  transform: none;
+}
+
+.signin__link.signin__switch:hover svg {
+  transform: translateX(calc(3px * var(--motion)));
+}
+
+/* The terms, under the button */
+.signin__legal {
+  margin: 0;
+  color: var(--ink-3);
+  text-align: center;
+  text-wrap: balance;
+}
+
+.signin__legal a {
+  color: var(--clay-600);
+  text-decoration: underline;
+  text-underline-offset: 2px;
 }
 
 /* Something that can't be an Indian mobile: said kindly, with the way forward */
 .signin__hint {
   color: var(--ink-2);
   animation: signin-in 400ms var(--ease) backwards;
-}
-
-.signin__hint .signin__link {
-  display: inline-flex;
-  vertical-align: baseline;
-}
-
-.signin__hint .signin__link:hover svg {
-  transform: translateX(calc(3px * var(--motion)));
 }
 
 /* Where the code went, set a touch apart so it can be checked at a glance */
@@ -295,8 +215,5 @@
   .signin__check path {
     animation: none;
     stroke-dashoffset: 0;
-  }
-  .signin__via::after {
-    transition: none;
   }
 }

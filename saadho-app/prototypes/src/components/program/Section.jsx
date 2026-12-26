@@ -42,6 +42,8 @@ import './section.css';
 export function Section({ id, surface = 'paper', column = true, ground, groundBlend = 'page', foot, runsOn = false, className, children }) {
   const dark = surface === 'night';
   const open = Boolean(ground) && groundBlend === 'page';
+  // Prototype: ?breaks=wave-line | wave-double (App.jsx), the turn between surfaces as a wave
+  const breaks = document.documentElement.dataset.breaks;
   return (
     <section
       id={id}
@@ -65,6 +67,7 @@ export function Section({ id, surface = 'paper', column = true, ground, groundBl
       }}
       data-nav={dark && !open ? 'dark' : undefined}
     >
+      {breaks && <WaveEdge kind={breaks} />}
       {open && dark && <span className="program-section__ground-mark" data-nav="dark" aria-hidden="true" />}
       {/* Fetched with the page at low priority, so it is never late, however fast the reader comes to it */}
       {foot && <img className="program-section__foot" src={foot.src} alt="" fetchPriority="low" decoding="async" aria-hidden="true" />}

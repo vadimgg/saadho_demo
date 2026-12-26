@@ -1,0 +1,44 @@
+/* Prototype: a wave edge (WaveEdge.jsx), the top of the section below as a wave */
+
+.wave-edge-wrap {
+  position: absolute;
+  inset-inline: 0;
+  bottom: 100%;
+  display: block;
+  /* One pixel under the section, so no hairline shows between the two */
+  margin-bottom: -1px;
+  pointer-events: none;
+}
+
+.wave-edge {
+  display: block;
+  width: 100%;
+  /* Tall enough to read as a wave; a phone's is a little less (geometry) */
+  height: clamp(30px, 30px + 22 * var(--type-grow), 52px);
+  clip-path: inset(0 100% 0 0);
+  transition: clip-path var(--dur-bloom) var(--ease-out, ease-out);
+}
+
+.wave-edge.is-drawn {
+  clip-path: inset(0 0 0 0);
+}
+
+.wave-edge__edge {
+  fill: var(--edge, currentColor);
+}
+
+.wave-edge__band {
+  fill: var(--edge-band, var(--edge, currentColor));
+}
+
+.wave-edge__line {
+  fill: var(--edge-ink, currentColor);
+}
+
+/* Reduced motion: it simply stands drawn */
+@media (prefers-reduced-motion: reduce) {
+  .wave-edge {
+    clip-path: none;
+    transition: none;
+  }
+}

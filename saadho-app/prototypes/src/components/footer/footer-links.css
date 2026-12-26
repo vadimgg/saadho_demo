@@ -37,6 +37,60 @@
   max-width: 30ch;
 }
 
+/* The marks under the quote, each in its own hairline tile, in the footer's ink; the tile and the
+   mark take the footer's hover colour under the pointer */
+.footer-links__social {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 16px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.footer-links__social a,
+.footer-links__social span {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border: 1px solid color-mix(in srgb, currentColor 28%, transparent);
+  border-radius: 50%;
+  color: var(--footer-ink, var(--ink-2));
+  transition:
+    color var(--dur) var(--ease),
+    border-color var(--dur) var(--ease),
+    background-color var(--dur) var(--ease);
+}
+
+.footer-links__social svg {
+  width: 22px;
+  height: 22px;
+}
+
+.footer-links__social :is(a, span):hover {
+  color: var(--footer-hover, var(--clay-600));
+  border-color: currentColor;
+  background: color-mix(in srgb, currentColor 8%, transparent);
+}
+
+/* Under the pointer a mark takes its own logo's colour (the email has none, and keeps the hover) */
+.footer-links__social :is(a, span):has([data-mark='youtube']):hover {
+  color: var(--brand-youtube);
+}
+
+.footer-links__social :is(a, span):has([data-mark='instagram']):hover {
+  color: var(--brand-instagram);
+}
+
+.footer-links__social :is(a, span):has([data-mark='facebook']):hover {
+  color: var(--brand-facebook);
+}
+
+.footer-links__social :is(a, span):has([data-mark='linkedin']):hover {
+  color: var(--brand-linkedin);
+}
+
 /* The quote, in the serif and the brand's own colour, a step above the note */
 .footer-links__quote {
   color: var(--footer-title, var(--clay-600));
@@ -57,9 +111,9 @@
   margin-top: var(--footer-cols-top, 12px);
 }
 
-/* A group's small title is the page's label: quieter than its section */
+/* A group's small title is the page's label, in the logo's rust: quieter than its section */
 .footer-links__groups {
-  --group-label: var(--footer-group, var(--ink-2));
+  --group-label: var(--footer-group, var(--clay-600));
 }
 
 /* A column's section, and the groups inside it (.t-label) */
@@ -97,8 +151,8 @@
 }
 
 .footer-links__base {
-  margin-top: var(--footer-base-gap, 64px);
-  padding-top: 22px;
+  margin-top: var(--footer-base-gap, 32px);
+  padding-top: 14px;
   /* Hairline that respects the container's side padding */
   --hairline: var(--footer-line, color-mix(in srgb, var(--ink-2) 24%, transparent));
   background: linear-gradient(var(--hairline), var(--hairline)) center top / calc(100% - var(--gutter) * 2) 1px no-repeat;
@@ -109,6 +163,17 @@
 
 .footer-links__base span {
   margin-right: auto;
+}
+
+/* A laptop: the copyright alone in the row, centred */
+@media (min-width: 861px) {
+  .footer-links__base {
+    justify-content: center;
+  }
+
+  .footer-links__base span {
+    margin-right: 0;
+  }
 }
 
 @media (max-width: 860px) {
@@ -127,7 +192,7 @@
   }
 
   .footer-links__base {
-    margin-top: var(--footer-base-gap-narrow, var(--footer-base-gap, 48px));
+    margin-top: var(--footer-base-gap-narrow, var(--footer-base-gap, 24px));
   }
 }
 

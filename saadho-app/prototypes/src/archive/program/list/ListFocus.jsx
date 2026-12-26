@@ -2,6 +2,8 @@ import { useId, useRef } from 'react';
 import { SECTION_SPLIT } from '../../../lib/breakpoints.js';
 import { cx } from '../../../lib/cx.js';
 import { useInView, useMediaQuery } from '../../../lib/hooks.js';
+import { ArrowIcon } from '../../../components/icons/BrushIcons.jsx';
+import { Invocation } from '../../../components/program/prose/Invocation.jsx';
 import { Emblem } from '../../../components/icons/Emblem.jsx';
 import { Lamplight } from '../../../components/program/Lamplight.jsx';
 import { Section } from '../../../components/program/Section.jsx';
@@ -22,7 +24,9 @@ import './list-focus.css';
  * tallest experience's room, so nothing below it moves as the choice changes.
  * On a laptop (SECTION_SPLIT) the first three stand side by side, and the rest wait along the
  * row, which scrolls sideways and snaps to each; the dots then mark where the row stands, and
- * touching one brings that experience to the start of it.
+ * touching one brings that experience to the start of it, as do the arrows at either end of
+ * them. Each experience's sentence is the sans there, as the page's other paragraphs are.
+ * An item's Hindi `tag` leads it, over its name.
  * Same props as ListPlain; an item's `name` heads it, and without one its sentence is alone.
  */
 
@@ -73,14 +77,26 @@ export function ListFocus({ id, eyebrow, title, intro, items, outro, cta }) {
                   <Emblem className="list-focus__emblem" name={item.emblem} drawn={seen && on} />
                 </span>
               )}
+              {item.tag && <Invocation className="list-focus__tag" text={item.tag} size="m" lang="hi" written={seen && on} />}
               {item.name && <h3 className="list-focus__name t-heading">{item.name}</h3>}
-              <p className="list-focus__text t-statement-m">{item.text}</p>
+              <p className={cx('list-focus__text', spread ? 't-body' : 't-statement-m')}>{item.text}</p>
             </div>
           );
         })}
       </div>
       {many && (
         <div className="list-focus__controls">
+          {spread && (
+            <button
+              type="button"
+              className="list-focus__arrow list-focus__arrow--prev"
+              aria-label={items[at - 1]?.name ?? items[at - 1]?.text}
+              disabled={at === 0}
+              onClick={() => pick(at - 1)}
+            >
+              <ArrowIcon />
+            </button>
+          )}
           <div className="list-focus__dots" role={spread ? undefined : 'tablist'} aria-label={title} onKeyDown={spread ? undefined : onTabKey}>
             {items.slice(0, places).map((item, i) => (
               <button
@@ -99,6 +115,17 @@ export function ListFocus({ id, eyebrow, title, intro, items, outro, cta }) {
               />
             ))}
           </div>
+          {spread && (
+            <button
+              type="button"
+              className="list-focus__arrow"
+              aria-label={items[at + SHOWN]?.name ?? items[at + SHOWN]?.text}
+              disabled={at >= places - 1}
+              onClick={() => pick(at + 1)}
+            >
+              <ArrowIcon />
+            </button>
+          )}
         </div>
       )}
       {outro && <p className="list-focus__outro t-lede"><Lines value={outro} /></p>}

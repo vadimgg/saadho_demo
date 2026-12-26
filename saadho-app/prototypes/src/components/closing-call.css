@@ -1,13 +1,13 @@
 /* The closing call (ClosingCall.jsx): no card and no rule, just the words held in the middle
-   of the paper. The space below is its own: the painted footer's sky begins on bare paper, so
-   the page runs on into the painting with no edge.
+   of the paper. The space below is its own, and short: the painted footer's sky begins on bare
+   paper, so the page runs on into the painting with no edge.
 
    It is the page's last section, and reads as one: its line in the title's voice and its note
    in the lede's, at a section head's gap; the call at the room a section keeps above its call
    (SectionCta), and the quiet line under it as close as a schedule's note is (ScheduleCall) */
 
 .closing-call {
-  padding-block: var(--section-y);
+  padding-block: var(--section-y) calc(var(--section-y) * 0.35);
   text-align: center;
   color: var(--ink);
 }
@@ -28,17 +28,32 @@
   margin-top: var(--section-title-gap);
   max-width: var(--measure);
   color: var(--ink-2);
+  /* A vow said to oneself: upright, in the page's serif, a size above the paragraph's highlight */
+  font-family: var(--font-serif);
+  font-size: var(--type-heading-size);
   text-wrap: balance;
+}
+
+/* Its accent line keeps the clay but is upright like the rest (lines.css sets it in italics elsewhere) */
+.closing-call__note .lines__line--accent {
+  font-family: inherit;
+  font-style: normal;
+}
+
+/* The five lines read as one paragraph of the page's own line height, without the gap that sets
+   separate lines apart elsewhere */
+.closing-call__note .lines__line + .lines__line {
+  margin-top: 0;
 }
 
 .closing-call__cta {
   display: flex;
-  margin-top: var(--section-head-gap);
+  margin-top: var(--cta-gap-above);
 }
 
 /* The line under the call: smaller and quieter than the note above it */
 .closing-call__after {
-  margin-top: var(--section-title-gap);
+  margin-top: var(--cta-gap-below);
   max-width: var(--measure);
   color: var(--ink-2);
   text-wrap: balance;

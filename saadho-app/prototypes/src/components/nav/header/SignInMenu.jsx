@@ -2,6 +2,7 @@ import { useRef } from 'react';
 import { cx } from '../../../lib/cx.js';
 import { useNavContent } from '../navContent.js';
 import { SignInForm } from '../../SignInForm.jsx';
+import { SignInIntro } from '../../SignInIntro.jsx';
 import { DropCard } from './DropCard.jsx';
 import './signin-menu.css';
 
@@ -38,8 +39,11 @@ export function SignInMenu({ menus, swap, onSignIn, away = false }) {
         </span>
       </button>
       <DropCard id="drop-signin" className="nav__drop--signin" inert={!open}>
-        <p className="nav__drop-title t-label">{signIn.label}</p>
-        {signIn.lede && <p className="nav__drop-lede t-statement-s">{signIn.lede}</p>}
+        {/* The card's own name stays for assistive technology; the welcome is what is seen */}
+        <p className="nav__drop-title visually-hidden">{signIn.label}</p>
+        <div className="nav__drop-lede">
+          <SignInIntro title={signIn.title} lede={signIn.lede} />
+        </div>
         <SignInForm
           idPrefix="nav-si"
           onStepChange={(step) => (done.current = step === 'done')}

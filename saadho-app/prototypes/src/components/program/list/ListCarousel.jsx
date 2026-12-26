@@ -1,6 +1,7 @@
 import { useRef } from 'react';
 import { cx } from '../../../lib/cx.js';
 import { useInView } from '../../../lib/hooks.js';
+import { withAccent } from '../../../lib/withAccent.jsx';
 import { Emblem } from '../../icons/Emblem.jsx';
 import { StepButton } from '../../StepButton.jsx';
 import { Lamplight } from '../Lamplight.jsx';
@@ -42,17 +43,17 @@ import './list-carousel.css';
  * ground, groundBlend: a texture (its src) laid on the night, and how it meets the page
  * (Section's).
  */
-export function ListCarousel({ id, eyebrow, title, intro, items, outro, cta, figure = 'emblem', glow = false, ground, groundBlend }) {
+export function ListCarousel({ id, eyebrow, title, titleEm, intro, items, outro, cta, figure = 'emblem', glow = false, ground, groundBlend }) {
   const row = useRef(null);
   const slides = useRef([]);
   const seen = useInView(row, 0.4);
-  const { shown, atStart, atEnd, step, goTo } = useDeck(row, slides, items.length);
+  const { shown, ready, atStart, atEnd, step, goTo } = useDeck(row, slides, items.length);
   const gold = figure === 'gold';
   const glowing = gold && glow;
 
   return (
     <Section id={id} surface="night" column={false} ground={ground} groundBlend={groundBlend} className={cx('list-carousel', gold && 'list-carousel--gold', glowing && 'list-carousel--glow')}>
-      <SectionHead className="list-carousel__head" id={id} eyebrow={eyebrow} title={title} intro={intro} align="center" />
+      <SectionHead className="list-carousel__head" id={id} eyebrow={eyebrow} title={title} titleEm={titleEm} intro={intro} align="center" />
       <div className="list-carousel__stage">
         {glowing && <div className="list-carousel__mist" aria-hidden="true" />}
         <ol ref={row} className={cx('list-carousel__row', seen && 'is-seen')} tabIndex={0} aria-labelledby={headingId(id)}>
@@ -77,15 +78,17 @@ export function ListCarousel({ id, eyebrow, title, intro, items, outro, cta, fig
                     {painting && glowing && <GoldDust lit={lit} seed={i} />}
                   </span>
                 )}
-                {item.name && <h3 className="list-carousel__name t-heading">{item.name}</h3>}
-                <p className="list-carousel__text t-body">{item.text}</p>
+                {item.name && <h3 className="list-carousel__name t-heading-l">{withAccent(item.name, item.lead, 'list-carousel__lead')}</h3>}
+                <p className="list-carousel__text t-body-l">{item.text}</p>
               </li>
             );
           })}
         </ol>
       </div>
-      {!(atStart && atEnd) && (
-        <div className="list-carousel__controls">
+      {/* Held in its place, unseen, until the sheets have been seen once, so it never pushes the
+          page down when it comes (the reader may already be below it) */}
+      {(!ready || !(atStart && atEnd)) && (
+        <div className={cx('list-carousel__controls', !ready && 'is-pending')} aria-hidden={ready ? undefined : 'true'}>
           <StepButton dir={-1} label="Previous" onClick={() => step(-1)} disabled={atStart} />
           <div className="list-carousel__dots">
             {items.map((item, i) => (
@@ -102,7 +105,7 @@ export function ListCarousel({ id, eyebrow, title, intro, items, outro, cta, fig
           <StepButton dir={1} label="Next" onClick={() => step(1)} disabled={atEnd} />
         </div>
       )}
-      {outro && <p className="list-carousel__outro t-lede"><Lines value={outro} /></p>}
+      {outro && <p className="list-carousel__outro t-highlight"><Lines value={outro} /></p>}
       {cta && <SectionCta cta={cta} />}
     </Section>
   );

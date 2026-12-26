@@ -2,7 +2,7 @@ import { useRef } from 'react';
 import { cx } from '../../../lib/cx.js';
 import { Ornament } from '../../icons/Ornament.jsx';
 import { Section } from '../Section.jsx';
-import { SectionHead } from '../SectionHead.jsx';
+import { SectionHead, headingId } from '../SectionHead.jsx';
 import { SectionCta } from '../SectionCta.jsx';
 import { Lamplight } from '../Lamplight.jsx';
 import { whenOf } from './stepDays.js';
@@ -26,25 +26,30 @@ import './steps-verses.css';
  * Archive: figure 'mark' (the default, the flame) is the archived 'verses' design
  * (src/archive/program/steps/designs.js); the live 'vibhuti' (components/program/sections.js) is
  * 'painting', and keeps the marker only for a last step with no painting.
+ * A section of one step is just the night: the band alone, without a head, its title the
+ * section's heading (H3; a line break in it stands), so it can follow another design's steps (a line of days) as their arrival.
  * figure: what stands at the head of the night, 'mark' (the default: the last step's marker,
  *   in a lamp's light) or 'painting': the last step's painting (its `backdrop`) is the night,
  *   its subject (the tripundra) standing where the marker would, lit and breathing as the
  *   marker's light does, its mist behind the title and words. A last step without one keeps
  *   its marker.
  */
-export function StepsVerses({ id, eyebrow, title, intro, span, steps, cta, note, figure = 'mark' }) {
+export function StepsVerses({ id, eyebrow, title, titleEm, intro, span, steps, cta, note, figure = 'mark' }) {
   const rows = useRef([]);
   const { reached, from } = useWalk(rows);
   const last = steps.length - 1;
-  const nightFoot = last > 0 && !cta && !note;
-  const painting = figure === 'painting' && last > 0 ? steps[last].backdrop : undefined;
+  // The night is the last step, after others, or alone: then it is the whole section
+  const lone = last === 0;
+  const hasNight = !lone || Boolean(steps[0].backdrop);
+  const nightFoot = hasNight && !cta && !note;
+  const painting = figure === 'painting' && hasNight ? steps[last].backdrop : undefined;
   return (
-    <Section id={id} surface="sand" column={false} className={cx('steps-verses', nightFoot && 'steps-verses--night-foot')}>
-      <SectionHead id={id} eyebrow={eyebrow} title={title} intro={intro} align="center" />
+    <Section id={id} surface="sand" column={false} className={cx('steps-verses', nightFoot && 'steps-verses--night-foot', lone && hasNight && 'steps-verses--lone')}>
+      {!(lone && hasNight) && <SectionHead id={id} eyebrow={eyebrow} title={title} titleEm={titleEm} intro={intro} align="center" />}
       <div className="steps-verses__frame">
         <ol className="steps-verses__steps" style={{ '--from': from }}>
           {steps.map((s, i) => {
-            const night = i === last && last > 0;
+            const night = i === last && hasNight;
             const read = i < reached;
             return (
               <li
@@ -80,8 +85,12 @@ export function StepsVerses({ id, eyebrow, title, intro, span, steps, cta, note,
                 ) : (
                   <p className={cx('steps-verses__when t-label', read && 'is-read')}>{s.label ?? whenOf(s, span)}</p>
                 )}
-                <h3 className="steps-verses__title t-heading">{s.title}</h3>
-                {s.text && <p className="steps-verses__text t-body">{s.text}</p>}
+                {night && lone ? (
+                  <h2 className="steps-verses__title t-title-s" id={headingId(id)}>{s.title}</h2>
+                ) : (
+                  <h3 className="steps-verses__title t-heading">{s.title}</h3>
+                )}
+                {s.text && <p className={cx('steps-verses__text', night ? 't-body-l' : 't-body')}>{s.text}</p>}
               </li>
             );
           })}

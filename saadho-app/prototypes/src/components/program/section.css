@@ -2,6 +2,7 @@
    colours its parts read. The paper is the page's own, so it paints nothing. */
 
 .program-section {
+  position: relative;
   --section-ink: var(--ink);
   --section-ink-2: var(--ink-2);
   /* The clay that passes contrast on cream (ochre does not) */
@@ -13,7 +14,17 @@
   scroll-margin-top: var(--nav-h);
 }
 
+.program-section {
+  /* Prototype (?breaks=, Section.jsx): the wave's colours: the section's own ground, a brush
+     line in the accent that reads on it, and a paler wash behind the wave */
+  --edge: var(--paper);
+  --edge-ink: var(--clay-600);
+  --edge-band: var(--paper-2);
+}
+
 .program-section--sand {
+  --edge: var(--paper-2);
+  --edge-band: var(--paper-3);
   background: var(--paper-2);
   --section-line: var(--line-strong);
 }
@@ -31,6 +42,9 @@
 }
 
 .program-section--night {
+  --edge: var(--bark);
+  --edge-ink: var(--ochre);
+  --edge-band: color-mix(in srgb, var(--bark) 80%, var(--on-dark));
   --section-ink: var(--on-dark);
   --section-ink-2: var(--on-dark-2);
   --section-accent: var(--clay-300);
@@ -50,6 +64,13 @@
    of one, and the lighter ground behind would show between them as a hairline */
 :not(.program-section--paper) + .program-section--night {
   box-shadow: 0 -1px 0 var(--bark);
+}
+
+/* Under the hero, the same fine hairline as between two nights (flow-scenes.css) */
+.hero + .program-section--night {
+  box-shadow:
+    0 -1px 0 var(--bark),
+    inset 0 0.5px 0 var(--night-seam);
 }
 
 /* Archive: the grounded rules down to the ground-mark, and the ground/*.webp edge masks they
@@ -178,6 +199,12 @@
   padding-bottom: calc(var(--section-y) + var(--foot-band) * var(--foot-room));
 }
 
+/* After a section with a painting along its foot, the painting is the breath between them (the
+   room under its words, and its own fade), so the next one keeps a third of its top padding */
+.program-section--footed + .program-section {
+  padding-top: calc(var(--section-y) / 3);
+}
+
 /* A foot painting with a size (Section's `foot.width` / `height`): its band takes the
    painting's shape across the screen, so a wide painting lies low on a laptop instead of
    filling its height, never taller than the design's band nor lower than a phone's floor */
@@ -200,6 +227,10 @@
 
 .program-section--footed:has(+ .program-section--sand) {
   --foot-after: var(--paper-2);
+}
+
+.program-section--footed:has(+ .program-section--dawn) {
+  --foot-after: var(--paper-dawn);
 }
 
 .program-section--footed:has(+ .program-section--night) {

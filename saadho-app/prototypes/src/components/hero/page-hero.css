@@ -44,6 +44,7 @@
 
 .hero__media {
   --pos-now: var(--pos);
+  --raise: var(--lift-asked, 0);
   position: absolute;
   inset: 0;
   z-index: -2;
@@ -56,6 +57,12 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
+  /* A photo that asks to be raised (content's `photo.lift`) is slid up that share of the screen
+     at its own size, never zoomed. The foot it leaves is the hero's own dark, so the photo's
+     last stretch (three times the lift) dissolves into it and no edge shows; with no lift the
+     mask is solid */
+  translate: 0 calc(var(--raise, 0) * -100%);
+  mask-image: linear-gradient(#000 calc(100% - var(--raise, 0) * 300%), transparent);
   animation: hero-settle var(--settle) var(--ease-settle) both;
   animation-play-state: var(--arrive-play);
 }
@@ -121,6 +128,15 @@
   max-width: min(9em, 47vw);
 }
 
+/* A line the title takes after its first: the name stands above it, and it is set a size down in
+   the section title's recipe (H2), on a line of its own */
+.hero__title-sub {
+  display: block;
+  font: var(--font-title);
+  letter-spacing: var(--type-title-track);
+  margin-top: 0.15em;
+}
+
 /* The dissolve (opening a panel) has its own layer so the arrivals keep their styles */
 .hero__word,
 .hero__focus,
@@ -148,7 +164,14 @@
 .hero__byline {
   margin-top: 12px;
   max-width: 32ch;
-  color: color-mix(in srgb, var(--on-dark) 88%, transparent);
+  /* The gold of the page's lit marks, the name beneath the title */
+  color: var(--pigment-gold);
+}
+
+/* A word or two of the lede picked out (the content's `ledeAccent`), in the gold of the page's
+   lit marks */
+.hero__accent {
+  color: var(--pigment-gold);
 }
 
 /* The lede (.t-lede): the body's voice, a little larger */
@@ -156,6 +179,10 @@
   margin-top: 24px;
   max-width: 38ch;
   color: color-mix(in srgb, var(--on-dark) 82%, transparent);
+}
+
+.hero__lede-narrow {
+  display: none !important;
 }
 
 .hero__arrive {
@@ -170,7 +197,7 @@
 
 /* The text button takes its colour from here: cream on the photo */
 .hero__ctas {
-  margin-top: 36px;
+  margin-top: var(--cta-gap-above);
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -231,9 +258,10 @@
    A phone on its side (wide and short) keeps the laptop layout ---------- */
 
 @media (max-width: 860px) and (min-height: 521px), (max-width: 600px) {
-  /* The content's framing for narrow screens, when it has one */
+  /* The content's framing and lift for narrow screens, when it has them */
   .hero__media {
     --pos-now: var(--pos-narrow, var(--pos));
+    --raise: var(--lift-asked-narrow, var(--lift-asked, 0));
   }
 
   /* The shade under the words rises with them where the bottom bar shows from the top of the
@@ -258,17 +286,51 @@
     max-width: 9em;
   }
 
-  .hero__byline {
-    margin-top: 6px;
+  /* The byline (With Gurudev Sri Anish) is left out on a phone: the words stand lower, clear
+     of the face above them. A centred hero keeps it: its words stand under the subject already */
+  .hero:not(.hero--centred) .hero__byline {
+    display: none;
   }
 
+  /* On a phone the lede takes the body's size (17), not the larger 20 it has on a laptop */
   .hero__lede {
     margin-top: 14px;
+    font-size: var(--type-body-size);
   }
 
   .hero__ctas {
     margin-top: 24px;
     gap: 12px 24px;
+  }
+}
+
+/* Before a dark section the hairline between them stands midway: the seam's room under the
+   facts (the bottom bar's room, where it shows from the top of the page, is part of it, and on
+   a phone more than the seam's own: the facts may not stand under the bar) as that section
+   keeps over its first line (prose-shrine.css) */
+.hero:has(+ .program-section--night) .fact-strip {
+  padding-bottom: max(0px, calc(var(--seam-room) - var(--tabbar-room-top, 0px)));
+}
+
+/* A phone: the facts take less room under the call, so the words above stand lower on the
+   photo, clear of the face */
+@media (max-width: 600px) {
+  .hero .fact-strip {
+    gap: 12px 20px;
+    padding: 20px 0 24px;
+  }
+
+  .hero__copy {
+    margin-bottom: 14px;
+  }
+
+  /* The shorter lede, where the content gives one, in place of the full one */
+  .hero__lede-wide {
+    display: none !important;
+  }
+
+  .hero__lede-narrow {
+    display: block !important;
   }
 }
 
@@ -322,6 +384,10 @@
    wide, and a long one takes two lines, not four, staying low and clear of the subject */
 .hero--centred .hero__title {
   max-width: 14em;
+  text-wrap: balance;
+  /* The name a little firmer than the display's 400, over the lighter line under it (geometry
+     of this design: the poster's name) */
+  font-weight: 600;
 }
 
 .hero--centred .hero__ctas {

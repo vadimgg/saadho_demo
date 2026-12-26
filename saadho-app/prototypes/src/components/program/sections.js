@@ -33,6 +33,7 @@ import { ContributionHeadline } from './contribution/ContributionHeadline.jsx';
 import { ContributionDock } from './contribution/ContributionDock.jsx';
 import { ContributionHeld } from './contribution/ContributionHeld.jsx';
 import { FaqAsk } from './faq/FaqAsk.jsx';
+import { VoicesCarousel } from './voices/VoicesCarousel.jsx';
 import { FlowScenes } from './flow/FlowScenes.jsx';
 import { RelatedPath } from './related/RelatedPath.jsx';
 import { RelatedSankalpa } from './related/RelatedSankalpa.jsx';
@@ -41,8 +42,11 @@ import { RelatedMeasure } from './related/RelatedMeasure.jsx';
 import { RelatedNotice } from './related/RelatedNotice.jsx';
 import { RelatedPortrait } from './related/RelatedPortrait.jsx';
 import { RelatedPane } from './related/RelatedPane.jsx';
+import { RelatedSheet } from './related/RelatedSheet.jsx';
 import { RelatedDiptych } from './related/RelatedDiptych.jsx';
 import { RelatedLayered } from './related/RelatedLayered.jsx';
+import { GalleryCards } from './gallery/GalleryCards.jsx';
+import { GalleryRing } from './gallery/GalleryRing.jsx';
 import { GalleryStrip } from './gallery/GalleryStrip.jsx';
 import { GallerySpread } from './gallery/GallerySpread.jsx';
 import { GalleryCandle } from './gallery/GalleryCandle.jsx';
@@ -87,11 +91,12 @@ export const SECTION_DESIGNS = {
     pillar: VersePillar,
     chant: VerseChant,
     'chant-waves': variant(VerseChant, { mark: 'moon-over-waves' }),
-    'chant-waves-gold': variant(VerseChant, { mark: 'moon-over-waves-gold' }),
+    'chant-waves-gold': variant(VerseChant, { mark: 'moon-over-waves-gold', markAbove: true, size: 'highlight' }),
     'chant-bindu': variant(VerseChant, { mark: 'tripundra-bindu' }),
     'chant-bindu-gold': variant(VerseChant, { mark: 'tripundra-bindu-gold' }),
   },
-  // Studies: the steps on one line of the brush, as quiet rows, or as one sentence
+  // Picked: the steps on one line of the brush over the misty mountains (line-misty, Mahashivratri's
+  // registration). Studies: the same without them, as quiet rows, or as one sentence
   // (?study=1&process=line, rows, sentence). Studies of the path's arrival, the client's, its
   // flame by the way as the other waypoints are, in place of the lamp on the summit
   // (?study=1&process=…): the way ending in the flame, no hills (path-left); that, over the
@@ -117,6 +122,10 @@ export const SECTION_DESIGNS = {
     'path-card': variant(ProcessPath, { arrival: 'card' }),
     'path-kindling': variant(ProcessPath, { arrival: 'waypoint', marks: 'kindling' }),
     line: ProcessLine,
+    // the line, over the misty Himalaya behind the whole section
+    'line-misty': variant(ProcessLine, { ground: true }),
+    // the line that, stacked, stands on one centred axis (Panchakshari's rhythm)
+    'line-centred': variant(ProcessLine, { stacked: 'centred' }),
     rows: ProcessRows,
     sentence: ProcessSentence,
   },
@@ -146,6 +155,8 @@ export const SECTION_DESIGNS = {
     'dock-night': variant(ContributionDock, { tone: 'night' }),
     held: ContributionHeld,
   },
+  // What seekers who walked the sadhana say, as a carousel of cards on the sand
+  voices: { carousel: VoicesCarousel },
   // The questions asked one at a time, on the night or on the sand
   faq: { 'ask-dark': variant(FaqAsk, { surface: 'night' }), ask: FaqAsk },
   // The night told in its painted scenes, a painting glowing in the dark by each moment; its
@@ -155,6 +166,9 @@ export const SECTION_DESIGNS = {
     scenes: FlowScenes,
     'scenes-rising': variant(FlowScenes, { sunrise: true }),
     'scenes-beside': variant(FlowScenes, { sunrise: true, layout: 'beside' }),
+    // The night told in photographs of it, each beside its words, the dawn at their foot a
+    // sunrise the reader scrolls through
+    'scenes-photos': variant(FlowScenes, { sunrise: true, startLeft: true }),
   },
   // Studies (?study=1&related=…): one centred passage in type, the resolve under the tripundra
   // (sankalpa); the photograph printed on the paper without its card (print); the page told
@@ -173,6 +187,7 @@ export const SECTION_DESIGNS = {
     notice: RelatedNotice,
     portrait: RelatedPortrait,
     pane: RelatedPane,
+    sheet: RelatedSheet,
     diptych: RelatedDiptych,
     layered: RelatedLayered,
   },
@@ -191,9 +206,13 @@ export const SECTION_DESIGNS = {
   // settling like ink (window-later); a mala of beads for the count, the title written with
   // light (window-mala); the photo's name set large with its label and sentence beside the
   // count, its track and round arrows (window-legend). And on a laptop, the photos as a loose
-  // cluster beside an index of their names, a name lighting its photo (index)
+  // cluster beside an index of their names, a name lighting its photo (index). And a ring of
+  // close photographs the page's own scroll turns (ring); and a row of cards, a photo over its words on paper, the centre one full size (cards)
   gallery: {
     strip: GalleryStrip,
+    ring: GalleryRing,
+    cards: GalleryCards,
+    'cards-paper': variant(GalleryCards, { surface: 'paper' }),
     spread: GallerySpread,
     candle: GalleryCandle,
     rows: GalleryRows,

@@ -5,6 +5,7 @@ import { LinkGroups } from '../../LinkGroups.jsx';
 import { LinkName } from '../../LinkName.jsx';
 import { MoreLink } from '../../MoreLink.jsx';
 import { SignInForm } from '../../SignInForm.jsx';
+import { SignInIntro } from '../../SignInIntro.jsx';
 import { SignOutButton } from '../../SignOutButton.jsx';
 import { useNavContent } from '../navContent.js';
 import { MenuLevel } from './MenuLevel.jsx';
@@ -89,11 +90,9 @@ export function SignInLevel({ shown, headRef, onBack, onSignedIn }) {
   const { signIn } = useNavContent();
   return (
     <MenuLevel id="menu-signin" title={signIn.label} shown={shown} plain headRef={headRef} onBack={onBack}>
-      {signIn.lede && (
-        <p className="menu__lede menu__rise t-statement-m" style={{ '--i': 1 }}>
-          {signIn.lede}
-        </p>
-      )}
+      <div className="menu__form menu__rise" style={{ '--i': 1 }}>
+        <SignInIntro title={signIn.title} lede={signIn.lede} />
+      </div>
       <div className="menu__form menu__rise" style={{ '--i': 2 }}>
         <SignInForm idPrefix="menu-si" onSignedIn={onSignedIn} />
       </div>

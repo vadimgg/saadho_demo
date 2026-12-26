@@ -69,6 +69,11 @@
      a warm umber (which warms the ink of the process path's thread); the sindoor marked down
      it; the ash of its three bands */
   --pigment-gold: #eba640;
+  /* The social networks' own logo colours, for a mark's hover (the footer) */
+  --brand-youtube: #ff0000;
+  --brand-instagram: #e4405f;
+  --brand-facebook: #1877f2;
+  --brand-linkedin: #0a66c2;
   --pigment-umber: #865a24;
   --pigment-sindoor: #e4612b;
   --pigment-ash: #f3e0bb;
@@ -79,6 +84,9 @@
      ink-write motion, styles/motion.css): legible on the paper, built from the two golds so a
      theme's ochre warms it */
   --ink-gold: color-mix(in srgb, var(--pigment-gold), var(--ochre));
+  /* The fine gold line where one dark section meets another (the hero and the night's first
+     section, the night's first and its flow), so the two part at a line found by looking */
+  --night-seam: color-mix(in srgb, var(--pigment-gold) 16%, transparent);
 
   /* Text */
   --ink: #2a2019;

@@ -14,6 +14,11 @@
   --verse-pace: var(--dur);
 }
 
+/* The poem opens straight under its title, the standard room of a title to the line under it */
+.verse-chant__head {
+  margin-bottom: var(--section-title-gap);
+}
+
 /* ---------- The poem ---------- */
 
 .verse-chant__poem {
@@ -38,13 +43,18 @@
   margin-top: var(--verse-breath);
 }
 
+/* The first and the closing lines in the clay of the name signed under it */
+.verse-chant__line:is(:first-child, :last-child) {
+  color: var(--section-accent);
+}
+
 /* The name between the brush's two strokes, heavy beside it, drawn out from it once read */
 .verse-chant__name {
   display: flex;
   align-items: center;
   justify-content: center;
   gap: 14px;
-  margin-top: var(--section-item-gap);
+  margin-top: var(--quote-name-gap);
   color: var(--section-accent);
   text-align: center;
 }

@@ -29,19 +29,20 @@ import { DEFAULT_MARK_SET, MARK_SETS } from '../../components/icons/markSets.js'
  *   on <html> as data-marks; default 'brush', the brush's own. A name with no set draws those
  * @property {{ design?: string,
  *              photo: { src: string, alt: string, position?: string, positionNarrow?: string },
- *              title: string, byline?: string, lede?: string }} hero
+ *              title: string, mark?: string, byline?: string, lede?: string, ledeAccent?: string | string[],
+ *              ledeNarrow?: string }} hero
  *   drawn in the design it names (`design`: one of HERO_DESIGNS in components/hero/heroes.js,
  *   the first when left out or unknown: the words on the left with the call; 'centred' sets
  *   them down the middle, with no call); photo.positionNarrow frames it for the stacked layout
  *   on phones and tablets; byline: a short line in the serif under the title ('With Gurudev Sri
- *   Anish'); lede: a sentence or two
+ *   Anish'); lede: a sentence or two; ledeNarrow: a shorter one for a phone, in its place
  * @property {ProgramCta} cta          the program's one call, in the hero (where its design has
  *   one) and at the close
  * @property {string} factsLabel        what the hero's facts are about, for screen readers
  * @property {ProgramFact[]} facts      along the foot of the hero
  * @property {ProgramSection[]} sections  between the hero and the closing call, in order;
  *   each is drawn by the component its `kind` names (components/program/sections.js)
- * @property {{ design?: string, text: string, note?: string, cta?: ProgramCta, after?: string,
+ * @property {{ design?: string, text: string, note?: string | (string | { text: string, strong?: boolean })[], cta?: ProgramCta, after?: string,
  *              quote?: { text: string, name: string },
  *              painting?: { src: string, alt?: string, width?: number, height?: number },
  *              mark?: 'dot' | 'drop' | 'flame' }} closing
@@ -78,9 +79,12 @@ import { DEFAULT_MARK_SET, MARK_SETS } from '../../components/icons/markSets.js'
  * @property {string} id
  * @property {string} [eyebrow]
  * @property {string} title
+ * @property {string} [titleEm]  the title's last words, in the section's accent colour
+ * @property {'small'} [titleSize]  the title set a step smaller on a laptop (32px, H3), for one that is a long line
  * @property {string | Array<string | { text: string, strong?: boolean }>} [lede]  the line that
  *   opens it, or a few, each on a line of its own; strong sets one in bold
- * @property {{ text: string, name: string }} [quote]  someone's words
+ * @property {boolean} [wide]  (prose) the paragraphs run on the voice's wider measure
+ * @property {{ text: string, name: string, accent?: string | string[], size?: 's' | 'm' | 'l' | 'highlight' }} [quote]  someone's words (accent: a word in them, or a few, set in the gold; size: the quote's role, 'm' when left out, 'highlight' the paragraph highlight's)
  * @property {string[]} [body]                         paragraphs
  * @property {string} [coda]                           the closing line
  * @property {string} [emblem]  a brush emblem (icons/Emblem) the passage may be drawn with;
@@ -100,14 +104,15 @@ import { DEFAULT_MARK_SET, MARK_SETS } from '../../components/icons/markSets.js'
  * @property {string} title
  * @property {string} [intro]                          the line leading into the items
  * @property {Array<string | ListItem>} items          a plain string is { text }
- * @property {string | Array<string | { text: string, strong?: boolean }>} [outro]  a paragraph
- *   after them, or a few lines, as a prose's lede
+ * @property {string | Array<string | { text: string, strong?: boolean, lead?: string }>} [outro]  a paragraph
+ *   after them, or a few lines, as a prose's lede (a strong line's lead: its first words, in the ink)
  * @property {ProgramCta} [cta]
  *
  * @typedef {object} ListItem  normalized, every item is one of these
  * @property {string} text
  * @property {string} [name]    a word or two naming it in the page's language ('Peace'), which
  *   a design that shows one experience at a time may set as its heading
+ * @property {string} [lead]  the first words of the name, set in the ink while the rest is in the gold
  * @property {string} [emblem]  a brush emblem (icons/Emblem) to draw with it
  * @property {string} [gold]  its icon brushed in gold (its src, assets.js GOLD_ICONS), which a
  *   design may draw in its emblem's place; decorative
@@ -121,7 +126,10 @@ import { DEFAULT_MARK_SET, MARK_SETS } from '../../components/icons/markSets.js'
  * @property {{ word: string, meaning: string }[]} [terms]  what its name means, word by word
  * @property {string | Array<string | { text: string, strong?: boolean }>} [intro]  or a few
  *   lines, as a prose's lede
- * @property {{ sound: string, element: string, script?: string, emblem?: string }[]} syllables
+ * @property {{ sound: string, element: string, elementScript?: string, meaning?: string, script?: string, emblem?: string }[]} syllables
+ *   elementScript is the element's name in Devanagari ('अग्नि'), read with its English one
+ *   meaning is what the element is in the reader ('What is solid in you…'), which the designs
+ *   that let a syllable be chosen show under the figure
  *   script is the syllable in Devanagari (शि), which the designs that have a place for it set
  *   as the figure, with the sound under it; emblem names a brush emblem (icons/Emblem) to
  *   draw with it, in the place a design keeps for one; none are drawn yet
@@ -138,7 +146,9 @@ import { DEFAULT_MARK_SET, MARK_SETS } from '../../components/icons/markSets.js'
  * @property {string} title
  * @property {string | Array<string | { text: string, strong?: boolean }>} [intro]  the line
  *   that opens it, or a few, as a prose's lede
- * @property {{ title: string, text?: string, label?: string, icon?: string }[]} steps  label is
+ * @property {{ title: string, text?: string, label?: string, icon?: string,
+ *   figure?: { value: string, label?: string } }[]} steps  figure is an amount the step asks
+ *   ('₹13,000', and whom it is for, if the content says), set after its text; label is
  *   the step's name for its place in the order ('Step 1'), where a design shows one; icon, its
  *   painted icon (a src, as a list item's `gold`), which a design may draw in the place it keeps
  *   for one, and decorative
@@ -179,6 +189,7 @@ import { DEFAULT_MARK_SET, MARK_SETS } from '../../components/icons/markSets.js'
  *
  * @typedef {object} ScheduleSession
  * @property {string} name
+ * @property {string} [day]   which day of the sadhana it is ('Day 1'), which a design may set under its days
  * @property {string} [text]  what happens that day, which a design may set under the name
  * @property {string[]} on   ISO dates (YYYY-MM-DD), calendar days in the program's zone
  * @property {string} from   24-hour time, HH:MM, in the program's zone
@@ -224,6 +235,8 @@ import { DEFAULT_MARK_SET, MARK_SETS } from '../../components/icons/markSets.js'
  * @property {string} [eyebrow]
  * @property {string} title
  * @property {string | Array<string | { text: string, strong?: boolean }>} [intro]  as a prose's lede
+ * @property {string} [icon]  a painted drawing of the bottom bar's (icons/BarIcon: 'sadhana' is the Programs lotus)
+ *   that keys every moment in place of the painted ember; the culmination keeps its flame
  * @property {FlowMoment[]} moments  in the order they happen; the last is the culmination,
  *   which a design may set apart
  * @property {string} [coda]
@@ -239,6 +252,9 @@ import { DEFAULT_MARK_SET, MARK_SETS } from '../../components/icons/markSets.js'
  * @property {{ src: string, focus?: string }} [backdrop]  a painting of the moment, as a
  *   passage's backdrop; a design that paints the night may set it by the moment's words, and
  *   the others leave it out
+ * @property {Array<{ src: string, alt: string, position?: string, width?: number, height?: number }>} [photos]
+ *   two or three photographs of the moment, which a design that shows the night in photographs
+ *   sets beside its words, and the others leave out (more than three are cut to three)
  *
  * @typedef {object} VerseSection  a poem; needs one line
  * @property {'verse'} kind
@@ -265,6 +281,14 @@ import { DEFAULT_MARK_SET, MARK_SETS } from '../../components/icons/markSets.js'
  *   the page it points to: its name, address, the link's words and one line about it, with
  *   a photograph (as a section's `photo`)
  *
+ * @typedef {object} VoicesSection  what seekers say of the sadhana; needs one voice
+ * @property {'voices'} kind
+ * @property {string} id
+ * @property {string} [eyebrow]
+ * @property {string} title
+ * @property {{ text: string, name: string, lang?: string }[]} items  each a quote and who said it;
+ *   `lang` ('hi') marks one in Devanagari
+ *
  * @typedef {object} ContributionSection  what taking part asks; needs one amount
  * @property {'contribution'} kind
  * @property {string} id
@@ -282,6 +306,9 @@ import { DEFAULT_MARK_SET, MARK_SETS } from '../../components/icons/markSets.js'
  * @property {string} title
  * @property {string | Array<string | { text: string, strong?: boolean }>} [intro]  as a prose's lede
  * @property {GalleryPhoto[]} photos  in the order the editor set
+ * @property {{ src: string, focus?: string, width?: number, height?: number }} [backdrop]  a painting
+ *   laid along the section's foot (painted on the dawn's paper, --paper-dawn); a design that
+ *   takes it (cards) sits on the dawn and lets it end the section
  * @property {string} [earlier]  what a design that names its way back through the photos calls
  *   it ('Earlier': the night's photos run in its order, dusk to dawn)
  * @property {string} [later]    and its way on ('Later')
@@ -299,7 +326,7 @@ import { DEFAULT_MARK_SET, MARK_SETS } from '../../components/icons/markSets.js'
  * @property {string} [text]      a sentence about it, which such a design may set under the caption
  *
  * @typedef {ProseSection | ListSection | MantraSection | StepsSection | ProcessSection | ScheduleSection | FaqSection |
- *   FlowSection | VerseSection | RelatedSection | ContributionSection | GallerySection} ProgramSection
+ *   FlowSection | VerseSection | RelatedSection | ContributionSection | VoicesSection | GallerySection} ProgramSection
  */
 
 const warn = warnIn('program content');
@@ -360,7 +387,7 @@ function toRich(raw) {
   return parts.length ? parts : '';
 }
 
-/** An opening line, or closing words (Lines): a string, or a list of lines, each a string or { text, strong: true }, with
+/** An opening line, or closing words (Lines): a string, or a list of lines, each a string or { text, strong: true } or { text, accent: true }, with
     the empty ones dropped; '' if nothing is left. */
 function toLines(raw) {
   if (!Array.isArray(raw)) return text(raw);
@@ -368,7 +395,8 @@ function toLines(raw) {
     .map((l) => {
       if (typeof l === 'string') return text(l);
       const t = text(l?.text);
-      return t && l.strong === true ? { text: t, strong: true } : t;
+      if (t && l.strong === true) return { text: t, strong: true, lead: text(l.lead) || undefined };
+      return t && l.accent === true ? { text: t, accent: true } : t;
     })
     .filter(Boolean);
   return lines.length ? lines : '';
@@ -393,6 +421,7 @@ function toPhoto(raw) {
     alt: text(raw.alt),
     position: text(raw.position) || undefined,
     positionNarrow: text(raw.positionNarrow) || undefined,
+    ...(raw.width > 0 && raw.height > 0 && { width: Number(raw.width), height: Number(raw.height) }),
   };
 }
 
@@ -436,7 +465,9 @@ const CHECKS = {
     const quoteText = text(raw.quote?.text);
     const quoteName = text(raw.quote?.name);
     if (raw.quote && !(quoteText && quoteName)) warn(`${why}: a quote needs its words and a name, so it was left out`);
-    const quote = quoteText && quoteName ? { text: quoteText, name: quoteName } : undefined;
+    const quoteAccent = [raw.quote?.accent].flat().map(text).filter(Boolean);
+    const quoteSize = ['s', 'm', 'l', 'highlight'].includes(raw.quote?.size) ? raw.quote.size : undefined;
+    const quote = quoteText && quoteName ? { text: quoteText, name: quoteName, accent: quoteAccent.length ? quoteAccent : undefined, size: quoteSize } : undefined;
     const body = strings(raw.body);
     const lede = toLines(raw.lede) || undefined;
     if (!lede && !quote && !body.length) return null;
@@ -445,6 +476,7 @@ const CHECKS = {
       quote,
       body,
       coda: text(raw.coda) || undefined,
+      wide: raw.wide === true || undefined,
       emblem: text(raw.emblem) || undefined,
       invocation: text(raw.invocation) || undefined,
       backdrop: toBackdrop(raw.backdrop, why),
@@ -460,6 +492,7 @@ const CHECKS = {
         return {
           text: words,
           name: text(it?.name) || undefined,
+          lead: text(it?.lead) || undefined,
           emblem: text(it?.emblem) || undefined,
           gold: text(it?.gold) || undefined,
         };
@@ -479,7 +512,7 @@ const CHECKS = {
       .map((s, i) => {
         const sound = text(s?.sound);
         if (!sound) return void warn(`${why} syllable ${i + 1}: needs its sound, so it was left out`);
-        return { sound, element: text(s.element), script: text(s.script) || undefined, emblem: text(s.emblem) || undefined };
+        return { sound, element: text(s.element), elementScript: text(s.elementScript) || undefined, meaning: text(s.meaning) || undefined, script: text(s.script) || undefined, emblem: text(s.emblem) || undefined, form: text(s.form) || undefined };
       })
       .filter(Boolean);
     if (!syllables.length) return null;
@@ -498,6 +531,7 @@ const CHECKS = {
       bridge: text(raw.bridge) || undefined,
       om: omSound ? { sound: omSound, text: text(raw.om.text), script: text(raw.om.script) || undefined } : undefined,
       body: strings(raw.body),
+      bodyAccent: text(raw.bodyAccent) || undefined,
     };
   },
 
@@ -538,7 +572,9 @@ const CHECKS = {
       .map((s, i) => {
         const title = text(s?.title);
         if (!title) return void warn(`${why} step ${i + 1}: needs a title, so it was left out`);
-        return { title, text: text(s.text) || undefined, label: text(s.label) || undefined, icon: text(s.icon) || undefined };
+        const figure = text(s.figure?.value) ? { value: text(s.figure.value), label: text(s.figure.label) || undefined } : undefined;
+        if (s.figure && !figure) warn(`${why} step ${i + 1}: a figure needs a value, so it was left out`);
+        return { title, text: text(s.text) || undefined, label: text(s.label) || undefined, icon: text(s.icon) || undefined, figure };
       })
       .filter(Boolean);
     if (!steps.length) return null;
@@ -565,7 +601,7 @@ const CHECKS = {
             // An end is optional (a session that simply begins); one that isn't a time is dropped
             const to = CLOCK.test(text(s?.to)) ? text(s.to) : undefined;
             const ok = name && on.length && on.every(isDay) && CLOCK.test(from);
-            return ok ? { name, text: text(s?.text) || undefined, on: [...new Set(on)].sort(), from, to } : void warn(`${at} session ${j + 1}: needs a name, ISO dates and an HH:MM time, so it was left out`);
+            return ok ? { name, day: text(s?.day) || undefined, text: text(s?.text) || undefined, on: [...new Set(on)].sort(), from, to } : void warn(`${at} session ${j + 1}: needs a name, ISO dates and an HH:MM time, so it was left out`);
           })
           .filter(Boolean);
         if (!label || !sessions.length) return void warn(`${at}: needs a label and a session, so it was left out`);
@@ -607,12 +643,14 @@ const CHECKS = {
           time: text(m.time) || undefined,
           mark: STEP_MARKS.has(mark) ? mark : undefined,
           backdrop: toBackdrop(m.backdrop, `${why} moment ${i + 1}`),
+          photos: list(m.photos).map(toPhoto).filter(Boolean).slice(0, 3),
         };
       })
       .filter(Boolean);
     if (!moments.length) return null;
     return {
       intro: toLines(raw.intro) || undefined,
+      icon: text(raw.icon) || undefined,
       moments,
       coda: text(raw.coda) || undefined,
       backdrop: toBackdrop(raw.backdrop, why),
@@ -652,6 +690,17 @@ const CHECKS = {
     return { amounts, lines: strings(raw.lines), cta: toCta(raw.cta), note: text(raw.note) || undefined };
   },
 
+  voices(raw, why) {
+    const items = list(raw.items)
+      .map((v, i) => {
+        const quote = text(v?.text);
+        const name = text(v?.name);
+        return quote && name ? { text: quote, name, lang: text(v.lang) || undefined } : void warn(`${why} voice ${i + 1}: needs its words and a name, so it was left out`);
+      })
+      .filter(Boolean);
+    return items.length ? { items } : null;
+  },
+
   gallery(raw, why) {
     const photos = list(raw.photos)
       .map((p, i) => {
@@ -683,6 +732,7 @@ const CHECKS = {
       photos,
       earlier: text(raw.earlier) || GALLERY_EARLIER,
       later: text(raw.later) || GALLERY_LATER,
+      backdrop: toBackdrop(raw.backdrop, why),
     };
   },
 
@@ -724,7 +774,7 @@ export function normalizeProgram(input, designs, closings, heroes) {
     const id = uniqueKey(base, (k) => used.has(k) || used.has(`${k}-title`));
     if (id !== raw.id) warn(`${where}: id "${raw.id ?? ''}" is used as "${id}"`);
     used.add(id).add(`${id}-title`);
-    sections.push({ kind, design: toDesign(designs[kind], raw.design, `${where} (${kind})`), id, eyebrow: text(raw.eyebrow) || undefined, title, ...fields });
+    sections.push({ kind, design: toDesign(designs[kind], raw.design, `${where} (${kind})`), id, eyebrow: text(raw.eyebrow) || undefined, title, titleEm: text(raw.titleEm) || undefined, titleSize: raw.titleSize === 'small' ? 'small' : undefined, ...fields });
   });
   // The answers' links to sections, now that every section's id is known
   const ids = new Set(sections.map((s) => s.id));
@@ -772,7 +822,7 @@ function toClosing(raw, closings) {
   return {
     design: toDesign(closings, raw.design, 'closing'),
     text: line,
-    note: text(raw.note) || undefined,
+    note: toLines(raw.note) || undefined,
     quote: quoteText && quoteName ? { text: quoteText, name: quoteName } : undefined,
     cta: toCta(raw.cta),
     after: text(raw.after) || undefined,

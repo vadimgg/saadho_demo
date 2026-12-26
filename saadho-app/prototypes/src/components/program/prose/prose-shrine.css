@@ -14,6 +14,7 @@
   /* The share of its height its subject takes, halo to foot: the room it keeps in the letter
      (geometry of the painting) */
   --shrine-subject: 0.39;
+  --shrine-slot: calc(var(--shrine-w) * var(--shrine-shape) * var(--shrine-subject));
   /* His words and ours are two voices: around his, the whole gap a head keeps from its
      content rather than the letter's closer one, so on a phone the passage reads as his words,
      then ours, and not as one column of text (ProseLetter) */
@@ -24,15 +25,11 @@
 }
 
 /* Straight after the hero (the page's dark opening, not a section), whose foot is this same
-   night: nothing changes colour where they meet, so the room between the hero's facts and this
-   head is all that marks the pause. Where the bottom bar shows from the top of the page (phones
-   and tablets) the hero keeps the bar's room under its facts (--tabbar-room-top); once scrolled
-   that is only more night, and the section's whole padding on top of it made a hole about a
-   quarter of a phone's screen tall. So the section takes the bar's room back from its top,
-   keeping at least a title's gap (a jump here still lands with air under the header). Without
-   a bar (laptops) it keeps its whole padding */
+   night: nothing changes colour where they meet, so a fine hairline marks the pause (section.css)
+   and stands midway: the section keeps the seam's room under it, as the hero's facts keep it
+   over it (hero.css; where the bottom bar shows, its room is the least either side has) */
 [data-nav='dark']:not(.program-section) + .prose-shrine {
-  padding-top: max(var(--section-title-gap), var(--section-y) - var(--tabbar-room-top, 0px));
+  padding-top: max(var(--seam-room), var(--tabbar-room-top, 0px));
 }
 
 /* The ground: the night the page's other dark sections share at the top, where the hero's foot
@@ -45,8 +42,9 @@
 
 .prose-shrine__painting {
   position: relative;
-  height: calc(var(--shrine-w) * var(--shrine-shape) * var(--shrine-subject));
-  margin-bottom: var(--section-title-gap);
+  height: var(--shrine-slot);
+  /* His words rise a tenth of the subject's height onto it, over the foot of the glow */
+  margin-bottom: calc(var(--section-title-gap) - var(--shrine-slot) * 0.1);
 }
 
 /* Its subject (its focus, or its centre) on the slot's centre, behind the words, and

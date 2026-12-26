@@ -20,13 +20,22 @@ import ashramAbove from './photos/ashram-above.jpg';
 import navPrograms from './photos/nav-sadhana.jpg';
 import navTeachings from './photos/nav-wisdom.jpg';
 import sampleAvatar from './photos/sample-avatar.jpg';
-import abhishekamHero from './photos/abhishekam-hero.jpg';
+import abhishekamHero from './photos/abhishekam-night.jpg';
 import glimpseAbhishekam from './photos/glimpses/abhishekam.jpg';
 import glimpseOffering from './photos/glimpses/offering.jpg';
 import glimpseGarlanded from './photos/glimpses/garlanded-linga.jpg';
 import glimpseBliss from './photos/glimpses/bliss.jpg';
 import glimpseSwayambhu from './photos/glimpses/swayambhu.jpg';
 import glimpseSeekers from './photos/glimpses/with-seekers.jpg';
+import flowAbhishekam from './photos/flow/abhishekam.jpg';
+import flowYajna from './photos/flow/yajna.jpg';
+import flowSatsang from './photos/flow/satsang.png';
+import flowKirtan from './photos/flow/kirtan.jpg';
+import flowDhyan from './photos/flow/dhyan.jpg';
+import flowPrasadam from './photos/flow/prasadam.jpg';
+import flowAwakening from './photos/flow/awakening.jpg';
+import innerPreparation from './photos/inner-preparation.jpg';
+import flowCelebration from './photos/flow/celebration.jpg';
 import lingaGlow from './paintings/linga-glow.png';
 import lingaGlowDusk from './paintings/linga-glow-dusk.png';
 import lingaGlowViolet from './paintings/linga-glow-violet.png';
@@ -87,21 +96,20 @@ export const PHOTOS = {
     alt: 'Gurudev Sri Anish speaking into the microphone in a live Satsang, eyes closed, window light',
     position: '100% 30%',
   },
-  // From assests/gurudev/6-9950-08ae4a4b.jpg (2560×1707, kept at 85%). The Maha-abhishekam:
-  // Gurudev, the copper kalash pouring onto the Shivalinga beside him, seekers standing behind.
-  // He stands left of centre, where the hero's words go, so the room's dark is carried on to the
-  // photo's left (1000px of the original) and below it (880px), its edges mirrored, blurred and
-  // deepened into the night, and its far right (past the kalash, 620px) is cropped (made with
-  // ImageMagick). On laptops, where it fills the width, he then stands beside the words and the
-  // foot's dark is cropped; on phones, where it fills the height, his face sits in the top third,
-  // clear of the words below, with the kalash pouring beside him. Framed from the top (0%), and
-  // on the right (92%) where it is wider than the screen, so the kalash stays in view. The same
-  // framing serves the centred hero (Mahashivratri's): its words sit low, so he and the kalash
-  // stand above them at every width, his face in the upper part of the screen
+  // From the media library's program-glimpses-abhishekam-fa9f7f46.jpg (1600×1067, as supplied).
+  // The Maha-abhishekam, close: Gurudev left of centre bent over the Shivalinga, the copper kalash
+  // above it, seekers behind. On laptops, where it fills the width, he stands left of the words and
+  // the kalash right of them; on phones, where it fills the height, the frame is slid left (39%) so
+  // his face fills the top and the kalash stays at the edge
   abhishekam: {
     src: abhishekamHero,
-    alt: 'Gurudev Sri Anish at the Maha-abhishekam, eyes closed, a copper kalash pouring water onto the Shivalinga beside him',
-    position: '92% 0%',
+    alt: 'Gurudev Sri Anish at the Maha-abhishekam, bent over the Shivalinga, a copper kalash pouring above it',
+    position: '50% 0%',
+    positionNarrow: '39% 0%',
+    // Slid up a little (7% of the screen), so his face stands clear above the words
+    lift: 0.07,
+    // On a phone, slid up more (10%): his face fills the top of the screen, a little room left above his head
+    liftNarrow: 0.1,
   },
   // The transmission's steps, one held scene each (the first, listening, is in src/archive)
   // From assests/6-7489-71decf61.jpg (receiving)
@@ -185,6 +193,17 @@ export const PHOTOS = {
     position: '62% 40%',
     focus: '56% 34%',
   },
+  // The Sacred Flow of the night: one photograph for each moment (square, 768px), from the
+  // Mahashivratri page on saadho.org, placeholders until the CMS sends the night's own
+  flowAbhishekam: { src: flowAbhishekam, alt: 'Gurudev pouring the abhishekam from a copper kalash over the Shivalinga', width: 768, height: 768 },
+  flowYajna: { src: flowYajna, alt: 'Gurudev making an offering into the sacred fire at night', width: 768, height: 768 },
+  flowSatsang: { src: flowSatsang, alt: 'Gurudev speaking in satsang', width: 768, height: 768 },
+  flowKirtan: { src: flowKirtan, alt: 'A singer in a mustard shawl leading kirtan, eyes closed, with musicians behind her', width: 768, height: 768 },
+  flowDhyan: { src: flowDhyan, alt: 'Gurudev in deep meditation', width: 768, height: 768 },
+  flowPrasadam: { src: flowPrasadam, alt: 'Sadhaks seated in a row under the trees, sharing prasadam', width: 768, height: 768 },
+  flowCelebration: { src: flowCelebration, alt: 'Sadhaks dancing in celebration in the decorated hall', width: 768, height: 768 },
+  innerPreparation: { src: innerPreparation, alt: 'Gurudev Sri Anish seated in meditation, eyes closed, wrapped in a brown shawl, trees in soft light behind him', width: 1200, height: 800, position: '45% 50%' },
+  flowAwakening: { src: flowAwakening, alt: 'The Sangha at first light, the night complete', width: 768, height: 768 },
   // Prototype: glimpses of past Mahashivratri nights, placeholders until the CMS sends the
   // night's own (from assests/gurudev, long edge 1600px at most). Each with its size, so a
   // gallery holds its shape while it loads and lays mixed shapes without cropping them.
@@ -273,8 +292,9 @@ export const PAINTINGS = {
   lingaGlowViolet: { src: lingaGlowViolet, focus: '50% 53.5%' },
   // A Shivalinga on paper, in watercolour: its thin ring of gold, the three bands and the
   // sindoor, the gold pool at its foot, with its paper all round to fade into the page's
-  // (src/paintings/linga-halo.svg, a vector trace of the painting)
-  lingaHalo: { src: lingaHalo, width: 1612, height: 976 },
+  // (src/paintings/linga-halo.svg, a vector trace of the painting). `blank` is its paper above
+  // and below its subject as shares of its height, which the close takes back (ProgramClosing)
+  lingaHalo: { src: lingaHalo, width: 1612, height: 976, blank: { top: 0.215, bottom: 0.157 } },
   // Prototype: Ardhanarishvara, Shiva and Shakti as one figure, in watercolour: his half in
   // blue-grey night mist under the crescent moon, hers in warm orange light, a fine ring of
   // halo round their head and clouds all about, on a slate night

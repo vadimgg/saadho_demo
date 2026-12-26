@@ -2,6 +2,7 @@ import { LinkGroups } from '../LinkGroups.jsx';
 import { LinkName } from '../LinkName.jsx';
 import { Logo } from '../Logo.jsx';
 import { Button } from '../Button.jsx';
+import { SocialIcon } from './SocialIcon.jsx';
 import { useNavContent } from '../nav/navContent.js';
 import { useMoreLinks } from './useMoreLinks.js';
 import './footer-links.css';
@@ -38,6 +39,23 @@ export function FooterLinks() {
           <Logo className="footer-links__logo" />
           {footer.note && <p>{footer.note}</p>}
           {footer.quote && <p className="footer-links__quote t-statement-s">{footer.quote}</p>}
+          {footer.social.length > 0 && (
+            <ul className="footer-links__social" aria-label="Follow Saadho">
+              {footer.social.map((s) => (
+                <li key={s.key}>
+                  {s.href ? (
+                    <a href={s.href} aria-label={s.label} {...(s.href.startsWith('http') && { target: '_blank', rel: 'noopener noreferrer' })}>
+                      <SocialIcon name={s.key} />
+                    </a>
+                  ) : (
+                    <span aria-label={s.label} role="img">
+                      <SocialIcon name={s.key} />
+                    </span>
+                  )}
+                </li>
+              ))}
+            </ul>
+          )}
           {folded && (
             <Button
               variant="text"
@@ -59,7 +77,7 @@ export function FooterLinks() {
               <p className="footer-links__title t-label">
                 <a href={s.href}>{s.label}</a>
               </p>
-              <LinkGroups groups={s.groups} className="footer-links__groups" labelClassName="footer-links__group">
+              <LinkGroups groups={footer.terms?.under === s.key ? [...s.groups, { label: footer.terms.label, items: footer.terms.links }] : s.groups} className="footer-links__groups" labelClassName="footer-links__group">
                 {(items) => <LinkList items={items} />}
               </LinkGroups>
             </div>
@@ -71,11 +89,6 @@ export function FooterLinks() {
         <span>
           © {new Date().getFullYear()} {footer.copyright}
         </span>
-        {footer.links.map((l) => (
-          <a key={l.href + l.label} href={l.href}>
-            {l.label}
-          </a>
-        ))}
       </div>
     </>
   );

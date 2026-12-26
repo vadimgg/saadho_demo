@@ -17,7 +17,8 @@ const WHOLE = 0.98;
  * rowRef:    the scrolling row
  * sheetsRef: its sheets, in order
  * count:     how many sheets there are (watched again when it changes)
- * Returns { shown: boolean[], atStart, atEnd, step(dir), goTo(i) }: dir is -1 or 1; goTo
+ * Returns { shown: boolean[], ready, atStart, atEnd, step(dir), goTo(i) }: ready is false until the
+ * sheets have been seen once (before that, atStart and atEnd say nothing), dir is -1 or 1; goTo
  * brings sheet i to the row's start, or as near as the row's end allows (a carousel's dots).
  */
 export function useDeck(rowRef, sheetsRef, count) {
@@ -65,6 +66,7 @@ export function useDeck(rowRef, sheetsRef, count) {
 
   return {
     shown: ratios.map((r) => r >= SHOWN),
+    ready: ratios.length > 0,
     atStart: (ratios[0] ?? 1) >= WHOLE,
     atEnd: (ratios[count - 1] ?? 1) >= WHOLE,
     step,

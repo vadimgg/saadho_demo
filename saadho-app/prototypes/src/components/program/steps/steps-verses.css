@@ -112,6 +112,20 @@
   padding-bottom: 0;
 }
 
+/* A night alone follows the steps of another design, whose own room above it is enough */
+.steps-verses--lone {
+  padding-top: 0;
+}
+
+.steps-verses--lone .steps-verses__step--night {
+  margin-top: 0;
+}
+
+/* The night's name is set on the lines the content breaks it into */
+.steps-verses--lone .steps-verses__title {
+  white-space: pre-line;
+}
+
 .steps-verses__step--night::before {
   content: '';
   position: absolute;
@@ -243,10 +257,36 @@
     margin-inline: auto;
   }
 
+  /* The times on one line, as a timeline: a fine rule under each, run on across the room to the
+     next verse (the first starts, the last ends, with its own column), and the dab marking the
+     turn from one verse to the next on it */
+  .steps-verses__when {
+    --rule-y: var(--section-eyebrow-gap);
+    position: relative;
+    padding-bottom: var(--rule-y);
+  }
+
+  .steps-verses__when::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    inset-inline: calc(var(--verse-col-gap) / -2);
+    height: 1px;
+    background: color-mix(in srgb, var(--section-accent) 45%, transparent);
+  }
+
+  .steps-verses__step:first-child .steps-verses__when::after {
+    inset-inline-start: 0;
+  }
+
+  .steps-verses__step:nth-last-child(2) .steps-verses__when::after {
+    inset-inline-end: 0;
+  }
+
   .steps-verses__divider {
     position: absolute;
-    /* Level with the middle of the times' line (geometry) */
-    top: calc(var(--type-label-size) * var(--type-label-lh) / 2);
+    /* On the rule: under the time, which is a line of the label's leading and its padding (geometry) */
+    top: calc(var(--type-label-size) * var(--type-label-lh) + var(--rule-y, 0px));
     left: calc(var(--verse-col-gap) / -2);
     translate: -50% -50%;
     margin: 0;

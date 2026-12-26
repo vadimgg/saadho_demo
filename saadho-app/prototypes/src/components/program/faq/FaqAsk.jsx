@@ -1,7 +1,6 @@
 import { useId, useRef } from 'react';
 import { cx } from '../../../lib/cx.js';
 import { Button } from '../../Button.jsx';
-import { Ornament } from '../../icons/Ornament.jsx';
 import { RichText } from '../../RichText.jsx';
 import { Section } from '../Section.jsx';
 import { SectionHead } from '../SectionHead.jsx';
@@ -12,9 +11,8 @@ import './faq-ask.css';
  * The questions asked one at a time: a sheet of paper on the sand holds the question asked and
  * its answer, and under it every question waits as a chip, its words on a pill. Asking one
  * turns the card's page: the old words lift away, the new question rises into place and its
- * answer a breath after it. The chip asked is held in clay, and a dab of the brush is put down
- * on it, so the questions already asked keep their dab and step back into the sand: the reader
- * sees what they have covered, and can still ask any again. The first starts asked, so the
+ * answer a breath after it. The chip asked is held in clay, and the questions already asked
+ * step back into the sand: the reader sees what they have covered, and can still ask any again. The first starts asked, so the
  * card is never empty. On a phone the card holds its place under the header while the chips
  * scroll beneath it; on a laptop the chips stand in a column beside it. The card is as tall as
  * the answer asked, gliding to the next one's height as the page turns. A quiet control
@@ -101,7 +99,6 @@ export function FaqAsk({ id, eyebrow, title, items, showAll, hideAll, surface = 
                     aria-controls={cardId}
                     onClick={() => ask(i)}
                   >
-                    <Ornament className="faq-ask__dab" name="dot" drawn={read.has(i)} />
                     {item.q}
                   </button>
                 </li>

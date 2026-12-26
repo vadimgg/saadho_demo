@@ -30,7 +30,7 @@ export function ProseShrine({ quote, emblem, invocation, backdrop, ...letter }) 
       <img className="prose-shrine__image" src={backdrop.src} alt="" decoding="async" />
     </div>
   );
-  const words = quote && <LampVoice className="prose-shrine__voice" quote={quote} emblem={emblem} size="m" />;
+  const words = quote && <LampVoice className="prose-shrine__voice" quote={quote} emblem={emblem} size={quote.size ?? 'm'} />;
   const voice = (painting || words) && (
     <>
       {painting}

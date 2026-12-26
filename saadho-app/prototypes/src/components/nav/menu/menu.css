@@ -103,6 +103,7 @@
 }
 
 .menu__level {
+  position: relative;
   min-height: 100vh;
   min-height: 100dvh;
   display: flex;
@@ -510,7 +511,7 @@
   content: '';
   position: absolute;
   left: 50%;
-  bottom: 0.02em;
+  bottom: calc(0.02em - 2px);
   width: 30px;
   height: 8px;
   margin-left: -15px;
@@ -551,6 +552,24 @@
   }
 }
 
+/* The way back to the sections, plainly at the top left under the header (the level's name
+   folds it too, but nothing says so), a left-pointing arrow and its word */
+.menu__return {
+  position: absolute;
+  top: calc(var(--nav-h) - 6px);
+  left: calc(var(--gutter) - 12px);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 44px;
+  padding-inline: 12px;
+  color: var(--clay-600);
+}
+
+.menu__return-arrow {
+  transform: scaleX(-1);
+}
+
 .menu__links {
   display: flex;
   flex-direction: column;
@@ -584,6 +603,7 @@
 /* A group's small title over its lines, centred like them (LinkGroups) */
 .menu__group-label {
   margin-top: 10px;
+  color: var(--clay-600);
   text-align: center;
 }
 
@@ -606,12 +626,6 @@
 }
 
 /* .t-statement-m */
-.menu__lede {
-  max-width: 22ch;
-  margin-bottom: 28px;
-  color: var(--ink);
-}
-
 .menu__form {
   width: min(100%, 340px);
 }

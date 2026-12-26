@@ -28,8 +28,11 @@ const READ_AT = 0.62;
  *       or one of the client's marks brushed in gold leaf, in the section's clay
  *       ('moon-over-waves', 'tripundra-bindu') or in its leaf ('moon-over-waves-gold',
  *       'tripundra-bindu-gold'), each painted on as the tripundra is, its disc put down last
+ * markAbove: the mark stands over the title instead of under it
+ * size: the lines' voice: 'statement' (the default, the light serif of a felt line) or
+ *       'highlight', the serif of the paragraphs' own highlighted lines (a page's quote)
  */
-export function VerseChant({ id, eyebrow, title, lines, name, mark = 'tripundra' }) {
+export function VerseChant({ id, eyebrow, title, lines, name, mark = 'tripundra', markAbove = false, size = 'statement' }) {
   const linesRef = useRef(null);
   const nameRef = useRef([]);
   // Where the scroll can't drive them, the lines come up in turn once the poem is in view
@@ -38,17 +41,17 @@ export function VerseChant({ id, eyebrow, title, lines, name, mark = 'tripundra'
 
   return (
     <Section id={id} surface="sand" column={false} className="verse-chant">
-      <SectionHead id={id} eyebrow={eyebrow} title={title} align="center" mark={<TitleMark name={mark} />} />
+      <SectionHead id={id} eyebrow={eyebrow} title={title} align="center" mark={<TitleMark name={mark} above={markAbove} />} markAbove={markAbove} className="verse-chant__head" />
       <figure className="verse-chant__poem">
         <blockquote ref={linesRef} className={cx('verse-chant__lines', seen && 'is-seen')}>
           {lines.map((line, i) => (
-            <p key={i} className="verse-chant__line t-statement-m" style={{ '--i': i }}>
+            <p key={i} className={cx('verse-chant__line', size === 'highlight' ? 't-highlight' : 't-statement-m')} style={{ '--i': i }}>
               {line}
             </p>
           ))}
         </blockquote>
         {name && (
-          <figcaption ref={(el) => (nameRef.current[0] = el)} className="verse-chant__name t-label">
+          <figcaption ref={(el) => (nameRef.current[0] = el)} className="verse-chant__name t-author">
             <Ornament className="verse-chant__rule" name="rule-left" drawn={signed} />
             <span className="verse-chant__who">{name}</span>
             <Ornament className="verse-chant__rule" name="rule-right" drawn={signed} />

@@ -33,6 +33,8 @@
 .list-carousel__head {
   max-width: var(--measure);
   margin-inline: auto;
+  /* The icons stand closer under the title than a section's head usually leaves its content */
+  margin-bottom: var(--section-item-gap);
 }
 
 /* The row's stage: what lies behind the row (the lit design's mist) is laid under it here, in
@@ -93,6 +95,10 @@
   opacity: 1;
 }
 
+/* The title's last words in the carousel's gold, as the names under the icons */
+.list-carousel__head .section-head__title-em {
+  color: var(--carousel-gold);
+}
 /* Archive: from here down to the lit (glow) rules, the emblem, the painted icon and the gold
    icon without glow serve the archived carousel, painted and gold-on-teal lists
    (src/archive/program/list/designs.js); the live design is the gold icon lit. */
@@ -105,7 +111,7 @@
   align-self: stretch;
   display: grid;
   place-items: center;
-  margin-bottom: var(--section-item-gap);
+  margin-bottom: var(--icon-gap-below);
   --lamp-reach: 20rem;
   --lamp-glow: 34%;
   --lamp-glow-mid: 12%;
@@ -158,7 +164,7 @@
    baseline, a low glow along the ground, as a lamp lights the floor it stands on. It comes
    up with the slide, and fades as it leaves */
 .list-carousel--gold {
-  --carousel-gold-icon: calc(var(--carousel-emblem) * 1.8);
+  --carousel-gold-icon: calc(var(--carousel-emblem) * 1.3);
   --gold-floor: color-mix(in srgb, var(--ochre) 34%, transparent);
   --gold-floor-mid: color-mix(in srgb, var(--ochre) 14%, transparent);
   --gold-floor-low: color-mix(in srgb, var(--ochre) 4%, transparent);
@@ -298,6 +304,10 @@
 
 /* Its name in the serif's heading, and its sentence under it in the body's sans, at the
    gap every item on the page keeps between the two */
+.list-carousel__lead {
+  color: var(--section-ink);
+}
+
 .list-carousel__name {
   margin: 0 0 var(--section-text-gap);
   color: var(--carousel-gold);
@@ -446,7 +456,7 @@
 
 .list-carousel__outro {
   max-width: var(--measure);
-  margin: var(--section-head-gap) auto 0;
+  margin: var(--section-item-gap) auto 0;
   text-align: center;
   /* The lede, as a section's closing words are, in the gold of the dots and the names */
   color: var(--carousel-gold);
@@ -471,4 +481,15 @@
   .list-carousel {
     --slide-w: calc((100% - var(--carousel-gap) * 2) / 3);
   }
+
+  /* A name stays on one line, centred on its slide: a long one runs a little into the gap
+     either side (the gap is far wider than the few pixels it takes) */
+  .list-carousel__name {
+    white-space: nowrap;
+  }
+}
+
+/* Not yet known whether the row needs them: the room is kept, nothing shows */
+.list-carousel__controls.is-pending {
+  visibility: hidden;
 }

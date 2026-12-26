@@ -2,11 +2,11 @@ import { useMemo } from 'react';
 import { cx } from '../../../lib/cx.js';
 import { useViewerZone } from '../../../lib/viewerZone.js';
 import { Tabs } from '../../Tabs.jsx';
+import { Ornament } from '../../icons/Ornament.jsx';
 import { Section } from '../Section.jsx';
 import { SectionHead } from '../SectionHead.jsx';
 import { ScheduleCall } from './ScheduleCall.jsx';
 import { ScheduleNotes } from './ScheduleNotes.jsx';
-import { ScheduleSpan } from './ScheduleSpan.jsx';
 import { ScheduleTime } from './ScheduleTime.jsx';
 import { datesOf, leadOf, showsLocal } from './scheduleFormat.js';
 import { useBatch } from './useBatch.js';
@@ -26,11 +26,12 @@ function whenOf(on) {
 }
 
 /**
- * The schedule on the night, led by its days: the whole span drawn as one stroke of the brush
- * under the title, a marker on it for every day that holds a session (ScheduleSpan); under it
+ * The schedule, led by its days: under its title the stroke the page's second section draws
+ * (ProseShrine's `rule-m`); under it
  * the batches, chosen with tabs, and the chosen one's sessions in the order their days come,
- * each three lines between hairlines: its days, its time (the viewer's own first where it
- * differs, ScheduleTime) and what it is. Then the link to the batch's own time (or the
+ * each a few lines between hairlines: its days, the day of the sadhana it is (`day`, a small label above its days), its time
+ * (the viewer's own first where it differs, ScheduleTime), what it is and, where there is one,
+ * what happens (`text`). Then the link to the batch's own time (or the
  * section's), and the call and its note, which leave with the section when it is switched off.
  * The batches' `tag` (their hour in Devanagari) is not drawn: the time says morning or
  * evening. Registered as 'days-light' (surface 'paper'). Takes the schedule kind's props, plus `cta`, `note`,
@@ -50,14 +51,16 @@ export function ScheduleDays({ id, eyebrow, title, summary, zone, batches, batch
   );
   return (
     <Section id={id} surface={surface} column={false} className={cx('schedule-days', surface === 'night' && 'schedule-days--night')}>
-      <SectionHead className="schedule-days__head" id={id} eyebrow={eyebrow} title={title} intro={summary} align="center" mark={<ScheduleSpan batches={batches} />} />
+      <SectionHead className="schedule-days__head" id={id} eyebrow={eyebrow} title={title} intro={summary} align="center" mark={<Ornament className="schedule-days__rule" name="rule-m" />} />
       <Tabs label={batchesLabel} items={batches} value={batch.id} onChange={choose}>
         <ol className="schedule-days__list">
           {sessions.map((s, i) => (
             <li key={i} className="schedule-days__row">
+              {s.day && <p className="schedule-days__day t-label">{s.day}</p>}
               <p className="schedule-days__when t-heading">{whenOf(s.on)}</p>
               <ScheduleTime className="schedule-days__time" session={s} zone={zone} size="body" />
-              <h3 className="schedule-days__name t-body">{s.name}</h3>
+              <h3 className="schedule-days__name t-heading">{s.name}</h3>
+              {s.text && <p className="schedule-days__text t-body">{s.text}</p>}
             </li>
           ))}
         </ol>

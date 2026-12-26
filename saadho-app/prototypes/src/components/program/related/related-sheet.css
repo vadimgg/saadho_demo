@@ -1,0 +1,117 @@
+/* Related, the page as a sheet on the page (RelatedSheet.jsx): the head centred with its
+   stroke, then one soft sheet, the photograph on one side and the words on the other. Under
+   each other on a phone, the photograph first; side by side with room. */
+
+/* The stroke under the title, in the lamp's gold, centred; the head's own gaps above and below */
+.related-sheet__rule {
+  display: flex;
+  justify-content: center;
+  color: var(--ochre);
+}
+
+.related-sheet__frame {
+  container-type: inline-size;
+  max-width: 68rem;
+  margin-inline: auto;
+}
+
+.related-sheet__sheet {
+  --sheet-pad: clamp(12px, 3cqi, 20px);
+  display: flex;
+  flex-direction: column;
+  gap: clamp(1.5rem, 5cqi, 2.5rem);
+  padding: var(--sheet-pad);
+  border-radius: var(--r-lg);
+  background: color-mix(in srgb, var(--paper-sheet) 80%, transparent);
+  box-shadow: 0 0 0 1px var(--edge-soft), var(--shadow-sm);
+  color: var(--section-ink);
+}
+
+/* The photograph on a plate of the sheet's own paper (BloomPhoto sizes itself by its parent) */
+.related-sheet__plate {
+  position: relative;
+  flex: none;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border-radius: var(--r-md);
+  background: var(--paper-sheet);
+  box-shadow: var(--shadow-md);
+}
+
+.related-sheet__photo {
+  position: absolute;
+  inset: 0;
+}
+
+.related-sheet__words {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 0 calc(var(--sheet-pad) / 2) calc(var(--sheet-pad) / 2);
+}
+
+/* The line that stands out, as a small tag with a clay dot */
+.related-sheet__tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  border: 1px solid color-mix(in srgb, var(--ochre) 70%, transparent);
+  border-radius: var(--r-sm, 8px);
+  color: var(--section-ink);
+}
+
+.related-sheet__tag-dot {
+  flex: none;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--section-accent);
+}
+
+.related-sheet__name {
+  margin-top: var(--section-eyebrow-gap);
+  text-wrap: balance;
+}
+
+.related-sheet__lede {
+  margin-top: var(--section-text-gap);
+  color: var(--section-ink-2);
+  text-wrap: pretty;
+}
+
+.related-sheet__text {
+  margin-top: var(--section-text-gap);
+  color: var(--section-ink-2);
+  text-wrap: pretty;
+}
+
+.related-sheet__body {
+  margin-top: var(--section-para-gap);
+  color: var(--section-ink-2);
+  text-wrap: pretty;
+}
+
+.related-sheet__link {
+  margin-top: var(--section-item-gap);
+}
+
+/* ---------- Side by side, with room ---------- */
+@container (min-width: 44rem) {
+  .related-sheet__sheet {
+    flex-direction: row;
+    align-items: stretch;
+  }
+
+  .related-sheet__plate {
+    flex: 1 1 0;
+    aspect-ratio: auto;
+    min-height: 22rem;
+  }
+
+  .related-sheet__words {
+    padding: var(--sheet-pad) var(--sheet-pad) var(--sheet-pad) 0;
+  }
+}

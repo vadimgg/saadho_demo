@@ -29,7 +29,7 @@
 :root[data-tabbar^='brush'] {
   --brush-w: 42px;
   --brush-h: calc(var(--brush-w) * 266 / 340);
-  --brush-top: 8px;
+  --brush-top: 4px;
 }
 
 /* The painted bars hold the menu (App.jsx: the header keeps no ☰), so they show from the top of
@@ -172,8 +172,8 @@
    current tab */
 :root[data-tabbar^='brush'] .tabbar:not(.tabbar--text) .tabbar__item {
   --brush-cy: calc(var(--brush-top) + var(--brush-h) / 2 - var(--brush-raised, 0px));
-  --brush-gap: 7px;
-  height: 64px;
+  --brush-gap: 5px;
+  height: var(--tabbar-h);
   gap: var(--brush-gap);
   justify-content: flex-start;
   padding-top: var(--brush-top);
@@ -184,11 +184,10 @@
      tighter, for a label as long as Namo Abhyas to be whole in its place on a 360px phone */
   --type-label-track: 0.02em;
   color: var(--brush-ink);
-  /* Its words in the serif, at the serif's own weight (the label role's is the sans's, too
-     heavy and too wide in the serif for a label as long as Namo Abhyas to fit its place) */
-  font-family: var(--font-serif);
-  font-variation-settings: var(--serif-axes);
-  font-weight: var(--type-heading-weight);
+  /* Its words in the sans, at the body's weight (the label role's own is too heavy for five
+     words in a row; the current tab takes it, below) */
+  font-family: var(--font-sans);
+  font-weight: var(--type-body-weight);
   transition:
     color var(--dur-quick) var(--ease-tone),
     filter var(--dur-slow) var(--ease-tone),
@@ -212,28 +211,11 @@
   filter: drop-shadow(0 0 8px var(--brush-glow));
 }
 
-/* Its words a step heavier (the label role's own weight), resting on a stroke of the client's
-   brush in the enso's gold: the top one of Menu's strokes, in place of the bar's wave, drawn out
-   from the left as the wave is (tabbar.css). Its box keeps the stroke's own proportion, 254 x 52 */
+/* Its words a step heavier (the label role's own weight) */
 :root[data-tabbar^='brush'] .tabbar__item[aria-current='page'] {
   font-weight: var(--type-label-weight);
   /* Geometry: untracked, so the heavier word stays whole in its place (as long as Namo Abhyas, 360px) */
   --type-label-track: 0em;
-}
-
-:root[data-tabbar^='brush'] .tabbar:not(.tabbar--text) .tabbar__item > span::after {
-  --stroke-w: 40px;
-  top: calc(100% + 2px);
-  width: var(--stroke-w);
-  height: calc(var(--stroke-w) * 52 / 254);
-  margin-left: calc(-0.5 * var(--stroke-w));
-  background: var(--brush-enso);
-  -webkit-mask-image: url('./brush/stroke.svg');
-  mask-image: url('./brush/stroke.svg');
-}
-
-:root[data-tabbar^='brush'] .tabbar:not(.tabbar--text) .tabbar__item[aria-current='page'] > span::after {
-  opacity: 1;
 }
 
 :root[data-tabbar^='brush'] .tabbar__item.is-live {

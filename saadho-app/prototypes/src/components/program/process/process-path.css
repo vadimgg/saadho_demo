@@ -500,6 +500,9 @@
    rather than a picture of their own (geometry: Section's --foot-h, the design's band) */
 .process-path--ground {
   --foot-h: clamp(20rem, 40vw, 30rem);
+  /* The painting stands behind the steps, the last of them over its peaks: little room is kept
+     under them for it, where a dawn keeps a third of its height */
+  --foot-room: 0.1;
 }
 
 /* ---------- Each step its own mark (marks 'kindling') ----------

@@ -3,5 +3,5 @@
 .section-cta {
   display: flex;
   justify-content: center;
-  margin-top: var(--section-head-gap);
+  margin-top: var(--cta-gap-above);
 }

@@ -6,6 +6,12 @@
   color: var(--section-accent);
 }
 
+/* Over the title: the gap is below it, before the title's label */
+.title-mark--above {
+  margin-top: 0;
+  margin-bottom: var(--section-mark-gap-below);
+}
+
 /* About as wide as a short word of the title, growing with it (geometry) */
 .title-mark__sign {
   width: clamp(72px, 72px + 16 * var(--type-grow), 88px);

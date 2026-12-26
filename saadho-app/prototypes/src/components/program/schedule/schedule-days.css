@@ -3,10 +3,10 @@
    lies between one and the next, not edge to edge, drawn finer at its ends than in the middle. */
 
 .schedule-days {
-  /* The colour of the span and the times: the section's clay on a light ground */
+  /* The room between the parts of a session (its day, days, time, name, words), the same each (geometry) */
+  --session-gap: 0.5rem;
+  /* The colour of the stroke under the title and the times: the section's clay on a light ground */
   --schedule-mark: var(--section-accent);
-  --span-ink: var(--schedule-mark);
-  --span-line: color-mix(in srgb, var(--schedule-mark) 45%, transparent);
   /* The rows are a little wider than reading text, so the longest run of days keeps to a line
      or two (geometry) */
   --days-w: 36rem;
@@ -23,6 +23,11 @@
   --schedule-mark: var(--ochre);
 }
 
+.schedule-days__rule {
+  margin-inline: auto;
+  color: var(--schedule-mark);
+}
+
 .schedule-days__head {
   max-width: var(--measure);
   margin-inline: auto;
@@ -37,6 +42,16 @@
 .schedule-days__row {
   position: relative;
   padding-block: var(--section-item-gap);
+}
+
+/* The first row's room above comes from the batch toggle's gap (below), not its own padding too */
+.schedule-days__row:first-child {
+  padding-top: 0;
+}
+
+/* The toggle sits closer to the first session than a section's head gap would hold it */
+.schedule-days .tabs {
+  --tabs-gap: calc(var(--section-item-gap) * 1.25);
 }
 
 /* The rule: a long thin lens, a little under half as fine at each end as in its middle */
@@ -57,16 +72,36 @@
   text-wrap: balance;
 }
 
-/* The time to act on, in the span's colour: close under its days, at the room every item on
-   the page keeps between its heading and its words; what it is follows it, closer still, as one */
+/* The time to act on, in the span's colour: set close under its days, and what it is, then what
+   it says, follow it close, as one block */
 .schedule-days__time {
   --time-ink: var(--schedule-mark);
-  margin-top: var(--section-text-gap);
+  margin-top: var(--session-gap);
 }
 
-.schedule-days__name {
-  margin-top: calc(var(--section-text-gap) / 2);
+/* An eyebrow over its days, in the span's colour, at the gap a section's label keeps */
+.schedule-days__day {
+  margin-bottom: var(--session-gap);
+  color: var(--schedule-mark);
+}
+
+.schedule-days__text {
+  max-width: 24em;
+  margin-top: var(--session-gap);
   color: var(--section-ink-2);
+  text-wrap: balance;
+}
+
+/* What the session is: the heading's serif, as its days are, in the quieter ink */
+/* A session's name (The Initiation, Collective Sadhana, The Culmination) in the sans, a little
+   smaller and heavier than the serif heading it replaces, which sits larger at the same size */
+.schedule-days__name {
+  margin-top: var(--session-gap);
+  color: var(--section-ink-2);
+  font-family: var(--font-sans);
+  font-size: clamp(1.0625rem, 1.0625rem + 3.2 * var(--type-grow), 1.25rem);
+  font-weight: 600;
+  line-height: 1.3;
   text-wrap: balance;
 }
 
@@ -81,13 +116,24 @@
     max-width: none;
   }
 
+  /* Each session takes the list's five rows (its day, its days, its time, what it is, its words)
+     as its own, so the same part of every session stands on one line across the row, however
+     many lines the one beside it takes; a part a session lacks leaves its row empty */
   .schedule-days__row {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
+    display: grid;
+    grid-row: span 5;
+    grid-template-rows: subgrid;
+    justify-items: center;
+    align-content: start;
     /* The room between items either side of the rule, so a session names itself on one line */
     padding: var(--section-item-gap);
   }
+
+  .schedule-days__day { grid-row: 1; }
+  .schedule-days__when { grid-row: 2; }
+  .schedule-days__time { grid-row: 3; }
+  .schedule-days__name { grid-row: 4; }
+  .schedule-days__text { grid-row: 5; }
 
   .schedule-days__row + .schedule-days__row::before {
     top: 50%;
@@ -97,4 +143,21 @@
     translate: 0 -50%;
     clip-path: polygon(30% 0, 70% 0, 100% 50%, 70% 100%, 30% 100%, 0 50%);
   }
+}
+
+/* ---------- The batches ----------
+   Quiet, in the small capitals every label here is set in, but readable as a choice: the words
+   in the full ink at rest, the row's hairline a little firmer, and the current batch the
+   call's own clay, with its light words and its soft sheen from above, so it is the same
+   colour as the button under it. */
+.schedule-days .tabs {
+  --tabs-line: color-mix(in srgb, var(--schedule-mark) 45%, transparent);
+  --tabs-ink: var(--section-ink);
+  --tabs-ink-hover: var(--schedule-mark);
+  --tabs-current: var(--on-clay);
+  --tabs-current-fill: var(--clay-600);
+}
+
+.schedule-days .tabs__tab[aria-selected='true'] {
+  background-image: linear-gradient(180deg, rgba(255, 236, 220, 0.1), rgba(255, 236, 220, 0) 55%);
 }

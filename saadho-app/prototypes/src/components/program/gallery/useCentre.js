@@ -24,6 +24,8 @@ const STILL_MS = 160;
  * rowRef:   the scrolling row
  * itemsRef: its items, in order
  * count:    how many there are
+ * start:    the photo the row opens on, at the centre (the first by default); a row that opens
+ *           on the second shows the first beside it from the start
  * Returns { at, settled, told, atStart, atEnd, goTo(i), step(dir), onKeyDown }:
  *   at       the photo at the centre now (it changes as one crosses the centre, mid-scroll)
  *   settled  whether the row has come to rest (false while it moves), so a caption may wait
@@ -31,13 +33,14 @@ const STILL_MS = 160;
  *            move), for a polite live region to name (GalleryStatus)
  *   onKeyDown  for the row, once it has focus: ←/→ a photo each way, Home and End to the ends
  */
-export function useCentre(rowRef, itemsRef, count) {
-  const [at, setAt] = useState(0);
+export function useCentre(rowRef, itemsRef, count, start = 0) {
+  const [at, setAt] = useState(start);
   const [settled, setSettled] = useState(true);
   const [told, setTold] = useState(null);
   // Where a step or a goTo is taking the row, so quick presses add up rather than restart
   const target = useRef(null);
-  const atRef = useRef(0);
+  const opened = useRef(false);
+  const atRef = useRef(start);
   atRef.current = at;
 
   // The room at either end: half the row less half its first (last) photo, in whole pixels,
@@ -55,10 +58,18 @@ export function useCentre(rowRef, itemsRef, count) {
       row.style.setProperty('--centre-end', `${Math.max(0, Math.floor(half - last.offsetWidth / 2))}px`);
     };
     measure();
+    // Once, before the first paint: the row opens with `start` at the centre
+    const opening = itemsRef.current[start];
+    if (start > 0 && opening && !opened.current) {
+      opened.current = true;
+      const r = row.getBoundingClientRect();
+      const b = opening.getBoundingClientRect();
+      row.scrollLeft += Math.round(b.left + b.width / 2 - (r.left + row.clientWidth / 2));
+    }
     const ro = new ResizeObserver(measure);
     [row, first, last].forEach((el) => ro.observe(el));
     return () => ro.disconnect();
-  }, [rowRef, itemsRef, count]);
+  }, [rowRef, itemsRef, count, start]);
 
   // The photo at the centre: the one crossing a thin band down the row's middle (watched, so
   // nothing is measured while it scrolls); between two, the last one keeps it

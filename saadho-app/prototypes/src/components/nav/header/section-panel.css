@@ -75,6 +75,11 @@
   max-width: 100%;
 }
 
+/* A group's small title, in the logo's rust */
+.nav__panel-links .nav__panel-label {
+  color: var(--clay-600);
+}
+
 /* Rows settle in one after another, just behind the fold's edge as it passes them.
    Leaving, they simply fade where they are (no drift), then reset unseen. */
 .nav__panel-links li,

@@ -2,12 +2,15 @@
    wherever its paper is bare and runs out in dry strokes at the top and the foot, and the sheet
    behind it warms from the page to the painting's paper before the first stroke begins. */
 .painted-footer {
-  --foot: 28px;
+  --foot: 12px;
   /* Phone first: a band tall enough to read, cropped at the sides to the hall, its trees and the
      peaks. It opens out as the screen widens; from about 1440px it is the whole painting. The
      ratio is the painting's own (1049 / 3600), so it is never cropped at the top or foot. */
   --scene-h: max(420px, 29.2vw);
   padding-bottom: var(--foot);
+  /* The words rise onto the painting's dry lower strokes, by a share of its height (about 8%), so
+     no band of bare paper stands between them */
+  --footer-top-gap: calc(var(--scene-h) * -0.08);
   /* From transparent, so the page's grain runs on into it */
   background: linear-gradient(transparent, var(--paper-painted) calc(var(--scene-h) * 0.24));
   color: var(--ink-2);

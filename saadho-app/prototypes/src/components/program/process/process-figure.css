@@ -1,0 +1,28 @@
+/* A step's figure (ProcessFigure.jsx): the amount in a small pill, whom it is for under it. */
+
+/* Follows the step's alignment (left on a phone, centred in a row of columns) */
+.process-figure {
+  margin: 0;
+}
+
+/* Before the step's text, when it has one: a text's room between them */
+.process-figure:not(:last-child) {
+  margin-bottom: var(--section-text-gap);
+}
+
+/* Transparent, so the section's ground (and a painting behind) shows through it */
+.process-figure__value {
+  display: inline-block;
+  padding: 0.2em 0.9em;
+  border: 1px solid color-mix(in srgb, var(--section-accent) 35%, transparent);
+  border-radius: var(--r-pill);
+  background: color-mix(in srgb, var(--section-accent) 10%, transparent);
+  color: var(--section-ink);
+}
+
+.process-figure__label {
+  display: block;
+  margin-top: var(--section-eyebrow-gap);
+  color: var(--section-accent);
+  text-wrap: balance;
+}

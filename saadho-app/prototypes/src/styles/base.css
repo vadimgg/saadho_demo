@@ -120,10 +120,15 @@ ol {
    A role is the whole recipe; components add colour and layout around it. The serif names
    and speaks, the sans is read (tokens.css, Type).
      .t-display          the hero's title
+     .t-title-s          H3: a section's name where it is a long line on a laptop (28 → 32)
      .t-title            a section's name: a page section's title (and a page's closing
                          call), the phone menu's sections and the head of each level
      .t-heading          an item's name: a sheet's or a card's title, a step's, a
                          question (and any heading without a role)
+     .t-heading-l        the name on a feature card (the carousel's six gifts)
+     .t-highlight        the serif line the paragraphs turn on (20px)
+     .t-body-l           what a feature card says (20)
+     .t-author           the author's name under a quote
      .t-statement-l…xs   light serif lines that should be felt: a quote, a felt line;
                          short figures: facts, names in a row
      .t-lede             the sans line that opens a page or a section, and a section's
@@ -131,6 +136,7 @@ ol {
      .t-body / .t-body-s reading text (paragraphs, an item's words); smaller notes and intros
      .t-meta             small secondary text: hints, times, field names
      .t-label            small letterspaced capitals, for things you act on and small titles
+     .t-signature        a name written in script under someone's words (Quote's `sign`)
      .t-strong           the sans at its strong weight, on a small word you act on
    No italics, no coloured highlights inside text. Roles carry no colour: that is the
    component's, from what lies beneath.
@@ -140,7 +146,10 @@ ol {
    sharp display serif); names balance their lines, statements end without a lone word */
 .t-display,
 .t-title,
+.t-title-s,
 .t-heading,
+.t-heading-l,
+.t-highlight,
 :where(h1, h2, h3, h4),
 .t-statement-l,
 .t-statement-m,
@@ -153,7 +162,9 @@ ol {
 
 .t-display,
 .t-title,
+.t-title-s,
 .t-heading,
+.t-heading-l,
 :where(h1, h2, h3, h4) {
   text-wrap: balance;
 }
@@ -161,16 +172,19 @@ ol {
 .t-statement-l,
 .t-statement-m,
 .t-statement-s,
-.t-statement-xs {
+.t-statement-xs,
+.t-highlight {
   text-wrap: pretty;
 }
 
 /* The sans roles: its face, without the serif's axes (they inherit, e.g. a label inside a name) */
 .t-lede,
 .t-body,
+.t-body-l,
 .t-body-s,
 .t-meta,
-.t-label {
+.t-label,
+.t-author {
   font-family: var(--font-sans);
   font-variation-settings: normal;
 }
@@ -191,12 +205,33 @@ ol {
   letter-spacing: var(--type-title-track);
 }
 
+.t-title-s {
+  font-size: var(--type-title-s-size);
+  font-weight: var(--type-title-s-weight);
+  line-height: var(--type-title-s-lh);
+  letter-spacing: var(--type-title-s-track);
+}
+
 .t-heading,
 :where(h1, h2, h3, h4) {
   font-size: var(--type-heading-size);
   font-weight: var(--type-heading-weight);
   line-height: var(--type-heading-lh);
   letter-spacing: var(--type-heading-track);
+}
+
+.t-heading-l {
+  font-size: var(--type-heading-l-size);
+  font-weight: var(--type-heading-l-weight);
+  line-height: var(--type-heading-l-lh);
+  letter-spacing: var(--type-heading-l-track);
+}
+
+.t-highlight {
+  font-size: var(--type-highlight-size);
+  font-weight: var(--type-highlight-weight);
+  line-height: var(--type-highlight-lh);
+  letter-spacing: var(--type-highlight-track);
 }
 
 .t-statement-l {
@@ -255,12 +290,35 @@ ol {
   letter-spacing: var(--type-meta-track);
 }
 
+.t-body-l {
+  font-size: var(--type-body-l-size);
+  font-weight: var(--type-body-l-weight);
+  line-height: var(--type-body-l-lh);
+  letter-spacing: var(--type-body-l-track);
+}
+
+.t-author {
+  font-size: var(--type-author-size);
+  font-weight: var(--type-author-weight);
+  line-height: var(--type-author-lh);
+  letter-spacing: var(--type-author-track);
+  text-transform: uppercase;
+}
+
 .t-label {
   font-size: var(--type-label-size);
   font-weight: var(--type-label-weight);
   line-height: var(--type-label-lh);
   letter-spacing: var(--type-label-track);
   text-transform: uppercase;
+}
+
+.t-signature {
+  font-family: var(--font-script);
+  font-size: var(--type-signature-size);
+  font-weight: var(--type-signature-weight);
+  line-height: var(--type-signature-lh);
+  font-variation-settings: normal;
 }
 
 /* After the roles, so it holds on any of them */

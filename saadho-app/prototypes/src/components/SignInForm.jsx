@@ -1,8 +1,9 @@
-import { useEffect, useRef, useState } from 'react';
+import { Fragment, useEffect, useRef, useState } from 'react';
 import { ArrowLeft, ArrowRight } from 'lucide-react';
 import { Button } from './Button.jsx';
 import { ArrowIcon } from './icons/BrushIcons.jsx';
 import { afterTransitions } from '../lib/motion.js';
+import { useNavContent } from './nav/navContent.js';
 import './satsang/form.css';
 import './signin.css';
 
@@ -46,12 +47,11 @@ const prettyMobile = (raw) => {
  * Quick sign-in, the same way people register for Satsang: a one-time code, then a quiet
  * confirmation. Used in the header's card and in the phone menu.
  *
- * Codes are texted to Indian mobiles only, so the first step asks how: a two-part switch,
- * Indian mobile | Email, in the header's small-caps voice, with a clay line that glides
- * under the chosen half. It starts on mobile in India and on email elsewhere (by time
- * zone). The switch names the field, so the field needs no label of its own. The mobile
- * field carries a fixed +91; if what's typed can't be an Indian mobile, the help line
- * says so kindly and offers email instead.
+ * Codes are texted to Indian mobiles only, so the first step starts on mobile in India and
+ * on email elsewhere (by time zone), with the other a tap away under the field ("Use email
+ * instead"). The mobile field is a +91 box beside the number's own; if what's typed can't
+ * be an Indian mobile, the help line says so and the link under it is the way forward.
+ * Under the button, the words naming the terms come from the content (signIn.agree, links).
  *
  * Moving between steps, the current one fades where it is, then the next settles in
  * line by line (never on first mount: the card or menu brings that in). Once the code
@@ -64,6 +64,7 @@ const prettyMobile = (raw) => {
  *   the "You're signed in." moment (the header's card does).
  */
 export function SignInForm({ idPrefix = 'si', onSignedIn, onStepChange }) {
+  const { signIn } = useNavContent();
   const [step, setStep] = useState('start');
   const [via, setVia] = useState(() => (inIndia() ? 'mobile' : 'email'));
   const [mobile, setMobile] = useState('');
@@ -253,36 +254,11 @@ export function SignInForm({ idPrefix = 'si', onSignedIn, onStepChange }) {
         if (contactOk) goStep('otp');
       }}
     >
-      {/* How the code reaches you: native radios, so arrow keys move between the two */}
-      <fieldset className={`signin__via ${via === 'email' ? 'is-email' : ''}`}>
-        <legend className="visually-hidden">Get your code by</legend>
-        <label>
-          <input
-            type="radio"
-            name={`${idPrefix}-via`}
-            value="mobile"
-            checked={via === 'mobile'}
-            onChange={() => choose('mobile')}
-          />
-          <span className="t-label">Indian mobile</span>
-        </label>
-        <label>
-          <input
-            type="radio"
-            name={`${idPrefix}-via`}
-            value="email"
-            checked={via === 'email'}
-            onChange={() => choose('email')}
-          />
-          <span className="t-label">Email</span>
-        </label>
-      </fieldset>
-
       <div key={via} className={`field ${switched ? 'signin__swap' : ''}`}>
         {via === 'mobile' ? (
           <>
-            <label className="visually-hidden" htmlFor={`${idPrefix}-mobile`}>
-              Indian mobile number
+            <label className="t-meta t-strong" htmlFor={`${idPrefix}-mobile`}>
+              Mobile number
             </label>
             <div className="signin__tel">
               <span className="signin__prefix" aria-hidden="true">
@@ -301,21 +277,12 @@ export function SignInForm({ idPrefix = 'si', onSignedIn, onStepChange }) {
               />
             </div>
             <p key={foreign ? 'foreign' : 'ok'} id={`${idPrefix}-help`} className={`field__help t-meta ${foreign ? 'signin__hint' : ''}`} aria-live="polite">
-              {foreign ? (
-                <>
-                  We can text Indian numbers only.{' '}
-                  <button type="button" className="signin__link t-meta t-strong" onClick={() => choose('email', { focus: true })}>
-                    Use email instead <ArrowRight aria-hidden="true" />
-                  </button>
-                </>
-              ) : (
-                'We’ll text you a one-time code.'
-              )}
+              {foreign ? 'We can text Indian numbers only.' : 'We’ll text you a one-time code.'}
             </p>
           </>
         ) : (
           <>
-            <label className="visually-hidden" htmlFor={`${idPrefix}-email`}>
+            <label className="t-meta t-strong" htmlFor={`${idPrefix}-email`}>
               Email
             </label>
             <input
@@ -334,11 +301,31 @@ export function SignInForm({ idPrefix = 'si', onSignedIn, onStepChange }) {
             </p>
           </>
         )}
+        {/* Codes are texted to Indian mobiles only, so the other way is always one tap away */}
+        <button
+          type="button"
+          className="signin__link signin__switch t-meta t-strong"
+          onClick={() => choose(via === 'mobile' ? 'email' : 'mobile', { focus: true })}
+        >
+          {via === 'mobile' ? 'Use email instead' : 'Use mobile instead'} <ArrowRight aria-hidden="true" />
+        </button>
       </div>
 
       <Button type="submit" className="signin__submit" disabled={!contactOk} iconAfter={<ArrowIcon />}>
         Send code
       </Button>
+      {signIn.links.length > 0 && (
+        <p className="signin__legal t-meta">
+          {signIn.agree}{' '}
+          {signIn.links.map((l, i) => (
+            <Fragment key={l.href}>
+              {i > 0 && (i === signIn.links.length - 1 ? ' and ' : ', ')}
+              <a href={l.href}>{l.label}</a>
+            </Fragment>
+          ))}
+          .
+        </p>
+      )}
     </form>
   );
 }

@@ -26,7 +26,7 @@
   display: flex;
   align-items: center;
   gap: 14px;
-  margin-top: 22px;
+  margin-top: var(--quote-name-gap);
   color: var(--quote-name, color-mix(in srgb, currentColor 62%, transparent));
 }
 
@@ -82,6 +82,10 @@
 .quote--brush.quote--center figcaption {
   flex-direction: column;
   gap: 12px;
+}
+
+.quote__accent {
+  color: var(--quote-accent, var(--ochre));
 }
 
 .quote__rule {
@@ -192,4 +196,21 @@
   62% {
     opacity: 1;
   }
+}
+
+/* Signed (sign): the name is written, not labelled, so it takes no lines, and leans a little as
+   a hand does. Where it sits is the words' own (start or centre) */
+.quote--sign figcaption {
+  margin-top: 12px;
+  rotate: -2deg;
+  transform-origin: left center;
+}
+
+.quote--sign.quote--center figcaption {
+  transform-origin: center;
+}
+
+.quote--sign figcaption::before,
+.quote--sign figcaption::after {
+  content: none;
 }

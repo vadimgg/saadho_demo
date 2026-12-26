@@ -1,0 +1,123 @@
+/* Prototype: the section breaks specimen (BreakSpecimen.jsx). Colour and layout only: every
+   word wears a role class. */
+
+.break-specimen {
+  padding-block: calc(var(--nav-h) + 56px) var(--section-y);
+}
+
+.break-specimen__head {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  max-width: 44rem;
+  margin-bottom: 48px;
+}
+
+.break-specimen__eyebrow {
+  color: var(--clay-600);
+}
+
+.break-specimen__option {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  padding-block: 40px;
+  border-top: 1px solid var(--line, rgba(45, 34, 28, 0.14));
+}
+
+.break-specimen__made {
+  color: var(--ink-3);
+}
+
+.break-specimen__replay {
+  margin-top: 4px;
+  padding: 8px 16px;
+  border: 1px solid var(--clay-600);
+  border-radius: var(--r-pill);
+  color: var(--clay-600);
+  cursor: pointer;
+}
+
+.break-specimen__row {
+  display: grid;
+  gap: 40px;
+  width: 100%;
+  margin-top: 24px;
+}
+
+.break-specimen__figure {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.break-specimen__figure figcaption {
+  color: var(--ink-3);
+}
+
+/* The wide one beside the narrow one, on a laptop; one under the other below */
+.break-specimen__pair {
+  display: grid;
+  gap: 24px;
+  align-items: start;
+}
+
+@media (min-width: 64rem) {
+  .break-specimen__row {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.break-specimen__seam {
+  isolation: isolate;
+  overflow: clip;
+  border-radius: var(--r-lg);
+  border: 1px solid var(--line, rgba(45, 34, 28, 0.14));
+}
+
+.break-specimen__seam--phone {
+  width: 390px;
+  max-width: 100%;
+}
+
+.break-specimen__ground {
+  position: relative;
+  display: grid;
+  place-items: center;
+  height: 120px;
+}
+
+.break-specimen__ground--paper {
+  --edge: var(--paper);
+  --edge-ink: var(--clay-600);
+  --edge-band: var(--paper);
+  background: var(--paper);
+  color: var(--ink-3);
+}
+
+.break-specimen__ground--sand {
+  --edge: var(--paper-2);
+  --edge-ink: var(--clay-600);
+  --edge-band: var(--paper-3);
+  background: var(--paper-2);
+  color: var(--ink-3);
+}
+
+.break-specimen__ground--night {
+  --edge: var(--bark);
+  --edge-ink: var(--ochre);
+  --edge-band: color-mix(in srgb, var(--bark) 80%, var(--on-dark));
+  background: var(--bark);
+  color: var(--on-dark-2);
+}
+
+/* The break's ink follows the ground it falls on: clay on the light, ochre on the night */
+.section-break.on-night {
+  --section-accent: var(--ochre);
+}
+
+.break-specimen__seam .section-break {
+  color: var(--section-accent, var(--clay-600));
+}
