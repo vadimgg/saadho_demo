@@ -3,14 +3,15 @@ import { createPortal } from 'react-dom';
 import { Chip } from '#components/Chip.jsx';
 import { Ornament } from '#components/icons/Ornament.jsx';
 import { PenIcon } from '#components/icons/PenIcon.jsx';
-import { useHydrated } from '#lib/hooks.js';
+import { NAV_COMPACT } from '#lib/breakpoints.js';
+import { useHydrated, useMediaQuery } from '#lib/hooks.js';
 import { SubjectSheet } from '#sections/Talks/find/SubjectSheet.jsx';
 import { QuietWays } from './QuietWays.jsx';
-import { SearchField } from './SearchField.jsx';
-import { StayingBar } from './StayingBar.jsx';
+import { SearchField } from '#sections/Talks/find/SearchField.jsx';
+import { StayingBar } from '#sections/Talks/find/StayingBar.jsx';
 import { TopBar } from './TopBar.jsx';
-import { useFinding } from './useFinding.js';
 import { useFocusAlong } from './useFocusAlong.js';
+import { useSeek } from './useSeek.js';
 import './find-poem.css';
 
 /**
@@ -27,7 +28,11 @@ export function FindPoem({ words, subject, everything, topics, among, ways, choo
   const head = useRef(null);
   const field = useRef(null);
   const sheet = useRef(null);
-  const { finding, seek, stop } = useFinding(search, field);
+  const finding = search.q !== null;
+  const compact = useMediaQuery(NAV_COMPACT);
+  const seek = useSeek(search, field);
+  // A press on the field takes a phone's page; elsewhere nothing changes until a letter is typed
+  const begin = () => compact && !finding && seek();
   // Several topics may be chosen together (another head does): they stand as one
   const several = among && topics.filter((t) => among.includes(t.key));
   const one = subject ?? (several && { key: among.join(), name: several.map((t) => t.name).join(', ') });
@@ -60,6 +65,7 @@ export function FindPoem({ words, subject, everything, topics, among, ways, choo
           <>
             <TopBar
               words={words}
+              onNear={search.wake}
               onSearch={seek}
               {...(subject?.isTag && topic ? { to: topic.name, back: topic.link } : { to: words.heads.allTalks, back: everything.link })}
             />
@@ -80,7 +86,7 @@ export function FindPoem({ words, subject, everything, topics, among, ways, choo
           </>
         )}
         {(finding || !one) && (
-          <SearchField ref={field} {...{ words, search, subject, choose }} open={finding} line placeholder={words.poem.own} onClose={stop} className="find-poem__field" />
+          <SearchField ref={field} {...{ words, search, choose }} subject={one} open={finding} line placeholder={words.poem.own} onOpen={begin} onClose={search.close} className="find-poem__field" />
         )}
         {!finding && (
           <button type="button" className="find-poem__every t-body-s" aria-haspopup="dialog" onClick={openSheet}>
@@ -96,6 +102,7 @@ export function FindPoem({ words, subject, everything, topics, among, ways, choo
         change={words.sentence.change}
         search={words.search.open}
         onChange={openSheet}
+        onNear={search.wake}
         onSearch={seek}
       />
       {hydrated && createPortal(<SubjectSheet controllerRef={sheet} {...{ words, everything, topics, ways, choose, count }} />, document.body)}

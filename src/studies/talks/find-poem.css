@@ -121,3 +121,10 @@
     display: none;
   }
 }
+
+/* On a study page: under the head's menu, not beneath it */
+@media (max-width: 1023px) {
+  .find-poem__head:has(> .study-section):not(:has(.talks-top-bar)) {
+    padding-top: 34px;
+  }
+}

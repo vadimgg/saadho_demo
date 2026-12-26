@@ -1,16 +1,17 @@
 import { useRef } from 'react';
 import { createPortal } from 'react-dom';
+import { NAV_COMPACT } from '#lib/breakpoints.js';
 import { cx } from '#lib/cx.js';
-import { useHydrated } from '#lib/hooks.js';
+import { useHydrated, useMediaQuery } from '#lib/hooks.js';
 import { SubjectSheet } from '#sections/Talks/find/SubjectSheet.jsx';
 import { paintingOf } from '../paintings.js';
 import { QuietWays } from './QuietWays.jsx';
-import { SearchField } from './SearchField.jsx';
-import { StayingBar } from './StayingBar.jsx';
+import { SearchField } from '#sections/Talks/find/SearchField.jsx';
+import { StayingBar } from '#sections/Talks/find/StayingBar.jsx';
 import { SubjectWords } from './SubjectWords.jsx';
 import { TopBar } from './TopBar.jsx';
-import { useFinding } from './useFinding.js';
 import { useFocusAlong } from './useFocusAlong.js';
+import { useSeek } from './useSeek.js';
 import './find-lands.css';
 
 /**
@@ -29,7 +30,11 @@ export function FindLands({ words, subject, everything, topics, among, ways, cho
   const head = useRef(null);
   const field = useRef(null);
   const sheet = useRef(null);
-  const { finding, seek, stop } = useFinding(search, field);
+  const finding = search.q !== null;
+  const compact = useMediaQuery(NAV_COMPACT);
+  const seek = useSeek(search, field);
+  // A press on the field takes a phone's page; elsewhere nothing changes until a letter is typed
+  const begin = () => compact && !finding && seek();
   const shown = finding ? null : here;
   useFocusAlong(head, shown ? `${shown.name}|${subject?.key ?? ''}` : '');
 
@@ -50,7 +55,7 @@ export function FindLands({ words, subject, everything, topics, among, ways, cho
         <div className={cx('find-lands__whole', shown && 'is-left')} inert={Boolean(shown)}>
           <div className="find-lands__top container">
             <Title is={!shown} className="find-lands__title t-display">{words.heads.title}</Title>
-            <SearchField ref={field} {...{ words, search, subject, choose }} open={finding} onClose={stop} className="find-lands__field" />
+            <SearchField ref={field} {...{ words, search, choose }} subject={subject ?? here} open={finding} onOpen={begin} onClose={search.close} className="find-lands__field" />
           </div>
           <ul className="find-lands__view" hidden={finding}>
             {places.map((place) => (
@@ -81,6 +86,7 @@ export function FindLands({ words, subject, everything, topics, among, ways, cho
               <div className="find-lands__in container">
                 <TopBar
                   words={words}
+                  onNear={search.wake}
                   onSearch={seek}
                   {...(chosen?.isTag
                     ? { to: topic.name, back: topic.link }
@@ -109,6 +115,7 @@ export function FindLands({ words, subject, everything, topics, among, ways, cho
         change={words.sentence.change}
         search={words.search.open}
         onChange={openSheet}
+        onNear={search.wake}
         onSearch={seek}
         className="find-lands__ribbon"
       >

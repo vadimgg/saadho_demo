@@ -38,3 +38,8 @@
     visibility: hidden;
   }
 }
+
+/* On a study page the head's menu stands at the bar's end */
+[data-part]:has(> .study-section) .talks-top-bar {
+  padding-right: 156px;
+}

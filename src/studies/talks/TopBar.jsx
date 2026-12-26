@@ -7,8 +7,9 @@ import './top-bar.css';
  * Over what a head has opened: the way back, and the search.
  * words: the head's own;  to: the name of what a press leads back to
  * back:  the props of that press: a subject's link, or { onClick }
+ * onSearch: the press on the search, and onNear just before it
  */
-export function TopBar({ words, to, back, onSearch, className }) {
+export function TopBar({ words, to, back, onNear, onSearch, className }) {
   const Tag = back.href ? 'a' : 'button';
   return (
     <div className={cx('talks-top-bar', className)}>
@@ -19,7 +20,7 @@ export function TopBar({ words, to, back, onSearch, className }) {
           {to}
         </span>
       </Tag>
-      <button type="button" className="talks-top-bar__search" aria-label={words.search.open} onClick={onSearch}>
+      <button type="button" className="talks-top-bar__search" aria-label={words.search.open} onPointerDown={onNear} onClick={onSearch}>
         <PenIcon name="search" />
       </button>
     </div>

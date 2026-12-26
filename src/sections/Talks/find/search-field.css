@@ -89,9 +89,3 @@
 .search-field--line:focus-within {
   box-shadow: none;
 }
-
-@media (scripting: none) {
-  .search-field {
-    display: none;
-  }
-}
