@@ -48,6 +48,7 @@ import { RelatedPrint } from './related/RelatedPrint.jsx';
 import { RelatedSankalpa } from './related/RelatedSankalpa.jsx';
 import { CardsOpens } from './talks/CardsOpens.jsx';
 import { CardsWords } from './talks/CardsWords.jsx';
+import { FindCorner } from './talks/FindCorner.jsx';
 import { FindDaybreak } from './talks/FindDaybreak.jsx';
 import { FindHours } from './talks/FindHours.jsx';
 import { FindLands } from './talks/FindLands.jsx';
@@ -107,6 +108,9 @@ export const STUDIES = {
       marks: { Find: FindMarks },
       // A title, a word and the search in one row over the films; the word opens every subject on a wide sheet
       leaf: { Find: FindLeaf },
+      // No head over the films: a title, a word and the search in a cell beside the newest, which unfolds
+      // into every subject down that column
+      corner: { Find: FindCorner },
       // What people come with, in a few lines, and one for one's own words; no picture
       poem: { Find: FindPoem },
       // One sky from night to morning: the search in the night, the places in the mist; one goes in

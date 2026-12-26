@@ -1,4 +1,12 @@
-/* The grid talks stand in (TalkList.jsx). --talk-columns: how many from a tablet on (talks-page.css) */
+/* The grid talks stand in (TalkList.jsx). --talk-columns: how many from a tablet on (talks-page.css).
+   A head may set, on its own root:
+     --cell-show    none where it needs no place among the talks just now
+     --list-top     the room over the talks
+     --lead-bleed   on a phone: how far the newest's picture reaches past the page's margin, to its edges
+     --lead-round   and how round its corners are
+     --lead-out     on a laptop, where the list is narrower than the page: how far the newest reaches out of
+                    it (a negative margin), so it keeps its size
+     --lead-words   hidden where its words lie under something of the head's */
 .talk-list {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
@@ -22,6 +30,7 @@
 
 /* What a head keeps among the talks: a row of its own, or on a laptop the last place of the first row */
 .talk-list__cell {
+  display: var(--cell-show, block);
   grid-column: 1 / -1;
   align-self: start;
   min-width: 0;
