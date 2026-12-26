@@ -17,8 +17,8 @@ export async function getStaticPaths() {
 
 const { page } = Astro.props;
 const { Content } = await render(page);
-const { theme = 'dusk', marks } = page.data;
-Astro.locals.page = { id: page.id, ...page.data, theme };
+const { theme, marks } = page.data;
+Astro.locals.page = { id: page.id, ...page.data };
 Astro.locals.study = StudySection;
 ---
 

@@ -23,8 +23,12 @@ export default defineConfig({
   // html/programs/mahashivratri.html: a page's file is named as its address is
   build: { format: 'file' },
   trailingSlash: 'never',
-  // The newest program is the front door until there is a home page
-  redirects: { '/': '/programs/mahashivratri' },
+  redirects: {
+    // The newest program is the front door until there is a home page
+    '/': '/programs/mahashivratri',
+    // Where "Live" and "Join now" lead on a Sunday morning, until the live page is made
+    '/satsang/live': '/satsang',
+  },
   server: { port: 5170 },
   devToolbar: { enabled: false },
   // The words are shown as they are written: no quotes or dashes changed on the way
