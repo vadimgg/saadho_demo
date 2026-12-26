@@ -16,13 +16,15 @@ It is then in the menu at the head of `/study/talks`, and `?find=doors` shows it
 | `subject` | what is chosen, `null` for everything: a subject (below), and `isTag` |
 | `everything` | the choice of no subject: `{ name, count, on, link }` |
 | `topics` | the topics that have talks: subjects, each with `open` (it, or a tag met in it, is chosen) and `tags`, its own subjects |
+| `among` | the topics chosen together, their keys in the taxonomy's order, or `null`. `subject` is `null` then |
 | `first` | the subjects to offer first (`first:` in talks.yaml) |
 | `ways` | the language and the length, those switched on: `[{ key, name, value, said, options: [{ value, label, lang, count }] }]`. `value` is `null` for any; `said` is how a sentence says it ("in Hindi") |
-| `choose(change)` | makes a choice: `{ language: 'hi' }`, `{ length: null }`, `{ topic: null, tag: null }` |
+| `choose(change)` | makes a choice: `{ language: 'hi' }`, `{ length: null }`, `{ topic: null, tag: null }`, `{ among: ['mind', 'emotions'] }` for any of these topics. Another subject, several, or everything is a step that Back undoes, and takes the one before it off; the language and the length stay |
 | `count` | how many talks are on show |
 | `search` | `{ q, type(words), close() }`: `q` is `null` while nothing is searched for |
 | `tools` | a study's menu. Draw it as it is, first in the element it belongs to, which is `position: relative` or sticky and has `data-part="find"` |
 | `children` | the count, the list and "Show more talks": the head decides where they stand |
+| `list(end)` | the same, for a head with something of its own at the right end of the count's line, 44px high: `{list(<QuietWays … />)}` in place of `{children}`. After it is narrowed, "Show everything" stands before it; what has no room goes to a line under it |
 
 A **subject** is `{ key, name, count, on, link }`. `link` goes on an `<a>` as it is, `<a {...subject.link}>`:
 its address, `aria-current`, and what a plain press does. So it opens in a new tab, and works without script.

@@ -17,7 +17,7 @@ import './find-sentence.css';
  * the page's margin, with the subjects always there.
  * What it is given: README.md.
  */
-export function FindSentence({ words, subject, everything, topics, first, ways, choose, count, tools, children }) {
+export function FindSentence({ words, subject, everything, topics, among, first, ways, choose, count, tools, children }) {
   const { sentence } = words;
   const compact = useMediaQuery(NAV_COMPACT);
   const hydrated = useHydrated();
@@ -25,7 +25,7 @@ export function FindSentence({ words, subject, everything, topics, first, ways, 
   const gone = useGoneBy(said);
   const sheet = useRef(null);
   const open = topics.find((t) => t.open);
-  const now = subject?.name ?? sentence.everything;
+  const now = subject?.name ?? (among ? topics.filter(({ key }) => among.includes(key)).map(({ name }) => name).join(', ') : sentence.everything);
   const change = `${now}. ${sentence.change}`;
   const openSheet = (e) => sheet.current.open({ button: e.currentTarget, touch: e.nativeEvent.pointerType === 'touch' });
   const word = (

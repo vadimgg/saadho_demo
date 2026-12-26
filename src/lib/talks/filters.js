@@ -1,7 +1,8 @@
 /* Which talks a choice leaves, and how many each further choice would.
 
-   The subject is one choice: a topic, or a tag. A tag shows every talk that carries it, wherever it
-   is filed, so with a tag chosen the topic is only where the reader came from. */
+   The subject is one choice: a topic, or a tag, or any of several topics (`among`). A tag shows every
+   talk that carries it, wherever it is filed, so with a tag chosen the topic is only where the reader
+   came from. */
 
 export const LENGTHS = {
   short: (seconds) => seconds < 600,
@@ -9,7 +10,8 @@ export const LENGTHS = {
   long: (seconds) => seconds > 1800,
 };
 
-const onSubject = (talk, { topic, tag }) => (tag ? talk.tags.includes(tag) : !topic || talk.topics.includes(topic));
+const onSubject = (talk, { topic, tag, among }) =>
+  tag ? talk.tags.includes(tag) : topic ? talk.topics.includes(topic) : !among || talk.topics.some((key) => among.includes(key));
 const inLanguage = (talk, { language }) => !language || talk.language === language;
 const ofLength = (talk, { length }) => !length || LENGTHS[length](talk.seconds);
 
