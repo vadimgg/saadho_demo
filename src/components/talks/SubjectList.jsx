@@ -1,6 +1,8 @@
 import { cx } from '#lib/cx.js';
 import './subject-list.css';
 
+const linkOf = ({ count, on, link }) => (count || on ? link : { 'aria-disabled': true });
+
 /**
  * The subjects as rows, each its name and how many talks it has, ruled apart; the one on show marked
  * with a dot, and in sight when the sheet that holds them opens (data-in-sight: forms/sheet). Each is a
@@ -8,6 +10,7 @@ import './subject-list.css';
  * everything: the row before them all, if it has one
  * saved:      the row of the reader's own list, if there is one
  * topics:     [{ key, name, count, on, open, link, tags }]
+ *             (one without a talk, count 0, is pale and leads nowhere)
  * tagNames:   under each topic, what it holds
  * tagLinks:   the same, each to choose
  * tags:       under the open topic, its tags to choose
@@ -30,7 +33,7 @@ export function SubjectList({ everything, saved, topics, tagNames = false, tagLi
           <a
             className={cx('subject-list__row', topic.open && 'is-open', tagLinks && topic.tags.length > 0 && 'has-words')}
             data-in-sight={topic.open || undefined}
-            {...topic.link}
+            {...linkOf(topic)}
           >
             <span className={name}>{topic.name}</span>
             <span className="subject-list__count t-body-s">{topic.count}</span>
@@ -40,7 +43,7 @@ export function SubjectList({ everything, saved, topics, tagNames = false, tagLi
             <ul className="subject-list__words t-body-s">
               {topic.tags.map((tag) => (
                 <li key={tag.key}>
-                  <a className="subject-list__word" {...tag.link}>
+                  <a className="subject-list__word" {...linkOf(tag)}>
                     <span>{tag.name}</span>
                   </a>
                 </li>

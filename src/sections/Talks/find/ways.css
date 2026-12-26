@@ -90,8 +90,45 @@
   color: inherit;
 }
 
+/* Words only: rust where something is set, "any" says little */
+.ways--plain {
+  gap: 0;
+}
+
+.ways--plain .ways__name {
+  width: auto;
+  margin-right: 8px;
+}
+
+.ways--plain .ways__row {
+  flex: none;
+  padding: 0;
+  border: 0;
+}
+
+.ways--plain .ways__one {
+  min-height: 44px;
+  /* Closer on a small phone, so that the minutes keep to one line */
+  padding-inline: clamp(4px, 4px + (100vw - 360px) * 0.13, 9px);
+}
+
+.ways--plain .ways__one:has(:checked) {
+  background: none;
+}
+
+.ways--plain :checked + .ways__word {
+  /* The line hangs under the word, which stays level with the others */
+  margin-bottom: -3px;
+  padding-bottom: 3px;
+  background: var(--clay-stroke) 0 100% / 100% 5px no-repeat;
+}
+
+.ways--plain :checked + .ways__word--any {
+  color: var(--ink);
+}
+
 @media (max-width: 380px) {
-  .ways:not(.ways--quiet) .ways__one {
+  .ways:not(.ways--quiet, .ways--plain) .ways__one {
     padding-inline: 3px;
   }
 }
