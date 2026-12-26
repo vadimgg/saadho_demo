@@ -10,13 +10,13 @@ import { SubjectSheet } from '#sections/Talks/find/SubjectSheet.jsx';
 import { paintingOf } from '../paintings.js';
 import { DayLine } from './DayLine.jsx';
 import { HoursPainting } from './HoursPainting.jsx';
-import { QuietWays } from './QuietWays.jsx';
-import { SubjectWords } from './SubjectWords.jsx';
-import { TopBar } from './TopBar.jsx';
-import { useFocusAlong } from './useFocusAlong.js';
+import { QuietWays } from '#sections/Talks/find/QuietWays.jsx';
+import { SubjectWords } from '#sections/Talks/find/SubjectWords.jsx';
+import { TopBar } from '#sections/Talks/find/TopBar.jsx';
+import { useFocusAlong } from '#sections/Talks/find/useFocusAlong.js';
 import { useGlide } from './useGlide.js';
-import { usePlaces } from './usePlaces.js';
-import { useSeek } from './useSeek.js';
+import { usePlaces } from '#sections/Talks/find/usePlaces.js';
+import { useSeek } from '#sections/Talks/find/useSeek.js';
 import './find-hours.css';
 
 /**

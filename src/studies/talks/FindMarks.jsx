@@ -9,12 +9,12 @@ import { SearchField } from '#sections/Talks/find/SearchField.jsx';
 import { StayingBar } from '#sections/Talks/find/StayingBar.jsx';
 import { SubjectSheet } from '#sections/Talks/find/SubjectSheet.jsx';
 import { paintingOf } from '../paintings.js';
-import { QuietWays } from './QuietWays.jsx';
-import { SubjectWords } from './SubjectWords.jsx';
+import { QuietWays } from '#sections/Talks/find/QuietWays.jsx';
+import { SubjectWords } from '#sections/Talks/find/SubjectWords.jsx';
 import { useFocusKept } from './useFocusKept.js';
 import { useMadeRoom } from './useMadeRoom.js';
-import { usePlaces } from './usePlaces.js';
-import { useSeek } from './useSeek.js';
+import { usePlaces } from '#sections/Talks/find/usePlaces.js';
+import { useSeek } from '#sections/Talks/find/useSeek.js';
 import './find-marks.css';
 
 /**

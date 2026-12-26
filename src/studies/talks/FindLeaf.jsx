@@ -6,8 +6,8 @@ import { useHydrated } from '#lib/hooks.js';
 import { SearchField } from '#sections/Talks/find/SearchField.jsx';
 import { StayingBar } from '#sections/Talks/find/StayingBar.jsx';
 import { SubjectSheet } from '#sections/Talks/find/SubjectSheet.jsx';
-import { useFocusAlong } from './useFocusAlong.js';
-import { useSeek } from './useSeek.js';
+import { useFocusAlong } from '#sections/Talks/find/useFocusAlong.js';
+import { useSeek } from '#sections/Talks/find/useSeek.js';
 import './find-leaf.css';
 
 /** A name of more letters than this is set smaller on a phone, so it keeps to one line. */

@@ -1,5 +1,6 @@
 import { getCollection, getEntry } from 'astro:content';
 import { formNamed } from '#forms/formNamed.js';
+import { paintingNamed } from '#lib/images.js';
 import { subjectOf } from '#lib/talks/address.js';
 import { checkFirst } from '#lib/talks/check.js';
 import { countChoices, passes } from '#lib/talks/filters.js';
@@ -15,8 +16,23 @@ export const talks = {
   parts: {
     // How a talk is found: the head of the page
     find: {
-      // The title is a sentence, "Talks on anger", and the way to change what it says
-      sentence: {},
+      // One sky from night to morning: the search in the night, the subjects in the mist; one goes in
+      daybreak: {},
+    },
+    // The head's own parts (find/README.md, "Its parts"). How one comes to subjects from it
+    tags: {
+      // Five places, each a door to several subjects
+      places: {},
+    },
+    // Its search, at rest and in use
+    search: {
+      // A field in the night, under the title
+      night: {},
+    },
+    // How every subject, language and length open
+    filters: {
+      // On the forms' sheet, unfolding from what was pressed
+      sheet: {},
     },
     // How a talk stands in the list
     card: {
@@ -50,7 +66,7 @@ export const talks = {
       topics,
       tags: tags.map(({ key, name }) => ({ key, name })),
       first,
-      words,
+      words: { ...words, daybreak: { ...words.daybreak, painting: await paintingNamed(words.daybreak.painting) } },
       // For a question no talk answers
       ask: words.features.ask ? await formNamed('ask') : null,
       built: {

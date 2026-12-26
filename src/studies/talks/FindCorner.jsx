@@ -10,8 +10,8 @@ import { SubjectSheet } from '#sections/Talks/find/SubjectSheet.jsx';
 import { CornerPaper } from './CornerPaper.jsx';
 import { useCornerPaper } from './useCornerPaper.js';
 import { useCornerPlace } from './useCornerPlace.js';
-import { useFocusAlong } from './useFocusAlong.js';
-import { useSeek } from './useSeek.js';
+import { useFocusAlong } from '#sections/Talks/find/useFocusAlong.js';
+import { useSeek } from '#sections/Talks/find/useSeek.js';
 import './find-corner.css';
 
 /**
