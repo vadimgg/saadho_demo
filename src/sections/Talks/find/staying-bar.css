@@ -9,7 +9,6 @@
   top: var(--nav-h);
   right: 0;
   left: 0;
-  overflow: hidden;
   background: color-mix(in srgb, var(--paper-sheet) 88%, transparent);
   backdrop-filter: var(--glass-milky-filter);
   border-bottom: 1px solid var(--edge-soft);
@@ -57,6 +56,10 @@
 .staying-bar__named + .pen-icon,
 .staying-bar__now:has(.staying-bar__named) .pen-icon {
   color: var(--clay-600);
+}
+
+.staying-bar__room {
+  flex: none;
 }
 
 .staying-bar__search {

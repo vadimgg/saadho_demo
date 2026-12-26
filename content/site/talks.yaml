@@ -86,6 +86,24 @@ list:
   minutes: min
   hours: h
 
+# Going far through the list, for the ways being tried (src/studies/talks/More…)
+more:
+  newer: Show newer talks
+  toNewest: To the newest
+  # Under the first of the years
+  newest: newest
+  # Which of all are on show, once the list begins further on
+  shown: "{first}–{last} of {all}"
+  goTo: Go to {time}
+  talks: "{n} talks"
+  # Over the months of the year one is in
+  months: The months of {year}
+  # Read aloud
+  years: Go to another year
+  talksFrom: Talks from {time}
+  from: You are in {time}
+  here: You are here
+
 search:
   label: Search the talks
   placeholder: Search in English or हिन्दी

@@ -1,5 +1,4 @@
 import { Suspense, lazy, useRef } from 'react';
-import { Button } from '#components/Button.jsx';
 import { SubjectList } from '#components/talks/SubjectList.jsx';
 import { TalksContext, useTalksContext } from '#components/talks/TalksContext.js';
 import { island } from '#lib/island.jsx';
@@ -8,7 +7,8 @@ import { CloseTo } from './CloseTo.jsx';
 import { CardsDetails } from './CardsDetails.jsx';
 import { FindSentence } from './find/FindSentence.jsx';
 import { GoOn } from './GoOn.jsx';
-import { useFirstNew } from './useFirstNew.js';
+import { MoreButton } from './more/MoreButton.jsx';
+import { useWay } from './more/useWay.js';
 import { importFound, useTalksPage } from './useTalksPage.js';
 import './talks-page.css';
 
@@ -23,16 +23,16 @@ const Lost = () => <p role="status">{useTalksContext().words.search.failed}</p>;
  * Cards: how the talks stand in the list: { talks, lead }, `lead` when the first is the newest of all
  *        and stands large. It may say of itself that it needs the summaries and questions
  *        (Cards.needsTexts), and how many are enough at a time on a phone (Cards.phoneStep)
- * tools: { find, card }: what a study lays over each of the two, its menus
+ * More:  how one goes on through the list, given the talks to draw where it likes (more/README.md)
+ * tools: { find, card, more }: what a study lays over each of them, its menus
  * The rest is the content (talks.js).
  */
-export function TalksPage({ Find = FindSentence, Cards = CardsDetails, tools, ...content }) {
-  const { context, head, list, found } = useTalksPage(content, Cards);
+export function TalksPage({ Find = FindSentence, Cards = CardsDetails, More = MoreButton, tools, ...content }) {
+  const { context, head, list, found } = useTalksPage(content, { Cards, More });
   const { words } = context;
-  const { talks, total, narrowed } = list;
+  const { total, narrowed } = list;
   const cards = useRef(null);
-
-  const more = useFirstNew(cards, talks.length);
+  const way = useWay(list, cards);
 
   // The list, with something of the head's own at the end of its first line; or what is found
   const drawn = (end) => found ? (
@@ -56,24 +56,10 @@ export function TalksPage({ Find = FindSentence, Cards = CardsDetails, tools, ..
           {end}
         </span>
       </div>
-      <div ref={cards}>
-        <Cards talks={talks} lead={!narrowed} />
+      <div className="talks__list" ref={cards} aria-busy={list.waiting || undefined}>
+        <More {...way} words={words} tools={tools?.more} draw={(talks) => <Cards talks={talks} lead={list.lead && talks[0] === list.talks[0]} />} />
       </div>
-      {total > talks.length && (
-        <div className="talks__more">
-          <Button
-            variant="tint"
-            onClick={() => {
-              more();
-              list.showMore();
-            }}
-          >
-            {words.list.more}
-          </Button>
-          <span className="talks__shown t-meta">{say(words.list.shown, { n: talks.length, all: total })}</span>
-        </div>
-      )}
-      {head.subject?.isTag && total <= talks.length && <CloseTo subject={head.subject} topic={head.topics.find((t) => t.open)} />}
+      {head.subject?.isTag && !list.showMore && <CloseTo subject={head.subject} topic={head.topics.find((t) => t.open)} />}
     </>
   );
 
