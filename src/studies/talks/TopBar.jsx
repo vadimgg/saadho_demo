@@ -1,5 +1,6 @@
 import { ArrowIcon } from '#components/icons/BrushIcons.jsx';
 import { PenIcon } from '#components/icons/PenIcon.jsx';
+import { cx } from '#lib/cx.js';
 import './top-bar.css';
 
 /**
@@ -7,10 +8,10 @@ import './top-bar.css';
  * words: the head's own;  to: the name of what a press leads back to
  * back:  the props of that press: a subject's link, or { onClick }
  */
-export function TopBar({ words, to, back, onSearch }) {
+export function TopBar({ words, to, back, onSearch, className }) {
   const Tag = back.href ? 'a' : 'button';
   return (
-    <div className="talks-top-bar">
+    <div className={cx('talks-top-bar', className)}>
       <Tag {...(!back.href && { type: 'button' })} {...back} className="talks-top-bar__back t-body-s">
         <ArrowIcon />
         <span>

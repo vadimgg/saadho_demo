@@ -146,7 +146,8 @@
 
 .find-lands__list {
   position: relative;
-  margin-top: -20px;
+  /* Of the painting's foot, only the last faint part lies behind the line */
+  margin-top: -14px;
 }
 
 .is-finding .find-lands__list {
@@ -331,5 +332,9 @@
     opacity: 1;
     visibility: visible;
     pointer-events: auto;
+  }
+
+  .find-lands__head:not(:has(.is-on)) .find-lands__bar {
+    visibility: hidden;
   }
 }

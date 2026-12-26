@@ -1,6 +1,5 @@
 import { useRef } from 'react';
 import { createPortal } from 'react-dom';
-import { PenIcon } from '#components/icons/PenIcon.jsx';
 import { cx } from '#lib/cx.js';
 import { useHydrated } from '#lib/hooks.js';
 import { SubjectSheet } from '#sections/Talks/find/SubjectSheet.jsx';
@@ -12,21 +11,19 @@ import { SubjectWords } from './SubjectWords.jsx';
 import { TopBar } from './TopBar.jsx';
 import { useFinding } from './useFinding.js';
 import { useFocusAlong } from './useFocusAlong.js';
-import { usePlace } from './usePlace.js';
 import './find-lands.css';
 
 /**
  * The head of the talks as five painted places, one long view from the valley's day to the night.
- * Pressing one opens it: its painting comes up behind the header and its subjects stand in it, then
- * the tags of the one chosen. Once it has gone by, a ribbon of the painting stays under the header.
+ * Pressing one opens it: its painting comes up behind the header, its subjects stand in it and the
+ * list has the talks on any of them; then come the tags of the one chosen. Once it has gone by, a ribbon of the painting stays under the header.
  * The places, and what stands in each, are `lands` in content/site/talks.yaml.
  * What it is given: src/sections/Talks/find/README.md.
  */
-export function FindLands({ words, subject, everything, topics, ways, choose, count, search, tools, children }) {
+export function FindLands({ words, subject, everything, topics, among, ways, choose, count, search, tools, list }) {
   const places = placesOf(words.lands.places, topics);
   const topic = topics.find((t) => t.open);
-  const [stood, open, stand] = usePlace(Boolean(subject));
-  const here = places.find((p) => (topic ? p.topics.includes(topic) : p.name === stood));
+  const here = places.find((p) => (topic ? p.topics.includes(topic) : among?.every((key) => p.keys.includes(key))));
   const hydrated = useHydrated();
 
   const head = useRef(null);
@@ -40,16 +37,10 @@ export function FindLands({ words, subject, everything, topics, ways, choose, co
     // Its painting comes from where its strip stood
     const stage = head.current.getBoundingClientRect();
     head.current.style.setProperty('--from', `${Math.round(e.currentTarget.getBoundingClientRect().top - stage.top)}px`);
-    open(place.name);
-    window.scrollTo({ top: 0, behavior: 'instant' });
-  };
-  const leaveTo = (place) => {
-    choose({ topic: null, tag: null });
-    stand(place);
+    choose({ among: place.keys });
   };
   const openSheet = (e) => sheet.current.open({ button: e.currentTarget, touch: e.nativeEvent.pointerType === 'touch' });
-  const all = { ...everything, link: { ...everything.link, onClick: (e) => (everything.link.onClick(e), e.defaultPrevented && stand(null)) } };
-  const now = subject?.name ?? shown?.name ?? words.heads.allTalks;
+  const now = subject?.name ?? here?.name ?? words.heads.allTalks;
   const ribbon = (here ?? places[1]).painting;
 
   return (
@@ -94,8 +85,9 @@ export function FindLands({ words, subject, everything, topics, ways, choose, co
                   {...(chosen?.isTag
                     ? { to: topic.name, back: topic.link }
                     : chosen
-                      ? { to: place.name, back: { onClick: () => leaveTo(place.name) } }
-                      : { to: words.heads.allTalks, back: { onClick: () => open(null) } })}
+                      ? { to: place.name, back: { onClick: () => choose({ among: place.keys }) } }
+                      : { to: words.heads.allTalks, back: everything.link })}
+                  className="find-lands__bar"
                 />
                 <div className="find-lands__words" key={chosen?.key ?? 'place'}>
                   <Title is={on} className={cx('find-lands__name', (chosen?.name ?? place.name).length > 16 ? 't-title' : 't-display')}>
@@ -109,13 +101,7 @@ export function FindLands({ words, subject, everything, topics, ways, choose, co
         })}
       </div>
       <div className="find-lands__list container">
-        <QuietWays {...{ words, ways, choose }}>
-          <button type="button" aria-haspopup="dialog" onClick={openSheet}>
-            {words.subjects.every}
-            <PenIcon name="down" />
-          </button>
-        </QuietWays>
-        {children}
+        {list(<QuietWays {...{ words, ways, choose }} />)}
       </div>
       <StayingBar
         head={head}
@@ -130,19 +116,19 @@ export function FindLands({ words, subject, everything, topics, ways, choose, co
           <img src={ribbon.src} alt="" decoding="async" />
         </span>
       </StayingBar>
-      {hydrated && createPortal(<SubjectSheet controllerRef={sheet} {...{ words, topics, ways, choose, count }} everything={all} />, document.body)}
+      {hydrated && createPortal(<SubjectSheet controllerRef={sheet} {...{ words, everything, topics, ways, choose, count }} />, document.body)}
     </div>
   );
 }
 
-/** The places, each with its painting and those of its subjects that have talks. A topic that is in none stands in the first. */
+/** The places, each with its painting, the keys of its topics, and those that have talks. A topic that is in none stands in the first. */
 function placesOf(places, topics) {
   const placed = new Set(places.flatMap((p) => p.subjects));
-  return places.map(({ subjects, painting, ...place }, i) => ({
-    ...place,
-    painting: paintingOf(painting),
-    topics: [...subjects.map((key) => topics.find((t) => t.key === key)), ...(i ? [] : topics.filter((t) => !placed.has(t.key)))].filter(Boolean),
-  }));
+  const left = topics.map((t) => t.key).filter((key) => !placed.has(key));
+  return places.map(({ subjects, painting, ...place }, i) => {
+    const keys = i ? subjects : [...subjects, ...left];
+    return { ...place, keys, painting: paintingOf(painting), topics: keys.map((key) => topics.find((t) => t.key === key)).filter(Boolean) };
+  });
 }
 
 /** How a painting is framed, for the CSS (src/studies/assets/images.yaml says what each is). */

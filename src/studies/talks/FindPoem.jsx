@@ -1,9 +1,8 @@
-import { Fragment, useRef, useState } from 'react';
+import { Fragment, useRef } from 'react';
 import { createPortal } from 'react-dom';
 import { Chip } from '#components/Chip.jsx';
 import { Ornament } from '#components/icons/Ornament.jsx';
 import { PenIcon } from '#components/icons/PenIcon.jsx';
-import { cx } from '#lib/cx.js';
 import { useHydrated } from '#lib/hooks.js';
 import { SubjectSheet } from '#sections/Talks/find/SubjectSheet.jsx';
 import { QuietWays } from './QuietWays.jsx';
@@ -17,11 +16,11 @@ import './find-poem.css';
 /**
  * The head of the talks as words on the paper: what people come with, set as a few lines of a poem,
  * and an open line for one's own. No picture and no box. A word pressed stands alone, with those near
- * it under it; every subject with all its words is one press away, set as a book's index.
+ * it under it. Every other subject is one press away, on the site's sheet.
  * The words are `poem` in content/site/talks.yaml.
  * What it is given: src/sections/Talks/find/README.md.
  */
-export function FindPoem({ words, subject, everything, topics, ways, choose, count, search, tools, children }) {
+export function FindPoem({ words, subject, everything, topics, among, ways, choose, count, search, tools, list }) {
   const topic = topics.find((t) => t.open);
   const lines = linesOf(words.poem.lines, topics);
   const hydrated = useHydrated();
@@ -29,12 +28,12 @@ export function FindPoem({ words, subject, everything, topics, ways, choose, cou
   const field = useRef(null);
   const sheet = useRef(null);
   const { finding, seek, stop } = useFinding(search, field);
-  const view = finding ? '' : (subject?.key ?? '');
+  // Several topics may be chosen together (another head does): they stand as one
+  const several = among && topics.filter((t) => among.includes(t.key));
+  const one = subject ?? (several && { key: among.join(), name: several.map((t) => t.name).join(', ') });
+  const view = finding ? '' : (one?.key ?? '');
   useFocusAlong(head, view);
 
-  // The index was opened over this view; another closes it
-  const [openedOn, setOpenedOn] = useState(null);
-  const index = openedOn === view;
   const openSheet = (e) => sheet.current.open({ button: e.currentTarget, touch: e.nativeEvent.pointerType === 'touch' });
 
   return (
@@ -42,7 +41,7 @@ export function FindPoem({ words, subject, everything, topics, ways, choose, cou
       <div className="find-poem__head" data-part="find" ref={head}>
         {tools}
         {finding && <h1 className="visually-hidden">{words.heads.title}</h1>}
-        {!finding && !subject && (
+        {!finding && !one && (
           <div className="find-poem__whole">
             <h1 className="find-poem__title t-label" tabIndex={-1}>{words.heads.title}</h1>
             {lines.map((line) => (
@@ -57,18 +56,18 @@ export function FindPoem({ words, subject, everything, topics, ways, choose, cou
             ))}
           </div>
         )}
-        {!finding && subject && (
+        {!finding && one && (
           <>
             <TopBar
               words={words}
               onSearch={seek}
-              {...(subject.isTag && topic ? { to: topic.name, back: topic.link } : { to: words.heads.allTalks, back: everything.link })}
+              {...(subject?.isTag && topic ? { to: topic.name, back: topic.link } : { to: words.heads.allTalks, back: everything.link })}
             />
-            <div className="find-poem__one arrive" key={subject.key}>
-              <h1 className={subject.name.length > 16 ? 't-title' : 't-display'} tabIndex={-1}>{subject.name}</h1>
+            <div className="find-poem__one arrive" key={one.key}>
+              <h1 className={one.name.length > 16 ? 't-title' : 't-display'} tabIndex={-1}>{one.name}</h1>
               <Ornament name="rule-m" className="find-poem__rule" />
               <ul className="find-poem__near">
-                {topic?.tags.map((tag) => (
+                {(topic?.tags ?? several)?.map((tag) => (
                   <li key={tag.key}>
                     {/* Pressed again, a tag is taken off: its topic is on show */}
                     <Chip {...(tag.on ? topic.link : tag.link)} aria-current={tag.on || undefined} on={tag.on} count={tag.count} icon={tag.on && <PenIcon name="close" />}>
@@ -80,32 +79,20 @@ export function FindPoem({ words, subject, everything, topics, ways, choose, cou
             </div>
           </>
         )}
-        {(finding || !subject) && (
+        {(finding || !one) && (
           <SearchField ref={field} {...{ words, search, subject, choose }} open={finding} line placeholder={words.poem.own} onClose={stop} className="find-poem__field" />
         )}
+        {!finding && (
+          <button type="button" className="find-poem__every t-body-s" aria-haspopup="dialog" onClick={openSheet}>
+            {words.subjects.every}
+            <PenIcon name="down" />
+          </button>
+        )}
       </div>
-      <QuietWays {...{ words, ways, choose }}>
-        <button type="button" aria-expanded={index} aria-controls="find-poem-index" onClick={() => setOpenedOn(index ? null : view)}>
-          {words.subjects.every}
-          <PenIcon name="down" />
-        </button>
-      </QuietWays>
-      <ul className={cx('find-poem__index arrive', index && 'is-open')} id="find-poem-index">
-        {topics.map((t) => (
-          <li key={t.key} className="find-poem__entry">
-            <a className="find-poem__topic t-heading" {...t.link}>{t.name}</a>
-            <p className="find-poem__tags">
-              {t.tags.map((tag) => (
-                <a key={tag.key} className="t-body-s" {...tag.link}>{tag.name}</a>
-              ))}
-            </p>
-          </li>
-        ))}
-      </ul>
-      {children}
+      <div className="find-poem__list">{list(<QuietWays {...{ words, ways, choose }} />)}</div>
       <StayingBar
         head={head}
-        now={subject?.name ?? words.heads.allTalks}
+        now={one?.name ?? words.heads.allTalks}
         change={words.sentence.change}
         search={words.search.open}
         onChange={openSheet}

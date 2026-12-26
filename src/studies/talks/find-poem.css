@@ -6,7 +6,6 @@
 
 .find-poem__head {
   position: relative;
-  padding-bottom: 10px;
   text-align: center;
 }
 
@@ -74,50 +73,22 @@
   gap: 8px;
 }
 
-/* ---------- Every subject, as a book's index ---------- */
-.find-poem__index:not(.is-open) {
-  display: none;
-}
-
-.find-poem__index {
-  columns: 300px 3;
-  column-gap: 48px;
-  padding-block: 8px 24px;
-}
-
-.find-poem__entry {
-  padding-bottom: 14px;
-  break-inside: avoid;
-}
-
-.find-poem__topic {
-  display: flex;
-  align-items: center;
-  min-height: 44px;
-}
-
-.find-poem__tags {
-  display: flex;
-  flex-wrap: wrap;
-  margin-inline: -8px;
-}
-
-.find-poem__tags a {
+.find-poem__every {
+  --pen: 13px;
   display: inline-flex;
   align-items: center;
+  gap: 8px;
   min-height: 44px;
+  margin-top: 4px;
   padding-inline: 8px;
-  color: var(--ink-2);
-}
-
-.find-poem__index [aria-current] {
   color: var(--clay-600);
 }
 
-@media (hover: hover) {
-  .find-poem__index a:hover {
-    color: var(--clay-600);
-  }
+/* What the language and the length lie across: the screen, as their own gutter says */
+.find-poem__list {
+  position: relative;
+  margin-inline: calc(var(--gutter) * -1);
+  padding-inline: var(--gutter);
 }
 
 @media (max-width: 379px) {
@@ -145,9 +116,8 @@
   }
 }
 
-/* Without script the index can't be opened: it stands open */
 @media (scripting: none) {
-  .find-poem__index:not(.is-open) {
-    display: block;
+  .find-poem__every {
+    display: none;
   }
 }

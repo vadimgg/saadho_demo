@@ -31,3 +31,10 @@
   height: 44px;
   margin-right: -12px;
 }
+
+/* What only script answers isn't offered without it; the bar keeps its height */
+@media (scripting: none) {
+  .talks-top-bar button {
+    visibility: hidden;
+  }
+}

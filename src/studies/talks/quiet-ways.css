@@ -1,46 +1,62 @@
 /* The language and the length behind one quiet line (QuietWays.jsx) */
-.quiet-ways__line {
+.quiet-ways__open {
   --pen: 13px;
-  display: flex;
-  flex-wrap: wrap;
+  display: inline-flex;
   align-items: center;
-  gap: 0 18px;
+  gap: 5px;
+  min-height: 44px;
   color: var(--ink-2);
 }
 
-.quiet-ways__line button {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  min-height: 44px;
-}
-
-.quiet-ways__set {
+.quiet-ways__open.is-set {
   color: var(--clay-600);
 }
 
-.quiet-ways__open {
-  margin-left: auto;
-}
-
-.quiet-ways__line [aria-expanded] .pen-icon {
+.quiet-ways__open .pen-icon {
   transition: rotate var(--dur-release) var(--ease);
 }
 
-.quiet-ways__line [aria-expanded='true'] .pen-icon {
+.quiet-ways__open[aria-expanded='true'] .pen-icon {
   rotate: 180deg;
 }
 
 @media (hover: hover) {
-  .quiet-ways__line button:hover {
+  .quiet-ways__open:hover {
     color: var(--clay-600);
   }
+}
+
+/* Its top is where the line ends; its sides are those of the positioned element around it */
+.quiet-ways__all {
+  position: absolute;
+  z-index: var(--z-page-bar);
+  inset-inline: 0;
+  padding-inline: var(--gutter);
+  pointer-events: none;
 }
 
 .quiet-ways__rows {
   display: grid;
   gap: 8px;
-  max-width: 420px;
+  max-width: 440px;
   margin-left: auto;
-  padding-block: 6px 12px;
+  padding: 10px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  background: var(--paper-sheet);
+  box-shadow: var(--shadow-md);
+  pointer-events: auto;
+}
+
+/* A phone's rows need nearly all of its width */
+@media (max-width: 480px) {
+  .quiet-ways__all {
+    padding-inline: 8px;
+  }
+}
+
+@media (scripting: none) {
+  .quiet-ways {
+    display: none;
+  }
 }
