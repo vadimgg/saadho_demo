@@ -127,6 +127,9 @@ While you work (`make dev`) a Studies button stands bottom left on every page, a
   headings and the way back to the page's own looks. The button hides and shows them all; what is chosen stays.
 - **The address says what is chosen**, so a link shows it: `?faq=ask`, `?theme=valley`. Where a page has two
   sections of a kind, `?faq.<id>=ask` is one of them. `src/studies/choiceGroups.js` lists what there is.
+- **A section of several parts** (the talks: how one is found, how each stands in the list) has a menu for each,
+  `card: details ⌄`, and `?card=opens`. Its `<kind>.js` gives its designs by part (`parts`), as `STUDIES` does; the
+  section is drawn once and puts each menu, given in `tools`, where its part is.
 - **For a screenshot,** `?studies=0` leaves the button and the menus out, on any page.
 - Finished pages never import `src/studies`, and `make html` leaves all of it out.
 

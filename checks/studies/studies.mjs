@@ -52,6 +52,13 @@ const pickedOf = (tag) => {
   return [...block.matchAll(/^ {4}'?([\w-]+)'?:/gm)].map((m) => m[1]);
 };
 
+/** The same of a section of several parts, whose designs are given by part: { card: ['details'], … }. */
+const partsOf = (tag) => {
+  const source = readFileSync(new URL(`../../src/sections/${tag}/${tag.toLowerCase()}.js`, import.meta.url), 'utf8');
+  const block = source.match(/^ {2}parts: \{([\s\S]*?)\n {2}\},/m)?.[1] ?? '';
+  return Object.fromEntries([...block.matchAll(/^ {4}(\w+): \{([\s\S]*?)\n {4}\},/gm)].map(([, part, designs]) => [part, [...designs.matchAll(/^ {6}'?([\w-]+)'?:/gm)].map((m) => m[1])]));
+};
+
 /** The choices a page has: [{ key, names }], from its MDX and from what src/studies lists. */
 async function rowsOf(pageName) {
   const mdx = readFileSync(new URL(`../../content/pages/${pageName}.mdx`, import.meta.url), 'utf8');
@@ -61,13 +68,19 @@ async function rowsOf(pageName) {
   const lists = await page.evaluate(async () => {
     const [designs, groups, marks, paintings] = await Promise.all([import('/src/studies/designs.js'), import('/src/studies/choiceGroups.js'), import('/src/studies/marks.js'), import('/src/studies/paintings.js')]);
     const page = groups.pageGroups(new URLSearchParams(), { theme: 'dusk', marks: 'brush' });
-    return { studied: Object.fromEntries(Object.entries(designs.STUDIES).map(([kind, set]) => [kind, Object.keys(set)])), themes: page.theme.options.map((o) => o.name), marks: marks.MARK_SET_NAMES, shrines: paintings.SHRINES, daybreaks: paintings.DAYBREAKS, prices: page.price.options.map((o) => o.name) };
+    return { studied: Object.fromEntries(Object.entries(designs.STUDIES).map(([kind, set]) => [kind, Object.values(set).every(Array.isArray) ? Object.keys(set) : Object.fromEntries(Object.entries(set).map(([part, names]) => [part, Object.keys(names)]))])), themes: page.theme.options.map((o) => o.name), marks: marks.MARK_SET_NAMES, shrines: paintings.SHRINES, daybreaks: paintings.DAYBREAKS, prices: page.price.options.map((o) => o.name) };
   });
   await context.close();
   const rows = [{ key: 'theme', names: lists.themes }, { key: 'marks', names: lists.marks }];
   if (/painting="ardhanarishvara"/.test(mdx)) rows.push({ key: 'shrine', names: lists.shrines });
   if (/<Flow [^>]*painting=/.test(mdx)) rows.push({ key: 'daybreak', names: lists.daybreaks });
   if (/<Process [\s\S]*<Figure /.test(mdx)) rows.push({ key: 'price', names: lists.prices });
+  // Of a section of several parts, each has its own choice (?card=opens)
+  for (const tag of new Set([...mdx.matchAll(/^<([A-Z]\w+)/gm)].map((m) => m[1]))) {
+    const studied = lists.studied[tag.toLowerCase()];
+    if (!studied || Array.isArray(studied)) continue;
+    for (const [key, picked] of Object.entries(partsOf(tag))) rows.push({ key, names: [...new Set([...picked, ...(studied[key] ?? [])])] });
+  }
   for (const tag of [...tags, 'Hero', 'Closing'].filter((t, i, all) => all.indexOf(t) === i)) {
     const kind = tag.toLowerCase();
     const names = [...new Set([...pickedOf(tag), ...(lists.studied[kind] ?? [])])];

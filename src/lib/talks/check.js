@@ -54,6 +54,12 @@ export function checkTaxonomy({ topics, tags }) {
   return problems;
 }
 
+/** The subjects the talks' page offers first (content/site/talks.yaml), against the taxonomy. */
+export function checkFirst(first, { topics, tags }) {
+  const keys = [...topics, ...tags].map((t) => t.key);
+  return first.filter((key) => !keys.includes(key)).map((key) => `content/site/talks.yaml, first: "${key}" is no topic and no tag.${didYouMean(key, keys)} They are in ${TAXONOMY}`);
+}
+
 /**
  * The talks, against the taxonomy and each other.
  * talks:     [{ id (the file's name), data }]

@@ -72,3 +72,10 @@
     opacity: 0;
   }
 }
+
+/* Without script the title leads to the talk */
+@media (scripting: none) {
+  .film__play {
+    display: none;
+  }
+}
