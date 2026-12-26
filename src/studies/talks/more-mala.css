@@ -1,0 +1,9 @@
+/* The list between two malas (MoreMala.jsx) */
+.more-mala > .month-mala {
+  margin-block: 4px 18px;
+}
+
+.more-mala .more-foot > .month-mala {
+  justify-self: stretch;
+  margin-top: 22px;
+}
