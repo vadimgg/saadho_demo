@@ -42,7 +42,7 @@ export function ClosingTiles({ text, note, cta, after, quote, mark }) {
           <div className="closing-tiles__tile closing-tiles__tile--call" style={{ '--i': 0 }}>
             {mark && <Ornament className="closing-tiles__mark" name={mark} drawn={laid.arrived} />}
             <p className="closing-tiles__text t-title">{text}</p>
-            {note && <p className="closing-tiles__note t-body"><Lines value={note} /></p>}
+            {note && <p className="closing-tiles__note t-body"><Lines value={note} tight /></p>}
             {cta && (
               <div className="closing-tiles__cta">
                 <Call cta={cta} />

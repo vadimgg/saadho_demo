@@ -41,7 +41,7 @@ export function ClosingWord({ text, note, cta, after, quote, mark }) {
           />
         )}
         <p className={cx('closing-word__text', quote ? 't-lede' : 't-statement-l')}>{text}</p>
-        {note && <p className={cx('closing-word__note', quote ? 't-body-s' : 't-lede')}><Lines value={note} /></p>}
+        {note && <p className={cx('closing-word__note', quote ? 't-body-s' : 't-lede')}><Lines value={note} tight /></p>}
         {cta && (
           <div className="closing-word__cta">
             <Call cta={cta} />

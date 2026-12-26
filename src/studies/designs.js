@@ -60,10 +60,6 @@ import { VersePrayer } from './verse/VersePrayer.jsx';
 
   Every design of a kind takes the same content (src/sections/<Kind>/<kind>.js, `read`), and
   beside it here, the props that make its look.
-
-  The switcher lists a kind's designs in the order written here. The designs a page may name (the
-  kind's `designs` in src/sections) come first, unless a line for one stands in its place with
-  `null` (written only for its place: a picked design is drawn by its kind).
 */
 
 /** What draws each kind's picked designs, the ones its pages may name. */
@@ -93,7 +89,6 @@ export const STUDIES = {
     scenes: [FlowScenes],
     'scenes-rising': [FlowScenes, { sunrise: true }],
     'scenes-beside': [FlowScenes, { sunrise: true, layout: 'beside' }],
-    'scenes-photos': null,
   },
   verse: {
     // Typeset on the sand, or on the dawn over its painting
@@ -108,7 +103,6 @@ export const STUDIES = {
     // broken by the bindu in clay and in gold
     chant: [VerseChant],
     'chant-waves': [VerseChant, { mark: 'moon-over-waves' }],
-    'chant-waves-gold': null,
     'chant-bindu': [VerseChant, { mark: 'tripundra-bindu' }],
     'chant-bindu-gold': [VerseChant, { mark: 'tripundra-bindu-gold' }],
   },
@@ -125,7 +119,6 @@ export const STUDIES = {
     // (pane); one card in two leaves (diptych); the passage laid over the photograph's edge (layered)
     portrait: [RelatedPortrait],
     pane: [RelatedPane],
-    sheet: null,
     diptych: [RelatedDiptych],
     layered: [RelatedLayered],
   },
@@ -148,8 +141,6 @@ export const STUDIES = {
     'path-kindling': [ProcessPath, { arrival: 'waypoint', marks: 'kindling' }],
     // The page's line without its mountains; quiet rows; one sentence
     line: [ProcessLine],
-    'line-misty': null,
-    'line-centred': null,
     rows: [ProcessRows],
     sentence: [ProcessSentence],
   },
@@ -158,7 +149,6 @@ export const STUDIES = {
     strip: [GalleryStrip],
     ring: [GalleryRing],
     cards: [GalleryCards],
-    'cards-paper': null,
     // A photo essay in uneven pairs; one at a time in a lamp's light; justified rows, lit like lamps
     spread: [GallerySpread],
     candle: [GalleryCandle],
@@ -192,12 +182,3 @@ export const STUDIES = {
     facing: [ClosingFacing],
   },
 };
-
-/** The names of a kind's designs, in the order the switcher lists them: `picked` is the kind's own (src/sections). */
-export const designsOf = (kind, picked) => {
-  const studied = Object.keys(STUDIES[kind] ?? {});
-  return [...Object.keys(picked).filter((name) => !studied.includes(name)), ...studied];
-};
-
-/** What draws a kind's design: [the component, the props that make its look]. */
-export const drawing = (kind, name, picked) => STUDIES[kind]?.[name] ?? [PICKED[kind], picked[name]];

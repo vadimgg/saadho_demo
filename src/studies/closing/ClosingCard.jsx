@@ -27,7 +27,7 @@ export function ClosingCard({ text, note, cta, after, quote, mark }) {
         <div className="closing-card__card">
           {mark && <ClosingMark className="closing-card__mark" mark={mark} />}
           <p className="closing-card__text t-title">{text}</p>
-          {note && <p className="closing-card__note t-body"><Lines value={note} /></p>}
+          {note && <p className="closing-card__note t-body"><Lines value={note} tight /></p>}
           {cta && (
             <div className="closing-card__cta">
               <Call cta={cta} />

@@ -31,7 +31,7 @@ export function ClosingHorizon({ text, note, cta, after, quote }) {
           <Ornament className="closing-horizon__stroke" name="rule-l" stretch drawn={painted.arrived} />
           <div className="closing-horizon__say">
             <p className="closing-horizon__text t-title">{text}</p>
-            {note && <p className="closing-horizon__note t-lede"><Lines value={note} /></p>}
+            {note && <p className="closing-horizon__note t-lede"><Lines value={note} tight /></p>}
           </div>
           {(cta || after || quote) && (
             <div className="closing-horizon__act">

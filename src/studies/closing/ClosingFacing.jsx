@@ -58,7 +58,7 @@ export function ClosingFacing({ text, note, cta, after, quote }) {
               </div>
               <div className="closing-facing__answer">
                 {quote && line}
-                {note && <p className="closing-facing__note t-lede"><Lines value={note} /></p>}
+                {note && <p className="closing-facing__note t-lede"><Lines value={note} tight /></p>}
                 {cta && (
                   <div className="closing-facing__cta">
                     <Call cta={cta} />
