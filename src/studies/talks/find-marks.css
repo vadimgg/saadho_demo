@@ -1,0 +1,330 @@
+/* The head of the talks as five signs in gold leaf (FindMarks.jsx): one row on the bare paper */
+.find-marks {
+  /* A sign's width; how far a name is from it; how pale the others grow, and still gold */
+  --sign-w: min(62px, 15.6vw);
+  --sign-gap: 8px;
+  --pale: 0.5;
+  padding-bottom: var(--section-y);
+}
+
+.find-marks__head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: center;
+  padding-top: calc(var(--nav-h) + 22px);
+  text-align: center;
+}
+
+/* As high as the title, whichever stands there, so nothing under it moves */
+.find-marks__title {
+  display: grid;
+  align-content: center;
+  min-height: calc(var(--type-display-size) * var(--type-display-lh));
+  outline-offset: 6px;
+}
+
+.find-marks__field {
+  width: 100%;
+  max-width: 460px;
+  margin-top: 16px;
+  text-align: start;
+}
+
+/* ---------- The five ---------- */
+.find-marks__row:not([hidden]) {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  width: calc(100% + 16px);
+  max-width: 880px;
+  margin: 22px -8px 0;
+}
+
+.find-marks__row.is-first > li {
+  animation: find-marks-come var(--dur-bloom) var(--ease-tone) calc(var(--i) * 80ms) backwards;
+}
+
+@keyframes find-marks-come {
+  from {
+    opacity: 0;
+  }
+}
+
+.find-marks__one {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  height: 100%;
+  padding-top: 4px;
+}
+
+.find-marks__sign {
+  width: var(--sign-w);
+  height: auto;
+  margin-bottom: var(--sign-gap);
+  transition:
+    opacity var(--dur-slow) var(--ease-tone),
+    translate var(--dur-slow) var(--ease);
+}
+
+/* As wide as its longest word asks, though its column be narrower */
+.find-marks__name {
+  width: max-content;
+  max-width: 5.5em;
+  transition: color var(--dur-slow) var(--ease-tone);
+}
+
+.find-marks__hint {
+  display: none;
+  color: var(--ink-2);
+}
+
+.find-marks__row.has-open .find-marks__one:not(.is-on) {
+  .find-marks__sign {
+    opacity: var(--pale);
+  }
+
+  .find-marks__name {
+    color: var(--ink-2);
+  }
+}
+
+.find-marks__one.is-on .find-marks__name {
+  color: var(--clay-600);
+}
+
+@media (hover: hover) {
+  .find-marks__row .find-marks__one:hover {
+    .find-marks__name {
+      color: var(--clay-600);
+    }
+
+    .find-marks__sign {
+      translate: 0 calc(-3px * var(--motion));
+    }
+  }
+}
+
+/* On a phone five names in a row leave no room to spare: they are a little under the small text's size,
+   and heavier for it; the outer two have more room, since the last is one long word, and it stands in
+   the middle of the others' two lines, clear of its neighbour */
+@media (max-width: 599px) {
+  .find-marks__row:not([hidden]) {
+    grid-template-columns: 1.15fr repeat(3, minmax(0, 1fr)) 1.15fr;
+    width: calc(100% + 22px);
+    margin-inline: -11px;
+  }
+
+  .find-marks__name {
+    display: grid;
+    align-content: center;
+    min-height: calc(2em * var(--type-heading-lh));
+    --type-heading-size: min(var(--type-author-size), 3.6vw);
+    --type-heading-weight: 500;
+    --type-heading-track: 0;
+    --type-heading-lh: 1.3;
+  }
+}
+
+/* ---------- What is in the open one ---------- */
+.find-marks__in:not([hidden]) {
+  width: 100%;
+  padding-block: 6px;
+}
+
+.find-marks__in .subject-words {
+  justify-content: center;
+  /* Once the list has begun to make room */
+  animation: find-marks-come var(--dur-slow) var(--ease-tone) var(--dur-quick) backwards;
+}
+
+.find-marks__tags {
+  color: var(--ink-2);
+}
+
+/* The chosen one's ×: a phone's, where the others beside it have gone */
+.find-marks__subjects .pen-icon {
+  --pen: 12px;
+  display: none;
+  color: var(--clay-600);
+}
+
+/* A phone has room for the subjects, or for the chosen one and its tags */
+@media (max-width: 599px) {
+  .find-marks__in .subject-words {
+    width: calc(100% + 16px);
+    margin-inline: -8px;
+  }
+
+  .find-marks__subjects {
+    --type-heading-size: var(--type-statement-s-size);
+    column-gap: 15px;
+  }
+
+  .find-marks__subjects.has-chosen {
+    li:not(:has(.is-on)) {
+      display: none;
+    }
+
+    .pen-icon {
+      display: block;
+    }
+  }
+
+  .find-marks__tags {
+    --type-statement-s-size: var(--fs-sm);
+    column-gap: 20px;
+  }
+}
+
+.find-marks__every {
+  --pen: 13px;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  color: var(--ink-2);
+}
+
+.find-marks__every.is-own {
+  display: inline-flex;
+  margin-top: 6px;
+  padding-inline: 8px;
+}
+
+.find-marks__every.is-in-line {
+  display: none;
+}
+
+@media (hover: hover) {
+  .find-marks__every:hover {
+    color: var(--clay-700);
+  }
+}
+
+/* The list, making room for the words over it (useMadeRoom.js) */
+.find-marks__list {
+  position: relative;
+}
+
+.find-marks__list[data-moved] {
+  animation: find-marks-room var(--dur-slow) var(--ease);
+}
+
+@keyframes find-marks-room {
+  from {
+    translate: 0 calc(var(--moved) * var(--motion));
+  }
+}
+
+.find-marks__small {
+  width: 38px;
+}
+
+/* The search takes a phone's screen: its field, then what it finds */
+@media (max-width: 1023px) {
+  .is-finding .find-marks__title {
+    position: absolute;
+    clip-path: inset(50%);
+  }
+
+  .is-finding .find-marks__field {
+    margin-top: 0;
+  }
+}
+
+@media (min-width: 600px) {
+  .find-marks {
+    --sign-w: 92px;
+    --sign-gap: 8px;
+  }
+
+  .find-marks__row:not([hidden]) {
+    margin-top: 28px;
+    padding-bottom: 12px;
+  }
+
+  .find-marks__name {
+    --type-heading-size: 1.125rem;
+  }
+
+  .find-marks__every.is-own {
+    display: none;
+  }
+
+  .find-marks__row:not([hidden]) + .find-marks__in:not([hidden]) {
+    padding-top: 6px;
+  }
+
+  .find-marks__every.is-in-line {
+    display: inline-flex;
+  }
+}
+
+/* Below this not every name has room for one line, and so none stands in one but the single word */
+@media (min-width: 800px) {
+  .find-marks__name {
+    max-width: none;
+  }
+}
+
+@media (min-width: 1024px) {
+  .find-marks {
+    --sign-w: 112px;
+  }
+
+  .find-marks__head {
+    padding-top: calc(var(--nav-h) + 20px);
+  }
+
+  .find-marks__row:not([hidden]) {
+    max-width: 1120px;
+    margin-top: 26px;
+  }
+
+  .find-marks__name {
+    --type-heading-size: 1.375rem;
+  }
+
+  .find-marks__hint {
+    display: block;
+  }
+}
+
+/* Without script nothing can be opened: the five stand one under another, each over its subjects */
+.find-marks__still {
+  display: none;
+}
+
+@media (scripting: none) {
+  .find-marks__row:not([hidden]) {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+  }
+
+  .find-marks__one {
+    height: auto;
+    pointer-events: none;
+  }
+
+  .find-marks__name {
+    min-height: 0;
+    max-width: none;
+    --type-heading-size: var(--type-heading-l-size);
+  }
+
+  .find-marks__row.has-open .find-marks__one:not(.is-on) .find-marks__sign {
+    opacity: 1;
+  }
+
+  .find-marks__still {
+    --type-heading-size: var(--type-statement-s-size);
+    display: flex;
+    justify-content: center;
+    color: var(--ink-2);
+  }
+
+  .find-marks__every.is-own,
+  .find-marks__every.is-in-line {
+    display: none;
+  }
+}

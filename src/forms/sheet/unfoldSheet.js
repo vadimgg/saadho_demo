@@ -299,10 +299,17 @@ export class UnfoldMotion {
     return els.map((el) => ({ el, frames: [{ opacity: getComputedStyle(el).opacity }, { opacity: 0 }], ms: pace.ms, ease: pace.css }));
   }
 
-  /* While it moves, what is scrolled out of sight stays there (the scroller lets its
-     travellers out, so it can't hold the scroll itself) */
+  /** Whether there is more on the sheet than its scroller shows. */
+  get overfull() {
+    return this.scroll.scrollHeight > this.scroll.clientHeight + 1;
+  }
+
+  /* While it moves, the scroller lets its travellers out, so it can't hold the scroll itself: what is
+     scrolled out of sight is kept there. With no travellers, more than fits is simply left in the
+     scroller, or it would lie under the foot */
   moving(on) {
     if (on === this.dialog.classList.contains('is-moving')) return;
+    if (on && this.overfull && !this.travel(this.anchor).length) return;
     if (on) this.scrolled = this.scroll.scrollTop;
     this.dialog.classList.toggle('is-moving', on);
     this.bodyContent.style.translate = on && this.scrolled ? `0 ${-this.scrolled}px` : '';
@@ -326,13 +333,20 @@ export class UnfoldMotion {
     const { button, column, touch } = anchor;
     this.dialog.classList.toggle('hp--centred', !column);
     button.classList.remove('hp-landed');
+    const byKeys = button.matches(':focus-visible');
     this.dialog.showModal();
     this.sheet = null;
     this.place();
+    this.scroll.scrollTop = 0; // where it was left last time
 
     // On touch the close control has focus until the visitor taps a field.
     const first = [...this.dialog.querySelectorAll('[data-first]')].find((el) => el.offsetParent && getComputedStyle(el).visibility === 'visible');
     if (first && !touch && matchMedia('(pointer: fine)').matches) first.focus({ preventScroll: true });
+    else if (!byKeys) {
+      // The dialog gave it the focus itself, and Safari rings it even after a mouse: given anew, without
+      this.closeButton.blur();
+      this.closeButton.focus({ preventScroll: true, focusVisible: false });
+    }
     this.dialog.getBoundingClientRect(); // get the mist's closed style before transitioning
     this.setState('opening');
 
@@ -515,7 +529,7 @@ export class UnfoldMotion {
     if (still()) return;
     // On its way from a taller sheet, what stays begins outside the scroller: let it be seen
     // (the paper's own outline still holds it), unless there is more than fits
-    this.dialog.classList.toggle('is-gliding', this.scroll.scrollHeight <= this.scroll.clientHeight + 1);
+    this.dialog.classList.toggle('is-gliding', !this.overfull);
     const pace = this.pace(name);
     const parts = this.paper(before.sheet, this.sheet, pace);
     for (const [el, was] of before.stay) {

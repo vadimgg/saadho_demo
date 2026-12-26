@@ -9,12 +9,13 @@ import './staying-bar.css';
  * changes on the sheet of subjects, and the search.
  * head:     a ref to the head's element
  * lead:     the words before it ("Talks on")
+ * sign:     a small picture before the words (decoration)
  * now, change: what is on show, and what a press does, read aloud
  * onChange: the press, given its event;  onSearch, and onNear just before it
  * Before the search it leaves room for the way through the list (TalksContext, `bar`).
  * children: what lies in the bar behind the words (decoration)
  */
-export function StayingBar({ head, lead, now, change, search, onChange, onSearch, onNear, className, children }) {
+export function StayingBar({ head, lead, sign, now, change, search, onChange, onSearch, onNear, className, children }) {
   const gone = useGoneBy(head);
   const { setBar } = useTalksContext();
   return (
@@ -22,6 +23,7 @@ export function StayingBar({ head, lead, now, change, search, onChange, onSearch
       {children}
       <div className="staying-bar__row container">
         <button type="button" className="staying-bar__now t-statement-s" aria-haspopup="dialog" aria-label={`${now}. ${change}`} onClick={onChange}>
+          {sign}
           <span>
             {lead && `${lead} `}
             <span className={lead && 'staying-bar__named'}>{now}</span>
