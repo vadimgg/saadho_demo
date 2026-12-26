@@ -35,8 +35,10 @@
   top: auto;
 }
 
-/* An open list lies over the next section's menu */
-.study-section:has([aria-expanded='true']) {
+/* An open list lies over the next section's menu. A part is lifted whole with its open list: it may
+   be a layer of its own (a line, a sticky margin), which would hold the list under what comes after */
+.study-section:has([aria-expanded='true']),
+[data-part]:has(> .study-section [aria-expanded='true']) {
   z-index: calc(var(--z-studies) + 1);
 }
 
