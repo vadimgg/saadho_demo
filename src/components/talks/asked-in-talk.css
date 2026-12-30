@@ -1,5 +1,8 @@
 /* What is asked in a talk (AskedInTalk.jsx) */
 .asked-in-talk {
+  /* At the size of what the talk tells (tokens.css) */
+  --type-body-s-size: var(--type-told-size);
+  --type-body-s-lh: var(--type-body-lh);
   /* So many lines of the first are there before the press */
   --lines: 3;
   /* Where it stands as it folds: clear of what stays at the head of the page */
@@ -9,6 +12,20 @@
 .asked-in-talk__name {
   margin-bottom: var(--section-eyebrow-gap);
   color: var(--clay-600);
+}
+
+/* In the sans and at the description's size, as on the talk's card: the serif is what it is about */
+.asked-in-talk__list .talk-question {
+  font-family: var(--font-sans);
+  font-variation-settings: normal;
+  font-size: var(--type-body-s-size);
+  line-height: var(--type-body-s-lh);
+}
+
+/* A Hindi question is in the description's face: the sans has no Devanagari, and the device's own is drawn larger */
+.asked-in-talk__list .talk-question:lang(hi) {
+  font-family: var(--font-serif);
+  font-variation-settings: var(--type-hindi-told-axes);
 }
 
 .asked-in-talk__other {
@@ -67,5 +84,18 @@
 
   .asked-in-talk__turn {
     display: none;
+  }
+}
+
+/* The full width of the box for the questions: lines fill it rather than being balanced. Justified from a tablet on;
+   on a phone, so narrow a line would open wide gaps */
+.asked-in-talk .asked-in-talk__list .talk-question {
+  text-wrap: wrap;
+}
+
+@media (min-width: 700px) {
+  .asked-in-talk .asked-in-talk__list .talk-question {
+    text-align: justify;
+    hyphens: auto;
   }
 }

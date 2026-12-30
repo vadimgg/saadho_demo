@@ -17,6 +17,25 @@
   color: var(--ink-2);
 }
 
+/* With nothing to read at its start, what stands at its end */
+.list-page__count--bare {
+  justify-content: flex-end;
+}
+
+/* …and where the films begin under a year's name, it stands on that line, at its right: its paper ends the year's thin line */
+.list-page__count--bare:has(~ .list-page__list .more-years__year:first-child > .time-head) {
+  position: relative;
+  z-index: 1;
+  margin-bottom: calc(-1 * var(--line-up, 42px));
+  pointer-events: none;
+}
+
+.list-page__count--bare:has(~ .list-page__list .more-years__year:first-child > .time-head) > .list-page__end {
+  padding-left: 8px;
+  background: linear-gradient(var(--paper), var(--paper)) center / 100% 20px no-repeat;
+  pointer-events: auto;
+}
+
 /* As the page opens (find-daybreak.css). Only its light: what opens from it is placed by the list, and lies over it */
 :where(:root[data-page-comes~='parts']:not([data-film-comes])) .list-page__count:not(:has([data-open])) {
   animation: var(--arrives-lit, comes-lit) var(--dur-slow) var(--ease-tone) var(--count-at, 0s) backwards;

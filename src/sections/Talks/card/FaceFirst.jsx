@@ -1,7 +1,6 @@
 import { useState } from 'react';
 import { BrushLine } from '#components/icons/BrushLine.jsx';
 import { useTalksContext } from '#components/talks/TalksContext.js';
-import { TalkQuestion } from '#components/talks/TalkWords.jsx';
 import { cx } from '#lib/cx.js';
 import { beginsWith, langOf } from '#lib/talks/tell.js';
 import './face-first.css';
@@ -29,7 +28,7 @@ export function FaceFirst({ face }) {
   return (
     <div className={cx('face-first', waited && 'arrive', isAll && 'is-all')} key={first}>
       <div className="face-first__says" ref={says} aria-hidden={isOpen || undefined}>
-        {questions.length ? <TalkQuestion question={first}> {readOn}</TalkQuestion> : <p className="t-body-s" lang={langOf(first)}>{first} {readOn}</p>}
+        <p className="t-body-s" lang={langOf(first)}>{first} {readOn}</p>
       </div>
       <button type="button" className="face-first__door" ref={door} inert={isOpen} hidden={isAll} aria-expanded={isOpen} onClick={turn}>
         <span className="visually-hidden">

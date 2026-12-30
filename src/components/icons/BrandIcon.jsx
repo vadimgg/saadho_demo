@@ -87,7 +87,7 @@ export const MARKS = {
     3.4,
     ['M4 12V7Q4 3 8 3H16Q21 3 21 8V16Q21 21 16 21H8Q3 21 3 16V11', 'M12 8A4 4 0 1 1 11.9 8', 'M16 6.8H18.5'],
   ],
-  // Only the playground's rows of signs show it: the site has its own icon for a link (iconSet.js)
+  // For rows of signs (talks/ShareRow.jsx, the playground's): a link elsewhere is the site's own icon (iconSet.js)
   link: [
     '0 0 20 20',
     <g key="link" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">

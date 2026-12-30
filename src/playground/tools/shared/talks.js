@@ -21,7 +21,6 @@ const FILES = import.meta.glob(
     '/content/talks/when-all-your-desires-disappear.yaml',
     '/content/talks/how-fears-impact-our-expressions.yaml',
     '/content/talks/pursuit-of-happiness.yaml',
-    '/content/talks/20-minutes-daily-with-sri-anish.yaml',
     '/content/talks/buddhi-ki-samajh-bhram-ka-doosra-naam.yaml',
     '/content/talks/is-navratri-asli-swaroop-ka-janm.yaml',
     '/content/talks/you-dont-need-to-escape-your-life.yaml',

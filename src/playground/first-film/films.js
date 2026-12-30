@@ -5,7 +5,7 @@ export const FILMS = {
   newest: talkNamed('the-mask-has-become-your-identity'),
   hindi: talkNamed('kali-maa-ki-tasveer-ghar-mein'),
   longTitle: talkNamed('bhavnaon-ka-samudra-dubane-ki-firaak-mein'),
-  noQuestions: talkNamed('20-minutes-daily-with-sri-anish'),
+  noQuestions: talkNamed('live-sunday-satsang-87'),
   longSummary: talkNamed('buddhi-ki-samajh-bhram-ka-doosra-naam'),
   noSummary: talkNamed('is-navratri-asli-swaroop-ka-janm'),
   longQuestion: talkNamed('you-dont-need-to-escape-your-life'),

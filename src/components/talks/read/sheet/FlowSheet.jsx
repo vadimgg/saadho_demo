@@ -1,8 +1,6 @@
-import { useMemo } from 'react';
 import { cx } from '#lib/cx.js';
 import { Room } from './Room.jsx';
 import { Said } from './Said.jsx';
-import { timesOf } from './timesOf.js';
 import { useFlow } from './useFlow.js';
 import './flow-sheet.css';
 
@@ -13,25 +11,22 @@ const Awaited = ({ words, isLost }) => (
   </p>
 );
 
-/** A talk so long has times like 1:02:35. */
-const HOUR = 3600;
-
 /**
  * The page's own way of reading what is said: the film in the open paper over the footer's valley, and his words running by, under it,
  * or beside it where the window is wide (flow-sheet.css). The sentence he says is lit and stays at one height; by hand one reads on.
  * Given: README.md, with what the door hands on (useReadingSheet.js);  hour: one of the evening's, at which it stands (useRoomLight.js)
- * Where something new begins its time stands with it, small; what else has one, and when: README.md, "The times"
  */
 export function FlowSheet(given) {
   const { open, along, room, list } = useFlow(given);
   const { reading, led } = open;
   const { pieces } = reading;
-  const times = useMemo(() => pieces && timesOf(pieces), [pieces]);
+  // No sign after a line to share it: the talk is shared from under the film
+  const bare = { ...reading, given: { ...reading.given, share: undefined } };
   return (
-    <Room name="flow" open={open} isAway={along.isAway} onBack={along.back} room={room} flows>
+    <Room name="flow" open={open} isAway={along.isAway} onBack={along.back} room={room} flows bar>
       {!pieces && <Awaited words={given.words} isLost={given.text.isLost} />}
       {pieces && (
-        <Said key={given.text.language} ref={list} reading={reading} isFull={along.isFree || led !== null} hasTimes times={times} className={cx('flow-sheet t-highlight', given.talk.seconds >= HOUR && 'flow-sheet--hours')} />
+        <Said key={given.text.language} ref={list} reading={bare} isFull={along.isFree || led !== null} className="flow-sheet t-highlight" />
       )}
     </Room>
   );

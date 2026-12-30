@@ -14,14 +14,14 @@ import './asked-in-talk.css';
 /**
  * What is asked in a talk: the first question, a long one cut at a few lines, and a press brings the rest of it and the
  * others. All of them are in the page from the start.
- * words: `talk` of content/site/talks.yaml
+ * words: `talk` of content/site/talks.yaml;  whole: all of them from the first, and nothing to press
  */
-export function AskedInTalk({ questions, words }) {
+export function AskedInTalk({ questions, words, whole = false }) {
   const id = useId();
   const root = useRef(null);
   const list = useRef(null);
   const button = useRef(null);
-  const [isOpen, setOpen] = useState(false);
+  const [isOpen, setOpen] = useState(whole);
   const { says, isCut } = useIsCut(questions[0], { guess: false, held: isOpen });
   const more = questions.length - 1;
   useLayoutEffect(() => arrives(root.current), []);
@@ -43,7 +43,7 @@ export function AskedInTalk({ questions, words }) {
           </li>
         ))}
       </ul>
-      {(more > 0 || isCut) && (
+      {!whole && (more > 0 || isCut) && (
         <button type="button" className="asked-in-talk__turn t-meta" ref={button} aria-expanded={isOpen} aria-controls={`${id}-list`} onClick={turn} data-yields>
           <span className="t-strong">
             <Turns is={isOpen ? 'less' : 'more'}>{isOpen ? words.askedLess : more === 0 ? words.askedWhole : more === 1 ? words.askedOne : say(words.askedMore, { n: more })}</Turns>

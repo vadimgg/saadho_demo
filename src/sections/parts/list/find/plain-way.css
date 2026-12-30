@@ -1,5 +1,5 @@
 /* The language, or the length, as plain words after their name (PlainWay.jsx). --way-name: how wide the name's
-   column is, its room included, where it stands in one with others; --way-gap: the room between two words, all of it to press */
+   column is, its room included, where it stands in one with others; --way-gap: the room between two words, all of it to press; --way-h: how high each is */
 .plain-way {
   /* The × of a chosen one has room in it */
   --word-gap: var(--way-gap, 26px);
@@ -26,7 +26,7 @@
   position: relative;
   display: flex;
   align-items: center;
-  min-height: var(--tap);
+  min-height: var(--way-h, var(--tap));
   padding-inline: calc(var(--word-gap) / 2);
   white-space: nowrap;
   transition: color var(--dur-slow) var(--ease-tone);

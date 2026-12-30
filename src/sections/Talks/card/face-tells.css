@@ -63,6 +63,31 @@
   transition: mask-size var(--dur-unfold) var(--ease-tone) var(--dur-press);
 }
 
+/* The questions come after what the talk is about, so they are its size and no larger; the sans and their sign tell them apart */
+.face-tells .face-tells__all > .talk-question {
+  font-family: var(--font-sans);
+  font-variation-settings: normal;
+  font-size: var(--type-body-s-size);
+  line-height: var(--type-body-s-lh);
+}
+
+/* A Hindi question is in the description's face: the sans has no Devanagari, and the device's own is drawn larger */
+.face-tells .face-tells__all > .talk-question:lang(hi) {
+  font-family: var(--font-serif);
+  font-variation-settings: var(--type-hindi-told-axes);
+}
+
+/* What the talk is about is in the serif, and so are its first lines on the closed card (face-first.css), for they are the same words */
+.face-tells .face-tells__all > .face-tells__said {
+  font-family: var(--font-serif);
+  font-optical-sizing: auto;
+  font-variation-settings: var(--serif-axes);
+}
+
+.face-tells .face-tells__all > .face-tells__said:lang(hi) {
+  font-variation-settings: var(--type-hindi-told-axes);
+}
+
 .face-tells__last {
   display: flex;
   flex-wrap: wrap;
@@ -72,4 +97,30 @@
 
 .face-tells__when {
   color: color-mix(in srgb, var(--ink-2) 30%, var(--ink-3));
+}
+
+/* The full width of the box for what a talk is about: lines fill it rather than being balanced. Justified from a tablet on;
+   on a phone, so narrow a line would open wide gaps */
+.face-tells .face-tells__all > .face-tells__said {
+  text-wrap: wrap;
+}
+
+@media (min-width: 700px) {
+  .face-tells .face-tells__all > .face-tells__said {
+    text-align: justify;
+    hyphens: auto;
+  }
+}
+
+/* The full width of the box for the questions: lines fill it rather than being balanced. Justified from a tablet on;
+   on a phone, so narrow a line would open wide gaps */
+.face-tells .face-tells__all > .talk-question {
+  text-wrap: wrap;
+}
+
+@media (min-width: 700px) {
+  .face-tells .face-tells__all > .talk-question {
+    text-align: justify;
+    hyphens: auto;
+  }
 }

@@ -41,7 +41,7 @@ export const talksPage = strictObject('The talks page', {
   foot: words('The foot of the list', 'onTo coming inYear bySelf began allOf came'),
   search: words(
     'The search',
-    'label placeholder placeholderShort within withinThese withinOne open stop leave begin subjects items all saidNote everywhere beyond nothing nothingIn tryOne elsewhere elsewhereOne meant orBegin failed',
+    'label placeholder placeholderShort within orChoose withinThese withinOne open stop leave begin subjects items all saidNote everywhere beyond nothing nothingIn tryOne elsewhere elsewhereOne meant orBegin failed',
   ),
   found: strictObject('Where a talk was found', {
     only: line,
@@ -57,15 +57,15 @@ export const talksPage = strictObject('The talks page', {
     }),
     groups: words('The groups of what is found', `${KINDS.join(' ')} every`),
   }),
-  card: words('The card', 'details film aboutTalk detailsOf backToFilm play open openWithQuestions asked closeFilm hi en'),
-  talk: words("The talk's page", 'back asked askedMore askedOne askedWhole askedLess save saved goOnFrom playFrom next question ask'),
+  card: words('The card', 'details film aboutTalk detailsOf backToFilm play open openWithQuestions asked closeFilm pause seek captions fullScreen exitFullScreen mute unmute hi en'),
+  talk: words("The talk's page", 'back asked askedMore askedOne askedWhole askedLess save saved goOnFrom playFrom next question askSub ask'),
   about: words('What a talk is about', 'hi en on and what'),
   next: words('What comes after a talk', 'goesOn later also alsoShorter asked fullTalk thisPart'),
   thread: words('The mala of what comes after a talk', 'own before after name'),
-  read: words('Reading what is said', 'title raw press readIn find findIn stopFinding next at none toNow readOn openAll closeAll times toPage toFilm before play pause again coming lost'),
+  read: words('Reading what is said', 'title raw press readIn find findIn stopFinding next at none toNow readOn readLess openAll closeAll times toPage toFilm before play pause again coming lost'),
   theater: words('The way into the theater', 'name goOn watch watchFrom'),
-  sharing: words('Sharing', 'share whole line begin copy copied notCopied whatsapp facebook x telegram email close'),
-  heads: words('The heads', 'title all back language length'),
+  sharing: words('Sharing', 'share whole line begin copy copied notCopied whatsapp facebook x telegram email more close'),
+  heads: words('The heads', 'title all back language length topics tags filters languageName'),
   bar: words('The bar that stays', 'subjects menu'),
   places: z
     .array(strictObject('A place', { name: line, hint: line, subjects: z.array(z.string()).min(1, 'is empty: these are the subjects that stand in the place') }))

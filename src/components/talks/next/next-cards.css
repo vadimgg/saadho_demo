@@ -1,0 +1,26 @@
+/* What comes after a talk, as the list's cards (NextCards.jsx) */
+.next-cards {
+  margin-top: var(--part-space);
+}
+
+.next-cards__name {
+  margin-bottom: var(--section-eyebrow-gap);
+  color: var(--clay-600);
+  text-align: center;
+}
+
+.talk-list.next-cards__list {
+  --talk-columns: 1;
+  row-gap: 48px;
+}
+
+.next-cards__onward {
+  margin-top: 24px;
+}
+
+@media (min-width: 700px) {
+  .talk-list.next-cards__list {
+    --talk-columns: 2;
+    column-gap: 36px;
+  }
+}

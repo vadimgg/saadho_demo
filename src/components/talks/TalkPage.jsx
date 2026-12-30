@@ -1,20 +1,20 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { arrives } from '#components/arrive/arrives.js';
 import { cx } from '#lib/cx.js';
 import { useHydrated } from '#lib/hooks.js';
 import { ArrowIcon } from '#components/icons/BrushIcons.jsx';
-import { QuestionMark } from './QuestionMark.jsx';
-import { FormButton } from '#forms/FormButton.jsx';
 import { island } from '#lib/island.jsx';
+import { isByKeys } from '#lib/links.js';
 import { lengthInWords, say, timeOf } from '#lib/talks/tell.js';
 import { isTheater, takeMarkOff } from '#lib/talks/theaterMark.js';
+import { AskGurudev } from './AskGurudev.jsx';
 import { AboutBook } from './about/AboutBook.jsx';
 import { AskedInTalk } from './AskedInTalk.jsx';
 import { Film } from './Film.jsx';
-import { NextOpens } from './next/NextOpens.jsx';
+import { NextCards } from './next/NextCards.jsx';
 import { ReadSky } from './read/ReadSky.jsx';
 import { useReading } from './read/useReading.jsx';
 import { TalksContext } from './TalksContext.js';
+import { TheaterSign } from './theater/TheaterSign.jsx';
 import { leadsBack, standOnPageOf, stepBack } from './theater/step.js';
 import { usePlaying } from './usePlaying.js';
 import { useSetting } from './useSetting.js';
@@ -51,7 +51,7 @@ export function TalkPage(props) {
   );
 }
 
-function Talk({ talk, tags, said, lines, next, fullTalk, ask, base, words, About = AboutBook, Read = ReadSky, PlayFace, Next = NextOpens, AtEnd, forNext }) {
+function Talk({ talk, tags, said, lines, next, fullTalk, ask, base, words, About = AboutBook, Read = ReadSky, PlayFace, Next = NextCards, AtEnd, forNext }) {
   // The address one came by. Later it may be the one of another talk's theater, over this page (theater/step.js)
   const hydrated = useHydrated();
   const [address, setAddress] = useState(null);
@@ -103,9 +103,15 @@ function Talk({ talk, tags, said, lines, next, fullTalk, ask, base, words, About
   const { isAlone, setAlone } = useSetting(Read);
   // The way into reading stands in what the talk is about; a design that has none, because it is on the page itself, comes after it
   const holdsRead = isRead && Boolean(Read.hasDoor);
+  const opener = useRef(null);
+  // Going into the theater is a press to play: from where the film is. Said at the press, which the player needs
+  const goIn = () => {
+    if (!playing.isOn) play(film.from);
+    else if (!playing.isPlaying) play();
+  };
   const drawRead = (Door) => (
     <div className="talk-page__read" data-part="read" data-share-in data-yields={Door ? undefined : 'small'} onPointerEnter={features.share ? near : undefined}>
-      <Read {...reading} Door={Door} PlayFace={PlayFace} opens={isTheater(address ?? '')} onClosed={takeMarkOff} onLeave={isPassing ? stepBack : undefined} talk={talk} page={{ film: screen, sill, about, isLow: staying.isLow, isAlone, setAlone }} />
+      <Read {...reading} opener={opener} onEnter={goIn} Door={Door} PlayFace={PlayFace} opens={isTheater(address ?? '')} onClosed={takeMarkOff} onLeave={isPassing ? stepBack : undefined} talk={talk} page={{ film: screen, sill, about, isLow: staying.isLow, isAlone, setAlone }} />
     </div>
   );
   const tools = { talk, share, nearShare: near };
@@ -119,6 +125,9 @@ function Talk({ talk, tags, said, lines, next, fullTalk, ask, base, words, About
       <div className="talk-page__film" id="film" ref={place} data-part="end">
         <div className="talk-page__screen" ref={screen} data-way-place>
           <Film {...film} AtEnd={AtEnd} soon="first">
+            {holdsRead && words.theater && (
+              <TheaterSign talk={talk} onPointerEnter={() => opener.current?.near()} onClick={(e) => opener.current?.open(isByKeys(e))} />
+            )}
             {!isOn && (
               <span className="talk-page__from t-meta">
                 {film.from > 0 ? say(isAt ? words.talk.playFrom : words.talk.goOnFrom, { time: timeOf(film.from) }) : lengthInWords(talk.seconds, words.list)}
@@ -135,7 +144,7 @@ function Talk({ talk, tags, said, lines, next, fullTalk, ask, base, words, About
         {isRead && !holdsRead && drawRead()}
         {talk.questions && (
           <div className="talk-page__asked" hidden={isAlone}>
-            <AskedInTalk questions={talk.questions} words={words.talk} />
+            <AskedInTalk questions={talk.questions} words={words.talk} whole />
           </div>
         )}
       </div>
@@ -144,13 +153,7 @@ function Talk({ talk, tags, said, lines, next, fullTalk, ask, base, words, About
           <Next {...given} />
         </div>
       )}
-      {ask && (
-        <section className="talk-page__ask" ref={arrives} hidden={isAlone}>
-          <QuestionMark invitation />
-          <h2 className="t-heading">{words.talk.question}</h2>
-          <FormButton form={ask} label={words.talk.ask} />
-        </section>
-      )}
+      {ask && <AskGurudev words={words.talk} form={ask} hidden={isAlone} />}
       {panel(playing.second)}
     </article>
   );

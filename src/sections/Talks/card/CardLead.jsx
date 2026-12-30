@@ -1,8 +1,9 @@
 import { memo } from 'react';
-import { FaceCard, FaceTitle } from './FaceCard.jsx';
+import { FaceCard } from './FaceCard.jsx';
 import { FaceRises } from './FaceRises.jsx';
-import { FaceSays } from './FaceSays.jsx';
+import { FaceFirst } from './FaceFirst.jsx';
 import { FaceTells } from './FaceTells.jsx';
+import { CardHead } from './CardHead.jsx';
 import { useFace } from './useFace.js';
 import { useWayOn } from './useWayOn.jsx';
 import './card-lead.css';
@@ -15,14 +16,14 @@ import './card-lead.css';
  */
 export const CardLead = memo(function CardLead({ soon, ...props }) {
   const face = useFace(props);
-  const { way, theater, ...given } = useWayOn(face, { isNamed: true });
+  const { theater, ...given } = useWayOn(face, { isNamed: true });
   return (
     <FaceCard design="lead" face={face} soon={soon} {...given}>
-      <FaceRises face={face} shut={<FaceSays face={face} way={way} />} tells={{ hasBegun: true }}>
-        <FaceTitle talk={face.talk} role="t-heading" />
+      <FaceRises face={face} shut={<FaceFirst face={face} />} tells={{ hasBegun: true, dated: false, subjects: false }}>
+        <CardHead talk={face.talk} role="t-heading" />
       </FaceRises>
       <div className="card-lead__on" inert={!face.isOpen}>
-        <FaceTells face={face} goesOn ref={face.onward} />
+        <FaceTells face={face} goesOn dated={false} subjects={false} ref={face.onward} />
       </div>
       {theater}
     </FaceCard>

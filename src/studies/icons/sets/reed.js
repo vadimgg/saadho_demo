@@ -1,9 +1,9 @@
 import * as brush from '#components/icons/brushDrawings.js';
 import { CLAY, group, laid } from '#components/icons/strokes.js';
 import { ReedCircle } from './circles.jsx';
-import { across, answer, like, networksBy, paint, playOf, slide, whenOn } from './hands.js';
+import { across, answer, like, networksBy, paint, playOf, slide, whenOn } from '#components/icons/stamp/hands.js';
 import { reedHairs, reedStroke } from './nib.js';
-import { profileOf, quotationOf, rowDotOf, shareSignOf, stepsOf } from './signs.jsx';
+import { profileOf, quotationOf, rowDotOf, shareSignOf, stepsOf } from '#components/icons/stamp/signs.jsx';
 
 const reed = (d, name) => reedStroke(d, { name });
 const fine = (d, name) => reedStroke(d, { name, nib: 0.95, least: 0.8 });

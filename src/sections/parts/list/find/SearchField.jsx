@@ -7,6 +7,7 @@ import './search-field.css';
  * The field that searches the talks. What it finds is the page's to show.
  * words, search, subject, choose: the head's own (README.md)
  * open:     it is being searched with: the subject on show stands in it, and can be taken off
+ * stands:   the subject stands in it at rest too, in the same place, and the placeholder is the one given
  * line:     no box, only the brush's line under it
  * bare:     only what is written: the line and the signs at its ends are the head's own. It leaves room for the
  *           magnifier, and the subject on show stands after the words, which so never move
@@ -17,10 +18,10 @@ import './search-field.css';
  * onClose:  its × was pressed, or Escape
  * ref:      the input
  */
-export function SearchField({ words, search, subject, choose, open, line, bare, large, placeholder, stops = true, onOpen, onClose, className, ref }) {
+export function SearchField({ words, search, subject, choose, open, stands, line, bare, large, placeholder, stops = true, onOpen, onClose, className, ref }) {
   const id = useId();
   const say = words.search;
-  const within = open && subject && (
+  const within = (open || stands) && subject && (
     <button
       type="button"
       className="search-field__within t-body-s"
@@ -57,7 +58,7 @@ export function SearchField({ words, search, subject, choose, open, line, bare, 
         autoComplete="off"
         // Hindi in English letters is no mistake
         spellCheck={false}
-        placeholder={open && subject ? say.within : (placeholder ?? say.placeholder)}
+        placeholder={open && subject && !stands ? say.within : (placeholder ?? say.placeholder)}
         value={search.q ?? ''}
         onChange={(e) => search.type(e.target.value)}
         onClick={onOpen}

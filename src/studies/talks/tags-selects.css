@@ -1,0 +1,59 @@
+/* One quiet line of dropdowns: Filters, language, topics, tags, length (TagsSelects.jsx) */
+.tags-selects {
+  --field-w: 168px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: center;
+  gap: 4px 28px;
+  /* The head is centred; what is chosen in a dropdown is not */
+  text-align: start;
+}
+
+.tags-selects .filter-dropdown {
+  width: var(--field-w);
+}
+
+/* In the line each has the brush's thin line under it: grey, clay when chosen or open */
+.tags-selects .filter-dropdown__button {
+  border-bottom: 1px solid color-mix(in srgb, var(--ink-3) 45%, transparent);
+}
+
+:is(.is-set, .is-open) > .filter-dropdown__button {
+  border-bottom-color: var(--clay-600);
+}
+
+@media (hover: hover) {
+  .tags-selects .filter-dropdown__button:enabled:hover {
+    border-bottom-color: var(--clay-600);
+  }
+}
+
+/* The head's tags are a layer of their own (they slide in): lifted, so an open sheet is over the talks under it */
+.has-selects .find-daybreak__tags {
+  position: relative;
+  z-index: var(--z-studies);
+}
+
+/* The tags of the open topic, under the line: a little apart from it */
+.tags-selects__tags {
+  margin-top: 6px;
+}
+
+/* The language is in the line: the count's line has no word for it */
+.has-selects [data-part='filters'] {
+  display: none;
+}
+
+/* A phone: two columns of dropdowns */
+@media (max-width: 599px) {
+  .tags-selects {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 2px 20px;
+  }
+
+  .tags-selects .filter-dropdown {
+    width: auto;
+  }
+}

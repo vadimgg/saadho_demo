@@ -60,20 +60,20 @@ subjects:
   # On a phone, before the subjects of one: every talk in it. Its name is read out
   all: All
   saved: Talks you saved
-  language: Spoken in
-  length: Minutes
+  language: Language
+  length: Duration
   any: Any
   hi: हिन्दी
   en: English
-  short: Under 10
-  medium: 10–30
-  long: Over 30
+  short: <10 min
+  medium: 10–30 min
+  long: 30+ min
   show: Show {n} talks
   showOne: Show 1 talk
   close: Close
 
 list:
-  count: "{n} talks, newest first"
+  count: Newest first
   one: 1 talk
   # Drafts: the same with a subject chosen, where the head goes on saying "Talks" (src/sections/parts/list/find/TagsBeads.jsx)
   countOn: "{n} talks on {subject}"
@@ -133,6 +133,8 @@ search:
   # The same beside the magnifier, where a phone has less room
   placeholderShort: English or हिन्दी
   within: Search in it
+  # One box for the search and the subjects (src/sections/parts/list/find/SearchOneBox.jsx)
+  orChoose: Search or choose a subject
   # Drafts: the same, where what is chosen is lit right under the field (src/sections/parts/list/find/TagsBeads.jsx)
   withinThese: Search in these {n} talks
   withinOne: Search in this one talk
@@ -241,6 +243,14 @@ card:
   openWithQuestions: Open the talk, with all {n} questions
   asked: Asked
   closeFilm: Close the film
+  # Read aloud, on the film's own controls
+  pause: Pause
+  seek: Where in the talk
+  captions: Subtitles
+  fullScreen: Full screen
+  exitFullScreen: Leave full screen
+  mute: Mute
+  unmute: Sound on
   hi: Hindi
   en: English
 
@@ -256,8 +266,9 @@ talk:
   saved: Saved
   goOnFrom: Go on from {time}
   playFrom: Play from {time}
-  next: Close to this talk
-  question: A question of your own?
+  next: More on This Topic
+  question: Carrying a question? Bring it to Gurudev
+  askSub: Every sincere question is a knock on the inner door. Bring yours, and let Satsang open it.
   ask: Ask Gurudev
 
 # What a talk is about, under its film, for the designs being tried (src/studies/talk/about). Drafts
@@ -296,7 +307,7 @@ thread:
 
 # Reading what is said, beside the film (the feature "read")
 read:
-  title: Read what is said
+  title: Play with subtitles
   # Where the words are a machine's (state: raw in the transcript)
   raw: Written down by machine, so a word may be misheard.
   press: Press a line to hear it.
@@ -314,6 +325,7 @@ read:
   # Drafts, for the ways of reading being tried (src/studies/talk): all of a long text; its passages, and how
   # often a word is said in one; read aloud, the way out of the film and the words alone
   readOn: Read on
+  readLess: Read less
   openAll: Open all of it
   closeAll: Close them
   times: "{n} times"
@@ -357,6 +369,7 @@ sharing:
   x: X
   telegram: Telegram
   email: Email
+  more: More apps
   # Read aloud
   close: Close
 
@@ -368,8 +381,14 @@ heads:
   # Read aloud, before the name of what a press leads back to
   back: Back to
   # The quiet line that opens them: "Language, length"
-  language: language
-  length: length
+  language: Language
+  length: Duration
+  # The names of the rows of the filter that has them together (TagsFilter)
+  topics: All subjects
+  tags: Tags
+  # The names of the selects (TagsSelects): the group, and the language's
+  filters: Filters
+  languageName: Language
 
 # The bar that stays, in the header's line (src/studies/talks/BarHeader.jsx)
 bar:

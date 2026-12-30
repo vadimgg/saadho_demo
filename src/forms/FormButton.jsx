@@ -35,8 +35,9 @@ const KINDS = {
  * onActiveChange: called with true as the panel starts to open and false as it starts to close, for a
  *         scene that changes with it (PageHero's words dissolve)
  * id:     the panel's id, when something outside must know it
+ * className: a variant of the button's look (button.css)
  */
-export function FormButton({ form, label, when, link, column, onActiveChange, id }) {
+export function FormButton({ form, label, when, link, column, onActiveChange, id, className }) {
   const ownId = useId();
   const panelId = id ?? `${form.name}-panel${ownId}`;
   const { panel, button } = KINDS[form.kind];
@@ -90,12 +91,13 @@ export function FormButton({ form, label, when, link, column, onActiveChange, id
   return (
     <>
       {link && state === 'closed' ? (
-        <Button {...button} ref={place} href={link.href}>
+        <Button {...button} className={className} ref={place} href={link.href}>
           {link.label}
         </Button>
       ) : (
         <Button
           {...button}
+          className={className}
           ref={place}
           labelRef={words}
           lineRef={line}

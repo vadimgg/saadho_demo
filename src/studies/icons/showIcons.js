@@ -9,11 +9,13 @@ import { OWN_SET, setNamed } from './sets.js';
   there does for the whole site. What a set hasn't stays the site's. Only for the studies and the playground.
 */
 
-const SITE = { ...MORE, ...setNamed(OWN_SET).drawings };
+const SITE = { ...MORE, ...ICON_SET };
 
 const SVG = 'http://www.w3.org/2000/svg';
 
-export function showIcons({ drawings } = setNamed(OWN_SET)) {
+export function showIcons({ name, drawings } = setNamed(OWN_SET)) {
+  // So that a set's own sheet (sets/*.css) can dress what its drawings lie on
+  document.documentElement.dataset.iconSet = name;
   const defs = document.querySelector('.icon-sheet defs');
   for (const [use, own] of Object.entries(SITE)) {
     const drawing = drawings[use] ?? own;

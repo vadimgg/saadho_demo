@@ -250,6 +250,11 @@
   border-radius: 2px;
 }
 
+/* In rust, where the words are the page's one thing to do (a talk's question) */
+.btn--text.btn--clay {
+  color: var(--clay-600);
+}
+
 /* A finger-sized target (44px tall), wider than the words and their line, which stay as drawn */
 .btn--text::after {
   content: '';

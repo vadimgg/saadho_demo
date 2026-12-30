@@ -4,50 +4,42 @@
   --film-under: 184px;
   --film-keeps: 46svh;
   --page-least: 640px;
-  --words-w: 100%;
+  /* As wide as the film over it, also where a low window draws that narrower than the page */
+  --words-w: min(100%, var(--film-fit));
   --part-space: 52px;
 }
 
 .about-book {
-  /* A line that holds what is pressed: as high as a finger */
-  --foot: 44px;
-  /* So many lines are kept for the sentence: on a phone hardly one in three hundred is longer, and that one is cut */
-  --lines: 3;
-  /* How far under the middle of a line its letters stand, by their size: the serif's, the sans's */
-  --serif-foot: 0.434;
-  --sans-foot: 0.407;
-  /* Words come into the light once their place has all but unfolded: no line is seen cut */
-  --unfolded: max(var(--dur), var(--dur-unfold) * 0.7 * var(--motion));
-  /* …and the place of the others begins to fold so far on its way */
-  --waits: 0.5;
+  /* What it tells and what is asked, at one size (tokens.css) */
+  --type-body-s-size: var(--type-told-size);
+  --type-body-s-lh: var(--type-body-lh);
   padding-top: 24px;
   /* The words at its foot stand in the middle of that line: what is under them is as far from them as from any other words */
   margin-bottom: -10px;
 }
 
-/* ---------- What it is called, its day, its subjects ---------- */
-.about-book__head {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  column-gap: 20px;
+/* ---------- Its subjects, what it is called, its day ---------- */
+.about-book__row {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
 }
 
-.about-book__names,
-.about-book__day {
-  grid-column: 1 / -1;
+.about-book__names {
+  flex: 1;
+  min-width: 0;
 }
 
+/* One step for its lines in either script, as on the card: Hindi's need more */
 .about-book__title {
-  transition: color var(--dur-slow) var(--ease-tone);
-}
-
-/* His words lead */
-.is-speaking .about-book__title {
-  color: var(--ink-2);
+  --type-highlight-lh: 1.36;
+  text-wrap: balance;
 }
 
 .about-book__title:lang(hi) {
-  line-height: var(--type-hindi-line-lh);
+  --type-highlight-lh: 1.4;
+  font-size: calc(var(--type-highlight-size) * var(--type-hindi-title-scale));
+  font-variation-settings: var(--type-hindi-title-axes);
 }
 
 .about-book__subtitle {
@@ -55,26 +47,13 @@
   color: var(--ink-2);
 }
 
+/* The eyebrow's size, in rust, as the subjects over the title are */
 .about-book__day {
   margin-top: var(--line-gap);
-  color: var(--ink-2);
-}
-
-.about-book__subjects {
-  align-self: center;
-  padding-block: 6px;
-  color: var(--ink-3);
-}
-
-.about-book__dot {
-  display: none;
-}
-
-.about-book__rule {
-  width: 100%;
-  height: 5px;
-  margin-block: 4px 14px;
-  color: var(--line-strong);
+  font-size: var(--type-label-size);
+  font-weight: var(--type-label-weight);
+  line-height: var(--type-label-lh);
+  color: var(--clay-600);
 }
 
 /* As the page opens they come one after another, at its times (talk-page.css). Each by itself, and nothing that holds the door: that
@@ -83,7 +62,7 @@
   animation: var(--arrives-focus, none) var(--dur-bloom) var(--ease-calm) var(--title-at, 0s) backwards;
 }
 
-.about-book :is(.about-book__subtitle, .about-book__day, .about-book__subjects, .about-book__tools, .about-book__rule, .about-book__told, .book-door__place, .book-door__foot) {
+.about-book :is(.subjects-eyebrow, .about-book__subtitle, .about-book__day, .about-book__tools, .about-book__told) {
   animation: var(--arrives, none) var(--dur-slow) var(--ease-calm) var(--book-at, var(--day-at, 0s)) backwards;
 }
 
@@ -91,268 +70,46 @@
   --book-at: var(--tools-at);
 }
 
-.about-book__rule,
-.about-book__told,
-.book-door__place {
+.about-book__told {
   --book-at: var(--told-at);
 }
 
-.book-door__foot {
-  --book-at: var(--door-at);
-}
-
-/* ---------- The words ----------
-   What the talk is about, and his words, begin in one place. As he begins the light of the one goes before that of the
-   other comes, and the place has the height of the one that comes: it unfolds at once and the other folds after it, so
-   the foot goes one way, once. Reduced motion: the height changes at once, and only the light is seen to */
+/* ---------- What it is about ---------- */
 .about-book__words {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-}
-
-.about-book__words > * {
-  grid-area: 1 / 1;
+  margin-top: 12px;
 }
 
 .about-book__told {
-  align-self: start;
-  max-width: var(--measure);
   margin-bottom: 10px;
   color: var(--ink-2);
 }
 
-.has-door .about-book__told {
-  margin-bottom: var(--foot);
+.about-book__told > p {
+  font-family: var(--font-serif);
+  font-optical-sizing: auto;
+  font-variation-settings: var(--serif-axes);
 }
 
-.about-book__told,
-.book-door__place {
-  display: grid;
-  grid-template: 1fr / minmax(0, 1fr);
-  transition: grid-template-rows calc(var(--dur-unfold) * var(--motion)) var(--ease-unfold);
+.about-book__told > p:lang(hi) {
+  font-variation-settings: var(--type-hindi-told-axes);
 }
 
-.about-book__told > *,
-.book-door__place > * {
-  min-height: 0;
-  overflow: clip;
-  transition: opacity var(--dur-slow) var(--ease-tone) var(--unfolded);
+/* Save and Share beside the title's first line, the last at the leaf's edge; a finger's size without pushing what follows */
+.about-book__tools {
+  gap: 0;
+  margin: -8px -12px -8px 0;
 }
 
-.is-his .about-book__told,
-.about-book:not(.is-his) .book-door__place {
-  grid-template-rows: 0fr;
-  transition-delay: calc(var(--dur-unfold) * var(--waits) * var(--motion));
-}
-
-.is-his .about-book__told > *,
-.about-book:not(.is-his) .book-door__place > * {
-  visibility: hidden;
-  opacity: 0;
-  transition:
-    opacity var(--dur) var(--ease-tone),
-    visibility 0s var(--dur);
-}
-
-/* It lies over what the talk is about, whose words can be marked through it */
-.book-door {
-  display: grid;
-  grid-template: 1fr auto / minmax(0, 1fr);
-  pointer-events: none;
-  transition: opacity var(--dur-slow) var(--ease-tone);
-}
-
-.book-door.is-gone {
-  opacity: 0;
-}
-
-.book-door__foot {
-  position: relative;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  min-height: var(--foot);
-}
-
-.book-door__foot > button {
-  pointer-events: auto;
-}
-
-/* The sentence is pressed with the button (door-button.css), and with it all the room it stands in */
-.is-his .book-door {
-  position: relative;
-}
-
-.is-his .book-door__foot {
-  position: static;
-}
-
-.book-door__time {
-  --ornament: 12px;
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  color: var(--ink-3);
-  font-variant-numeric: tabular-nums;
-  opacity: 0;
-  transition: opacity var(--dur) var(--ease-tone);
-}
-
-.is-speaking .book-door__time {
-  opacity: 1;
-  transition: opacity var(--dur-slow) var(--ease-tone) var(--unfolded);
-}
-
-@media (max-width: 699px) {
-  .about-book {
-    --type-title-s-size: var(--type-heading-l-size);
-    --type-title-s-lh: var(--type-heading-l-lh);
-  }
-}
-
-@media (max-width: 539px) {
-  .about-book {
-    --lines: 4;
-  }
-}
-
-@media (max-width: 439px) {
-  .about-book {
-    --lines: 5;
-  }
-}
-
-@media (max-width: 479px) {
-  /* As far out as the words over them */
-  .about-book__tools {
-    gap: 0;
-    margin-right: -12px;
-  }
-}
-
-/* ---------- With room ----------
-   Three lines, and at the other edge what is pressed: the title; its day and subjects, with Save and Share; the words, with the
-   way into reading */
 @media (min-width: 700px) {
   /* Two lines of what it is about stand clear of the circle that stands out of the bottom bar */
   :root[data-nav-layout='compact'] .about-book-page {
     --film-under: 204px;
   }
-
-  .about-book {
-    /* Where the letters of such a line stand */
-    --stand: calc(var(--foot) / 2 + var(--type-meta-size) * var(--sans-foot));
-    /* What the way in takes at the other edge, with the room before it */
-    --hand: 178px;
-    /* Both are often as high as each other here: the one has to be there before the other goes, or the foot would dip */
-    --waits: 0.75;
-    --title-least: var(--type-heading-l-size);
-    --title-most: var(--type-title-s-size);
-    margin-bottom: 0;
-  }
-
-  .about-book__head {
-    grid-template-columns: auto minmax(0, 1fr) auto;
-    column-gap: 0;
-  }
-
-  .about-book__names {
-    grid-column: 1 / -1;
-    container-type: inline-size;
-  }
-
-  /* As large as it can be on one line. A letter is so wide, by the title's size, in all but one title in a hundred; one that is
-     longer stands on two lines, in the smaller size */
-  .about-book__title {
-    --type-title-s-size: clamp(var(--title-least), 100cqi / (var(--book-letters) * 0.515), var(--title-most));
-  }
-
-  .about-book__subtitle {
-    margin-top: 4px;
-  }
-
-  .about-book__day {
-    grid-column: 1;
-    margin-right: 0.2em;
-  }
-
-  .about-book__dot {
-    display: inline;
-  }
-
-  .about-book__day,
-  .about-book__subjects {
-    align-self: start;
-    margin-top: calc(var(--stand) - var(--type-meta-size) * (var(--type-meta-lh) / 2 + var(--sans-foot)));
-    padding-block: 0;
-  }
-
-  /* Its sign stands over the first letter of what is pressed under it, as its last word does over the arrow */
-  .about-book__tools {
-    align-self: start;
-    gap: 15px;
-    margin-left: 28px;
-  }
-
-  .about-book__rule {
-    display: none;
-  }
-
-  .about-book__told,
-  .has-door .about-book__told {
-    max-width: none;
-    margin-bottom: 0;
-  }
-
-  .about-book__told > p {
-    max-width: var(--measure);
-    padding-top: calc(var(--stand) - var(--type-body-size) * (var(--type-body-lh) / 2 + var(--sans-foot)));
-  }
-
-  .has-door .about-book__told > p {
-    max-width: min(var(--measure), 100% - var(--hand));
-  }
-
-  .book-door {
-    grid-template: auto / minmax(0, 1fr) auto;
-    column-gap: 40px;
-    align-items: start;
-  }
-
-  .book-door__said {
-    /* No sentence is longer than its lines: they may be as long as one another */
-    --said-box: block;
-    --said-wrap: balance;
-    /* As long as the lines of what it is about, not by its own larger letters */
-    max-width: calc(34 * var(--type-body-size));
-    box-sizing: content-box;
-    padding-top: calc(var(--stand) - var(--type-highlight-size) * (var(--type-highlight-lh) / 2 + var(--serif-foot)));
-  }
-
-  /* The time hangs under it, beside a sentence that is higher */
-  .book-door__foot {
-    display: grid;
-    gap: 0;
-    justify-items: end;
-    height: var(--foot);
-  }
 }
 
-@media (min-width: 700px) and (max-width: 819px) {
-  .about-book {
-    --lines: 4;
-  }
-}
-
-/* A low window has more to gain from a title on one line than from its size */
 @media (min-width: 700px) and (max-height: 769px) {
   .about-book-page {
     --film-under: 192px;
-  }
-
-  .about-book {
-    --title-least: var(--type-heading-size);
   }
 }
 
@@ -362,19 +119,20 @@
     display: block;
   }
 
-  .about-book__rule {
-    display: none;
-  }
-
   .about-book__told {
     margin-block: 14px 10px;
   }
+}
 
-  .has-door .about-book__told {
-    margin-bottom: var(--foot);
-  }
+/* The full width of the box for what a talk is about: lines fill it rather than being balanced. Justified from a tablet on;
+   on a phone, so narrow a line would open wide gaps */
+.about-book .about-book__told > p {
+  text-wrap: wrap;
+}
 
-  .has-door .about-book__told > p {
-    max-width: var(--measure);
+@media (min-width: 700px) {
+  .about-book .about-book__told > p {
+    text-align: justify;
+    hyphens: auto;
   }
 }

@@ -1,7 +1,7 @@
 # What comes after a talk: what a design is given
 
 At the end of a talk's own page (`../TalkPage.jsx`), after its questions, stands what leads on to another: `next`. A design
-of it is one React component. The page's own is `NextOpens.jsx`: the rows of the talks' list that open where they stand
+of it is one React component. The page's own is `NextCards.jsx`: the list's own cards. The study `opens`, `NextOpens.jsx`, has the rows of the talks' list that open where they stand
 (`../rows/TalkOpening.jsx`), the same component here and there; an article's page ends in the same rows (`#components/rows`, filled by `../../articles/ArticleOpening.jsx`). An open row leads into the theater too (`../rows/useRowWay.jsx`), which lies over this page: the page's
 own film has stopped by then, for one plays at a time, and `×` brings back the row, its video going on.
 

@@ -1,8 +1,8 @@
 import * as brush from '#components/icons/brushDrawings.js';
 import { GOLD, group, hair, laid } from '#components/icons/strokes.js';
 import { BeadCircle } from './circles.jsx';
-import { across, answer, bead, dot, like, line, networksBy, paint, playOf, slide, whenOn } from './hands.js';
-import { profileOf, quotationOf, rowDotOf, shareSignOf, stepsOf } from './signs.jsx';
+import { across, answer, bead, dot, like, line, networksBy, paint, playOf, slide, whenOn } from '#components/icons/stamp/hands.js';
+import { profileOf, quotationOf, rowDotOf, shareSignOf, stepsOf } from '#components/icons/stamp/signs.jsx';
 
 /** A smooth, round thread. */
 const thread = (d, name) => line(d, { width: 2.8, name });

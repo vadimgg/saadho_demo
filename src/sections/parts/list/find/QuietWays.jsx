@@ -12,11 +12,9 @@ import { Ways } from './Ways.jsx';
 import './quiet-ways.css';
 
 /**
- * The language and the length, seldom wanted, behind one quiet word at the end of the count's line.
- * Pressed, the word becomes the head of a paper that grows out of it, down and to the left over the list, and folds back into
- * it: by the word again, Esc, a press beside it, or as one scrolls on. The word stays where it is. Once something is set, that is the word.
- * On a phone the paper is as wide as the list, and all of the line is its head: what else of that is still to be read has the class
- * `quiet-ways-beside` (ListPage.jsx).
+ * The language and the length, behind their two names at the end of the count's line.
+ * Pressed, they become the head of a small paper that grows out of it, down and to the left over the list, and folds back into
+ * it: by the words again, Esc, a press beside it, or as one scrolls on. Once something is set, what is set stands there instead.
  * Before it, the reader's own list, once there is one.
  * words, saved, ways, choose: the head's own (README.md)
  */
@@ -44,6 +42,7 @@ export function QuietWays({ words, saved, ways, choose }) {
           {ways.map((way, i) => (
             <div key={way.key} className="quiet-ways__row" style={{ '--nth': i }}>
               <Ways
+                plain
                 ways={[way]}
                 choose={(change) => {
                   // The list may begin anew: that is no scrolling on

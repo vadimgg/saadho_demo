@@ -659,3 +659,77 @@
     height: var(--film-h);
   }
 }
+
+/* ---------- With the film's own controls (Room.jsx, `bar`) ----------
+   They have the row's upper line to themselves; what is for the film and for the words stands on the line under them */
+.reading-sky.reading-sky--bar {
+  --row: 96px;
+  --hold-w: 0px;
+  --ring-w: 0px;
+}
+
+.reading-sky--bar .reading-sky__row {
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: var(--tap) var(--tap);
+  align-content: center;
+  row-gap: 4px;
+}
+
+/* Here it is glass: the evening is seen through it */
+.reading-sky__bar {
+  --film-bar-ground: color-mix(in srgb, var(--quiet) 14%, transparent);
+  --film-bar-edges: inset 0 1px 0 rgba(255, 240, 215, 0.12);
+  --film-bar-ink: var(--sign);
+  --film-bar-rest: color-mix(in srgb, var(--quiet) 45%, transparent);
+  --film-bar-quiet: var(--quiet);
+  /* By evening the clay is the sign's gold here (skies.css): the play button keeps its rust, a step lighter against the dark,
+     or it and its bead are one yellow */
+  --stamp-clay: var(--clay-500);
+}
+
+/* The languages it can be read in, each by its name, the one being read underlined */
+.reading-sky__tongues {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.reading-sky__tongues > .t-meta {
+  color: var(--quiet);
+}
+
+.reading-sky__tongues button[aria-pressed='true'] {
+  --reading-sky-near: 1;
+  text-decoration: underline;
+  text-underline-offset: 6px;
+}
+
+@container (width < 260px) {
+  .reading-sky__tongues > .t-meta {
+    display: none;
+  }
+}
+
+/* Where the film goes from edge to edge, so do they */
+@media (max-width: 599px) {
+  .reading-sky__bar {
+    --film-bar-corners: 0;
+    margin-inline: calc((100% - 100vw) / 2);
+  }
+}
+
+.reading-sky__under {
+  display: flex;
+  align-items: center;
+}
+
+/* The words' signs and the field that finds are on that lower line (beside the film they are placed by the design) */
+.reading-sky--bar :is(.reading-sky__for-words, .reading-sky__field) {
+  align-self: end;
+  margin-bottom: 0;
+}
+
+/* Two names are wider than one: they stay within the row (the rule for a short side, above, lets one name out) */
+.reading-sky .reading-sky__for-words .reading-sky__tongues {
+  margin-right: 0;
+}

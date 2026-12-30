@@ -1,0 +1,35 @@
+/* A talk's subjects over its title (SubjectsEyebrow.jsx). The eyebrow's size, in sentence case as the pills on a film are */
+.subjects-eyebrow {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 0.7em;
+  margin-bottom: 8px;
+  font-size: var(--type-label-size);
+  font-weight: var(--type-label-weight);
+  line-height: var(--type-label-lh);
+}
+
+.subjects-eyebrow a {
+  position: relative;
+  color: var(--clay-600);
+}
+
+/* A comma after each but the last, so they read as one line */
+.subjects-eyebrow a:not(:last-child)::before {
+  content: ',';
+  position: absolute;
+  left: 100%;
+}
+
+/* A finger's room round each. They lie close over the title, so it goes up and not onto that */
+.subjects-eyebrow a::after {
+  content: '';
+  position: absolute;
+  inset: -11px -6px -5px;
+}
+
+@media (hover: hover) {
+  .subjects-eyebrow a:hover {
+    color: var(--clay-700);
+  }
+}

@@ -65,10 +65,9 @@ something. `src/components/talks/talk-list.css` names them; `FindCorner` uses th
   everything). A topic that no place names stands in the first.
 - `TopBar`: the way back and the search, over what is open; given children, its name between them.
   `SubjectWords`: subjects as words in a picture. `EveryWord`: "Every subject", to be pressed.
-- `QuietWays`, given to `list(…)`: "Language, length", and the reader's saved talks (`SavedWord`), on the count's line. The
+- `QuietWays`, given to `list(…)`: the two names, language and duration, and the reader's saved talks (`SavedWord`), on the count's line. The
   word becomes the head of a paper that grows out of it over the list, and folds back into it (`useGrowsFromWord` has the numbers, quiet-ways.css the
-  movement: one clip, and a shadow scaled with it). On a phone that is as wide as the list, the nearest positioned element, and what else is to be
-  read on the line has the class `quiet-ways-beside`.
+  movement: one clip, and a shadow scaled with it).
 - `Ways`: the language and the length, a row of a few words each. One light lies behind the chosen word and glides to the next (`useLightGlides`), here and in the pill.
 - `Ways` with `plain`: the language and the length as plain words, nothing marked while nothing is chosen (`PlainWay`). `--way-gap` is the
   room between two words, `--way-name` the width of a name that stands in a column.
@@ -241,6 +240,8 @@ design isn't listed there.
   and `--sink` glide, by `--sky`; the search itself is the design's to move, by `translate`. With reduced motion what `--lift` lifts stands there at once,
   for the room it opens is needed: a design's own `translate` for it isn't multiplied by `--motion`.
 - On a phone "Subjects" and "Talks" are no headings over what is found (`data-found="plain"`), so talks are to be seen over the keyboard.
+
+`SearchOneBox.jsx`, the talks’ own `Search`: SearchRise as one box for both. Pressed, the subjects open under it in SearchFiltered’s sheet, and one can write; a chosen subject stands in the pill with its ×.
 
 ## The bar that stays: `bar`
 

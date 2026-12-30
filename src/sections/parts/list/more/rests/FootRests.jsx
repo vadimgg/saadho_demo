@@ -125,9 +125,6 @@ export function FootRests({ bySelf, preload, ...way }) {
             {next && <span className="foot-rests__name t-display" data-becomes="name">{nameOf(next.time)}</span>}
             {!next && <span className="t-heading-l"><SwapWords words={words.list.more} others={words.foot.coming} isOther={isComing} centred /></span>}
             <span className="foot-rests__rule" data-becomes="rule"><Ornament name="rule-l" stretch /></span>
-            <span className="foot-rests__count t-meta">
-              {!next ? say(words.list.shown, { n: end, all: total }) : next.begins ? say(words.more.items, { n: year.count }) : say(words.foot.inYear, { n: end - year.at, all: year.count, year: year.key })}
-            </span>
           </button>
           {next && <YearsRow {...{ times, words }} link={goes} here={year.key} className="foot-rests__years" />}
           {next && <MonthsRow year={year} after={next.month} words={words} link={goes} className="foot-rests__months" />}

@@ -55,7 +55,9 @@ let dropOther = null;
  *   holdBack(is) held back it may be asked to play, and gets as far as it can without being heard; it begins once it is let go
  *   isPlaying()  whether it plays right now
  *   stop()       takes the player away, and what lies on its still after its end
- *   subtitles(shown)  false: YouTube's own subtitles are kept off the film, true: they are as its viewer has them
+ *   subtitles(shown)  false: subtitles are kept off the film, true: they are as asked by captions()
+ *   watch(hear)  hear(said) with all it tells, as it tells; returns how to stop
+ *   seek(second) takes it there, playing or paused;  mute(is): its sound off or on;  captions(language): its subtitles in it, null: none
  *   frame        the <iframe>'s props, once it is to be there
  */
 export function useFilm({ talk, onTime, onEnd }) {
@@ -77,10 +79,15 @@ export function useFilm({ talk, onTime, onEnd }) {
   // Its page has come;  the last press found it listening
   const isLoaded = useRef(false);
   const wasReached = useRef(false);
-  const isBare = useRef(false);
+  // Subtitles are off until its viewer asks by our own control, which then says truly what is seen
+  const isBare = useRef(true);
+  const wantsTitles = useRef(false);
+  const [isTitled, setTitled] = useState(false);
   const tries = useRef([]);
   const waits = useRef(null);
   const tell = useRef({});
+  // Who is told all it says (the controls)
+  const watchers = useRef(new Set());
   useEffect(() => {
     tell.current = { onTime, onEnd };
   });
@@ -208,10 +215,28 @@ export function useFilm({ talk, onTime, onEnd }) {
   // player doesn't hear: so it is told again with every time it tells (below)
   const subtitles = useCallback(
     (shown) => {
-      isBare.current = !shown;
-      command(shown ? 'loadModule' : 'unloadModule', ['captions']);
+      isBare.current = !(shown && wantsTitles.current);
+      command(isBare.current ? 'unloadModule' : 'loadModule', ['captions']);
     },
     [command],
+  );
+
+  const watch = useCallback((hear) => {
+    watchers.current.add(hear);
+    hear(said.current);
+    return () => watchers.current.delete(hear);
+  }, []);
+  const seek = useCallback((second) => command('seekTo', [second, true]), [command]);
+  const mute = useCallback((muted) => command(muted ? 'mute' : 'unMute'), [command]);
+  /** Its subtitles in a language, or none (null). */
+  const captions = useCallback(
+    (language) => {
+      wantsTitles.current = Boolean(language);
+      setTitled(wantsTitles.current);
+      subtitles(true);
+      if (language) command('setOption', ['captions', 'track', { languageCode: language }]);
+    },
+    [command, subtitles],
   );
 
   useEffect(() => {
@@ -243,6 +268,7 @@ export function useFilm({ talk, onTime, onEnd }) {
       if (!info) return;
       const isFirst = said.current.playerState === undefined;
       said.current = { ...said.current, ...info };
+      watchers.current.forEach((hear) => hear(said.current));
       clearInterval(greets);
       if (isFirst) command('addEventListener', ['onAutoplayBlocked']);
       // As long as it still counts as pressed, one of those tells it
@@ -328,10 +354,16 @@ export function useFilm({ talk, onTime, onEnd }) {
     isPlaying: () => now.current === 'plays',
     stop,
     subtitles,
+    watch,
+    seek,
+    captions,
+    mute,
+    isTitled,
     frame: hasPlayer && {
       ref: frame,
       title: talk.title,
-      src: `${PLAYER}/embed/${talk.youtube}?playsinline=1&rel=0&enablejsapi=1&start=${from}`,
+      // Without YouTube's bar of controls: the site has its own under the picture (FilmBar.jsx)
+      src: `${PLAYER}/embed/${talk.youtube}?playsinline=1&rel=0&controls=0&enablejsapi=1&start=${from}`,
       allow: 'autoplay; encrypted-media; picture-in-picture; fullscreen',
       referrerPolicy: 'strict-origin-when-cross-origin',
       onLoad: () => (isLoaded.current = true),

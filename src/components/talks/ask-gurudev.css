@@ -1,0 +1,15 @@
+/* The way to bring a question (AskGurudev.jsx) */
+.ask-gurudev {
+  display: grid;
+  justify-items: center;
+  gap: 14px;
+  /* Clear of the line at its head, as far as the related talks are from theirs */
+  margin-top: var(--part-space);
+  text-align: center;
+}
+
+.ask-gurudev__sub {
+  max-width: var(--measure);
+  color: var(--ink-2);
+  text-wrap: balance;
+}

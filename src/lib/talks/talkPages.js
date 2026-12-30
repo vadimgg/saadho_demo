@@ -53,7 +53,7 @@ export async function talkPages() {
         content: {
           talk: { ...talk, ...texts.get(talk.id) },
           tags: talk.tags.map((key) => ({ key, name: named(key) })),
-          names: Object.fromEntries(after.flatMap((one) => one.talk.tags).map((key) => [key, named(key)])),
+          names: Object.fromEntries([...talk.tags, ...after.flatMap((one) => one.talk.tags)].map((key) => [key, named(key)])),
           // With its first sentence, which the page shows before the rest is read from its HTML
           said: said.map(({ language, isRaw, lines }) => ({ language, isRaw, begins: piecesOf(lines, talk.seconds)[0].text })),
           next: after,

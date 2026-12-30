@@ -1,108 +1,97 @@
-/* The talk that was left part way, in place of the count (GoOn.jsx): one row, whatever its title */
+/* The talk that was left part way (GoOn.jsx): it stays in the window's lower corner while the list goes by */
 .go-on {
-  --still: 64px;
-  flex: 1 1 0;
-  display: flex;
-  align-items: center;
-  /* The picture and "Go on" */
-  min-width: calc(var(--still) + 12px + 3em);
-  color: var(--clay-600);
-  /* Only what is seen of it is to be pressed, not the room its title comes into */
-  pointer-events: none;
-}
-
-.go-on__press {
-  flex: 0 1 auto;
-  min-width: 0;
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  min-height: var(--tap);
-  pointer-events: auto;
-  transform-origin: 0 50%;
+  --done-rest: color-mix(in srgb, var(--cream-light) 70%, transparent);
+  position: fixed;
+  right: 16px;
+  bottom: calc(var(--tabbar-room, 0px) + 16px);
+  z-index: var(--z-page-bar);
+  width: 320px;
+  border-radius: var(--r-sm);
+  box-shadow: var(--shadow-pop);
   transition: transform var(--dur-release) var(--ease);
 }
 
 .go-on__still {
-  --done-rest: color-mix(in srgb, var(--cream-light) 70%, transparent);
-  flex: none;
-  width: var(--still);
-  border-radius: calc(var(--r-sm) / 2);
+  display: block;
+  width: 100%;
+  border-radius: var(--r-sm);
 }
 
-/* One line high: what has no room for "from 1:28" goes to a second, which isn't seen */
-.go-on__from {
+/* The film lies under its still until there is something to see in it. Not faded out: YouTube's player may not begin unseen */
+.go-on__still picture {
   position: relative;
-  height: 1lh;
-  overflow: clip;
-  font-variant-numeric: tabular-nums;
-  transition: color var(--dur) var(--ease-tone);
+  z-index: 1;
 }
 
-.go-on__from > :not(.brush-line) {
-  white-space: nowrap;
+.go-on__frame {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  border-radius: var(--r-sm);
 }
 
-.go-on__title {
-  flex: 1 1 0;
-  min-width: 0;
-  max-width: 40ch;
-  /* Its own room, so a pointer that goes on to it never leaves the link */
-  padding-left: 12px;
-  pointer-events: auto;
-  overflow: hidden;
-  color: var(--ink-2);
-  text-overflow: ellipsis;
-  white-space: nowrap;
+.go-on__frame[data-begun] {
+  z-index: 2;
 }
 
-.go-on:active .go-on__press {
-  transform: translateY(calc(0.5px * var(--motion))) scale(calc(1 - 0.025 * var(--motion)));
-  transition-duration: var(--dur-press);
+/* A press on the picture opens the talk. It and the two buttons lie over the still and the film */
+.go-on__open {
+  position: absolute;
+  z-index: 3;
+  inset: 0;
+  border-radius: var(--r-sm);
 }
 
-.go-on:focus-visible {
-  --near: 1;
-  outline: none;
+/* Small to the eye, a whole finger's room to press */
+.go-on__tool {
+  --pen: 14px;
+  position: absolute;
+  z-index: 3;
+  top: 0;
+  display: grid;
+  place-items: center;
+  width: var(--tap);
+  height: var(--tap);
+  color: var(--cream-light);
 }
 
-/* Round what is pressed, not round the whole row */
-.go-on:focus-visible .go-on__press {
+.go-on__tool::before {
+  content: '';
+  position: absolute;
+  inset: 7px;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--shade) 62%, transparent);
+}
+
+.go-on__tool > svg {
+  position: relative;
+  width: 14px;
+  height: 14px;
+}
+
+.go-on__play {
+  left: 0;
+}
+
+.go-on__close {
+  right: 0;
+}
+
+.go-on__tool:active {
+  transform: scale(calc(1 - 0.06 * var(--motion)));
+}
+
+.go-on__open:focus-visible,
+.go-on__tool:focus-visible {
   outline: var(--focus-ring);
-  outline-offset: 3px;
-  border-radius: 6px;
+  outline-offset: 2px;
 }
 
-@media (hover: hover) {
-  .go-on__title {
-    opacity: 0;
-    pointer-events: none;
-    transition: opacity var(--dur) var(--ease-tone);
-  }
-
-  .go-on:is(:hover, :focus-visible) .go-on__title {
-    opacity: 1;
-    pointer-events: auto;
-    transition: opacity var(--dur-slow) var(--ease-tone) var(--dur-press);
-  }
-
-  .go-on:hover {
-    --near: 1;
-    --still-scale: calc(1 + 0.05 * var(--motion));
-  }
-
-  .go-on:hover .go-on__from {
-    color: var(--clay-700);
-  }
-}
-
-/* A phone's row has room for the picture and the few words */
 @media (max-width: 599px) {
   .go-on {
-    --still: 56px;
-  }
-
-  .go-on__title {
-    display: none;
+    right: 12px;
+    width: 200px;
   }
 }

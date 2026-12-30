@@ -6,7 +6,3 @@
   /* Further off than the next film would be */
   padding-top: var(--section-head-gap);
 }
-
-.more-foot__shown {
-  color: var(--ink-3);
-}

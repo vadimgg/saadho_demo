@@ -11,14 +11,17 @@ import './doored.css';
  * fetch(): asks for that code
  * Door:    what stands on the page, as the design of what the talk is about draws it (../about/README.md)
  * opens:   it is found open, for the page's address says so;  onClosed(): it was open, and is closed
+ * onEnter(): it is pressed to open, from the door or from outside it
  * onLeave(): instead of closing it, one leaves the page: it was opened over another
  * the rest is given on to the sheet
  */
-export function Doored({ Sheet, fetch, Door, opens, onClosed, onLeave, ...given }) {
+export function Doored({ Sheet, fetch, Door, opens, onClosed, onLeave, opener, onEnter, ...given }) {
   const { words, text, film, asked } = given;
   const sentences = useSentences(given);
   const { pieces, now } = sentences;
   const button = useRef(null);
+  // What outside the door was pressed to go in, for a design whose door shows nothing
+  const outside = useRef(null);
   const [isNear, setNear] = useState(false);
   const [pressed, press] = useState(null);
   const [sheetIs, tell] = useState('shut');
@@ -27,6 +30,18 @@ export function Doored({ Sheet, fetch, Door, opens, onClosed, onLeave, ...given 
     fetch?.();
     setNear(true);
   }, [fetch]);
+  // Another way in, from outside the door: the theater's sign on the film (TalkPage)
+  const enter = (byKeys) => {
+    onEnter?.();
+    outside.current = document.activeElement;
+    near();
+    press({ byKeys });
+  };
+  useEffect(() => {
+    if (!opener) return undefined;
+    opener.current = { near, open: enter };
+    return () => (opener.current = null);
+  });
   // Who comes from a search for a word finds it open
   useEffect(() => {
     if (asked) near();
@@ -52,14 +67,11 @@ export function Doored({ Sheet, fetch, Door, opens, onClosed, onLeave, ...given 
         lang={text.language}
         isGone={isOpen}
         onNear={near}
-        onPress={(byKeys) => {
-          near();
-          press({ byKeys });
-        }}
+        onPress={enter}
       />
       <h2 className="doored__name t-heading">{words.title}</h2>
       {!text.lines && <div className="doored__built">{text.built}</div>}
-      {isNear && pieces && Sheet && <Sheet {...given} sentences={sentences} door={{ button, pressed, tell, onLeave }} />}
+      {isNear && pieces && Sheet && <Sheet {...given} sentences={sentences} door={{ button: { get current() { return button.current ?? outside.current; } }, pressed, tell, onLeave }} />}
     </section>
   );
 }

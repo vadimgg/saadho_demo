@@ -37,6 +37,19 @@
   inset: -8px -10px -8px -4px;
 }
 
+/* Beside the stamped play button (film.css, .film__sign--ring): as tall as its disc, on the same foot, with the icon 85% of what it is elsewhere, and
+   the name in the small label's size and weight, in sentence case */
+.film:has(> .film__play > .film__sign--ring) > .theater-sign {
+  --pen: 16px;
+  bottom: 12px;
+  left: 58px;
+  height: 36px;
+  padding-inline: 9px;
+  font-size: var(--type-label-size);
+  font-weight: var(--type-label-weight);
+  line-height: var(--type-label-lh);
+}
+
 .theater-sign__name {
   display: grid;
   grid-template-columns: 0fr;

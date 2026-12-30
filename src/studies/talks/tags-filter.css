@@ -1,0 +1,45 @@
+/* The language, the topics, the tags and the length as rows with their names (TagsFilter.jsx) */
+.tags-filter {
+  /* The room to press on each side of a word, and a name's column: those of the rows made of plain words (plain-way.css) */
+  --way-gap: 20px;
+  --way-name: 0px;
+  display: grid;
+  /* The topics' row is as wide as the page and slides; it never makes its column wider */
+  grid-template-columns: minmax(0, 1fr);
+  gap: 2px;
+  /* The head is centred; the rows and their names are not */
+  text-align: start;
+}
+
+/* A phone: a name stands over its words */
+.tags-filter .plain-way {
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.tags-filter .plain-way__name {
+  padding-right: 0;
+}
+
+/* The language and the length are in the rows: the count's line has no word for them */
+.has-filter [data-part='filters'] {
+  display: none;
+}
+
+@media (min-width: 768px) {
+  .tags-filter {
+    --way-gap: 24px;
+    --way-name: 104px;
+    max-width: 920px;
+    margin-inline: auto;
+  }
+
+  .tags-filter .plain-way {
+    flex-direction: row;
+    align-items: baseline;
+  }
+
+  .tags-filter .plain-way__name {
+    padding-right: calc(var(--way-gap) / 2 + 3px);
+  }
+}

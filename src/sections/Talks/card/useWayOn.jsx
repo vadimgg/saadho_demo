@@ -1,11 +1,10 @@
 import { TalkOnward } from '#components/talks/TalkWords.jsx';
 import { useTalksContext } from '#components/talks/TalksContext.js';
 import { TheaterSign } from '#components/talks/theater/TheaterSign.jsx';
-import { TheaterAtFoot } from '#components/talks/theater/UnderFilm.jsx';
 import { useTheater } from '#components/talks/theater/useTheater.jsx';
 
 /**
- * The way into the theater as a card of the list has it: on the still, under the film that plays, and at the foot of the open card. The
+ * The way into the theater as a card of the list has it: on the still, and under the film that plays. The open card has none. The
  * keyboard comes back to the one of them that is in sight (ref). Gone in from the open card, it is closed behind the theater: one comes back
  * to the film.
  * isNamed: the sign on the still says its name
@@ -29,16 +28,11 @@ export function waysOn({ talk, isOpen, playing }, { to, ref }, { isNamed, moment
   return {
     way: { ...to(), ref },
     sign: <TheaterSign talk={talk} isNamed={isNamed} at={moment?.at} {...way} ref={isOpen || isOn ? undefined : ref} inert={isOn} />,
-    foot: <Foot talk={talk} way={{ ...way, ref: isOpen ? ref : undefined }} />,
+    foot: <Foot talk={talk} />,
   };
 }
 
-function Foot({ talk, way }) {
+function Foot({ talk }) {
   const { words } = useTalksContext();
-  return (
-    <>
-      <TalkOnward talk={talk} label={words.card.open} second />
-      <TheaterAtFoot talk={talk} way={way} />
-    </>
-  );
+  return <TalkOnward talk={talk} label={words.card.open} second />;
 }

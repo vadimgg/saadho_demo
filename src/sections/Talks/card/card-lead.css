@@ -102,6 +102,12 @@
 
 /* Room for a larger title */
 @container (min-width: 780px) {
+  /* The questions on the other half are the size of the description beside them (face-tells.css) */
+  .card-lead__on .talk-question {
+    --type-body-s-size: var(--type-body-size);
+    --type-body-s-lh: var(--type-body-lh);
+  }
+
   .card-lead .face__title {
     --type-heading-size: var(--type-heading-l-size);
     --type-heading-lh: var(--type-heading-l-lh);

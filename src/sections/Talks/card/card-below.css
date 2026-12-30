@@ -1,0 +1,50 @@
+/* A talk's card, whose words open below its film (CardBelow.jsx) */
+.card-below {
+  /* A card's words are read, not glanced at (tokens.css) */
+  --type-body-s-size: var(--type-told-size);
+  --type-body-s-lh: var(--type-body-lh);
+  --first-lines: 2;
+  --first-line: calc(var(--type-body-s-size) * var(--type-body-s-lh));
+  --first-least: calc(2 * var(--first-line));
+  --on-room: 3.9rem;
+  --first-fade: linear-gradient(90deg, #000 calc(100% - var(--on-room) - 3.5rem), transparent calc(100% - var(--on-room)));
+  --at-rest: 0s;
+  position: relative;
+  /* One that is open doesn't stretch what stands beside it */
+  align-self: start;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  container-type: inline-size;
+}
+
+.card-below__film {
+  overflow: hidden;
+  margin-bottom: 14px;
+  border-radius: var(--r-md);
+  background: var(--tint, var(--paper-3));
+}
+
+.card-below > .face-first,
+.card-below__all {
+  margin-top: 12px;
+}
+
+/* The box the words scroll in: as high as they are, and no higher than this (soft-scroll.css) */
+.card-below__all {
+  --soft-max: 18rem;
+}
+
+/* Close under the last line: the button's finger of height is room enough. The talk itself is opened by its title */
+.card-below__foot {
+  display: flex;
+  justify-content: flex-end;
+  /* Over the box's own foot, so its height adds little under the words; it takes the press there */
+  position: relative;
+  margin-top: -14px;
+}
+
+.card-below__less {
+  min-height: var(--tap);
+  color: var(--clay-600);
+}

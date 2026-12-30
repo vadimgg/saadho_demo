@@ -28,7 +28,7 @@ export function FaceCard({ design, face, sign, isUp = false, foot, soon, comes =
       data-talk={talk.id}
       data-next
       data-cut={isCut || undefined}
-      data-said={!talk.questions?.length || undefined}
+      data-said={talk.summary ? true : undefined}
       data-turning={isTurning || undefined}
       onKeyDown={(e) => {
         // Not a key pressed in the theater, which is drawn within the card and stands elsewhere in the page
@@ -52,7 +52,6 @@ export function FaceCard({ design, face, sign, isUp = false, foot, soon, comes =
           {foot ?? <TalkOnward talk={talk} label={words.card.open} second />}
         </div>
         <button type="button" className="face__rest t-meta" inert={!isOpen} onClick={turn}>
-          <span aria-hidden="true">{words.card.film}</span>
           <span className="visually-hidden">
             {words.card.backToFilm}: {talk.title}
           </span>

@@ -40,8 +40,26 @@ export const DrawnDot = ({ active, drawn = BRUSHED }) => (
   </span>
 );
 
+const STAMPED = {
+  ring: {
+    ...BRUSHED.ring,
+    art: <path opacity=".5" d="M16.2 5C23 4.8 27.2 9.6 27 16.2C26.8 23 22.4 27.2 15.8 27C9 26.8 4.8 22.4 5 15.8C5.2 9.2 9.4 5.2 16.2 5Z" />,
+  },
+  stroke: {
+    ...BRUSHED.stroke,
+    art: (
+      <>
+        <path d="M6.4 1.6Q18 .8 29.6 1.6C34 2 35.6 4.6 35.4 8C35.2 11.6 33.8 14 29.6 14.4Q18 15.2 6.4 14.4C2 14 .4 11.4 .6 8C.8 4.4 2.2 2 6.4 1.6Z" />
+        <path fill="var(--pigment-gold)" opacity=".85" d="M2.6 7.4Q3.2 3.4 8 3Q16 2.4 24 3Q12 3.6 7 4.4Q4 5 2.6 7.4Z" />
+      </>
+    ),
+  },
+};
+
+export const StampDot = (props) => <DrawnDot {...props} drawn={STAMPED} />;
+
 /**
  * One of a row that is leafed through, in the middle of whatever holds it: a ring of the brush, and while it is on show (`active`) a short stroke.
  * Those of neighbours on show stay apart.
  */
-export const RowDot = withIconDesign(DrawnDot, 'rowDot');
+export const RowDot = withIconDesign(StampDot, 'rowDot');

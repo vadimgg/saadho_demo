@@ -16,10 +16,11 @@
 }
 
 .flow-sheet {
-  /* It is read for many minutes: a little more air between its lines than on a page */
-  --type-highlight-lh: 1.48;
+  /* In the paragraph's size and at its line height, in the serif */
+  --type-highlight-size: var(--type-body-size);
+  --type-highlight-lh: var(--type-body-lh);
   --between: 0.5em;
-  --apart: 1.15em;
+  --apart: 1.3em;
   /* A word that was searched for has the brush's line, in the colour he says it in, which is legible at every hour of the valley. The one
      being looked at has some light behind it too */
   --word-line: var(--light-stroke) 0 96% / 100% 5px no-repeat;
@@ -30,7 +31,7 @@
 }
 
 .flow-sheet:lang(hi) {
-  --type-highlight-lh: 1.6;
+  --type-highlight-lh: var(--type-hindi-line-lh);
 }
 
 /* In his words' place, as long as they aren't there: where the lit one would rest. Mostly they are there before it is seen */
@@ -63,15 +64,12 @@
 @media (min-width: 600px) and (max-width: 1099px) and (min-height: 620px) {
   .reading-sky--flow {
     --words: 184px;
-    --words-w: max(var(--film-w), min(100vw - 48px, 620px));
+    --words-w: max(var(--film-w), min(100vw - 48px, 700px));
   }
 }
 
 @media (max-width: 599px), (max-width: 1099px) and (min-height: 620px) {
   .flow-sheet {
-    /* So much that a time has room there, and no line moves as it comes */
-    --between: 1em;
-    --apart: 1em;
     text-align: center;
   }
 
@@ -80,58 +78,37 @@
     text-align: center;
     text-wrap: balance;
   }
+}
 
-  /* A time beside a line that is in the middle would stand anywhere: it stands over it, in the middle as well. One that stays has a little
-     more room; one that comes and goes is between the lines as they are */
-  .flow-sheet > .said__timed {
-    margin-top: 1.9em;
-  }
-
-  /* The first one's has come up to full ink where the words begin */
-  .reading-sky--flow .reading-sky__room--flows {
-    --head-room: calc(clamp(8px, var(--rest) * 100cqh - var(--line-over), 28px) + 22px);
-  }
-
-  .flow-sheet .sentence__time {
-    inset-inline: 0;
-    translate: 0 -1.35em;
-    pointer-events: none;
-  }
-
-  .flow-sheet .sentence__time--near {
-    translate: 0 -1.28em;
-  }
-
-  .flow-sheet :is(.sentence__time:not(.sentence__time--near), [data-tells] .sentence__time) .sentence__figures {
-    pointer-events: auto;
+@media (max-width: 599px) {
+  /* A phone's words have all its width, but for a margin */
+  .reading-sky--flow {
+    --words-w: calc(100vw - 32px);
   }
 }
 
 /* ---------- Beside it ----------
-   The film stands in the middle of the height his words go through, which end over the peaks. The first of them begins level with its
-   upper edge, and what goes on up is lost over that */
+   The film stands at the window's head with its row under it, and the words beside it, from its upper edge to its lower one and no
+   further. Under them the hills stand as high as ever, the lit hut among them */
 @media (min-width: 1100px) and (min-height: 620px) {
   .reading-sky--flow {
-    --aside: clamp(44px, 5vw, 88px);
-    --between-them: clamp(44px, 5vw, 80px);
-    --land: clamp(26dvh, 20vw, 36dvh);
-    --top: max(28px, 4dvh);
-    --words: calc(100dvh - var(--top) - var(--land) - var(--clear));
-    --film-w: min(50vw, 760px, (var(--words) - var(--row) - 24px) * 16 / 9);
+    --aside: clamp(58px, 4vw, 72px);
+    --between-them: clamp(32px, 3vw, 48px);
+    --land: 28dvh;
+    --top: max(20px, 3dvh);
+    --words-w: clamp(380px, 30vw, 580px);
+    --film-w: min(100vw - var(--words-w) - var(--between-them) - 2 * var(--aside), (100dvh - var(--top) - var(--row) - var(--land)) * 16 / 9);
     --film-h: calc(9 / 16 * var(--film-w));
-    --words-w: min(100vw - var(--film-w) - var(--between-them) - 2 * var(--aside), 500px);
-    --peaks: var(--land);
+    --words: var(--film-h);
+    --peaks: clamp(26dvh, 20vw, 36dvh);
     --rest: 0.36;
-    --over-film: calc((var(--words) + var(--clear) - var(--film-h) - var(--row)) / 2);
-    --gone: 91%;
+    --gone: 100%;
   }
 
   .reading-sky--flow .reading-sky__all {
-    grid-template: '. words' 1fr 'film words' var(--film-h) 'row words' var(--row) '. words' 1fr / auto auto;
+    grid-template: 'film words' var(--film-h) 'row .' var(--row) / auto auto;
     column-gap: var(--between-them);
     justify-content: center;
-    align-content: stretch;
-    padding-bottom: var(--land);
   }
 
   .reading-sky--flow .reading-sky__room--flows {
@@ -207,7 +184,7 @@
   }
 
   .reading-sky--flow .reading-sky__room--flows {
-    --fades: max(var(--over-film, 0px), var(--head-foot) + 22px);
+    --fades: calc(var(--head-foot) + 22px);
     --head-room: calc(var(--fades) - 6px);
     mask-image: linear-gradient(transparent var(--head-foot), #000 var(--fades), #000 var(--goes), transparent var(--gone));
   }
@@ -257,45 +234,8 @@
   }
 }
 
-/* ---------- With their times ----------
-   Beside the film they stand in the words' margin (sentence.css), which is wide enough for them, and wider in a talk of more than an hour */
-.flow-sheet {
-  --time-off: 13px;
-}
-
-/* In his words' own face, small, as the numbers of verses are */
-.flow-sheet .sentence__figures {
-  font-family: inherit;
-  font-variant-numeric: oldstyle-nums tabular-nums;
-}
-
-@media (min-width: 1100px) and (min-height: 620px), (min-width: 600px) and (max-height: 619px) {
-  /* So many lines are in sight that not every one of them is needed */
-  .flow-sheet .sentence:not([data-tells], :has(mark.is-at)) .sentence__time--often {
-    opacity: 0;
-    pointer-events: none;
-  }
-
-  /* The one under the pointer has its own too */
-  :where(.reading:not(.is-at-rest)) .flow-sheet .sentence:has(.sentence__words:hover) .sentence__time--often {
-    opacity: 1;
-  }
-
+@media (min-width: 1100px) and (min-height: 620px) {
   .reading-sky--flow {
-    --between-them: clamp(70px, 6vw, 88px);
-    --between: 70px;
-  }
-
-  .reading-sky--flow:has(.flow-sheet--hours) {
-    --between-them: clamp(86px, 7.2vw, 104px);
-    --between: 86px;
-  }
-
-  .reading-sky--flow .reading-sky__room--flows {
-    --bleed: 62px;
-  }
-
-  .reading-sky--flow:has(.flow-sheet--hours) .reading-sky__room--flows {
-    --bleed: 80px;
+    --head-at: 0px;
   }
 }

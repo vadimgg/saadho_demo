@@ -12,8 +12,8 @@ export const inHindiLetters = (words) => /[\u0900-\u097f]/.test(words);
     someone ("A seeker asks why…") it is a sentence of its own, and stays whole. */
 export const itself = (question) => question.replace(/^A seeker asks: (.)/, (_, first) => first.toUpperCase());
 
-/** What a talk begins to tell of itself: what it was asked, or where nothing was, what it is about. */
-export const beginsWith = ({ summary, questions = [] }) => (questions.length ? itself(questions[0]) : summary);
+/** What a talk begins to tell of itself: what it is about, or where that isn't written, what it was asked. */
+export const beginsWith = ({ summary, questions = [] }) => summary || (questions.length ? itself(questions[0]) : summary);
 
 /** For an element's `lang`: "hi" for words in Hindi's letters; nothing for the page's own English. */
 export const langOf = (words) => (inHindiLetters(words) ? 'hi' : undefined);

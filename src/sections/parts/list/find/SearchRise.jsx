@@ -38,7 +38,7 @@ const MOVES = {
  * Everything in it is there all the time, so a press halfway turns it from where it is.
  * What it is given: src/sections/parts/list/find/README.md, "Its parts".
  */
-export function SearchRise({ words, index, search, choose, places, one, hint, openAll, every, carry, field, finding, held, hold, begin, close }) {
+export function SearchRise({ words, index, search, choose, places, one, stands, hint, openAll, every, carry, field, finding, held, hold, begin, close }) {
   const root = useRef(null);
   const said = useRef(null);
   useHintComes(said, hint);
@@ -131,7 +131,8 @@ export function SearchRise({ words, index, search, choose, places, one, hint, op
           subject={one}
           open={finding}
           stops={false}
-          placeholder=""
+          stands={stands}
+          placeholder={stands && one ? (hint ?? words.search.within) : ''}
           onOpen={press}
           onClose={close}
           className="search-rise__field"
@@ -142,7 +143,7 @@ export function SearchRise({ words, index, search, choose, places, one, hint, op
       </button>
       <div className="search-rise__rest">
         <span className="search-rise__said t-body" aria-hidden="true">
-          {!(finding && one) && (
+          {!((finding || stands) && one) && (
             <span className="search-rise__hint" ref={said}>
               <span className="search-rise__short">{hint ? words.search.within : words.search.placeholderShort}</span>
               <span className="search-rise__long">{hint ?? words.search.placeholder}</span>

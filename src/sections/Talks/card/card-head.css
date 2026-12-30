@@ -1,0 +1,31 @@
+/* What heads a card's words (CardHead.jsx). Over the door to the rest, which reaches a little up (face-first.css) */
+.card-head {
+  position: relative;
+  z-index: 1;
+}
+
+.card-head__row {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.card-head__row .face__title {
+  flex: 1;
+  min-width: 0;
+}
+
+/* Its lines a touch closer than Hindi's, which need their room (face-card.css) */
+.card-head__row .face__title:has(> a:not(:lang(hi))) {
+  --type-highlight-lh: 1.36;
+}
+
+/* Beside the first line, its sign at the card's edge; a finger's size without pushing what follows */
+.card-head__row .talk-tool {
+  margin: -8px -12px -8px 0;
+}
+
+/* Risen on the open card, the eyebrow keeps off the paper's edge: its letters are small, and stand closer to it than a title's */
+.face-rises:has(> .card-head) {
+  --pad-top: 6px;
+}

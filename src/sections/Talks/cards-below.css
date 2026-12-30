@@ -1,0 +1,23 @@
+/* The talks as cards whose words open below the film (CardsBelow.jsx) */
+.cards-below {
+  --row: 48px;
+  row-gap: var(--row);
+  margin-top: var(--list-top, 14px);
+  align-items: start;
+}
+
+@media (min-width: 700px) {
+  .cards-below {
+    column-gap: 36px;
+  }
+}
+
+/* The newest first (find-daybreak.css). Name the children: a bare :nth-child makes Chrome check every element on the page
+   when the opening ends, even the sentences in a theater that opened meanwhile. */
+:where(:root[data-page-comes~='parts']:not([data-film-comes])) .more-years__year:first-of-type .cards-below > :where(.card-below, .talk-list__cell):nth-child(-n + 4) {
+  animation: var(--arrives, comes-softly) var(--dur-slow) var(--ease-calm) var(--films-at, 0s) backwards;
+}
+
+.more-years__year:first-of-type .cards-below > :nth-child(n + 2) {
+  animation-delay: calc(var(--films-at, 0s) + 3 * var(--stagger));
+}

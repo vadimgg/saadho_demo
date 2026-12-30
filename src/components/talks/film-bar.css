@@ -1,0 +1,148 @@
+/* The film's own controls, under its picture (FilmBar.jsx) */
+.film-bar {
+  --pen: 16px;
+  display: flex;
+  align-items: center;
+  column-gap: 6px;
+  /* A pane of the site's glass at the picture's foot, apart from the words below: seen through, with the light on its edges and
+     next to no shadow. What goes by under a film that stays is only a blur in it */
+  border-radius: var(--film-bar-corners, 0 0 var(--r-md) var(--r-md));
+  background: var(--film-bar-ground, var(--glass-milky-sheen), color-mix(in srgb, color-mix(in srgb, var(--clay-600) 12%, var(--glass-milky)) 58%, transparent));
+  backdrop-filter: var(--film-bar-filter, var(--glass-milky-filter));
+  box-shadow: var(--film-bar-edges, inset 0 1px 0 rgba(255, 255, 255, 0.7), inset 0 -1px 0 rgba(255, 255, 255, 0.55), inset 0 0 0 1px var(--edge-soft));
+  padding-inline: 8px;
+  /* What it stands on may say its colours (the theater's evening) */
+  --bar-ink: var(--film-bar-ink, var(--clay-600));
+  --bar-rest: var(--film-bar-rest, var(--line-strong));
+  color: var(--bar-ink);
+  container-type: inline-size;
+  /* A film that stays takes no press on what holds it (talk-page.css) */
+  pointer-events: auto;
+}
+
+/* In the theater there are its own */
+[data-lifted] .film-bar {
+  display: none;
+}
+
+.film-bar__button {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: var(--tap);
+  height: var(--tap);
+  color: inherit;
+}
+
+.film-bar__button > svg {
+  width: 20px;
+  height: 20px;
+}
+
+/* The play button of the film itself, small: the same drawing, with its colours (film.css) */
+.film-bar__ring {
+  --runs: running;
+  --at: 0;
+  --line: var(--clay-600);
+  --drawn: var(--clay-700);
+  --light: color-mix(in oklab, var(--line), var(--drawn) 38%);
+  --lamp: var(--ochre);
+  position: relative;
+  width: 34px;
+  height: 34px;
+}
+
+/* The signs after the time stand close, as one group: narrower than a finger across, as high as one */
+.film-bar__sign {
+  width: 34px;
+}
+
+.film-bar__sign + .film-bar__sign {
+  margin-left: -6px;
+}
+
+/* A phone is silenced by its own keys, and its bar has no room to spare */
+@media not all and (hover: hover) and (pointer: fine) {
+  .film-bar__mute {
+    display: none;
+  }
+}
+
+.film-bar__titles[aria-pressed='true'] {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.film-bar__line {
+  flex: 1;
+  min-width: 0;
+  height: var(--tap);
+  margin: 0;
+  appearance: none;
+  background: none;
+  cursor: pointer;
+}
+
+.film-bar__line::-webkit-slider-runnable-track {
+  height: 3px;
+  border-radius: var(--r-pill);
+  background: linear-gradient(90deg, var(--bar-ink) var(--done), var(--bar-rest) var(--done));
+}
+
+.film-bar__line::-webkit-slider-thumb {
+  appearance: none;
+  width: 12px;
+  height: 12px;
+  margin-top: -4.5px;
+  border-radius: 50%;
+  background: var(--bar-ink);
+}
+
+.film-bar__line::-moz-range-track {
+  height: 3px;
+  border-radius: var(--r-pill);
+  background: var(--bar-rest);
+}
+
+.film-bar__line::-moz-range-progress {
+  height: 3px;
+  background: var(--bar-ink);
+}
+
+.film-bar__line::-moz-range-thumb {
+  width: 12px;
+  height: 12px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--bar-ink);
+}
+
+.film-bar__time {
+  flex: none;
+  color: var(--film-bar-quiet, var(--ink-2));
+  font-variant-numeric: tabular-nums;
+}
+
+/* Full screen (Film.jsx): under the picture as wide as it, on the dark around it. In the theater it is these that are seen there too */
+:fullscreen > .film-bar {
+  --film-bar-ink: var(--paper);
+  --film-bar-ground: none;
+  --film-bar-filter: none;
+  --film-bar-edges: none;
+  --film-bar-rest: color-mix(in srgb, var(--paper) 35%, transparent);
+  --film-bar-quiet: var(--paper);
+  display: flex;
+  flex: none;
+  width: min(100vw, (100vh - var(--tap) * 2) * 16 / 9);
+}
+
+/* On a narrow one the line needs the room: only where he is, not how long it all is, and a slimmer sign to play */
+@container (width < 440px) {
+  .film-bar__button:first-child {
+    width: 34px;
+  }
+
+  .film-bar__of {
+    display: none;
+  }
+}

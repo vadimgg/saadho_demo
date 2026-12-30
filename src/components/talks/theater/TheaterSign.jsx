@@ -1,5 +1,7 @@
+import { useContext, useEffect, useRef } from 'react';
 import { cx } from '#lib/cx.js';
 import { say, timeOf } from '#lib/talks/tell.js';
+import { FilmWords } from '../FilmWords.js';
 import { useTalksContext } from '../TalksContext.js';
 import { TheaterIcon } from './TheaterIcon.jsx';
 import './theater-sign.css';
@@ -11,6 +13,15 @@ import './theater-sign.css';
 export function TheaterSign({ talk, isNamed = false, at, ...button }) {
   const { theater } = useTalksContext().words;
   const from = at !== undefined && timeOf(at);
+  // On a film, its controls lead there too
+  const tell = useContext(FilmWords);
+  const press = useRef(button.onClick);
+  press.current = button.onClick;
+  useEffect(() => {
+    if (!tell) return undefined;
+    tell(() => (e) => press.current(e));
+    return () => tell(null);
+  }, [tell]);
   return (
     <button type="button" {...button} className={cx('theater-sign t-meta', isNamed && 'theater-sign--named')} aria-label={`${from ? say(theater.watchFrom, { time: from }) : theater.watch}: ${talk.title}`}>
       <TheaterIcon />

@@ -42,10 +42,34 @@
   transition: translate var(--dur-release) var(--ease);
 }
 
+/* The stamped play button, or a study set's own (Film.jsx): the sign is that drawing, as the reader's ring has it, with its own invitation, and no frosted disc */
+.film__sign--ring {
+  --runs: running;
+  --at: 0;
+  --line: var(--clay-600);
+  --drawn: var(--clay-700);
+  --light: color-mix(in oklab, var(--line), var(--drawn) 38%);
+  --lamp: var(--ochre);
+  border: 0;
+  background: none;
+  backdrop-filter: none;
+  /* 85% of the disc it replaces. The drawing keeps 6% clear inside its box, so the box goes down and out by as much: what is seen stands
+     --sign-bottom from the foot and --sign-left from the side, as the pills beside it do */
+  --ring-size: calc(var(--sign, 48px) * 0.85);
+  width: var(--ring-size);
+  height: var(--ring-size);
+  bottom: calc(var(--sign-bottom, 12px) - var(--ring-size) * 0.06);
+  left: var(--sign-left, calc(12px - var(--ring-size) * 0.06));
+}
+
 @media (hover: hover) {
   .film__play:hover .film__sign {
     background: var(--clay-600);
     color: var(--cream-light);
+  }
+
+  .film__play:hover .film__sign--ring {
+    background: none;
   }
 
   /* The sail takes the wind */
@@ -163,4 +187,36 @@
   .film__play {
     display: none;
   }
+}
+
+/* ---------- With its controls ----------
+   Film and controls (FilmBar.jsx) go full screen together. Only then has the box that holds them a place of its own */
+.film-screen {
+  display: contents;
+}
+
+/* The controls stand against its foot, so it ends square there */
+.film-screen > .film.has-begun {
+  border-bottom-left-radius: 0;
+  border-bottom-right-radius: 0;
+}
+
+.film-screen:fullscreen {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  background: var(--shade);
+}
+
+/* As large as the screen leaves it, under the controls' line. Not where a page or the theater had it drawn */
+.film-screen:fullscreen > .film {
+  flex: none;
+  width: min(100vw, (100vh - var(--tap) * 2) * 16 / 9);
+  height: auto;
+  aspect-ratio: 16 / 9;
+  margin: 0;
+  border-radius: 0 !important;
+  translate: none !important;
+  scale: none !important;
 }

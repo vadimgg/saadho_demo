@@ -9,7 +9,8 @@ talk where the search stays in one subject.
 
     STUDIES.talks.found = { moments: { Finds: FindsMoments } }
 
-**The page's own, `leaf`:** each talk is the list's own card (`../card/`), closed and open (`CardLeaf`). Closed it says
+**The page's own, `leaf`:** each talk is the list's own card (`LeafBelow`, as `../card/CardBelow.jsx`): what was found opens
+below the film, which stays whole. The study `turns` has it as a card of two faces instead (`CardLeaf`). Closed it says
 on a line of its own what was found ("Asked:", "About:"), and under it quotes two lines of it, what tells most of why
 it is here (`FoundLine`, `told.js`), the word lit in them, and "Details" at the end of the last. They are in the voice of
 the list's summaries, a question too, so that the title leads. Open it has each thing that was found by itself (`FoundParts`): first the moments one can go to, three and "All 29

@@ -1,0 +1,37 @@
+/* The pill's two ends changed over (SearchSwapped.jsx) */
+.search-swapped-root .search-rise__every {
+  order: -1;
+  padding-inline: 14px 6px;
+}
+
+/* The brush's stroke now stands after the subjects */
+.search-swapped-root .search-rise__every::before {
+  left: auto;
+  right: -14px;
+}
+
+/* What is said begins after them */
+.search-swapped-root .search-rise__said {
+  padding-left: 48px;
+}
+
+/* So do the magnifier and what is written, while it is at rest */
+.search-swapped-root .search-rise:not(.is-open) .search-rise__field {
+  padding-left: calc(var(--subjects-w, 150px) + 18px);
+}
+
+/* The sheet stands from the pill's left end */
+.search-swapped-root .search-filtered .filter-dropdown__sheet,
+.search-swapped-root .search-filtered .filter-dropdown__sheet[data-end] {
+  left: 0;
+  right: auto;
+}
+
+/* Going up into the bar, the word goes by light where it stands: the bar has it at the other end */
+@supports (animation-timeline: scroll()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .search-swapped-root .goes-up .search-rise__every {
+      animation-name: search-rise-goes;
+    }
+  }
+}

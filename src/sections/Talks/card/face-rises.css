@@ -37,7 +37,7 @@
 .face-rises__slot {
   position: relative;
   flex: 1;
-  margin-top: 9px;
+  margin-top: 12px;
 }
 
 /* In the place they are read in from the start: the slot is as much of it as the closed card has, and there is so much more

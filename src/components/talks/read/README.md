@@ -153,12 +153,7 @@ Space plays and pauses; Esc shuts the field, then the sheet.
 
 - `flow-sheet.css` has the two layouts: from 1100px the words are at the film's right, else under it.
 
-- **The times** stand with his words, small and pale, in their own face: where something new begins, and within what is long (`timesOf.js`). Beside
-  the film they hang in the words' margin; under it, where the words stand in the middle, each stands over its sentence, and there are more of them,
-  for few lines are in sight. The sentence under the pointer and the one with the word one looks for have theirs too. And while one reads elsewhere
-  the sentence nearest the middle has its own (`data-tells`, `Said.jsx`), so one is always in sight: it comes and goes by its light, in room that is
-  there anyway. A press on one plays its sentence.
-  They are hidden from a screen reader: the sentence's button says the time already.
+- **No times** stand with his words on this sheet: a press on a sentence plays it, and the controls say where he is.
 
 ### The evening
 

@@ -12,7 +12,7 @@ const NEAR = 0.15;
  * All that is said, a sentence to a line, those that belong together a little closer: what flows through a room (useFlow).
  * ref: the list;  reading: useReadingSheet's;  isFull: nothing steps back, for someone reads elsewhere or looks for a word
  * hasTimes: a sentence's time comes with the pointer, and while one reads elsewhere (isFull) that of the one nearest the middle
- * times:    those whose time is there without it (timesOf.js)
+ * times:    those whose time is there without it, by their number
  */
 export const Said = ({ ref, reading, isFull, hasTimes, times, className }) => {
   const own = useRef(null);

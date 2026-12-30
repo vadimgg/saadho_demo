@@ -343,15 +343,18 @@ export const networks = {
   },
 };
 
-/** At rest a print with its sign; as a hand comes near, the sign is written in it once more, and the light goes along the print's edge. */
-const inPrint = (name) => ({
+const PRINT_GROUND =
+  stroke(print.path, { fill: 'url(#icon-clay-print)' }) + stroke(print.light, { fill: 'var(--paper-dawn)', name: 'glaze', light: 0.8 });
+
+/** At rest a print with its sign; as a hand comes near, the sign is written in it once more, and the light goes along the print's edge.
+    ground: what the sign stands on, on a square of 40, with its light's edge named `glaze` */
+export const inPrint = (name, ground = PRINT_GROUND) => ({
   defs: CLAY_PRINT,
   // The print is drawn on a square of 40
   art: (isMoving) => {
     const { sign, ...hand } = networks[name];
     return `<g transform="scale(.8)">${
-      stroke(print.path, { fill: 'url(#icon-clay-print)' }) +
-      stroke(print.light, { fill: 'var(--paper-dawn)', name: 'glaze', light: 0.8 }) +
+      ground +
       `<g transform="translate(8 8) scale(.75)" fill="${PAPER}">${isMoving ? written(sign, name, hand) : sign}</g>`
     }</g>`;
   },

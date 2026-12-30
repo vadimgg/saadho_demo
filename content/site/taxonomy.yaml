@@ -11,7 +11,7 @@
 
 topics:
   - key: guru-discipleship
-    name: Guru & Discipleship
+    name: Guru & Disciple
     tags: [discipleship, grace, initiation, mantra, satsang]
   - key: meditation-sadhana
     name: Meditation & Sadhana
@@ -20,10 +20,10 @@ topics:
     name: Shiva & Shakti
     tags: [festivals-pilgrimage, kundalini-prana, shakti, shiva]
   - key: mind
-    name: Mind
+    name: Mind & Thoughts
     tags: [attention, habits, intellect, thoughts, willpower]
   - key: emotions
-    name: Emotions
+    name: "Emotions: Anger, Fear, Peace"
     tags: [anger, fear-depression, feelings, heart-love, peace]
   - key: purpose-fulfilment
     name: Purpose & Fulfilment
@@ -32,25 +32,25 @@ topics:
     name: Suffering & Loss
     tags: [compassion, grief, loneliness, society, suffering]
   - key: self-identity
-    name: Self & Identity
-    tags: [authenticity, awareness, ego, humility, identity]
+    name: "Who Am I? Self & Identity"
+    tags: [identity, awareness, authenticity, ego, death]
   - key: awakening-liberation
     name: Awakening & Liberation
-    tags: [desire, enlightenment, impermanence, vairagya]
+    tags: [enlightenment, vairagya, impermanence, desire]
   - key: karma-dharma-death
-    name: Karma, Dharma & Death
-    tags: [death, desire, dharma, karma, karmayoga, seva]
+    name: Karma, Dharma & Seva
+    tags: [karma, karmayoga, seva, dharma]
   - key: surrender-devotion
-    name: Surrender & Devotion
+    name: Devotion & Surrender
     tags: [bhakti, divine, effort, faith, surrender]
   - key: family-relationships
     name: Family & Relationships
     tags: [attachment, family, love, parenting, relationships]
   - key: work-daily-life
-    name: Work & Daily Life
+    name: Work, Money & Householder Life
     tags: [balance, career, householder, money, stress]
   - key: body-habits-wellbeing
-    name: Body, Habits & Wellbeing
+    name: Body, Health & Nature
     tags: [addiction, food, health, nature, sleep]
   - key: conscious-leadership
     name: Conscious Leadership
@@ -97,7 +97,7 @@ tags:
     name: Dharma
     also: [धर्म, dharm, duty, कर्तव्य]
   - key: discipleship
-    name: Discipleship
+    name: Disciplehood
     also: [disciple, student, guru, teacher, शिष्य, गुरु, shishya]
   - key: discipline
     name: Discipline
@@ -127,10 +127,10 @@ tags:
     name: Family
     also: [परिवार, parivar, mother, father, parents, माता, पिता]
   - key: fear-depression
-    name: Fear & Depression
+    name: Fear-Depression
     also: [डर, dar, भय, bhay, fear, afraid, anxiety, anxious, चिंता, chinta, depression, depressed, sad, उदासी, udasi, panic, worry]
   - key: feelings
-    name: Feelings
+    name: Emotions
     also: [भावना, bhavna, feeling, feelings]
   - key: festivals-pilgrimage
     name: Festivals & Pilgrimage
@@ -159,9 +159,6 @@ tags:
   - key: householder
     name: Householder
     also: [गृहस्थ, grihastha, home]
-  - key: humility
-    name: Humility
-    also: [विनम्रता, vinamrata, humble]
   - key: identity
     name: Identity
     also: [पहचान, pehchan, who, मैं, self, who am i, मैं कौन हूँ, main kaun hoon]

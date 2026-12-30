@@ -1,0 +1,32 @@
+/* One box for the search and the subjects (SearchOneBox.jsx). The sheet of subjects is search-filtered.css's */
+.search-one-root .search-rise__every {
+  padding-inline: 8px 14px;
+}
+
+/* No stroke: it is one box, not two */
+.search-one-root .search-rise__every::before {
+  display: none;
+}
+
+.search-one__more {
+  --pen: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-width: var(--tap);
+  min-height: var(--tap);
+  color: var(--look-ink);
+}
+
+/* It stands from the pill's middle, and goes with the pill as that rises */
+.search-one .filter-dropdown {
+  position: static;
+}
+
+.search-one.search-filtered .filter-dropdown__sheet {
+  right: auto;
+  left: 50%;
+  translate: -50% 0;
+  pointer-events: auto;
+}

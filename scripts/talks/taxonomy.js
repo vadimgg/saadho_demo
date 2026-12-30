@@ -4,9 +4,6 @@ import { parse } from 'yaml';
 /* The sheet names topics and tags as words; the files use their keys (content/site/taxonomy.yaml).
    `readSubjects` gives the file whole, for what has to look through every subject (subjects.js). */
 
-// Names the sheet used that the site has changed
-const RENAMED_TAGS = { Emotions: 'Feelings', 'Fear-Depression': 'Fear & Depression' };
-
 const lower = (name) => name.trim().toLowerCase();
 
 /** { topic(name) → key|undefined, tag(name) → key|undefined } */
@@ -17,7 +14,7 @@ export function readTaxonomy(path = 'content/site/taxonomy.yaml') {
   const tagKeys = byName(tags);
   return {
     topic: (name) => topicKeys.get(lower(name)),
-    tag: (name) => tagKeys.get(lower(RENAMED_TAGS[name.trim()] ?? name)),
+    tag: (name) => tagKeys.get(lower(name)),
   };
 }
 

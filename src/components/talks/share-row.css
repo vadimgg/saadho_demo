@@ -1,0 +1,82 @@
+/* Where to share a talk (ShareRow.jsx): a small slip of paper with the signs in a row */
+.share-row {
+  position: fixed;
+  inset: auto;
+  z-index: var(--z-page-bar);
+  width: max-content;
+  max-width: calc(100vw - 16px);
+  margin: 0;
+  padding: 10px;
+  border: 0;
+  border-radius: var(--r-lg);
+  overflow: visible;
+  outline: none;
+  background: var(--paper-grain), var(--paper-sheet);
+  box-shadow: var(--shadow-pop);
+  animation: share-row-in var(--dur-quick) var(--ease-tone) backwards;
+}
+
+.share-row__signs {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+}
+
+/* One after another */
+.share-row__signs > li {
+  animation: share-row-sign var(--dur) var(--ease) calc(var(--i) * var(--stagger)) backwards;
+}
+
+.share-row__sign {
+  --sign: 40px;
+  --brand: 22px;
+  display: block;
+  border-radius: 50%;
+}
+
+/* Copied, and More apps: the site's own sign on the same gold */
+.share-row__done {
+  --pen: 20px;
+  display: grid;
+  place-items: center;
+  width: var(--sign);
+  height: var(--sign);
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--pigment-gold) 26%, var(--paper-sheet));
+  color: var(--clay-700);
+}
+
+.share-row__done > .icon {
+  width: 22px;
+}
+
+.share-row__failed {
+  display: grid;
+  gap: 6px;
+  margin-top: 10px;
+  color: var(--ink-2);
+}
+
+.share-row__failed input {
+  width: 100%;
+  min-height: var(--tap);
+  padding: 0 14px;
+  border: 1px solid var(--clay-outline);
+  border-radius: var(--r-pill);
+  background: var(--surface);
+  color: var(--ink);
+}
+
+@keyframes share-row-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes share-row-sign {
+  from {
+    opacity: 0;
+    transform: translate(calc(-8px * var(--motion)), 0) scale(calc(1 - 0.3 * var(--motion)));
+  }
+}

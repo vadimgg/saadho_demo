@@ -1,0 +1,7 @@
+/* The line between two parts of a talk's page (PartRule.jsx) */
+.part-rule {
+  width: 100%;
+  height: 5px;
+  margin-bottom: 24px;
+  color: var(--line-strong);
+}

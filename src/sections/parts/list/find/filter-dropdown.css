@@ -1,0 +1,163 @@
+/* A dropdown: a word that says what is chosen, and under it a sheet of paper with the choices (FilterDropdown.jsx).
+   The word has the ink of where it stands (--ink-2, --clay-700: light in the search's dark pill); the paper always its own */
+.filter-dropdown {
+  position: relative;
+}
+
+/* Open, it is over what is after it */
+.filter-dropdown.is-open {
+  z-index: 1;
+}
+
+.filter-dropdown__button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+  min-height: var(--tap);
+  padding: 8px 4px 6px 2px;
+  color: var(--ink-2);
+  text-align: start;
+  transition:
+    color var(--dur) var(--ease-tone),
+    border-color var(--dur) var(--ease-tone);
+}
+
+.filter-dropdown__value {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* What is chosen, and what is open */
+:is(.is-set, .is-open) > .filter-dropdown__button {
+  color: var(--clay-700);
+}
+
+.filter-dropdown__chevron {
+  --pen: 14px;
+  flex: none;
+  color: var(--ink-2);
+  transition: rotate var(--dur) var(--ease-tone);
+}
+
+.filter-dropdown.is-open .filter-dropdown__chevron {
+  rotate: 180deg;
+}
+
+@media (hover: hover) {
+  .filter-dropdown__button:enabled:hover {
+    color: var(--clay-700);
+  }
+}
+
+.filter-dropdown__button:focus-visible {
+  outline: 2px solid var(--clay-600);
+  outline-offset: 2px;
+}
+
+/* Nothing to choose just now */
+.filter-dropdown__button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+/* The sheet of paper under it: as wide as its choices, no narrower than the field, and as tall as they are up to what the window has room for */
+.filter-dropdown__sheet {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: -12px;
+  min-width: calc(100% + 24px);
+  width: max-content;
+  max-width: min(320px, calc(100vw - 24px));
+  max-height: min(360px, 60vh);
+  padding: 8px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  border-radius: 16px;
+  background: var(--paper-sheet);
+  box-shadow: 0 0 0 1px var(--line), var(--shadow-md);
+  outline: 0;
+  scrollbar-width: thin;
+  opacity: 0;
+  visibility: hidden;
+  translate: 0 calc(-6px * var(--motion));
+  transition:
+    opacity var(--dur) var(--ease-tone),
+    translate var(--dur) var(--ease-tone),
+    visibility 0s var(--dur);
+}
+
+/* Where it would pass the page's edge it opens to the other side */
+.filter-dropdown__sheet[data-end] {
+  right: -12px;
+  left: auto;
+}
+
+.filter-dropdown__sheet[data-open] {
+  opacity: 1;
+  visibility: visible;
+  translate: 0 0;
+  transition-delay: 0s;
+}
+
+.filter-dropdown__option {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  min-height: 40px;
+  padding: 8px 12px;
+  border-radius: 10px;
+  color: var(--ink);
+  cursor: pointer;
+  transition:
+    background-color var(--dur) var(--ease-tone),
+    color var(--dur) var(--ease-tone);
+}
+
+/* "Topics", "Tags": the way to take the choice off, a little apart from the rest */
+.filter-dropdown__option.is-all {
+  color: var(--ink-3);
+}
+
+.filter-dropdown__option[data-active] {
+  background: color-mix(in srgb, var(--clay-500) 9%, transparent);
+  color: var(--clay-600);
+}
+
+.filter-dropdown__option.is-on {
+  color: var(--clay-600);
+}
+
+.filter-dropdown__option[aria-disabled] {
+  opacity: 0.4;
+  cursor: default;
+}
+
+/* What is chosen has the brush's line under its words, not a mark beside them (the tick ran into the letters): the
+   very stroke the bottom bar has under the place one is in (nav/tabbar/tabbar.css, `.tabbar__name::after`), in the colour of the words */
+.filter-dropdown__label {
+  position: relative;
+  display: inline-block;
+  padding-bottom: 3px;
+}
+
+.filter-dropdown__option.is-on .filter-dropdown__label::after {
+  content: '';
+  position: absolute;
+  top: calc(100% - 1px);
+  left: 50%;
+  translate: -50% 0;
+  width: 2.65em;
+  height: 5px;
+  background: currentColor;
+  mask: url('../../../../../assets/icons/tabbar/stroke.svg') center / 100% 100% no-repeat;
+  pointer-events: none;
+}
+/* Under a name: the choices of one group (a group has the grid of its sheet when it has one) */
+.filter-dropdown__group,
+.filter-dropdown__in {
+  display: contents;
+}

@@ -99,7 +99,12 @@
   position: absolute;
   right: 12px;
   bottom: var(--length-bottom, 12px);
-  padding: 1px 10px;
+  padding: 5px 10px;
+  /* The label's voice (--type-label-*): the small label's size and weight, with the digits at a fixed width */
+  font-size: var(--type-label-size);
+  font-weight: var(--type-label-weight);
+  line-height: var(--type-label-lh);
+  font-variant-numeric: tabular-nums;
   border-radius: var(--r-pill);
   background: var(--frost-dark);
   backdrop-filter: var(--frost-dark-filter);
@@ -142,6 +147,12 @@
   transition: color var(--dur) var(--ease);
 }
 
+/* Hindi's letters are smaller to the eye, and its face draws them light (tokens.css) */
+.face__title a:lang(hi) {
+  font-size: calc(var(--type-hindi-title-scale) * 1em);
+  font-variation-settings: var(--type-hindi-title-axes);
+}
+
 /* A finger high where it is one line */
 .face__title a::after {
   content: '';
@@ -177,14 +188,6 @@
   height: calc(var(--small) * 9 / 16);
   border-radius: var(--r-sm);
   color: var(--clay-600);
-}
-
-.face__rest > :first-child {
-  position: absolute;
-  top: 50%;
-  right: 100%;
-  padding: 10px 12px;
-  translate: 0 -50%;
 }
 
 @media (hover: hover) {

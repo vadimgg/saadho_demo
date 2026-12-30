@@ -1,3 +1,4 @@
+import { NextOpens } from '#components/talks/next/NextOpens.jsx';
 import { AmongHero } from '#sections/AmongHero/AmongHero.jsx';
 import { ArticlesPage } from '#sections/Articles/ArticlesPage.jsx';
 import { ClosingAmong } from '#sections/Closing/ClosingAmong.jsx';
@@ -105,6 +106,8 @@ import { ReadPanel } from './talk/ReadPanel.jsx';
 import { ReadText } from './talk/ReadText.jsx';
 import { BarHeader } from './talks/BarHeader.jsx';
 import { BarStrip } from './talks/BarStrip.jsx';
+import { FindsTurns } from '#sections/Talks/found/FindsLeaf.jsx';
+import { CardsDetails } from '#sections/Talks/CardsDetails.jsx';
 import { CardsDrawer } from './talks/CardsDrawer.jsx';
 import { CardsOpens } from './talks/CardsOpens.jsx';
 import { CardsPlain } from './talks/CardPlain.jsx';
@@ -124,12 +127,18 @@ import { FindCorner } from './talks/FindCorner.jsx';
 import { FindLeaf } from './talks/FindLeaf.jsx';
 import { FindLine, FindLineTitle } from './talks/FindLine.jsx';
 import { FindPoem } from './talks/FindPoem.jsx';
+import { MoreRests } from '#sections/parts/list/more/MoreRests.jsx';
 import { MoreButton } from './talks/MoreButton.jsx';
 import { MoreMala } from './talks/MoreMala.jsx';
 import { MoreThread } from './talks/MoreThread.jsx';
 import { SearchNight } from './talks/SearchNight.jsx';
+import { SearchSwapped } from './talks/SearchSwapped.jsx';
+import { SearchFiltered } from '#sections/parts/list/find/SearchFiltered.jsx';
 import { SearchPaper } from './talks/SearchPaper.jsx';
 import { TagsPlaces } from './talks/TagsPlaces.jsx';
+import { TagsFilter } from './talks/TagsFilter.jsx';
+import { TagsSelects } from './talks/TagsSelects.jsx';
+import { TagsTopics } from './talks/TagsTopics.jsx';
 import { TagsStill } from './talks/TagsStill.jsx';
 import { SearchSky } from './talks/SearchSky.jsx';
 import { TagsWords } from './talks/TagsWords.jsx';
@@ -215,9 +224,19 @@ export const STUDIES = {
       still: { Tags: TagsStill },
       // Five places, each a door to several subjects. The page's own before the beads
       places: { Tags: TagsPlaces },
+      // Every topic as a word in one row, and under the open one its tags; the head stays as it is
+      topics: { Tags: TagsTopics },
+      // The whole filter in rows with their names: the language, the topics, the tags of the open one and the length
+      filter: { Tags: TagsFilter },
+      // One quiet line, Filters, with the language and the topics as dropdowns on paper; under it the tags of the open topic
+      selects: { Tags: TagsSelects },
     },
     // Its search, at rest and in use: { Search }
     search: {
+      // That one with its ends changed over: the subjects at the left, the search at the right
+      swapped: { Search: SearchSwapped },
+      // The page's own before the one box: the subjects in a dropdown at the pill's right end
+      filtered: { Search: SearchFiltered },
       // A field in the night, under the title. The page's own before `rise`
       night: { Search: SearchNight },
       // The field is a folded sheet: pressed, it opens over the films, and what one can look by is on it
@@ -229,6 +248,8 @@ export const STUDIES = {
     card: {
       // The page's own card with only its title, its length and month, and two ways under it: the talk, and its details
       plain: { Cards: CardsPlain },
+      // The newest large; "Read on" draws the film back into the corner, and the words rise into its place. The page's own before `below`
+      turns: { Cards: CardsDetails },
       // Each film whole, by turns on the left and on the right, on a sheet of paper that slides out from under it with
       // what is asked in the talk
       drawer: { Cards: CardsDrawer },
@@ -239,7 +260,9 @@ export const STUDIES = {
     },
     // How one goes on through the list: { More }, given what src/sections/parts/list/more/README.md says
     more: {
-      // The same chapters, and a plain button at their foot. The page's own before `rests`
+      // A foot whose name opens the next films, with the years and months under it. The talks' own before `years`
+      rests: { More: MoreRests },
+      // The same chapters, and a plain button at their foot
       years: { More: MoreYears },
       // A button at its foot that adds the next, and how many of all are on show. The page's own before `years`
       button: { More: MoreButton },
@@ -257,6 +280,8 @@ export const STUDIES = {
     },
     // How what a search finds is shown: { Finds }, given what src/sections/Talks/found/README.md says
     found: {
+      // A found talk's film draws back into its corner, and what was found rises into its place. The page's own before `leaf` opened below
+      turns: { Finds: FindsTurns },
       // Rows, each with a line that says where. The page's own before `leaf`
       rows: { Finds: FindsRows },
       // Films in one list, each with the moment it was found at on its picture, or its question under it
@@ -315,6 +340,8 @@ export const STUDIES = {
     // What comes after a talk, at its page's end: { Next }, given what src/components/talks/next/README.md says
     next: {
       // The three as rows, on a laptop as three pictures, each a link to its page. The page's own before `opens`
+      // Small rows that open where they stand. The page's own before the list's cards
+      opens: { Next: NextOpens },
       rows: { Next: NextRows },
       // Its subject as a mala through the years, each talk a bead, pulled by a finger
       thread: { Next: NextThread },

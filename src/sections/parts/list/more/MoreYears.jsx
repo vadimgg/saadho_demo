@@ -7,7 +7,6 @@ import { useOpens } from '#lib/hooks.js';
 import { say, timeInWords } from '#lib/talks/tell.js';
 import { useMonth } from '../bar/useReading.js';
 import { MoreFoot } from './MoreFoot.jsx';
-import { NewerItems } from './NewerItems.jsx';
 import { piecesOf } from './piecesOf.js';
 import { TimeHead } from './TimeHead.jsx';
 import { YearsPanel } from './YearsPanel.jsx';
@@ -28,7 +27,6 @@ export function MoreYears({ draw, Foot = MoreFoot, ...way }) {
 
   return (
     <div className="more-years" ref={list} data-list="" data-away={isAway || undefined}>
-      <NewerItems {...way} />
       {piecesOf(items, began, times.length > 0).map(({ key, time, items: own }) => {
         const chapter = time && times.length > 0 ? chapterOf(own, time.length, times, words) : null;
         return (

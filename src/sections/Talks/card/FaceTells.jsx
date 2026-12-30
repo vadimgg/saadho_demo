@@ -16,20 +16,15 @@ export function FaceTells({ face, hasBegun = false, goesOn = false, subjects = t
   const { words } = useTalksContext();
   const { talk, isOpen, told } = face;
   const { summary, questions = [], published } = talk;
-  const [first, ...others] = questions;
   const said = summary && (
-    <p className="face-tells__said t-body-s" lang={langOf(summary)}>
+    <p key="said" className="face-tells__said t-body-s" lang={langOf(summary)}>
       {summary}
     </p>
   );
   return (
     <SoftScroll className={cx('face-tells', hasBegun && 'has-begun')} on={isOpen} label={words.card.aboutTalk} ref={ref ?? told}>
       <div className="face-tells__all">
-        {first && !goesOn && <TalkQuestion question={itself(first)} />}
-        {(first || !goesOn) && said}
-        {others.map((question) => (
-          <TalkQuestion key={question} question={itself(question)} />
-        ))}
+        {[said, ...questions.map((question) => <TalkQuestion key={question} question={itself(question)} />)].filter(Boolean).slice(goesOn ? 1 : 0)}
         {(subjects || dated) && (
           <div className="face-tells__last t-body-s">
             {subjects && <TalkSubjects talk={talk} />}

@@ -1,9 +1,11 @@
 import { ICON_SET, SIGNS } from '#components/icons/iconSet.js';
 import { boldSet } from './boldSet.js';
 import bead from './sets/bead.js';
+import brush from './sets/brush.js';
 import pen from './sets/pen.js';
 import reed from './sets/reed.js';
 import stamp from './sets/stamp.js';
+import stampRust from './sets/stampRust.jsx';
 
 /*
   THE ICON SETS one can try on a study page (?icons=reed), each drawn by one hand. One is chosen whole, never by the icon, and goes along from page
@@ -23,15 +25,8 @@ import stamp from './sets/stamp.js';
               `export const ICON_SET = …`, and each of its signs takes the place of the site's in the file that SIGNS names. Here the brush's lines then take its place.
 */
 
-/** The site's own, as its list has it. */
-const brush = {
-  name: 'brush',
-  title: 'Brush',
-  about: 'The dry brush of the logo, with touches of clay and gold. Come near one and its strokes move.',
-  drawings: { ...ICON_SET },
-};
-
 export const SETS = [
+  stamp,
   brush,
   {
     name: 'bold',
@@ -43,21 +38,21 @@ export const SETS = [
   pen,
   reed,
   bead,
-  stamp,
+  stampRust,
 ];
-export const OWN_SET = brush.name;
+export const OWN_SET = stamp.name;
 
-export const setNamed = (name) => SETS.find((set) => set.name === name) ?? brush;
+export const setNamed = (name) => SETS.find((set) => set.name === name) ?? stamp;
 
 /** What a set that should be whole has yet to draw. The site's own has its signs in their files. */
 export const missingIn = (set) =>
-  set.isPartial ? [] : [...Object.keys(brush.drawings), ...(set === brush ? [] : Object.keys(SIGNS))].filter((name) => !set.drawings[name]).map((name) => SIGNS[name] ?? name);
+  set.isPartial ? [] : [...Object.keys(ICON_SET), ...(set === stamp ? [] : Object.keys(SIGNS))].filter((name) => !set.drawings[name]).map((name) => SIGNS[name] ?? name);
 
 /** The drawing behind a name of ICON_SET: the set's, or the site's where it has none. */
-export const drawingOf = ({ drawings }, name) => drawings[name] ?? brush.drawings[name];
+export const drawingOf = ({ drawings }, name) => drawings[name] ?? stamp.drawings[name];
 
 for (const set of SETS) {
-  const unknown = Object.keys(set.drawings).filter((name) => !(name in brush.drawings) && !(name in SIGNS));
+  const unknown = Object.keys(set.drawings).filter((name) => !(name in ICON_SET) && !(name in SIGNS));
   if (unknown.length) console.warn(`The icon set “${set.title}” draws what nothing asks for: ${unknown.join(', ')}.`);
   const missing = missingIn(set);
   if (missing.length) console.warn(`The icon set “${set.title}” isn’t whole. It lacks: ${missing.join(', ')}. The site’s own stand there.`);

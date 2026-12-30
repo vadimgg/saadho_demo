@@ -39,6 +39,7 @@ function Lost({ onAnswer }) {
  *             topics, tags: keys, language: 'en' | 'hi' }, and `seconds` with the feature `length`
  *   built     what the page was built with, until `items` are there: { items, total, all, counts, times } (Talks/talks.js)
  *   topics, tags, first    the taxonomy's, and the subjects to offer first, by keys
+ *   After     what stands under the list, in place of every subject (may be left out)
  *   words     its words, in the groups of content/site/talks.yaml;  features  what it has: { lang, length, save, said, resume }
  *   picture   its head's: { src, srcSet?, sizes?, alt?, tint, night: the dark over it };  look  a class with its colours (look.css)
  *   step, short    how many are shown at first and with each press; a list no longer than `short` has no years to go to
@@ -64,7 +65,7 @@ function Lost({ onAnswer }) {
  */
 export function ListPage({
   Find = FindDaybreak, Tags = TagsBeads, Search = SearchRise,
-  Cards, More = MoreRests, Bar = BarPebble, Finds, GoOn, ...content
+  Cards, More = MoreRests, Bar = BarPebble, Finds, GoOn, After, ...content
 }) {
   const { context, head, list: chosen, found } = useListPage(content, { Find, Tags, Cards, More, Bar });
   const { words } = context;
@@ -120,8 +121,10 @@ export function ListPage({
   const tally = total === 1 ? words.list.one : total ? say(words.list.count, { n: total }) : words.list.none;
   // Where more stands on the line with it, a phone has room for how many alone
   const crowded = total > 1 && (narrowed || saved);
-  // Where the head stays, this line says what is on show; a phone says how many, and the rest is read aloud
+  // Where the head stays, what is on show is read aloud here
   const named = Tags.stays && subject && total > 0 && say(total === 1 ? words.list.oneOn : words.list.countOn, { n: total, subject: subject.name });
+  // Otherwise only that there are none is to be seen: the rest is read aloud, and the line holds what stands at its end
+  const bare = total > 0;
   // …and is the way back to everything: a press on the lit subject does the same, but nothing says so to a finger.
   // The keyboard goes on to what the line says then, for the word itself is gone
   const said = useRef(null);
@@ -139,15 +142,9 @@ export function ListPage({
   );
   const listed = (end, { cell } = {}) => (
     <>
-      <div className={unsaid ? 'visually-hidden' : 'list-page__count t-body-s'}>
-        {!unsaid && goOn && <GoOn {...goOn} />}
-        <span role="status" ref={said} tabIndex={-1} className={cx('list-page__tally', goOn ? 'visually-hidden' : 'quiet-ways-beside')}>
-          {named ? (
-            <>
-              <span aria-hidden="true"><PhoneWords short={total === 1 ? words.list.one : say(words.more.items, { n: total })}>{named}</PhoneWords></span>
-              <span className="visually-hidden">{named}</span>
-            </>
-          ) : crowded ? <PhoneWords short={say(words.more.items, { n: total })}>{tally}</PhoneWords> : tally}
+      <div className={unsaid ? 'visually-hidden' : cx('list-page__count t-body-s', bare && 'list-page__count--bare')}>
+        <span role="status" ref={said} tabIndex={-1} className={cx('list-page__tally', bare && 'visually-hidden')}>
+          {named || tally}
         </span>
         {!unsaid && (
           <span className="list-page__end">
@@ -205,7 +202,9 @@ export function ListPage({
           <Find {...head} search={ofHead} parts={{ Tags, Search }} list={drawn}>
             {drawn()}
           </Find>
-          {!narrowed && !finds && (
+          {goOn && !finds && <GoOn {...goOn} />}
+          {After && !finds && <After />}
+          {!After && !narrowed && !finds && (
             <Section id="every-subject" surface="sand" column={false} className="list-page__every">
               <h2 className="t-title" id={headingId('every-subject')}>{words.subjects.every}</h2>
               <SubjectList topics={head.topics} tagNames={!Find.tagLinks} tagLinks={Find.tagLinks} className="list-page__subjects" />

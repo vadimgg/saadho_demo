@@ -15,6 +15,23 @@
   transition: visibility 0s var(--at-rest);
 }
 
+/* The serif of the open card's (face-tells.css) */
+.face-first__says > p {
+  font-family: var(--font-serif);
+  font-optical-sizing: auto;
+  font-variation-settings: var(--serif-axes);
+}
+
+.face-first__says > p:lang(hi) {
+  font-variation-settings: var(--type-hindi-told-axes);
+}
+
+/* "Read on" after them stays in the sans */
+.face-first__says .face-first__on {
+  font-family: var(--font-sans);
+  font-variation-settings: normal;
+}
+
 /* Its lines are those of the open card, whatever stands at their end */
 .face-first .face-first__says > * {
   text-wrap: wrap;
@@ -102,5 +119,18 @@
   .face-first__on,
   .face-first__door {
     display: none;
+  }
+}
+
+/* The full width of the box for what a talk is about: lines fill it rather than being balanced. Justified from a tablet on;
+   on a phone, so narrow a line would open wide gaps */
+.face-first .face-first__says > p {
+  text-wrap: wrap;
+}
+
+@media (min-width: 700px) {
+  .face-first .face-first__says > p {
+    text-align: justify;
+    hyphens: auto;
   }
 }

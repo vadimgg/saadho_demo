@@ -1,8 +1,8 @@
 import * as brush from '#components/icons/brushDrawings.js';
 import { group, hair, laid } from '#components/icons/strokes.js';
 import { PenCircle } from './circles.jsx';
-import { across, answer, dot, like, line, networksBy, paint, playOf, slide, whenOn } from './hands.js';
-import { profileOf, quotationOf, rowDotOf, shareSignOf, stepsOf } from './signs.jsx';
+import { across, answer, dot, like, line, networksBy, paint, playOf, slide, whenOn } from '#components/icons/stamp/hands.js';
+import { profileOf, quotationOf, rowDotOf, shareSignOf, stepsOf } from '#components/icons/stamp/signs.jsx';
 
 /** One thin line, never quite straight. */
 const pen = (d, name) => line(d, { width: 2.4, name });

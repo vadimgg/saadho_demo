@@ -1,0 +1,160 @@
+/* Every topic as a word, and under the open one its tags (TagsTopics.jsx). The box ends with its last row:
+   the room under it is the head's */
+.tags-topics {
+  /* The room to press on each side of a word; between two words it is there twice */
+  --beside: 10px;
+}
+
+/* A phone: one line, slid along with a finger */
+.tags-topics__topics {
+  display: flex;
+  margin-inline: calc(-1 * var(--gutter));
+  padding-inline: calc(var(--gutter) - var(--beside));
+  overflow-x: auto;
+  scroll-padding-inline: var(--gutter);
+  scrollbar-width: none;
+}
+
+.tags-topics__topics::-webkit-scrollbar {
+  display: none;
+}
+
+.tags-topics__topics > li {
+  flex: none;
+}
+
+.tags-topics__word {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 6px;
+  min-height: var(--tap);
+  padding-inline: var(--beside);
+  padding-block: 7px;
+  white-space: nowrap;
+  transition: color var(--dur) var(--ease-tone);
+}
+
+.tags-topics__name {
+  position: relative;
+  padding-bottom: 5px;
+}
+
+/* What holds what is chosen is underlined, and the word it is in is darker than the rest */
+:is(.tags-topics__word, .tags-topics__tag):is(.is-open, .is-on, :focus-visible) {
+  --near: 1;
+}
+
+@media (hover: hover) {
+  :is(.tags-topics__word, .tags-topics__tag):not([aria-disabled]):hover {
+    --near: 1;
+  }
+
+  .tags-topics__word:hover {
+    color: var(--clay-700);
+  }
+}
+
+.tags-topics__word.is-open {
+  color: var(--clay-700);
+}
+
+/* The tags: they open under the topic, as a row of their own */
+.tags-topics__under {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition:
+    grid-template-rows calc(var(--dur) * var(--motion)) var(--ease-tone),
+    opacity var(--dur) var(--ease-tone);
+}
+
+.tags-topics__under[data-open] {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+
+.tags-topics__under > .tags-topics__line {
+  min-height: 0;
+  overflow: hidden;
+}
+
+.tags-topics__tags {
+  display: flex;
+  flex-wrap: wrap;
+  /* Room for the brush's line and a focus ring, which the fold would cut */
+  padding: 2px 0 6px;
+  margin-inline: calc(-1 * var(--beside));
+}
+
+/* The name of a row, where there are others beside them: not to press, quieter than the words, and dark enough to be read (4.5:1) */
+.tags-topics__label {
+  display: block;
+  color: color-mix(in srgb, var(--ink-2) 40%, var(--ink-3));
+  white-space: nowrap;
+}
+
+.tags-topics__tag {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 5px;
+  min-height: var(--tap);
+  padding-inline: var(--beside);
+  padding-block: 7px;
+  color: var(--ink-2);
+  transition: color var(--dur) var(--ease-tone);
+}
+
+.tags-topics__tag.is-on {
+  color: var(--clay-700);
+}
+
+@media (hover: hover) {
+  .tags-topics__tag:not([aria-disabled]):hover {
+    color: var(--clay-700);
+  }
+}
+
+/* No talk on it just now */
+.tags-topics__tag[aria-disabled] {
+  opacity: 0.4;
+}
+
+/* A laptop: the topics in lines, in the middle, and under them the tags */
+@media (min-width: 768px) {
+  .tags-topics {
+    --beside: 12px;
+    max-width: 920px;
+    margin-inline: auto;
+  }
+
+  .tags-topics__topics {
+    flex-wrap: wrap;
+    justify-content: center;
+    margin-inline: 0;
+    padding-inline: 0;
+    overflow: visible;
+  }
+
+  .tags-topics__tags {
+    justify-content: center;
+    margin-inline: 0;
+  }
+
+  /* With names: a column for them, and the words begin where those of the other rows do */
+  .tags-topics--named .tags-topics__line {
+    display: flex;
+    align-items: baseline;
+  }
+
+  .tags-topics--named .tags-topics__label {
+    flex: none;
+    width: var(--way-name, 104px);
+    padding-right: calc(var(--beside) + 3px);
+  }
+
+  .tags-topics--named :is(.tags-topics__topics, .tags-topics__tags) {
+    flex: 1;
+    justify-content: flex-start;
+    margin-inline: calc(-1 * var(--beside)) 0;
+  }
+}

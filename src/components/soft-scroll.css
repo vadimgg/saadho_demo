@@ -1,7 +1,8 @@
 /* Words that move in their place (SoftScroll.jsx). The script says how near each end is (--above, --below:
    how much is out of sight, as far as it matters to the fade) and what part is seen (--part, --at: 0 to 1).
    A parent may set:
-     --soft-line-out   how far beside the words the line stands */
+     --soft-line-out   how far beside the words the line stands
+     --soft-max        the most it takes, where its parent gives it no height: it is then as high as its words, up to that */
 .soft-scroll {
   position: relative;
   min-height: 0;
@@ -10,6 +11,7 @@
 /* No `overscroll-behavior`: at the end of the words the page goes on */
 .soft-scroll__view {
   height: 100%;
+  max-height: var(--soft-max, none);
   overflow: hidden auto;
   outline: none;
   mask-image: linear-gradient(transparent, #000 var(--above, 0px), #000 calc(100% - var(--below, 0px)), transparent);

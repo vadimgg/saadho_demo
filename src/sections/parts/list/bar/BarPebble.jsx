@@ -26,6 +26,9 @@ const BACK = 24;
 /** …and of the head's own field, while what is found stands there: the words searched for are always to be seen in one of the two. */
 const FIELD = { within: 'input[type="search"]', early: 24, back: 44 };
 
+/** `subjectsWord`: what a design says where the subjects are not chosen, in the place of "Every subject" (a study: "Subjects") */
+const saysAs = (words, one) => (one ? { ...words, subjects: { ...words.subjects, every: one }, bar: { ...words.bar, subjects: one } } : words);
+
 const PAGES = { years: PebbleYears, subjects: PebbleSubjects, ways: PebbleWays };
 
 /**
@@ -52,7 +55,9 @@ const PAGES = { years: PebbleYears, subjects: PebbleSubjects, ways: PebbleWays }
  * It has all this by itself (`opens`), so of what the head gives it (find/README.md, "The bar that stays") it takes only
  * where the head is, and what is on show.
  */
-export function BarPebble({ head, instead, away, now, change, takes }) {
+export function BarPebble({ head, instead, away, now, change, takes, pages: another, lacks = [], subjectsWord }) {
+  // A design may give another page for one of them (a study: `pages={{ subjects: Page }}`); the page's own are PAGES
+  const pages = another ? { ...PAGES, ...another } : PAGES;
   const { words, picture, look } = useListContext();
   const { head: given, way, reading } = useBarContext();
   const place = useNavPlace();
@@ -108,8 +113,13 @@ export function BarPebble({ head, instead, away, now, change, takes }) {
   if (open === 'years' && !(goesFar && month)) setOpen(null);
 
   // What it says already; the rest of it stands in the page still. While a page is open none of it leaves, wherever a choice takes the list
-  const stood = PAGES[open] && stands;
-  const has = { years: !takes || takes.years || Boolean(stood?.years), subjects: true, ways: !takes || takes.ways || Boolean(stood?.ways) };
+  const stood = pages[open] && stands;
+  // `lacks`: words a design leaves out of the pebble, 'years' and 'ways' (a study: only the subject is left)
+  const has = {
+    years: !lacks.includes('years') && (!takes || takes.years || Boolean(stood?.years)),
+    subjects: true,
+    ways: !lacks.includes('ways') && (!takes || takes.ways || Boolean(stood?.ways)),
+  };
   // Going by light it keeps its words, and with them its shape, until it can't be seen
   const leaves = comes === 'light' && !on;
   const hasNow = Object.keys(has).filter((one) => has[one]).join(' ');
@@ -118,7 +128,7 @@ export function BarPebble({ head, instead, away, now, change, takes }) {
   const needsLogo = usePebbleShape(whole, { open, field, place, has: had, isDated: Boolean(month), head: takes?.isField ? head : null, fits: takes?.fits });
   // Beside it on a phone there is one round sign, one's own or the one to sign in; opened, it takes all of the line
   useNavGives(isPhone && (on || takes?.near) ? cx('word', open && 'end', needsLogo && 'logo') : null);
-  useHeldPage(whole, Boolean(PAGES[open]) && isPhone);
+  useHeldPage(whole, Boolean(pages[open]) && isPhone);
 
   const wordOf = (kind) => whole.current.querySelector(`.pebble__line [data-opens="${kind}"]:not([data-goes] *)`);
   const show = (kind, byKey) => {
@@ -126,9 +136,9 @@ export function BarPebble({ head, instead, away, now, change, takes }) {
     // In the press itself, or a phone keeps its keyboard down
     flushSync(() => {
       setOpen(kind);
-      setTurns(Boolean(PAGES[open]));
+      setTurns(Boolean(pages[open]));
       setStands(has);
-      if (PAGES[kind]) setDrawn({ ...drawn, [kind]: (drawn[kind] ?? 0) + 1 });
+      if (pages[kind]) setDrawn({ ...drawn, [kind]: (drawn[kind] ?? 0) + 1 });
     });
     if (kind === 'search') {
       whole.current.querySelector('.pebble-field input').focus({ preventScroll: true });
@@ -166,7 +176,7 @@ export function BarPebble({ head, instead, away, now, change, takes }) {
 
   // The reader goes on: the years and the subjects fold away. What is being written stays
   const goesOn = useEffectEvent(fold);
-  const again = useFoldsAsOneGoes(PAGES[open] ? open : null, () => fold('focus'));
+  const again = useFoldsAsOneGoes(pages[open] ? open : null, () => fold('focus'));
 
   // From the field one goes on into what is found: only by the reader's own hand, for the page moves by itself as that comes
   useEffect(() => {
@@ -220,12 +230,12 @@ export function BarPebble({ head, instead, away, now, change, takes }) {
       {/* A press beside it only folds it: it goes with the press, or a finger would open the film under it */}
       <div className="pebble__beside" onClick={() => fold('press')} />
       <span className="pebble__shade pebble__shade--rests" />
-      {Object.keys(PAGES).map((kind) => (
+      {Object.keys(pages).map((kind) => (
         <span key={kind} className="pebble__shade" data-kind={kind} data-on={open === kind || undefined} />
       ))}
       <div className="pebble__paper" data-part="bar">
         <PebbleField is={field} {...{ words, given, toFinds: way.toFinds }} isShort={isPhone} onUse={() => setOpen('search')} onFold={rest} onStop={stop} />
-        {Object.entries(PAGES).map(([kind, Page]) => (
+        {Object.entries(pages).map(([kind, Page]) => (
           <div key={kind} className={cx('pebble__page', open === kind && 'is-open')} data-kind={kind} inert={open !== kind}>
             <div className="pebble__on">
               <Still on={open !== kind}>
@@ -243,7 +253,7 @@ export function BarPebble({ head, instead, away, now, change, takes }) {
           </button>
           {/* Under the field, until the list is back, and as all of it goes, they stay as they were */}
           <Still on={Boolean(field) || search.finds || leaves}>
-            <PebbleWords {...{ words, now, change, month, goesFar, has, open, toggle, given }} saysSubject={!takes || takes.subject} takesOff={chosen} />
+            <PebbleWords {...{ words: saysAs(words, subjectsWord), now, change, month, goesFar, has, open, toggle, given }} saysSubject={!takes || takes.subject} takesOff={chosen} />
           </Still>
         </div>
       </div>

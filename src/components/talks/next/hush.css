@@ -109,6 +109,8 @@
 }
 
 .hush__title:lang(hi) {
+  font-size: calc(var(--type-heading-size) * var(--type-hindi-title-scale));
+  font-variation-settings: var(--type-hindi-title-axes);
   line-height: var(--type-hindi-line-lh);
 }
 

@@ -1,0 +1,17 @@
+/* The articles' brush quotation mark as the Stamp-in-rust set's quotation icon (stampRust.jsx). It is painted for 86 × 64 px; the parent gives the icon its width and
+   the picture follows it (inline size from InkMark, hence !important). */
+.rust-quotation {
+  display: block;
+  aspect-ratio: 86 / 64;
+}
+
+.rust-quotation__paint {
+  width: 100% !important;
+  height: 100% !important;
+  margin: 0;
+}
+
+/* On the dark pill beside it the rust would sink: the icon takes the paper */
+:root[data-icon-set='stamp-rust'] .theater-sign {
+  --icon-clay: var(--paper-painted);
+}

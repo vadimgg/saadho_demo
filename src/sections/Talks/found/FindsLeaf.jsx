@@ -1,5 +1,6 @@
 import { useCallback, useState } from 'react';
 import { CardLeaf } from './CardLeaf.jsx';
+import { LeafBelow } from './LeafBelow.jsx';
 import { FoundList } from './FoundList.jsx';
 import { useSteady } from './useSteady.js';
 import { useStillKeys } from './useStillKeys.js';
@@ -11,7 +12,7 @@ import './found-ink.css';
  * all of it, each kind by itself (CardLeaf). Any number are open at once. Other words, or another kind, change the list
  * under one's hands: a talk that is still in it stays as it is, open or playing. Its props: README.md
  */
-export function FindsLeaf({ talk, ...found }) {
+export function FindsLeaf({ talk, Card = LeafBelow, ...found }) {
   const { list, asked, kind } = useSteady(found.answer);
   const [open, setOpen] = useState(() => new Set());
   // One that has left the list comes back closed
@@ -26,10 +27,14 @@ export function FindsLeaf({ talk, ...found }) {
   return (
     <FoundList {...found} className="finds-leaf found-ink" quotes={list.some(({ places }) => places.some((place) => place.kind === 'said'))}>
       {list.map((hit) => (
-        <CardLeaf key={keyOf(hit.id)} hit={hit} talk={talk(hit.id)} asked={asked} kind={kind} isOpen={open.has(hit.id)} turn={turn} onFilm={onFilm} />
+        <Card key={keyOf(hit.id)} hit={hit} talk={talk(hit.id)} asked={asked} kind={kind} isOpen={open.has(hit.id)} turn={turn} onFilm={onFilm} />
       ))}
     </FoundList>
   );
 }
 // One more where they stand in threes
 FindsLeaf.few = (wide) => (wide ? 9 : 8);
+
+/** With the card of two faces, whose film draws back into its corner (a study's). */
+export const FindsTurns = (found) => <FindsLeaf {...found} Card={CardLeaf} />;
+FindsTurns.few = FindsLeaf.few;

@@ -82,7 +82,7 @@
 }
 
 .more-years__name .pen-icon {
-  opacity: 0.5;
+  opacity: 0.8;
   transition:
     opacity var(--dur) var(--ease-tone),
     rotate var(--dur-release) var(--ease);
@@ -92,10 +92,6 @@
   .more-years__name:not(:has(button:is(:hover, :focus-visible, [aria-expanded='true']))) {
     .time-head__rule {
       clip-path: inset(0);
-    }
-
-    .pen-icon {
-      opacity: 0;
     }
   }
 }

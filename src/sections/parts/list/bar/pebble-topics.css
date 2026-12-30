@@ -1,0 +1,120 @@
+/* The pebble's page of topics (PebbleTopics.jsx): the same as the search's sheet, on the pebble's paper */
+.pebble-topics {
+  --gap: 24px;
+}
+
+.pebble-topics__all {
+  display: block;
+  margin: 0 auto;
+  min-height: 32px;
+  padding: 0 12px;
+  color: var(--ink-3);
+  text-align: center;
+}
+
+.pebble-topics__all:disabled {
+  opacity: 0.5;
+}
+
+@media (hover: hover) {
+  .pebble-topics__all:enabled:hover {
+    color: var(--clay-700);
+  }
+}
+
+/* A place's name between two strokes that fade out to the sides */
+.pebble-topics__heading {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 14px 0 4px;
+  color: var(--ink);
+  text-align: center;
+}
+
+.pebble-topics__heading::before,
+.pebble-topics__heading::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(to right, transparent, var(--line));
+}
+
+.pebble-topics__heading::after {
+  scale: -1 1;
+}
+
+/* Its topics in two columns, one stroke between them down the whole of it, fading out at both ends */
+.pebble-topics__in {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: var(--gap);
+}
+
+.pebble-topics__in::before {
+  content: '';
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: calc(50% - 0.5px);
+  width: 1px;
+  background: linear-gradient(transparent, var(--line) 22%, var(--line) 78%, transparent);
+  pointer-events: none;
+}
+
+.pebble-topics__topic {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 36px;
+  padding: 4px 6px;
+  border-radius: 10px;
+  color: var(--ink);
+  line-height: 1.15;
+  text-align: center;
+  transition:
+    background-color var(--dur) var(--ease-tone),
+    color var(--dur) var(--ease-tone);
+}
+
+.pebble-topics__topic.is-on {
+  color: var(--clay-600);
+}
+
+@media (hover: hover) {
+  .pebble-topics__topic:hover {
+    background: color-mix(in srgb, var(--clay-500) 9%, transparent);
+    color: var(--clay-600);
+  }
+}
+
+.pebble-topics__topic:focus-visible {
+  outline: 2px solid var(--clay-600);
+  outline-offset: -2px;
+}
+
+/* The tab bar's own stroke under what is chosen, in the colour of its words */
+.pebble-topics__label {
+  position: relative;
+  display: inline-block;
+  padding-bottom: 3px;
+}
+
+.pebble-topics__topic.is-on .pebble-topics__label::after {
+  content: '';
+  position: absolute;
+  top: calc(100% - 1px);
+  left: 50%;
+  translate: -50% 0;
+  width: 2.65em;
+  height: 5px;
+  background: currentColor;
+  mask: url('../../../../../assets/icons/tabbar/stroke.svg') center / 100% 100% no-repeat;
+  pointer-events: none;
+}
+
+@media (max-width: 760px) {
+  .pebble-topics {
+    --gap: 16px;
+  }
+}

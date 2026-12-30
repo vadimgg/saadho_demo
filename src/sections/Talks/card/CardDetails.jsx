@@ -1,7 +1,8 @@
 import { memo } from 'react';
-import { FaceCard, FaceTitle } from './FaceCard.jsx';
+import { FaceCard } from './FaceCard.jsx';
 import { FaceRises } from './FaceRises.jsx';
-import { FaceSays } from './FaceSays.jsx';
+import { FaceFirst } from './FaceFirst.jsx';
+import { CardHead } from './CardHead.jsx';
 import { useFace } from './useFace.js';
 import { useWayOn } from './useWayOn.jsx';
 
@@ -13,11 +14,11 @@ import { useWayOn } from './useWayOn.jsx';
  */
 export const CardDetails = memo(function CardDetails({ soon, ...props }) {
   const face = useFace(props);
-  const { way, theater, ...given } = useWayOn(face);
+  const { theater, ...given } = useWayOn(face);
   return (
     <FaceCard design="details" face={face} soon={soon} {...given}>
-      <FaceRises face={face} shut={<FaceSays face={face} way={way} />} tells={{ hasBegun: true }}>
-        <FaceTitle talk={face.talk} />
+      <FaceRises face={face} shut={<FaceFirst face={face} />} tells={{ hasBegun: true, dated: false, subjects: false }}>
+        <CardHead talk={face.talk} />
       </FaceRises>
       {theater}
     </FaceCard>
