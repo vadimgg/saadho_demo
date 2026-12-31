@@ -1,0 +1,4 @@
+.home-hindi {
+  font: var(--type-hindi-weight) var(--type-hindi-size) / var(--type-hindi-line-lh) var(--font-devanagari);
+  letter-spacing: 0;
+}

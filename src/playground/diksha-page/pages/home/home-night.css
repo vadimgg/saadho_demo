@@ -1,0 +1,375 @@
+/* One long night, from the first lamp to the lamp in the hall (HomeNight.jsx). */
+
+.home-night {
+  /* A lamp on the thread: how large, and how far down it its flame is (geometry of the painting; useLight reads it) */
+  --lamp: 64px;
+  --home-fire: 0.3;
+  /* The thread, in px, for useLight: the room it leaves round a mark, how far over the first lamp it begins, and how far under the last ember it ends */
+  --home-clear: 6;
+  --home-begins: 34;
+  --home-ends: 96;
+  --thread-w: 3px;
+  /* The column it hangs in, and the room between it and the words */
+  --thread-col: 64px;
+  --beside: 16px;
+  /* The marks' own light, as on Mahashivratri (flow-scenes.css) */
+  --ember-glow: color-mix(in srgb, var(--pigment-ember) 55%, transparent);
+  /* Before the light has come to them, words wait in the dusk, and can be read */
+  --dusk: 0.56;
+  /* The valley: how far over the night's foot its snow begins, and what of the painting is in the middle where the screen is narrower: the hall */
+  --peaks: clamp(20rem, 20rem + 128 * var(--type-grow), 28rem);
+  --middle: 0.648;
+  isolation: isolate;
+  overflow: clip;
+  padding-bottom: 0;
+  background: linear-gradient(var(--bark), var(--valley-night) 34%);
+}
+
+.home-night.is-away {
+  --lamp-play: paused;
+}
+
+.home-night__head {
+  max-width: 44rem;
+}
+
+/* ---------- The thread, and the light on it ----------
+   Two paintings of it over one another: faint, all the way down, so that one sees that there is a way; and lit, as far as the light has gone */
+.home-night__thread {
+  position: absolute;
+  z-index: -1;
+  width: var(--thread-w);
+  margin-left: calc(var(--thread-w) / -2);
+  pointer-events: none;
+  mask-image: linear-gradient(transparent, #000 14px, #000 calc(100% - 14px), transparent);
+}
+
+.home-night__thread--last {
+  mask-image: linear-gradient(#000, transparent);
+}
+
+.home-night__thread img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-height: none;
+  opacity: 0.26;
+}
+
+.home-night__thread .home-night__lit {
+  opacity: 0.95;
+  clip-path: inset(0 0 calc(var(--home-left, 1) * 100%) 0);
+}
+
+/* A small flame's own light: as large as the one that burns in the hall, for that is what it becomes */
+.home-night__light {
+  position: absolute;
+  z-index: 0;
+  left: 0;
+  top: 0;
+  opacity: 0;
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+
+.home-night__light::before,
+.home-night__light::after {
+  content: '';
+  position: absolute;
+  translate: -50% -50%;
+}
+
+.home-night__light::before {
+  width: 168px;
+  height: 168px;
+  background: radial-gradient(
+    closest-side,
+    color-mix(in srgb, var(--pigment-gold) 46%, transparent),
+    color-mix(in srgb, var(--pigment-gold) 22%, transparent) 16%,
+    color-mix(in srgb, var(--pigment-ember) 10%, transparent) 40%,
+    color-mix(in srgb, var(--pigment-ember) 3%, transparent) 70%,
+    transparent
+  );
+  animation: home-light-breathes 5s var(--ease-tone) infinite;
+  animation-play-state: var(--lamp-play, running);
+}
+
+.home-night__light::after {
+  width: 9px;
+  height: 15px;
+  border-radius: 50% 50% 50% 50% / 68% 68% 32% 32%;
+  background: radial-gradient(ellipse at 50% 68%, var(--cream-light), var(--ochre-soft) 45%, var(--pigment-gold));
+}
+
+/* It is the hall's flame now */
+.home-night__light.is-home {
+  opacity: 0 !important;
+  transition: opacity var(--dur-bloom) var(--ease-tone) var(--dur-slow);
+}
+
+@keyframes home-light-breathes {
+  50% {
+    opacity: 0.74;
+    scale: calc(1 - 0.06 * var(--motion));
+  }
+}
+
+/* ---------- The steps and their lamps ---------- */
+.home-night__steps,
+.home-night__embers {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.home-night__steps {
+  display: grid;
+  gap: calc(var(--section-item-gap) * 1.75);
+}
+
+.home-night__step,
+.home-night__ember {
+  display: grid;
+  grid-template-columns: var(--thread-col) minmax(0, 1fr);
+  column-gap: var(--beside);
+}
+
+:is(.home-night__words, .home-night__call > :not(.home-night__button)) {
+  opacity: var(--dusk);
+  transition: opacity var(--dur-settle) var(--ease-calm);
+}
+
+:is(.is-reached > .home-night__words, .is-reached .home-night__call > *) {
+  opacity: 1;
+}
+
+.home-night__step > .home-night__words {
+  transition-delay: calc(var(--dur-slow) / 2);
+}
+
+.home-night__more {
+  margin-top: var(--section-text-gap);
+}
+
+.home-night__more .t-strong {
+  color: var(--section-accent);
+}
+
+.home-lamp {
+  --lamp-reach: 26rem;
+  --lamp-glow: 24%;
+  --lamp-glow-mid: 7%;
+  --lamp-mid-at: 45%;
+  --lamp-shape: 1;
+  --lamp-at: 34%;
+  --lamp-from: 0.4;
+  --lamp-kindle: calc(var(--dur-settle) * 1.5) var(--ease-calm) var(--dur-slow);
+  position: relative;
+  display: block;
+  justify-self: center;
+  width: var(--lamp);
+  aspect-ratio: 1;
+}
+
+.home-lamp > .lamplight {
+  width: calc(var(--lamp) * 4.2);
+}
+
+.home-lamp__waits,
+.home-lamp__burns {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* Its bowl is there: the flame catches at once from the light that goes in */
+.home-lamp > .home-lamp__burns {
+  --flame-after: 0s;
+}
+
+/* The bowl alone, without its flame */
+.home-lamp__waits {
+  clip-path: inset(var(--flame-foot) 0 0);
+  opacity: 0.24;
+  filter: saturate(0.55);
+}
+
+/* ---------- What comes of a request: three embers, quieter ---------- */
+.home-night__prayer {
+  padding-top: var(--section-band-y);
+}
+
+.home-night__title {
+  margin: 0 0 var(--section-item-gap) calc(var(--thread-col) + var(--beside));
+  text-wrap: balance;
+}
+
+.home-night__embers {
+  display: grid;
+  gap: var(--section-item-gap);
+}
+
+.home-night__spark {
+  justify-self: center;
+  width: 28px;
+  margin-top: calc((var(--type-heading-size) * var(--type-heading-lh) - 14px) / 2);
+  opacity: 0.28;
+  transition: opacity var(--dur-slow) var(--ease-tone);
+}
+
+.is-reached > .home-night__spark {
+  opacity: 1;
+  filter: drop-shadow(0 0 5px var(--ember-glow));
+}
+
+.home-night__embers .section-item__words {
+  margin-top: var(--line-gap);
+}
+
+/* ---------- The words over the valley ---------- */
+.home-night__guru {
+  padding-top: calc(var(--home-ends) * 1px + var(--section-head-gap));
+  /* The valley's room under the button, less what of its sky the button may stand in */
+  padding-bottom: calc(var(--peaks) + var(--section-item-gap));
+}
+
+.home-night__call {
+  display: grid;
+  justify-items: center;
+  max-width: var(--measure);
+  margin-inline: auto;
+  text-align: center;
+}
+
+.home-night__call > .t-body {
+  margin-top: var(--section-para-gap);
+  color: var(--section-ink-2);
+  text-wrap: balance;
+}
+
+.home-night__seed {
+  text-wrap: balance;
+}
+
+.home-night__button {
+  margin-top: var(--cta-gap-above);
+}
+
+/* A long label: on a phone its letters stand closer, as the header's do */
+@media (max-width: 30rem) {
+  .home-night__button {
+    --type-label-track: var(--type-label-track-tight);
+  }
+}
+
+/* The painting stands at the foot, and its sky goes up behind the words */
+.home-night__valley {
+  position: absolute;
+  z-index: -2;
+  inset: auto 0 0;
+  height: calc(var(--peaks) * 2);
+  container-type: size;
+}
+
+/* Where the flame in the hall is: as valley-night.css lays the painting, at 1864 620 of its 2880 × 840 */
+.home-night__hall {
+  --high: max(100cqw * 840 / 2880, var(--peaks) / 0.72);
+  --across: calc(var(--high) * 2880 / 840);
+  position: absolute;
+  left: calc(clamp(100cqw - var(--across), 50cqw - var(--middle) * var(--across), 0px) + var(--across) * 1864 / 2880);
+  bottom: calc(var(--peaks) - 0.75 * var(--high) + var(--high) * 220 / 840);
+}
+
+/* ---------- A lamp in the request's window ---------- */
+.home-sign {
+  position: relative;
+  display: block;
+  width: 60px;
+  aspect-ratio: 1;
+  border: 5px solid transparent;
+  border-radius: var(--r-sm);
+  background: var(--valley-night) border-box;
+  isolation: isolate;
+  overflow: clip;
+}
+
+/* ---------- Room for both sides ---------- */
+@media (min-width: 54rem) {
+  .home-night {
+    --lamp: 112px;
+    --thread-col: 168px;
+    --beside: 0px;
+    --home-clear: 10;
+    --home-begins: 104;
+    --home-ends: 120;
+  }
+
+  .home-night__steps {
+    gap: 0;
+  }
+
+  .home-night__step {
+    grid-template-columns: minmax(0, 1fr) var(--thread-col) minmax(0, 1fr);
+    align-items: center;
+    min-height: 19rem;
+  }
+
+  .home-night__step > .home-lamp {
+    grid-area: 1 / 2;
+  }
+
+  .home-night__step > .home-night__words {
+    grid-area: 1 / 3;
+    max-width: 27rem;
+  }
+
+  .home-night__step:nth-child(even) > .home-night__words {
+    grid-area: 1 / 1;
+    justify-self: end;
+    text-align: end;
+  }
+
+  /* The heading across the thread from what it heads */
+  .home-night__prayer {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, calc(50% + var(--thread-col) / 2));
+    align-items: start;
+  }
+
+  .home-night__title {
+    margin: 0;
+    text-align: end;
+  }
+
+  .home-night__embers {
+    gap: var(--section-head-gap);
+  }
+
+  .home-night__ember .home-night__words {
+    max-width: 27rem;
+  }
+
+  .home-night__spark {
+    width: 32px;
+  }
+}
+
+/* Reduced motion: no light goes down, and all of the thread is there */
+@media (prefers-reduced-motion: reduce) {
+  .home-night__light {
+    display: none;
+  }
+
+  .home-night__thread .home-night__lit {
+    clip-path: none;
+    opacity: 0.6;
+  }
+}
+
+@media (scripting: none) {
+  :is(.home-night__words, .home-night__call > *) {
+    opacity: 1 !important;
+  }
+}
