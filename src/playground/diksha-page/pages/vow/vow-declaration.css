@@ -1,0 +1,74 @@
+/* The declaration (VowDeclaration.jsx): clay from edge to edge with the paper's grain, as the mandala's band (mantra-mandala.css), and only words on it. */
+
+.vow-declaration {
+  /* The Devanagari of a mantra, as large as that is where it is a title. A narrow screen holds its longest piece on one line */
+  --hindi: min(var(--type-mantra-size), 10.4vw);
+  /* The least a phrase takes to be said, and the breath before it */
+  --least: 900ms;
+  --breath: 200ms;
+  --vow-full: var(--on-clay);
+  /* Mixed with the clay and not seen through: where two letters of the Devanagari join, one would see them twice */
+  --vow-faint: color-mix(in srgb, var(--on-clay) 20%, var(--clay-600));
+  display: grid;
+  align-items: center;
+  /* A laptop's whole screen, and never less than its words and a section's room */
+  min-height: min(100svh, 62rem);
+  padding-block: var(--section-y);
+  background: var(--paper-grain), var(--clay-600);
+  color: var(--on-clay);
+  text-align: center;
+  scroll-margin-top: 0;
+}
+
+.vow-declaration__words {
+  margin-block: 0;
+}
+
+.vow-declaration blockquote {
+  margin: 0;
+}
+
+.vow-declaration__passage + .vow-declaration__passage {
+  margin-top: calc(var(--section-head-gap) * 1.25);
+}
+
+.vow-declaration__hindi {
+  font-family: var(--font-devanagari);
+  font-size: var(--hindi);
+  font-weight: var(--type-mantra-weight);
+  line-height: 1.42;
+}
+
+/* The English is the quieter voice: softly in the ochre */
+.vow-declaration__english {
+  --vow-full: var(--ochre-soft);
+  --vow-faint: color-mix(in srgb, var(--ochre-soft) 26%, var(--clay-600));
+  margin-top: var(--section-flow-gap);
+}
+
+/* A phrase is a line; where the screen is narrow it wraps in even ones */
+.vow-declaration__line {
+  display: block;
+  text-wrap: balance;
+}
+
+.vow-declaration .vow-ink {
+  transition: --vow-ink max(var(--least), var(--takes)) linear var(--breath);
+}
+
+.vow-declaration .is-said {
+  --vow-ink: 100%;
+}
+
+/* Signed once all is said */
+.vow-declaration__by {
+  --strokes-gap: var(--quote-name-gap);
+  margin-top: calc(var(--section-head-gap) * 1.25);
+  color: var(--ochre-soft);
+}
+
+@media (scripting: none) {
+  .vow-declaration .vow-ink {
+    --vow-ink: 100%;
+  }
+}

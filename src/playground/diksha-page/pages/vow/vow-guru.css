@@ -1,0 +1,68 @@
+/* Gurudev in the dark (VowGuru.jsx). The photograph is black and white and its room is dark: laid on the night as light, its black is the night's own slate, and where
+   it ends nothing is to be seen. */
+
+.vow-guru {
+  --photo-w: min(60vw, 62rem);
+  --silent-at: 50% 0%;
+  isolation: isolate;
+  overflow: clip;
+  padding-block: 0;
+}
+
+.vow-guru__photo {
+  position: absolute;
+  z-index: -1;
+  top: 0;
+  right: 0;
+  width: var(--photo-w);
+  height: 100%;
+  object-fit: cover;
+  mix-blend-mode: screen;
+  mask-image: linear-gradient(90deg, transparent 2%, #000 38%), linear-gradient(#000 62%, transparent 98%);
+  mask-composite: intersect;
+}
+
+.vow-guru__words {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  gap: var(--section-title-gap);
+  min-height: min(100svh, 60rem);
+  padding-block: var(--section-y);
+}
+
+.vow-guru__words > * {
+  max-width: min(30rem, 100%);
+}
+
+.vow-guru .vow-guru__mark {
+  justify-content: flex-start;
+}
+
+.vow-guru__text {
+  color: var(--section-ink-2);
+  text-wrap: pretty;
+}
+
+.vow-guru__call {
+  margin-top: var(--section-text-gap);
+}
+
+/* Upright and narrow: he stands over the words, which begin where his shawl goes into the dark */
+@media (max-width: 860px) {
+  .vow-guru {
+    --photo-w: 100%;
+    --silent-at: 50% 12%;
+  }
+
+  .vow-guru__photo {
+    height: 118vw;
+    mask-image: linear-gradient(#000 52%, transparent 97%);
+  }
+
+  .vow-guru__words {
+    min-height: 0;
+    padding-block: 98vw var(--section-y-half);
+  }
+}

@@ -1,0 +1,43 @@
+/* Words that take their ink as someone says them: from their first letter to their last, line after line where they wrap, with a soft edge before the
+   voice. Until then they are a faint impression. The declaration
+   (VowDeclaration.jsx) and the sentences of the request's window (vow-request.css), whose words aren't drawn here, are both this.
+     --vow-ink     how far they are said, 0% to 100% (moved by a transition of whoever holds them)
+     --vow-full    their ink;  --vow-faint   the impression
+   The element is inline: its background runs on from one line into the next, so the ink does too. */
+
+@property --vow-ink {
+  syntax: '<percentage>';
+  inherits: false;
+  initial-value: 0%;
+}
+
+.vow-ink,
+:root:has(.vow) :is(.request-row__text, .request-sheet__promise) {
+  /* How long the soft edge before the voice is, as a share of the sentence */
+  --vow-edge: 0.16;
+  --vow-at: calc(var(--vow-ink) * (1 + var(--vow-edge)));
+  display: inline;
+  /* The background is cut to the letters, and must reach over the highest and lowest marks of the Devanagari. No room of the page's: the element is inline */
+  padding: 0.4em 0.08em;
+  margin-inline: -0.08em;
+  color: transparent;
+  background: linear-gradient(90deg, var(--vow-full) calc(var(--vow-at) - 100% * var(--vow-edge)), var(--vow-faint) var(--vow-at));
+  background-clip: text;
+}
+
+/* Reduced motion: no ink runs along the line; the whole of it comes to its light */
+@media (prefers-reduced-motion: reduce) {
+  .vow-ink,
+  :root:has(.vow) :is(.request-row__text, .request-sheet__promise) {
+    background: none;
+    color: color-mix(in srgb, var(--vow-full) var(--vow-ink), var(--vow-faint));
+  }
+}
+
+@media (forced-colors: active) {
+  .vow-ink,
+  :root:has(.vow) :is(.request-row__text, .request-sheet__promise) {
+    background: none;
+    color: CanvasText;
+  }
+}

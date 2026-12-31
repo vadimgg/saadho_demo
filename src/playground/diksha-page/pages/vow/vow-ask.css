@@ -1,0 +1,21 @@
+/* The question before the declaration (VowAsk.jsx): a short night, on the hero's own dark. */
+
+/* Under the hero's foot, which is this same night (as prose-shrine.css) */
+.vow-ask {
+  padding-block: max(var(--seam-room), var(--tabbar-room-top, 0px)) var(--seam-room);
+}
+
+.vow-ask__lead {
+  text-align: center;
+  color: var(--section-ink-2);
+}
+
+.vow-ask__lead > * {
+  text-wrap: balance;
+}
+
+.vow-ask__hindi {
+  margin-bottom: var(--line-gap);
+  line-height: var(--type-hindi-line-lh);
+  color: var(--section-ink);
+}
