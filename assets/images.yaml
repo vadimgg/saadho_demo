@@ -295,6 +295,20 @@ sadhana-night-walk:
   alt: 'Five people walking towards us along a river bank at night, their arms full of grey blankets, long shadows before them'
   position: '50% 70%'
 
+# The Diksha page's photographs of Gurudev (playground/diksha-page): silent and speaking. Smiling is garden-satsang, the temple from above ashram-hall,
+# the Linga glimpse-swayambhu
+# Upright, 1706 × 2560 px, black and white
+gurudev-silent:
+  file: photos/gurudev-silent.jpg
+  alt: 'Gurudev in black and white, his eyes closed and his face lifted to the light, his long beard falling over his shawl'
+  position: '50% 25%'
+
+# 2560 × 1707 px
+gurudev-speaking:
+  file: photos/gurudev-speaking.jpg
+  alt: 'Gurudev speaking into a microphone with his eyes lowered, a window with green leaves blurred at his left'
+  position: '68% 35%'
+
 # ---------- Photographs of the articles (the library) ----------
 
 article-pitru-paksha:
@@ -441,6 +455,22 @@ seva-river:
 
 seva-sea:
   file: paintings/seva-sea.webp
+
+# The Diksha page's paintings (playground/diksha-page)
+# 1672 × 941 px: Shiva and Shakti as one figure, the seam at its middle. Never mirrored: the dark half is Shiva's, at the left
+shiva-shakti:
+  file: paintings/shiva-shakti.webp
+  alt: 'A watercolour of Shiva and Shakti as one figure under a thin crescent moon: slate and silver at the left, gold and rose at the right, clouds and hills below'
+  position: '50% 30%'
+  positionNarrow: '53% 30%'
+
+# 2172 × 724 px: pale clay hills in layers that grow deeper towards the foot, which is plain clay (a ground to go down into)
+clay-hills:
+  file: paintings/clay-hills.webp
+
+# 2172 × 724 px: from plain deep clay at the top, through gold, to cream: the way out of the ground
+clay-to-light:
+  file: paintings/clay-to-light.webp
 
 # ---------- The Donate page's pictures (playground/donate-page) ----------
 

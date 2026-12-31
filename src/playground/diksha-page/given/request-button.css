@@ -1,0 +1,82 @@
+/* The window of the request (RequestButton.jsx): only room, the row and what the others can't do without. A design's own sign is its own. */
+.request-sheet__body {
+  outline: none;
+}
+
+.request-sheet__intro {
+  margin-bottom: var(--line-gap);
+  color: var(--ink);
+}
+
+.request-sheet__rows {
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+  list-style: none;
+}
+
+/* Each a whole row: the checkbox lies over all of it */
+:where(.request-row) {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  min-height: var(--tap);
+  padding-block: 8px;
+  border-radius: var(--r-sm);
+  color: var(--ink-2);
+  cursor: pointer;
+  transition: color var(--dur-slow) var(--ease-tone);
+}
+
+.request-row input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: inherit;
+}
+
+.request-row:has(:checked) {
+  color: var(--ink);
+}
+
+.request-row:has(:focus-visible) {
+  outline: var(--focus-ring);
+  outline-offset: 0;
+}
+
+@media (hover: hover) {
+  .request-row:hover {
+    color: var(--ink);
+  }
+}
+
+.request-row__sign,
+.request-row .icon-choice {
+  flex: none;
+}
+
+.request-row__title {
+  color: var(--ink);
+}
+
+.request-sheet__promise {
+  margin-top: var(--line-gap);
+  color: var(--ink-2);
+}
+
+.request-sheet__back {
+  margin-top: var(--line-gap);
+  text-align: center;
+  color: var(--ink-2);
+}
+
+/* Continue is quiet until all three are confirmed, and can still be focused and pressed */
+.hp button[data-ready='false'] {
+  opacity: 0.62;
+  transition: opacity var(--dur-slow) var(--ease-tone);
+}
