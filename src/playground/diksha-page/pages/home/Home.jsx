@@ -1,3 +1,4 @@
+import { HomeMail } from './HomeMail.jsx';
 import { FaqAsk } from '#sections/Faq/FaqAsk.jsx';
 import { ProgramHero } from '#sections/Hero/ProgramHero.jsx';
 import { ProgramClosing } from '#sections/Closing/ProgramClosing.jsx';
@@ -73,11 +74,12 @@ export default function Home({ words }) {
           id="faq"
           eyebrow={<HindiName>{faq.hindi}</HindiName>}
           title={faq.heading}
-          items={[...faq.items.map(({ question, answer }) => ({ q: question, a: answer })), { q: faq.more.text, a: [{ text: faq.more.mail, href: faq.more.href }] }]}
+          items={[...faq.items.map(({ question, answer }) => ({ q: question, a: answer }))]}
           showAll="Show all answers"
           hideAll="Hide all answers"
           surface="night"
         />
+        <HomeMail {...faq.more} />
       </div>
       <div className="page-part">
         <ProgramClosing text={<span className="home-last">{closing.lines[0]}</span>} note={closing.lines.slice(1)} painting={picture('linga-no-ring')} />

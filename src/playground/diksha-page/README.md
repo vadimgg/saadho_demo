@@ -39,7 +39,7 @@ the Mahashivratri form's does, and closing is all it does: nothing is sent.
 
 ## The pictures
 
-In `assets/images.yaml`, used by name (`<Photo name="gurudev-silent" />`, `paintingNamed`). None has "Diksha" in its alt: there is no photograph of a ceremony; the paintings have no alt text.
+In `assets/images.yaml`, used by name (`<Photo photo={await photoNamed("gurudev-silent")} />`, `paintingNamed`). None has "Diksha" in its alt: there is no photograph of a ceremony; the paintings have no alt text.
 
 | Name | Shows |
 | --- | --- |

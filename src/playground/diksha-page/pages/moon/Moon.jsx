@@ -1,3 +1,4 @@
+import { MoonMail } from './MoonMail.jsx';
 import { FaqAsk } from '#sections/Faq/FaqAsk.jsx';
 import { ProgramHero } from '#sections/Hero/ProgramHero.jsx';
 import { ProcessLine } from '#sections/Process/ProcessLine.jsx';
@@ -67,9 +68,10 @@ export default function Moon({ words }) {
           surface="night"
           eyebrow={<span lang="hi">{faq.hindi}</span>}
           title={faq.heading}
-          items={[...faq.items.map(({ question, answer }) => ({ q: question, a: answer })), { q: faq.more.text, a: [{ text: faq.more.mail, href: faq.more.href }] }]}
+          items={[...faq.items.map(({ question, answer }) => ({ q: question, a: answer }))]}
           {...ALL}
         />
+        <MoonMail {...faq.more} />
       </div>
       <div className="page-part">
         <ProgramClosing text={closing.lines[0]} note={closing.lines[1]} painting={LINGA} />
