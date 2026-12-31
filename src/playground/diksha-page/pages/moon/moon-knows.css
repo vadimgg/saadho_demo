@@ -1,0 +1,84 @@
+/* The dark moon, the request under it, and what is important to know (MoonKnows.jsx) */
+
+.moon-knows {
+  --moon-w: clamp(230px, 230px + 130 * var(--type-grow), 370px);
+  --clouds-w: 1500px;
+  /* The painting's own light place (22.9% down it) is behind the moon's middle */
+  --clouds-y: calc(var(--section-y) * 0.8 + var(--moon-w) / 2 + 1500px * 0.5628 * 0.271);
+  isolation: isolate;
+  overflow: clip;
+  padding-top: calc(var(--section-y) * 0.8);
+  background: linear-gradient(var(--bark), var(--night-painted) 14%, var(--night-painted) 60%, var(--bark));
+}
+
+.moon-knows__room {
+  display: grid;
+  justify-items: center;
+  margin-bottom: calc(var(--section-head-gap) * 0.75);
+}
+
+.moon-knows__head {
+  max-width: 26rem;
+}
+
+.moon-knows__text {
+  max-width: 32em;
+  margin: var(--section-text-gap) auto 0;
+  color: var(--section-ink-2);
+}
+
+.moon-knows__ask {
+  margin-top: var(--cta-gap-above);
+}
+
+/* A phone: it keeps to the page's margins */
+@media (max-width: 420px) {
+  .moon-knows__ask .moon-knows__button {
+    padding-inline: 18px;
+  }
+}
+
+/* ---------- Important to know, under a hairline of the night ---------- */
+
+.moon-knows__facts {
+  position: relative;
+  margin-top: calc(var(--section-y) * 0.9);
+  padding-top: var(--section-head-gap);
+  text-align: center;
+}
+
+.moon-knows__facts::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto;
+  height: 0.5px;
+  background: var(--night-seam);
+}
+
+.moon-knows__facts-title {
+  color: var(--section-accent);
+}
+
+.moon-knows__facts ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  gap: var(--section-item-gap) clamp(32px, 5vw, 72px);
+  margin: var(--section-flow-gap) 0 var(--section-item-gap);
+  padding: 0;
+  list-style: none;
+}
+
+.moon-knows__fact {
+  max-width: 22em;
+  margin: var(--line-gap) auto 0;
+  color: var(--section-ink-2);
+  text-wrap: balance;
+}
+
+.moon-knows__facts .moon-knows__link {
+  color: var(--section-accent);
+  /* A long one: on a phone it takes two lines */
+  max-width: 100%;
+  white-space: normal;
+  text-wrap: balance;
+}

@@ -1,0 +1,24 @@
+/* What the parts of this page share (Moon.jsx) */
+
+/* Hindi in a role of the serif: its own letters, a little larger beside the Latin, and room for what stands over them */
+.moon-hindi {
+  font-family: var(--font-devanagari);
+  line-height: var(--type-hindi-line-lh);
+  text-wrap: balance;
+}
+
+/* The mountains darken into the night in which the moon is dark: longer than elsewhere, and clear of the words */
+.moon-page .moon-prayer {
+  padding-bottom: calc(var(--section-y) * 2);
+}
+
+/* A passage by night on the page's axis, in the measure of a letter (as ProseShrine's) */
+.moon-letter {
+  max-width: 36em;
+  margin-inline: auto;
+  text-align: center;
+}
+
+.moon-letter p {
+  text-wrap: balance;
+}

@@ -486,7 +486,7 @@ golden-pillar:
   file: paintings/golden-pillar.webp
   focus: '50% 55%'
 
-# 900 × 900 px, transparent: the moon in five phases, the lit side at the left as it wanes (made by a small script; they are painted enough to begin with)
+# 900 × 900 px, transparent: the moon of moon-face at five of its hours, the lit side at the left as it wanes, as moonLight.js draws it (playground/diksha-page/pages/moon)
 moon-full:
   file: paintings/moon-full.webp
 moon-gibbous:
@@ -497,6 +497,24 @@ moon-thin:
   file: paintings/moon-thin.webp
 moon-dark:
   file: paintings/moon-dark.webp
+
+# 1200 × 1200 px, transparent: the moon's face in watercolour, all of it lit, the seas where they are (paint/face.mjs of the same folder)
+moon-face:
+  file: paintings/moon-face.webp
+
+# 1280 × 720 px, veils one sees through, of the clouds in two of our paintings (paint/clouds.mjs there). The second is tripundra-mist-dusk with its gold gone out, and has the same focus
+night-clouds:
+  file: paintings/night-clouds.webp
+moonless-sky:
+  file: paintings/moonless-sky.webp
+  focus: '50% 22.9%'
+
+# 2760 × 2300 px: gurudev-silent in the slate and ivory of the `dusk` pages, its dark wall gone on to the left, so that a first screen has room for words there. He is untouched
+gurudev-silent-night:
+  file: photos/gurudev-silent-night.jpg
+  alt: 'Gurudev in the light of one window, his eyes closed and his face lifted, his long beard falling over his shawl, the room behind him dark'
+  position: '50% 3%'
+  positionNarrow: '72% 0%'
 
 # ---------- The Donate page's pictures (playground/donate-page) ----------
 

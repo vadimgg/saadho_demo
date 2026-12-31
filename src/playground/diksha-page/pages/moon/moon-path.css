@@ -1,0 +1,73 @@
+/* The path of preparation, under the moon that wanes (MoonPath.jsx) */
+
+.moon-path {
+  --moon-w: clamp(172px, 13.5vw, 208px);
+  /* How much lower each step stands than the last: the moon goes down */
+  --sinks: clamp(36px, 4.4vw, 64px);
+  --clouds-w: max(112%, 1500px);
+  --clouds-y: 52%;
+  isolation: isolate;
+  overflow: clip;
+  background: linear-gradient(var(--bark), var(--night-painted) 34%, var(--night-painted) 80%, var(--bark));
+}
+
+.moon-path__head {
+  max-width: 44rem;
+}
+
+.moon-path__steps {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(32px, 5vw, 72px);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.moon-path__step {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  margin-top: calc(var(--i) * var(--sinks));
+}
+
+.moon-path__label {
+  margin-top: calc(var(--section-item-gap) * 1.1);
+  color: var(--section-accent);
+}
+
+.moon-path__title {
+  margin-top: var(--section-eyebrow-gap);
+}
+
+.moon-path__text {
+  max-width: 21em;
+  margin-top: var(--section-text-gap);
+  color: var(--section-ink-2);
+  text-wrap: pretty;
+}
+
+.moon-path__go {
+  margin-top: var(--section-text-gap);
+  color: var(--section-accent);
+}
+
+/* One under another: each with its moon over it, all on one axis, nothing lower than it need be */
+@media (max-width: 860px) {
+  .moon-path {
+    --moon-w: 188px;
+    /* Drawn out a little, so that they go down the whole way with the steps */
+    --clouds-w: 2200px;
+    --clouds-h: 100%;
+  }
+
+  .moon-path__steps {
+    grid-template-columns: minmax(0, 1fr);
+    gap: calc(var(--section-head-gap) * 1.35);
+  }
+
+  .moon-path__step {
+    margin-top: 0;
+  }
+}
