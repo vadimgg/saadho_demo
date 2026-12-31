@@ -1,0 +1,56 @@
+/* The question, a lamp, and the declaration in its light (HomeVow.jsx). */
+.home-vow {
+  overflow: clip;
+  text-align: center;
+  background: linear-gradient(var(--bark), var(--night-painted) 45%);
+}
+
+.home-vow__lead {
+  color: var(--section-ink-2);
+}
+
+.home-vow__lead .t-body {
+  margin-top: var(--line-gap);
+}
+
+.home-vow__hindi {
+  line-height: var(--type-hindi-line-lh);
+  text-wrap: balance;
+}
+
+.home-vow__lead .home-vow__hindi {
+  color: var(--section-ink);
+}
+
+.home-vow__phrase {
+  display: inline-block;
+}
+
+.home-vow__voice {
+  --diya-burning: clamp(84px, 84px + 28 * var(--type-grow), 112px);
+  max-width: 48rem;
+  margin: var(--section-item-gap) auto 0;
+}
+
+.home-vow__words {
+  padding-top: var(--section-title-gap);
+}
+
+.home-vow__pair + .home-vow__pair {
+  margin-top: var(--section-head-gap);
+}
+
+.home-vow__pair .home-vow__hindi {
+  color: var(--ochre-soft);
+}
+
+.home-vow__english {
+  margin-top: var(--section-text-gap);
+  color: var(--section-ink);
+  text-wrap: balance;
+}
+
+.home-vow__by {
+  margin-top: var(--section-item-gap);
+  color: var(--section-accent);
+}

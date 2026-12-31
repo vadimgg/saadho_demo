@@ -1,0 +1,57 @@
+/* The eight remembrances, a row of cards (HomeCards.jsx). */
+.home-cards {
+  --card-w: 84%;
+  overflow-x: clip;
+}
+
+.home-cards__row {
+  --deck-gap: 16px;
+}
+
+.home-cards__row:focus-visible {
+  outline-offset: 4px;
+}
+
+.home-cards__card {
+  flex: 0 0 var(--card-w);
+  display: grid;
+  grid-template-rows: auto auto 1fr;
+  align-content: start;
+  min-height: 21rem;
+  padding: var(--card-pad);
+  scroll-snap-align: start;
+}
+
+.home-cards__flame {
+  --ornament-gold: var(--section-accent);
+  width: 16px;
+  margin-bottom: var(--section-flow-gap);
+}
+
+.home-cards__first {
+  color: var(--section-ink);
+  text-wrap: balance;
+}
+
+.home-cards__rest {
+  align-self: end;
+  margin-top: var(--section-item-gap);
+  color: var(--section-ink-2);
+  text-wrap: pretty;
+}
+
+@media (min-width: 40rem) {
+  .home-cards {
+    --card-w: 22rem;
+  }
+}
+
+@media (min-width: 64rem) {
+  .home-cards {
+    --card-w: 24.5rem;
+  }
+
+  .home-cards__row {
+    --deck-gap: 20px;
+  }
+}

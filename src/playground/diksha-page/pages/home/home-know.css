@@ -1,0 +1,7 @@
+/* A quieter band than a whole section: it follows the night's valley (HomeKnow.jsx) */
+/* …and where no marks stand, there is no room for them */
+.home-know.home-know {
+  --mark-h: 0px;
+  --mark-gap: 0px;
+  padding-block: calc(var(--section-y) * 0.75);
+}

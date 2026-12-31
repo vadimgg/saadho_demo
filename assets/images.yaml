@@ -315,6 +315,13 @@ sangha-bow:
   alt: 'A man bows his head into his folded hands in the ashram’s courtyard, a woman smiling beside him with her hands folded too, marigold garlands on the trees'
   position: '65% 40%'
 
+# 2560 × 1600 px: gurudev-silent, toned as a flame would light it, on a night that runs on to both sides (the first screen of `home`)
+gurudev-by-lamplight:
+  file: photos/gurudev-by-lamplight.jpg
+  alt: 'Gurudev in the light of a flame, his eyes closed and his face lifted, the night all round him'
+  position: '50% 0%'
+  positionNarrow: '43% 0%'
+
 # ---------- Photographs of the articles (the library) ----------
 
 article-pitru-paksha:
