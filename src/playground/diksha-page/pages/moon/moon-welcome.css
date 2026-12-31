@@ -1,0 +1,11 @@
+/* The welcome, a letter on paper (MoonWelcome.jsx) */
+
+.moon-welcome__text {
+  max-width: 34em;
+  margin: var(--section-flow-gap) auto;
+  color: var(--section-ink-2);
+}
+
+.moon-welcome__blessing {
+  color: var(--section-accent);
+}
