@@ -1,0 +1,43 @@
+/* Important to know (LineKnow.jsx): three columns that part at a fine line, as the schedule's days do; under one another on a phone */
+.line-know .container {
+  text-align: center;
+}
+
+.line-know__items {
+  display: grid;
+  gap: var(--section-item-gap);
+  max-width: 62rem;
+  margin-inline: auto;
+}
+
+.line-know__item {
+  max-width: 22rem;
+  margin-inline: auto;
+}
+
+.line-know__item p {
+  text-wrap: balance;
+}
+
+.line-know__link {
+  justify-content: center;
+  min-height: var(--tap);
+  align-items: center;
+  margin-top: var(--section-item-gap);
+}
+
+@media (min-width: 48rem) {
+  .line-know__items {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0;
+  }
+
+  .line-know__item {
+    max-width: none;
+    padding: var(--section-text-gap) var(--section-item-gap);
+  }
+
+  .line-know__item + .line-know__item {
+    border-inline-start: 1px solid var(--section-line);
+  }
+}

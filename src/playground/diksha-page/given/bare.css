@@ -1,0 +1,24 @@
+/* Bare: only room, so that the words can be told apart. */
+:where(.diksha-bare) {
+  padding-block: calc(var(--nav-h) + var(--section-y-half)) var(--section-y);
+}
+.diksha-bare__part {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--section-title-gap);
+  padding-block: var(--section-y-half);
+  max-width: var(--measure);
+}
+.diksha-bare__list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--section-item-gap);
+  padding: 0;
+  list-style: none;
+}
+.diksha-bare__pair {
+  display: flex;
+  flex-direction: column;
+  gap: var(--line-gap);
+}

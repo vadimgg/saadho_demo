@@ -1,0 +1,85 @@
+/* The night of the two lines (LineNight.jsx): its ground, the lines and their lights. The look of the line is the Mahashivratri page's (flow-scenes.css) */
+.line-night {
+  /* From the night above into the deepest hour, which holds wherever a line runs, so that a mark can lie on the line in its colour */
+  --deep: var(--night-deep);
+  --ember: color-mix(in srgb, var(--pigment-apricot), var(--pigment-ember) 35%);
+  --ember-glow: color-mix(in srgb, var(--pigment-ember) 55%, transparent);
+  /* The lines' axis: near the left edge on a phone, down the middle with room */
+  --axis: 1rem;
+  --thread-col: 3.25rem;
+  isolation: isolate;
+  overflow: clip;
+  background: linear-gradient(var(--night-painted), var(--deep) calc(var(--section-y) + 12rem));
+}
+
+@media (min-width: 62rem) {
+  .line-night {
+    --axis: 50%;
+    --thread-col: 6.5rem;
+  }
+}
+
+/* ---------- A line ---------- */
+.line-thread {
+  position: absolute;
+  left: var(--axis);
+  width: 2px;
+  margin-left: -1px;
+  overflow: clip;
+  pointer-events: none;
+}
+
+/* The painting tapers at its two ends, which would show as a needle where the light is: they are cut off (as in flow-scenes.css) */
+.line-thread img {
+  --cut-top: 0.04;
+  --cut-foot: 0.1;
+  width: 100%;
+  height: calc(100% / (1 - var(--cut-top) - var(--cut-foot)));
+  max-width: none;
+  translate: 0 calc(-100% * var(--cut-top));
+}
+
+/* ---------- The light at its end ----------
+   A bead of the brush in a glow of its own. It goes with the line's end and stays where that stops */
+.line-light {
+  position: absolute;
+  left: var(--axis);
+  width: 0;
+  height: 0;
+  pointer-events: none;
+}
+
+.line-light::before {
+  content: '';
+  position: absolute;
+  inset: -6rem;
+  background: radial-gradient(
+    closest-side,
+    color-mix(in srgb, var(--pigment-gold) 50%, transparent),
+    color-mix(in srgb, var(--pigment-gold) 17%, transparent) 16%,
+    color-mix(in srgb, var(--pigment-ember) 8%, transparent) 42%,
+    color-mix(in srgb, var(--pigment-ember) 2.5%, transparent) 70%,
+    transparent
+  );
+  opacity: 0.75;
+  scale: calc(1 - 0.4 * var(--motion));
+}
+
+/* Come to rest, it opens a little, once */
+.line-light.is-at-rest::before {
+  opacity: 1;
+  scale: 1.3;
+  transition:
+    opacity calc(var(--dur-settle) * 2) var(--ease-calm),
+    scale calc(var(--dur-settle) * 2) var(--ease-calm);
+}
+
+.line-light__bead {
+  position: absolute;
+  left: -4px;
+  top: -4px;
+  width: 8px;
+  /* (Its parent is a point: the page's reset holds a drawing to its parent's width) */
+  max-width: none;
+  color: color-mix(in srgb, var(--pigment-gold), var(--cream-light) 45%);
+}

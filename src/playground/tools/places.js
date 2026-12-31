@@ -79,6 +79,17 @@ export const PAGES = {
       page: { name: 'The whole page', about: 'Giving: what Dāna is, where an offering flows, Winter Seva while it runs, and the form that gives.', at: '#main' },
     },
   },
+  diksha: {
+    name: 'Diksha',
+    // Until the page is on the site its map shows the piece, alone (a map has no frame in it then). It becomes '/diksha' once it is there,
+    // and `says` goes
+    address: '/playground/diksha-page?version=line&tools=0',
+    says: 'Not on the site yet: seen here, in its piece',
+    isAt: /^\/(diksha|playground\/diksha-page)/,
+    parts: {
+      page: { name: 'The whole page', about: 'Initiation by Gurudev: what Diksha is, the path of preparation, the request and the window that asks first, and the questions.', at: '#main' },
+    },
+  },
   satsang: {
     name: 'Satsang',
     address: '/satsang',

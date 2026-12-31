@@ -1,0 +1,9 @@
+/* The line under the questions (LineMail.jsx). It lies in the room their section keeps at its foot, so the night is one */
+.line-mail {
+  --section-accent: var(--ochre);
+  position: relative;
+  margin-top: calc(var(--section-y) * -0.5);
+  padding-bottom: calc(var(--section-y) * 0.75);
+  background: var(--bark);
+  color: var(--on-dark-2);
+}

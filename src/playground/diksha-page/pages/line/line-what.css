@@ -1,0 +1,96 @@
+/* What Diksha is (LineWhat.jsx): a letter on the night, under the first screen, as the other program pages open */
+.line-what {
+  --diya-scale: 0.72;
+  --lamp-size: calc(76px * var(--diya-scale));
+  isolation: isolate;
+  overflow: clip;
+}
+
+/* Straight after the first screen: a hairline marks the pause, and the seam's room lies under it (as prose-shrine.css) */
+.line-what.program-section {
+  padding-top: max(var(--seam-room), var(--tabbar-room-top, 0px));
+}
+
+.line-what__lead {
+  display: grid;
+  gap: var(--line-gap);
+  max-width: var(--measure);
+  margin-inline: auto;
+  color: var(--section-ink-2);
+  text-align: center;
+  text-wrap: balance;
+}
+
+/* The lamp and its light, tuned as LampVoice's burning lamp is */
+.line-what__voice {
+  --lamp-at: calc(var(--lamp-size) * 0.32);
+  --lamp-reach: 44rem;
+  --lamp-shape: 1;
+  --lamp-falloff: radial-gradient(
+    closest-side,
+    color-mix(in srgb, var(--pigment-gold) 28%, transparent),
+    color-mix(in srgb, var(--pigment-gold) 18%, transparent) 8%,
+    color-mix(in srgb, var(--ochre) 12%, transparent) 20%,
+    color-mix(in srgb, var(--ochre) 8%, transparent) 38%,
+    color-mix(in srgb, var(--ochre) 4%, transparent) 64%,
+    transparent
+  );
+  --lamp-from: 0.4;
+  --lamp-kindle: calc(var(--dur-settle) * 1.5) var(--ease-calm) var(--dur-bloom);
+  position: relative;
+  max-width: 46rem;
+  margin: var(--section-head-gap) auto 0;
+  text-align: center;
+}
+
+.line-what__voice.is-away {
+  --lamp-play: paused;
+}
+
+.line-what__lamp {
+  width: var(--lamp-size);
+  height: var(--lamp-size);
+  margin: 0 auto var(--section-title-gap);
+}
+
+/* The words wait in the dusk until its light has spread to them */
+.line-what__vow {
+  display: grid;
+  gap: var(--section-item-gap);
+  margin: 0;
+  opacity: 0.4;
+}
+
+.line-what__voice.is-lit .line-what__vow {
+  opacity: 1;
+  transition: opacity var(--lamp-kindle);
+}
+
+.line-what__pair {
+  display: grid;
+  gap: var(--line-gap);
+}
+
+.line-what__pair p {
+  text-wrap: balance;
+}
+
+.line-what__phrase {
+  display: inline-block;
+}
+
+.line-what__english {
+  color: var(--section-accent);
+}
+
+.line-what__name {
+  --strokes-gap: var(--quote-name-gap);
+  margin-top: var(--section-title-gap);
+  color: var(--section-accent);
+}
+
+@media (scripting: none) {
+  .line-what__vow {
+    opacity: 1;
+  }
+}
