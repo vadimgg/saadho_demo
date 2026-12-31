@@ -1,0 +1,26 @@
+.vow-remember__list {
+  padding: 0;
+  list-style: none;
+}
+
+.vow-remember__one {
+  align-items: baseline;
+  padding-block: var(--section-item-gap);
+  border-top: 1px solid var(--section-line);
+}
+
+.vow-remember__one:last-child {
+  padding-bottom: 0;
+}
+
+.vow-remember__first {
+  max-width: 20em;
+  color: var(--section-accent);
+  text-wrap: balance;
+}
+
+.vow-remember__rest {
+  max-width: var(--measure);
+  color: var(--section-ink-2);
+  text-wrap: pretty;
+}

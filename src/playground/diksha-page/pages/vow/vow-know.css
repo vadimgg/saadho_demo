@@ -1,0 +1,31 @@
+.vow-know {
+  padding-top: var(--section-y-half);
+}
+
+.vow-know__facts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  gap: var(--section-item-gap) clamp(32px, 5vw, 72px);
+  padding: 0;
+  list-style: none;
+  text-align: center;
+}
+
+.vow-know__name {
+  color: var(--section-accent);
+}
+
+.vow-know__words {
+  max-width: 17em;
+  margin: var(--section-text-gap) auto 0;
+  color: var(--section-ink-2);
+  text-wrap: balance;
+}
+
+/* On the night a link is the lamp's gold */
+.vow-know__more {
+  --clay-600: var(--section-accent);
+  --clay-700: var(--ochre-soft);
+  margin-top: var(--section-head-gap);
+  text-align: center;
+}

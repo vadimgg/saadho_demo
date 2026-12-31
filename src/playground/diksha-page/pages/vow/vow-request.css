@@ -1,0 +1,112 @@
+/* The request's window in the voice of the declaration (given/RequestButton.jsx draws it): the same clay, and the same ink. Each sentence is the disciple's own, "I have been
+   initiated…"; it stands faint until it is confirmed, and then takes its ink as it is said. When all three are, the offering takes its own by itself, and the
+   button comes to its light. The window is drawn at the end of the body, so it is known by the page that is open: only its colours are set, by the tokens its
+   parts read, and the rows and the offering, which are the design's to draw. */
+
+:root:has(.vow) .hp {
+  --hp-width: 580px;
+  /* How long a sentence takes to be said */
+  --said: 1.5s;
+  --paper-sheet: var(--clay-600);
+  --surface: color-mix(in srgb, var(--on-clay) 10%, var(--clay-600));
+  --ink: var(--on-clay);
+  --ink-2: color-mix(in srgb, var(--on-clay) 84%, transparent);
+  --ink-3: color-mix(in srgb, var(--on-clay) 72%, transparent);
+  --line-strong: color-mix(in srgb, var(--on-clay) 36%, transparent);
+  --clay-300: var(--ochre-soft);
+  --clay-500: var(--ochre-soft);
+  --hp-signs: var(--ochre-soft);
+  /* Round it the night stays night */
+  --mist: var(--night-painted);
+  --focus-ring: 2px solid var(--ochre-soft);
+}
+
+:root:has(.vow) .hp__window {
+  background: var(--paper-grain), var(--clay-600);
+}
+
+/* ---------- What is to be said ---------- */
+
+:root:has(.vow) .request-sheet__intro {
+  margin-bottom: var(--section-title-gap);
+  color: var(--ink-2);
+}
+
+:root:has(.vow) .request-sheet__rows {
+  gap: var(--line-gap);
+  margin-bottom: var(--section-title-gap);
+  /* The box is cream on the clay, and its tick is cut out of it */
+  --paper-painted: var(--paper-sheet);
+  --clay-600: var(--on-clay);
+}
+
+:root:has(.vow) .request-sheet__confirm {
+  text-wrap: pretty;
+}
+
+:root:has(.vow) .request-row {
+  align-items: flex-start;
+  gap: 16px;
+  /* Room round it for the keyboard's ring and for the light on one that is missing; its words stay on the sheet's edge */
+  width: calc(100% + 24px);
+  margin-inline: -12px;
+  padding-inline: 12px;
+  transition: background-color var(--dur-slow) var(--ease-tone);
+}
+
+/* The step's name is a small label over the sentence, which is spoken */
+:root:has(.vow) .request-row__words {
+  display: block;
+  text-wrap: balance;
+}
+
+/* One that is missing stands in a little light */
+:root:has(.vow) .request-row:has([aria-invalid='true']) {
+  background: color-mix(in srgb, var(--on-clay) 9%, transparent);
+}
+
+:root:has(.vow) .request-row__title {
+  margin-bottom: 2px;
+  font: var(--font-label);
+  letter-spacing: var(--type-label-track);
+  text-transform: uppercase;
+  color: var(--ochre-soft);
+}
+
+/* The sentence and the offering take their ink as vow-ink.css says; faint, they can still be read well */
+:root:has(.vow) :is(.request-row__text, .request-sheet__promise) {
+  --vow-full: var(--on-clay);
+  --vow-faint: color-mix(in srgb, var(--on-clay) 60%, var(--paper-sheet));
+  /* Taken back, the ink goes sooner than it came */
+  transition: --vow-ink var(--dur-slow) var(--ease-tone);
+}
+
+:root:has(.vow) .request-row__text {
+  font: var(--font-statement-m);
+}
+
+:root:has(.vow) .request-sheet__promise {
+  font: var(--type-highlight-weight) var(--type-highlight-size) / var(--type-highlight-lh) var(--font-serif);
+}
+
+:root:has(.vow) .request-row[data-confirmed] .request-row__text {
+  --vow-ink: 100%;
+  transition: --vow-ink var(--said) linear;
+}
+
+/* All three are said: the offering follows, once the last of them is through */
+:root:has(.vow) .request-sheet__rows:not(:has(input:not(:checked))) + .request-sheet__promise {
+  --vow-ink: 100%;
+  transition: --vow-ink calc(var(--said) * 2) linear var(--said);
+}
+
+/* ---------- The way on ----------
+   On clay the button is paper, with the clay's own words */
+:root:has(.vow) .hp__foot {
+  --clay-600: var(--paper);
+  --on-clay: var(--clay-700);
+}
+
+:root:has(.vow) .request-sheet__back {
+  text-wrap: balance;
+}

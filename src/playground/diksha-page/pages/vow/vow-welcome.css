@@ -1,0 +1,19 @@
+.vow-welcome__head {
+  margin-bottom: var(--section-title-gap);
+}
+
+.vow-welcome__letter {
+  display: grid;
+  gap: var(--section-flow-gap);
+  max-width: var(--measure);
+  text-wrap: pretty;
+}
+
+.vow-welcome__text {
+  color: var(--section-ink-2);
+}
+
+.vow-welcome__blessing {
+  color: var(--section-accent);
+  text-wrap: balance;
+}
