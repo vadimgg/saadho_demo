@@ -1,3 +1,4 @@
+import { VowMail } from './VowMail.jsx';
 import { Button } from '#components/Button.jsx';
 import { FactStrip } from '#components/FactStrip.jsx';
 import { ArrowIcon } from '#components/icons/BrushIcons.jsx';
@@ -106,11 +107,11 @@ export default function Vow({ words }) {
           title={faq.heading}
           items={[
             ...faq.items.map(({ question, answer }) => ({ q: question, a: answer })),
-            { q: faq.more.text, a: [{ text: faq.more.mail, href: faq.more.href }] },
           ]}
           showAll={showAll}
           hideAll={hideAll}
         />
+        <VowMail {...faq.more} />
       </Part>
       <Part>
         <ProgramClosing painting={LINGA} text={<span className="vow-closing__line">{closing.lines[0]}</span>} note={closing.lines[1]} />
