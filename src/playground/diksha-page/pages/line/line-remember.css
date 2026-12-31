@@ -1,0 +1,86 @@
+/* The eight remembrances (LineRemember.jsx) */
+.line-remember__layout {
+  display: grid;
+  gap: var(--section-head-gap);
+}
+
+.line-remember__head {
+  margin-bottom: 0;
+}
+
+.line-remember__frame {
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  border-radius: var(--r-sm);
+  background: var(--paper-3);
+}
+
+/* A little nearer than the photograph was taken: those who sit before him, out of focus, stay outside */
+.line-remember__frame img {
+  transform-origin: 50% 0;
+  scale: 1.22;
+}
+
+.line-remember__items {
+  display: grid;
+  gap: calc(var(--section-item-gap) * 1.5);
+}
+
+.line-remember__item {
+  opacity: 0.22;
+}
+
+.line-remember__item.is-read {
+  opacity: 1;
+  transition: opacity var(--dur-settle) var(--ease-tone);
+}
+
+.line-remember__first {
+  max-width: 24em;
+  color: var(--section-ink);
+  text-wrap: balance;
+}
+
+.line-remember__rest {
+  max-width: var(--measure);
+  margin-top: var(--line-gap);
+  color: var(--section-ink-2);
+}
+
+/* With room he stands at the left, as tall as the window lets him, and stays while they pass */
+@media (min-width: 60rem) {
+  .line-remember__layout {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+    grid-template-areas:
+      'side head'
+      'side items';
+    column-gap: clamp(3.5rem, 7vw, 6.5rem);
+  }
+
+  .line-remember__side {
+    grid-area: side;
+  }
+
+  .line-remember__frame {
+    --tall: min(100svh - var(--nav-h) - 4rem, 43rem);
+    position: sticky;
+    top: calc(var(--nav-h) + (100svh - var(--nav-h) - var(--tall)) / 2);
+    height: var(--tall);
+    aspect-ratio: auto;
+  }
+
+  .line-remember__head {
+    grid-area: head;
+  }
+
+  .line-remember__items {
+    grid-area: items;
+    gap: calc(var(--section-item-gap) * 2);
+  }
+}
+
+@media (scripting: none) {
+  .line-remember__item {
+    opacity: 1;
+  }
+}

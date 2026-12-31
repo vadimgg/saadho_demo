@@ -1,0 +1,55 @@
+/* The other side (LineBeyond.jsx) */
+.line-beyond {
+  /* From the line's upper end down to the title */
+  --rise: clamp(8rem, 24svh, 13rem);
+  position: relative;
+  padding-top: var(--rise);
+}
+
+.line-beyond__line {
+  top: 0;
+  bottom: var(--foot, 0px);
+}
+
+.line-beyond__light {
+  top: 0;
+}
+
+/* It isn't there before it comes */
+.line-beyond:not(.is-drawn) > :is(.line-beyond__line, .line-beyond__light) {
+  visibility: hidden;
+}
+
+/* On a phone the title stands beside the line, as the steps do */
+.line-beyond__head {
+  position: relative;
+  z-index: 1;
+  padding-inline-start: calc(var(--thread-col) - 0.5rem);
+  text-align: start;
+  opacity: 0.06;
+}
+
+/* It takes the light of what passes it */
+.line-beyond.is-drawn > .line-beyond__head {
+  opacity: 1;
+  transition: opacity calc(var(--dur-settle) * 2) var(--ease-calm) var(--dur-slow);
+}
+
+/* With room the line passes behind it: a narrow piece of night over the line lets it go above and below the words */
+@media (min-width: 62rem) {
+  .line-beyond__head {
+    padding: var(--section-flow-gap) var(--section-flow-gap);
+    background: linear-gradient(transparent, var(--deep) 1.25rem calc(100% - 1.25rem), transparent) 50% / 1rem 100% no-repeat;
+    text-align: center;
+  }
+}
+
+@media (scripting: none) {
+  .line-beyond:not(.is-drawn) > :is(.line-beyond__line, .line-beyond__light) {
+    visibility: visible;
+  }
+
+  .line-beyond__head {
+    opacity: 1;
+  }
+}

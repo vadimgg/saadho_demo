@@ -1,0 +1,57 @@
+/* The eight remembrances (MoonRemember.jsx) */
+
+.moon-remember__head {
+  max-width: 40rem;
+}
+
+.moon-remember__list {
+  /* How much lower the right column stands */
+  --lower: clamp(64px, 7vw, 104px);
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(48px, 5vw, 72px) clamp(56px, 9vw, 136px);
+  max-width: 64rem;
+  margin: 0 auto;
+  padding: 0 0 var(--lower);
+  list-style: none;
+}
+
+.moon-remember__one:nth-child(even) {
+  translate: 0 var(--lower);
+}
+
+.moon-remember__stroke {
+  color: var(--section-accent);
+}
+
+.moon-remember__first {
+  margin-top: var(--section-text-gap);
+  text-wrap: balance;
+}
+
+.moon-remember__first,
+.moon-remember__rest {
+  transition: opacity var(--dur-settle) var(--ease-calm);
+}
+
+/* Until one comes to it, a sentence is only a trace of its ink (as the poem's lines on Mahashivratri) */
+@media (scripting: enabled) {
+  .moon-remember__one:not(.is-come) > :is(.moon-remember__first, .moon-remember__rest) {
+    opacity: 0.22;
+  }
+}
+
+.moon-remember__rest {
+  max-width: 28em;
+  margin-top: 12px;
+  color: var(--section-ink-2);
+  text-wrap: pretty;
+}
+
+@media (max-width: 760px) {
+  .moon-remember__list {
+    --lower: 0px;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--section-head-gap);
+  }
+}

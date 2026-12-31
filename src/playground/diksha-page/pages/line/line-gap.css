@@ -1,0 +1,71 @@
+/* The open night (LineGap.jsx). Its room is the design: when its words stand in the middle of the screen, the light one
+   has left is gone above it and the other isn't in sight yet */
+.line-gap {
+  position: relative;
+  padding-block: clamp(22rem, 72svh, 46rem) clamp(18rem, 56svh, 36rem);
+  text-align: center;
+}
+
+/* Here the night is a little lighter and further, as a sky is after one has come out from under the trees */
+.line-gap::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 0 calc(50% - 50vw);
+  background: linear-gradient(transparent 6%, var(--bark) 48% 58%, transparent 92%);
+}
+
+/* Barely there, until one comes to it */
+.line-gap__part {
+  opacity: 0.06;
+}
+
+.line-gap__part.is-come {
+  opacity: 1;
+  transition: opacity calc(var(--dur-settle) * 1.6) var(--ease-calm) calc(max(0, var(--i) - var(--from)) * var(--dur-slow));
+}
+
+.line-gap__title {
+  max-width: 13em;
+  margin-inline: auto;
+  color: var(--section-ink);
+  text-wrap: balance;
+}
+
+.line-gap__seed {
+  max-width: 24em;
+  margin: var(--section-item-gap) auto 0;
+  color: var(--section-accent);
+  text-wrap: balance;
+}
+
+.line-gap__rest {
+  display: grid;
+  gap: var(--section-para-gap);
+  max-width: var(--measure-letter);
+  margin: var(--section-item-gap) auto 0;
+  color: var(--section-ink-2);
+}
+
+.line-gap__rest p {
+  text-wrap: balance;
+}
+
+/* On the narrowest phones the button is as wide as the column: its letters stand closer, and it keeps to the middle */
+.line-gap__call {
+  display: flex;
+  justify-content: center;
+  margin-top: var(--section-head-gap);
+}
+
+@media (max-width: 30rem) {
+  .line-gap__call {
+    --type-label-track: var(--type-label-track-tight);
+  }
+}
+
+@media (scripting: none) {
+  .line-gap__part {
+    opacity: 1;
+  }
+}

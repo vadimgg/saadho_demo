@@ -1,0 +1,77 @@
+/* A night sky with the painted moon in it (MoonSky.jsx), behind a section's words. The section says how wide the clouds are and where they lie:
+     --clouds-w, --clouds-h   their width, and their height where it isn't the painting's own
+     --clouds-x, --clouds-y   where their middle is */
+
+.moon-sky {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  overflow: clip;
+  /* The night the moon stands in: what isn't lit of it is this (read by useMoonSky) */
+  color: var(--night-painted);
+  pointer-events: none;
+}
+
+.moon-sky__clouds {
+  position: absolute;
+  left: var(--clouds-x, 50%);
+  top: var(--clouds-y, 50%);
+  width: var(--clouds-w, max(100%, 1300px));
+  height: var(--clouds-h, auto);
+  max-width: none;
+  translate: -50% -50%;
+}
+
+.moon-sky__clouds--unseen {
+  visibility: hidden;
+}
+
+.moon-sky__light {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* ---------- Where a moon stands ---------- */
+
+.moon-place {
+  display: block;
+  width: var(--moon-w);
+  aspect-ratio: 1;
+  position: relative;
+}
+
+/* The still picture is wider than the moon, by its light: 600 of its 900 px are the moon */
+.moon-place__still {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 150%;
+  max-width: none;
+  height: auto;
+  translate: -50% -50%;
+  opacity: 0;
+}
+
+.moon-page:has([data-state='plain']) .moon-place__still {
+  opacity: 1;
+}
+
+@media (scripting: none) {
+  .moon-place__still {
+    opacity: 1;
+  }
+}
+
+/* Reduced motion: nothing goes over the sky; the moons stand where they end, and their light comes up */
+@media (prefers-reduced-motion: reduce) {
+  .moon-sky__light {
+    opacity: 0;
+    transition: opacity var(--dur-settle) var(--ease-calm);
+  }
+
+  .moon-sky[data-come] .moon-sky__light {
+    opacity: 1;
+  }
+}

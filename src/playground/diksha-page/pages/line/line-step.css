@@ -1,0 +1,146 @@
+/* A step on the line (LineStep.jsx). On a phone the line runs at the left and the photographs lie under the words; with room the two stand either side */
+.line-step {
+  --name-line: calc(var(--type-heading-l-size) * var(--type-heading-l-lh));
+  --mark: 26px;
+  position: relative;
+  display: grid;
+  grid-template-columns: calc(var(--thread-col) - 0.5rem) minmax(0, 1fr);
+  grid-template-areas:
+    'mark words'
+    '.    photos';
+  row-gap: var(--section-flow-gap);
+}
+
+.line-step + .line-step {
+  margin-top: calc(var(--section-item-gap) * 2);
+}
+
+/* Its own piece of night lies on the line, so that this ends clear of it either side */
+.line-step__mark {
+  grid-area: mark;
+  position: absolute;
+  z-index: 1;
+  left: var(--axis);
+  top: calc(var(--name-line) / 2);
+  display: grid;
+  place-items: center;
+  width: calc(var(--mark) * 2);
+  height: calc(var(--mark) * 2);
+  translate: -50% -50%;
+  background: radial-gradient(closest-side, var(--deep) 62%, transparent);
+}
+
+.line-step:has(.section-item__label) .line-step__mark {
+  top: calc(var(--type-label-size) * var(--type-label-lh) + var(--section-eyebrow-gap) + var(--name-line) / 2);
+}
+
+.line-step__sign {
+  width: var(--mark);
+  opacity: 0.35;
+}
+
+.line-step.is-lit .line-step__sign {
+  opacity: 1;
+  transition: opacity var(--dur-slow) var(--ease-tone);
+}
+
+.line-step__words {
+  grid-area: words;
+  opacity: 0.4;
+}
+
+.line-step.is-lit .line-step__words {
+  opacity: 1;
+  transition: opacity var(--dur-bloom) var(--ease-tone);
+}
+
+.line-step__title {
+  color: var(--pigment-gold);
+}
+
+.line-step__link {
+  margin-top: var(--section-text-gap);
+  color: var(--section-accent);
+}
+
+.line-step__photos {
+  grid-area: photos;
+  display: grid;
+  gap: var(--line-gap);
+  max-width: 26rem;
+  opacity: 0;
+  translate: 0 calc(1rem * var(--motion));
+}
+
+.line-step__photos.is-shown {
+  opacity: 1;
+  translate: 0;
+  transition:
+    opacity var(--dur-bloom) var(--ease-tone),
+    translate var(--dur-settle) var(--ease-calm);
+}
+
+.line-step__photos--2 {
+  grid-template-columns: 1fr 1fr;
+}
+
+.line-step__photo {
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  border: 1px solid var(--photo-edge);
+  border-radius: var(--r-sm);
+  box-shadow: var(--shadow-sm);
+}
+
+.line-step__photos--1 .line-step__photo {
+  aspect-ratio: 3 / 2;
+}
+
+@media (min-width: 62rem) {
+  .line-step {
+    grid-template-columns: minmax(0, 1fr) var(--thread-col) minmax(0, 1fr);
+    grid-template-areas: 'photos . words';
+    align-items: center;
+  }
+
+  .line-step + .line-step {
+    margin-top: calc(var(--section-item-gap) * 3);
+  }
+
+  .line-step--right {
+    grid-template-areas: 'words . photos';
+  }
+
+  /* The words stand in the middle of the photographs' height, and the mark with them */
+  .line-step .line-step__mark,
+  .line-step:has(.section-item__label) .line-step__mark {
+    top: 50%;
+  }
+
+  .line-step__words {
+    max-width: 27rem;
+  }
+
+  .line-step--right .line-step__words {
+    justify-self: end;
+    text-align: end;
+  }
+
+  .line-step__photos {
+    width: 100%;
+    max-width: 33rem;
+  }
+
+  .line-step--left .line-step__photos {
+    justify-self: end;
+  }
+}
+
+@media (scripting: none) {
+  .line-step__sign,
+  .line-step__words,
+  .line-step__photos {
+    opacity: 1;
+    translate: 0;
+  }
+}

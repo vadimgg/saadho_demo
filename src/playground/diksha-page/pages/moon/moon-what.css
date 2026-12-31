@@ -1,0 +1,96 @@
+/* What is Diksha, under the full moon (MoonWhat.jsx) */
+
+.moon-what {
+  --moon-w: clamp(180px, 180px + 90 * var(--type-grow), 270px);
+  /* The painting of the clouds. Its gold shines from where the moon is, so it grows with the moon */
+  --lit-w: calc(var(--moon-w) * 5.6);
+  isolation: isolate;
+  overflow: clip;
+  background: linear-gradient(var(--bark), var(--night-painted) 26%);
+}
+
+/* Straight after the hero, whose foot is this same night: as ProseShrine there */
+:where(.page-part):has([data-nav='dark']:not(.program-section)) + :where(.page-part) .moon-what {
+  padding-top: max(var(--seam-room), var(--tabbar-room-top, 0px));
+}
+
+.moon-what__asks {
+  font-family: var(--font-devanagari);
+  font-size: var(--type-highlight-size);
+  letter-spacing: 0;
+  font-weight: var(--type-hindi-weight);
+}
+
+.moon-what__room {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  margin-top: calc(var(--section-head-gap) * 0.8);
+}
+
+.moon-what__clouds {
+  position: absolute;
+  inset: 0;
+  --painting-w: var(--lit-w);
+  --painting-mask: linear-gradient(90deg, transparent 4%, #000 30%, #000 70%, transparent 96%), linear-gradient(transparent, #000 15%, #000 46%, transparent 94%);
+}
+
+/* Its canvas goes well past the moon on every side, for its light */
+.moon-what__sky {
+  inset: calc(var(--moon-w) * -1.2) calc(50% - 50vw);
+}
+
+.moon-what__clouds--before {
+  --painting-mask: linear-gradient(90deg, transparent 34%, #000 42%, #000 58%, transparent 66%), linear-gradient(transparent 32%, #000 40%, #000 44%, transparent 62%);
+}
+
+/* The Hindi of the lead stands over the first of the clouds' dark */
+.moon-what__lead {
+  margin-top: calc(var(--section-head-gap) * 0.9);
+}
+
+.moon-what__says {
+  margin-top: var(--line-gap);
+  color: var(--section-ink-2);
+}
+
+.moon-what__vow {
+  margin: var(--section-item-gap) auto 0;
+  max-width: 46rem;
+}
+
+.moon-what__vow blockquote {
+  margin: 0;
+}
+
+.moon-what__line + .moon-what__line {
+  margin-top: var(--section-item-gap);
+}
+
+.moon-what__hindi {
+  color: var(--section-accent);
+}
+
+.moon-what__english {
+  margin: var(--section-text-gap) auto 0;
+  max-width: 32em;
+}
+
+/* Signed as every voice on the site is: the name between two short lines */
+.moon-what__by {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--quote-name-gap);
+  margin-top: var(--section-item-gap);
+  color: var(--section-accent);
+}
+
+.moon-what__by::before,
+.moon-what__by::after {
+  content: '';
+  width: 32px;
+  height: 1px;
+  background: currentColor;
+  opacity: 0.6;
+}

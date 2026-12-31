@@ -1,0 +1,24 @@
+/* The way one walks (LineWay.jsx) */
+.line-way {
+  /* How far the line comes down to the first step, and goes on after the last */
+  --before: clamp(5rem, 12svh, 8rem);
+  --beyond: clamp(9rem, 26svh, 15rem);
+  position: relative;
+  margin-top: calc(var(--section-head-gap) * -0.4);
+  padding-block: var(--before) var(--beyond);
+}
+
+.line-way__line {
+  inset-block: 0;
+}
+
+.line-way__light {
+  top: 0;
+}
+
+/* Without script nobody walks it: it is there, with its light at its end */
+@media (scripting: none) {
+  .line-way__light {
+    top: 100%;
+  }
+}
