@@ -12,7 +12,7 @@ export default {
     hand: 'What falls from the hand',
   },
   notes: {
-    line: 'The gold line of the Mahashivratri page leads through the three steps, with photographs left and right, and stops. After an open night a line comes down from the other side. Watch the line grow as you scroll, stop where the steps end, and then be drawn towards you by itself.',
+    line: 'The gold line of the Mahashivratri page leads through the three steps, with photographs left and right, and stops. After an open night with only a few words in it, a second line rises to meet you from the other side. Watch the light at the end of the line go down with you as you scroll and stay behind where the steps end; past the button, wait a moment, and the other line comes up by itself.',
     moon: 'On the way to Diksha the moon wanes, one moon over each step, each thinner than the last, until the night of the request, when it is dark; at the end it is found again, thin and new, on the head of Shiva. Watch one moon cross the path and wane as it goes.',
     vow: 'Diksha is a declaration, so the page is a vow: the Hindi and the English of the declaration fill the width in clay, very large, and every remembrance is a sentence and its meaning. Watch the declaration take its ink line by line, as someone says it.',
     home: 'The page stays in the night. Gurudev opens it by the fire; then three lamps burn down one thread, and at its end a light is lit in the hall of the ashram, in the valley. Watch the light go down the thread from lamp to lamp, and the lamp in the hall come on.',

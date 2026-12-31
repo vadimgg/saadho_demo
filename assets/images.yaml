@@ -315,6 +315,13 @@ sangha-bow:
   alt: 'A man bows his head into his folded hands in the ashram’s courtyard, a woman smiling beside him with her hands folded too, marigold garlands on the trees'
   position: '65% 40%'
 
+# 2400 × 2560 px, of gurudev-silent: its own dark carried on to the left, and its greys toned in dusk's slate and cream (playground/diksha-page/pages/line)
+gurudev-silent-wide:
+  file: photos/gurudev-silent-wide.jpg
+  alt: 'Gurudev with closed eyes, his face lifted to the light, his long beard falling over his shawl, dark all round him'
+  position: '50% 5%'
+  positionNarrow: '75% 0%'
+
 # ---------- Photographs of the articles (the library) ----------
 
 article-pitru-paksha:

@@ -1,0 +1,4 @@
+/* The first screen (LineHero.jsx): its three phrases stand one under another, each a line of its own */
+.line-hero {
+  white-space: pre-line;
+}
