@@ -1,0 +1,21 @@
+/* The line under the questions (HandAsk.jsx): in the room at their foot, which goes on under it */
+.hand-ask__more {
+  position: relative;
+  margin-top: calc(-1 * var(--section-y) + var(--section-head-gap));
+  padding-bottom: var(--section-y);
+  background: var(--bark);
+  color: var(--on-dark-2);
+}
+
+.hand-ask__mail {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--tap);
+  color: var(--ochre);
+}
+
+@media (hover: hover) {
+  .hand-ask__mail:hover {
+    color: var(--on-dark);
+  }
+}

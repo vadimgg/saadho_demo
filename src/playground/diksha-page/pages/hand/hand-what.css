@@ -1,0 +1,111 @@
+/* What Diksha is (HandWhat.jsx): the letter of the program pages, in two languages */
+.hand-what {
+  overflow: clip;
+}
+
+/* Straight after the hero, as their letter is (prose-shrine.css) */
+:where(.page-part):has(.hero) + :where(.page-part) .hand-what {
+  padding-top: max(var(--seam-room), var(--tabbar-room-top, 0px));
+}
+
+.hand-what__title {
+  line-height: var(--type-hindi-line-lh);
+}
+
+.hand-what__lead {
+  max-width: var(--measure);
+  margin-inline: auto;
+  text-align: center;
+  color: var(--section-ink-2);
+}
+
+.hand-what__lead > * + * {
+  margin-top: var(--line-gap);
+}
+
+/* ---------- The vow, in the lamp's light ---------- */
+
+.hand-what__vow {
+  --hand-what-lamp: clamp(60px, 60px + 16 * var(--type-grow), 76px);
+  --lamp-at: calc(var(--hand-what-lamp) * 0.9);
+  --lamp-reach: 52rem;
+  --lamp-shape: 1.7;
+  --lamp-glow: 17%;
+  --lamp-glow-mid: 6%;
+  position: relative;
+  isolation: isolate;
+  margin: var(--section-head-gap) auto 0;
+  max-width: 66rem;
+}
+
+.hand-what__vow.is-away {
+  --lamp-play: paused;
+}
+
+.hand-what__lamp {
+  display: block;
+  width: var(--hand-what-lamp);
+  height: var(--hand-what-lamp);
+  margin: 0 auto var(--section-title-gap);
+}
+
+.hand-what__words {
+  display: grid;
+  gap: var(--section-item-gap);
+  margin: 0;
+  opacity: 0.45;
+}
+
+.hand-what__vow.is-lit .hand-what__words {
+  opacity: 1;
+  transition: opacity calc(var(--dur-settle) * 1.5) var(--ease-calm) var(--dur-slow);
+}
+
+.hand-what__pair {
+  display: grid;
+  gap: var(--section-text-gap);
+  text-align: center;
+}
+
+.hand-what__pair > p {
+  text-wrap: balance;
+}
+
+.hand-what__hindi {
+  line-height: var(--type-hindi-line-lh);
+  color: var(--section-accent);
+}
+
+.hand-what__phrase {
+  display: inline-block;
+}
+
+.hand-what__english {
+  color: var(--section-ink);
+}
+
+.hand-what__by {
+  margin-top: var(--section-item-gap);
+}
+
+@media (min-width: 861px) {
+  .hand-what__pair {
+    grid-template-columns: 1fr 1fr;
+    column-gap: 64px;
+    align-items: baseline;
+  }
+
+  .hand-what__hindi {
+    text-align: right;
+  }
+
+  .hand-what__english {
+    text-align: left;
+  }
+}
+
+@media (scripting: none) {
+  .hand-what__words {
+    opacity: 1;
+  }
+}

@@ -1,0 +1,40 @@
+/* The page of the declaration (Vow.jsx): what more than one of its parts keeps to. */
+
+/* What is said twice stands in halves: Hindi and English, a greeting and its letter, a sentence and its meaning */
+.vow-halves {
+  display: grid;
+  gap: var(--section-text-gap) clamp(32px, 6vw, 88px);
+}
+
+@media (min-width: 52rem) {
+  .vow-halves {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  }
+}
+
+/* Where a step's words lead, on a line of its own; tall enough for a finger */
+.vow-step__link {
+  display: block;
+  width: fit-content;
+  margin: var(--line-gap) auto 0;
+  padding-block: 10px;
+}
+
+[data-layout='column'] .vow-step__link {
+  margin-inline: 0;
+}
+
+/* The painting's crown, a moon and hair, stands clear of the last words over it */
+.vow-initiation__last {
+  display: block;
+  padding-bottom: var(--section-item-gap);
+}
+
+/* The page's last sentence is a long one: it takes the width of three lines, about the middle of the closing's own narrower column */
+.vow-closing__line {
+  --line-w: min(21em, 100vw - 2 * var(--gutter));
+  display: block;
+  width: var(--line-w);
+  margin-inline: calc((100% - var(--line-w)) / 2);
+  text-wrap: balance;
+}

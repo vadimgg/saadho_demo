@@ -1,0 +1,27 @@
+/* The welcome (LineWelcome.jsx) */
+.line-welcome__letter {
+  max-width: 40rem;
+  margin-inline: auto;
+  text-align: center;
+}
+
+.line-welcome__letter > * + * {
+  margin-top: var(--section-flow-gap);
+}
+
+.line-welcome__letter p {
+  text-wrap: balance;
+}
+
+.line-welcome__letter .t-body {
+  max-width: var(--measure);
+  margin-inline: auto;
+}
+
+.line-welcome__call {
+  color: var(--section-ink);
+}
+
+.line-welcome__blessing {
+  color: var(--section-accent);
+}

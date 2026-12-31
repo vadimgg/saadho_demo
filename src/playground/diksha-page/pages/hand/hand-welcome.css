@@ -1,0 +1,22 @@
+/* The welcome (HandWelcome.jsx) */
+.hand-welcome__letter {
+  display: grid;
+  gap: var(--section-item-gap);
+  text-align: center;
+}
+
+.hand-welcome__letter > p {
+  text-wrap: balance;
+}
+
+.hand-welcome__call {
+  color: var(--section-ink);
+}
+
+.hand-welcome__text {
+  color: var(--section-ink-2);
+}
+
+.hand-welcome__blessing {
+  color: var(--section-accent);
+}
