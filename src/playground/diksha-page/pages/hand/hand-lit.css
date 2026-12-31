@@ -1,0 +1,48 @@
+/* Words that grow light (HandLit.jsx). The letters are cut out of a light: gold where it has just come, and dim beyond it */
+@property --hand-lit-reach {
+  syntax: '<percentage>';
+  inherits: false;
+  initial-value: 0%;
+}
+
+@property --hand-lit-gold {
+  syntax: '<percentage>';
+  inherits: false;
+  initial-value: 100%;
+}
+
+.hand-lit {
+  --hand-lit-dim: color-mix(in srgb, var(--on-dark) 34%, transparent);
+  --hand-lit-heart: color-mix(in srgb, var(--pigment-gold) var(--hand-lit-gold), var(--on-dark));
+  --hand-lit-at: 50% 0%;
+  color: transparent;
+  background: radial-gradient(circle farthest-corner at var(--hand-lit-at), var(--hand-lit-heart) calc(var(--hand-lit-reach) - 50%), var(--hand-lit-dim) var(--hand-lit-reach));
+  background-clip: text;
+}
+
+.hand-lit--start {
+  --hand-lit-at: 0% 0%;
+}
+
+.hand-lit.is-lit {
+  --hand-lit-reach: 150%;
+  --hand-lit-gold: 0%;
+  transition:
+    --hand-lit-reach var(--hand-lit-pace, 3.6s) var(--ease),
+    --hand-lit-gold 2.8s var(--ease-tone) 0.7s;
+}
+
+/* Without script nothing falls on them; in forced colours they have the page's */
+@media (scripting: none) {
+  .hand-lit {
+    --hand-lit-reach: 150%;
+    --hand-lit-gold: 0%;
+  }
+}
+
+@media (forced-colors: active) {
+  .hand-lit {
+    color: CanvasText;
+    background: none;
+  }
+}

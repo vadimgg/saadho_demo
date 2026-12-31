@@ -16,7 +16,7 @@ export default {
     moon: 'On the way to Diksha the moon wanes, one moon over each step, each thinner than the last, until the night of the request, when it is dark; at the end it is found again, thin and new, on the head of Shiva. Watch one moon cross the path and wane as it goes.',
     vow: 'Diksha is a declaration, so the page is a vow: the Hindi and the English of the declaration fill the width in clay, very large, and every remembrance is a sentence and its meaning. Watch the declaration take its ink line by line, as someone says it.',
     home: 'The page stays in the night. Gurudev opens it by the fire; then three lamps burn down one thread, and at its end a light is lit in the hall of the ashram, in the valley. Watch the light go down the thread from lamp to lamp, and the lamp in the hall come on.',
-    hand: 'Gold falls from a hand onto the name “Diksha” as the page opens, and where it lands the name grows light. Below, the three steps are three photographs of hands. Watch the gold fall once, and the name take its light.',
+    hand: 'As the page opens, gold falls once from a hand onto the name “Diksha”, and where it lands the name grows light. The three steps are three photographs of hands: folded, over a fire, serving. Further down one sees where the gold has landed, and the eight remembrances grow light there one after another. Watch the gold fall, slow down and hang still, as the camera saw it.',
   },
   on: ['paper'],
   wide: 'page',

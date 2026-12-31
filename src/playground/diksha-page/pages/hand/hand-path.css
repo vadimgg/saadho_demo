@@ -1,0 +1,67 @@
+/* The path of preparation (HandPath.jsx): three upright photographs of hands in one row, the step's words under each */
+.hand-path__steps {
+  display: grid;
+  gap: var(--section-head-gap) clamp(20px, 2.4vw, 32px);
+  padding: 0;
+  list-style: none;
+}
+
+.hand-path__step {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.hand-path__step > p {
+  text-wrap: balance;
+}
+
+.hand-path__frame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  margin-bottom: var(--section-flow-gap);
+  overflow: hidden;
+  border-radius: var(--r-md);
+  background: var(--paper-3);
+}
+
+/* Closer to the hands: the photograph is drawn larger than its frame, about the point that stays where it is */
+.hand-path__photo {
+  position: absolute;
+  inset: 0;
+  transform: scale(var(--near));
+  transform-origin: var(--at);
+  --photo-paper: var(--paper-sheet);
+  /* One after the other */
+  --photo-in: var(--dur-bloom) var(--ease-tone) calc(var(--i) * 160ms);
+  --settle-delay: calc(var(--i) * 160ms);
+  --bloom-delay: calc(var(--i) * 160ms + 240ms);
+  --bloom-pace: calc(var(--dur-bloom) * 1.8) var(--ease-calm);
+}
+
+.hand-path__link {
+  min-height: var(--tap);
+  align-items: center;
+  margin-top: var(--line-gap);
+}
+
+@media (min-width: 761px) {
+  .hand-path__steps {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* One under the other: wider than tall, so that a step and its words are in sight together */
+@media (max-width: 760px) {
+  .hand-path__frame {
+    aspect-ratio: 1;
+  }
+
+  .hand-path__photo {
+    --photo-in: var(--dur-bloom) var(--ease-tone);
+    --settle-delay: 0ms;
+    --bloom-delay: 240ms;
+  }
+}

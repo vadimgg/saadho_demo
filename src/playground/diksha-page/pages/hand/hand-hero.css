@@ -1,0 +1,60 @@
+/* The first screen (HandHero.jsx): the site's centred hero, whose words after the name wait for the gold */
+.hand-hero {
+  --arrive-play: paused;
+  --lede-at: 0.5s;
+  --calls-at: 0.75s;
+  --facts-at: 1.05s;
+}
+
+.hand-hero.has-landed {
+  --arrive-play: running;
+}
+
+/* No morning light at the upper right: that corner is the photograph's own night */
+.hand-hero .hand-hero__shade {
+  --shade-light: linear-gradient(transparent, transparent);
+}
+
+.hand-hero__name {
+  display: inline-block;
+  /* Its letters are cut out of its ground, which has to reach round them */
+  padding: 0.06em 0.1em;
+  margin: -0.06em -0.1em;
+}
+
+/* A phrase is never parted */
+.hand-hero__phrase {
+  display: inline-block;
+}
+
+.hand-hero .hero__lede {
+  max-width: none;
+}
+
+/* The subject is over the words here on every screen, so the line stays on a low one too */
+@media (min-aspect-ratio: 2/1) and (min-height: 521px) {
+  .hand-hero.hero--centred .hero__lede {
+    display: block;
+  }
+}
+
+@media (max-width: 860px) {
+  /* The second and the third fact stand side by side on a phone, as on the other program pages */
+  .hand-hero.hero .hand-hero__facts {
+    --between: 8px;
+    column-gap: var(--between);
+  }
+}
+
+/* The three phrases, one under the other */
+@media (max-width: 600px) {
+  .hand-hero__phrase {
+    display: block;
+  }
+}
+
+@media (scripting: none) {
+  .hand-hero {
+    --arrive-play: running;
+  }
+}
