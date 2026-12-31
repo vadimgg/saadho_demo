@@ -60,7 +60,15 @@
   flex: none;
 }
 
+.request-row__words {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+/* The step's name on a line of its own, over its sentence */
 .request-row__title {
+  display: block;
   color: var(--ink);
 }
 
@@ -73,6 +81,17 @@
   margin-top: var(--line-gap);
   text-align: center;
   color: var(--ink-2);
+}
+
+/* "See the three steps" sits in its sentence: its line close under the words, and no room of its own that would push the next line down */
+.request-sheet__back .btn {
+  display: inline;
+  padding-block: 0;
+  vertical-align: baseline;
+}
+
+.request-sheet__back .btn .ink-line {
+  top: calc(100% - 1px);
 }
 
 /* Continue is quiet until all three are confirmed, and can still be focused and pressed */

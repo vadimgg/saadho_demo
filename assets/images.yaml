@@ -295,8 +295,8 @@ sadhana-night-walk:
   alt: 'Five people walking towards us along a river bank at night, their arms full of grey blankets, long shadows before them'
   position: '50% 70%'
 
-# The Diksha page's photographs of Gurudev (playground/diksha-page): silent and speaking. Smiling is garden-satsang, the temple from above ashram-hall,
-# the Linga glimpse-swayambhu
+# The Diksha page's photographs (playground/diksha-page): Gurudev silent and speaking, and the man bowed into his folded hands.
+# Others it uses are there already: garden-satsang (smiling), gurudev-folded-hands, glimpse-swayambhu, glimpse-offering, sangha-greeting, seva-circle, seva-serving
 # Upright, 1706 × 2560 px, black and white
 gurudev-silent:
   file: photos/gurudev-silent.jpg
@@ -308,6 +308,12 @@ gurudev-speaking:
   file: photos/gurudev-speaking.jpg
   alt: 'Gurudev speaking into a microphone with his eyes lowered, a window with green leaves blurred at his left'
   position: '68% 35%'
+
+# 2560 × 1707 px: the man at the right is the one to cut to
+sangha-bow:
+  file: photos/sangha-bow.jpg
+  alt: 'A man bows his head into his folded hands in the ashram’s courtyard, a woman smiling beside him with her hands folded too, marigold garlands on the trees'
+  position: '65% 40%'
 
 # ---------- Photographs of the articles (the library) ----------
 
@@ -456,21 +462,41 @@ seva-river:
 seva-sea:
   file: paintings/seva-sea.webp
 
-# The Diksha page's paintings (playground/diksha-page)
-# 1672 × 941 px: Shiva and Shakti as one figure, the seam at its middle. Never mirrored: the dark half is Shiva's, at the left
-shiva-shakti:
-  file: paintings/shiva-shakti.webp
-  alt: 'A watercolour of Shiva and Shakti as one figure under a thin crescent moon: slate and silver at the left, gold and rose at the right, clouds and hills below'
-  position: '50% 30%'
-  positionNarrow: '53% 30%'
+# The Diksha page's paintings (playground/diksha-page): decorative, so no alt text. Three had a thin gold ring behind the figure in the originals; these are
+# the same paintings with it taken out (the lit side of a moon is at the left: never mirror them)
+# 1672 × 941 px: Shiva and Shakti as one Shivalinga, half night, half fire, a thin moon on its head
+shiva-shakti-linga:
+  file: paintings/shiva-shakti-linga.webp
+  focus: '50% 40%'
+  night: '#16232b'
 
-# 2172 × 724 px: pale clay hills in layers that grow deeper towards the foot, which is plain clay (a ground to go down into)
-clay-hills:
-  file: paintings/clay-hills.webp
+# 1678 × 937 px: the face that is half Shiva and half Shakti, among clouds. Shiva stays at the viewer's left
+shiva-shakti-face:
+  file: paintings/shiva-shakti-face.webp
+  focus: '50% 48%'
+  night: '#121b21'
 
-# 2172 × 724 px: from plain deep clay at the top, through gold, to cream: the way out of the ground
-clay-to-light:
-  file: paintings/clay-to-light.webp
+# 1280 × 775 px: the Shivalinga that closes the program pages (linga-halo), without its ring
+linga-no-ring:
+  file: paintings/linga-no-ring.webp
+  blank: { top: 0.3, bottom: 0.157 }
+
+# 1672 × 941 px: a pillar of golden light over dark mountains, on plum
+golden-pillar:
+  file: paintings/golden-pillar.webp
+  focus: '50% 55%'
+
+# 900 × 900 px, transparent: the moon in five phases, the lit side at the left as it wanes (made by a small script; they are painted enough to begin with)
+moon-full:
+  file: paintings/moon-full.webp
+moon-gibbous:
+  file: paintings/moon-gibbous.webp
+moon-half:
+  file: paintings/moon-half.webp
+moon-thin:
+  file: paintings/moon-thin.webp
+moon-dark:
+  file: paintings/moon-dark.webp
 
 # ---------- The Donate page's pictures (playground/donate-page) ----------
 

@@ -1,6 +1,6 @@
 import Bare from '../../given/Bare.jsx';
 
 /** A stand-in, until its builder draws the design: every word, bare (README.md). */
-export default function Temple({ words }) {
+export default function Line({ words }) {
   return <Bare words={words} />;
 }

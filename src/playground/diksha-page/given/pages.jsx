@@ -6,6 +6,6 @@ const FILES = import.meta.glob('../pages/*/*.jsx');
 
 /** The pages there are, as a piece's versions. A page is given `{ words }`. */
 export const PAGES = pageVersions(FILES, {
-  order: ['temple', 'home', 'two', 'seed', 'stays'],
+  order: ['line', 'moon', 'vow', 'home', 'hand'],
   given: () => ({ words }),
 });

@@ -83,7 +83,7 @@ export const PAGES = {
     name: 'Diksha',
     // Until the page is on the site its map shows the piece, alone (a map has no frame in it then). It becomes '/diksha' once it is there,
     // and `says` goes
-    address: '/playground/diksha-page?version=temple&tools=0',
+    address: '/playground/diksha-page?version=line&tools=0',
     says: 'Not on the site yet: seen here, in its piece',
     isAt: /^\/(diksha|playground\/diksha-page)/,
     parts: {

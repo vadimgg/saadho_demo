@@ -217,7 +217,8 @@ export function RequestButton({ words, sign, onActiveChange, ...button }) {
                           <ChoiceIcon />
                         )}
                         <span className="request-row__words t-body">
-                          <span className="request-row__title t-strong">{title}</span> <span className="request-row__text">{text}</span>
+                          <span className="request-row__title t-strong">{title}</span>
+                          <span className="request-row__text">{text}</span>
                         </span>
                       </label>
                     </li>
