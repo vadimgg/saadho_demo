@@ -1,0 +1,127 @@
+/* The one who asks, and what to know (HandGuru.jsx). The sheet is the one of related-sheet.css, larger, for here it holds the page's one request */
+.hand-guru__frame {
+  container-type: inline-size;
+}
+
+.hand-guru__sheet {
+  --sheet-pad: clamp(12px, 2cqi, 20px);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--section-item-gap);
+  padding: var(--sheet-pad);
+  border-radius: var(--r-lg);
+  background: color-mix(in srgb, var(--paper-sheet) 80%, transparent);
+  box-shadow: var(--shadow-card);
+}
+
+.hand-guru__plate {
+  position: relative;
+  aspect-ratio: 1;
+  overflow: hidden;
+  border-radius: var(--r-md);
+  background: var(--paper-3);
+}
+
+.hand-guru__photo {
+  --photo-paper: var(--paper-sheet);
+  position: absolute;
+  inset: 0;
+  /* Closer to him: the point that stays where it is, and how much closer (geometry of the photograph) */
+  transform: scale(1.3);
+  transform-origin: 66% 34%;
+}
+
+.hand-guru__words {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 0 calc(var(--sheet-pad) / 2) var(--sheet-pad);
+}
+
+.hand-guru__title {
+  text-wrap: balance;
+}
+
+.hand-guru__lead {
+  margin-top: var(--section-flow-gap);
+  color: var(--section-accent);
+  text-wrap: balance;
+}
+
+.hand-guru__text {
+  margin-top: var(--section-para-gap);
+  color: var(--section-ink-2);
+  text-wrap: pretty;
+}
+
+.hand-guru__call {
+  margin-top: var(--cta-gap-above);
+}
+
+/* A narrow phone: its label is long, so the button takes the sheet's width and, where even that is too little, a second line */
+@container (max-width: 26rem) {
+  .hand-guru__words {
+    padding-inline: calc(var(--sheet-pad) / 3);
+  }
+
+  .hand-guru__call {
+    --type-label-track: var(--type-label-track-tight);
+    align-self: stretch;
+  }
+
+  .hand-guru__call .hand-guru__button {
+    width: 100%;
+    height: auto;
+    min-height: var(--h);
+    padding: 10px 12px;
+    white-space: normal;
+  }
+}
+
+@container (min-width: 44rem) {
+  .hand-guru__sheet {
+    grid-template-columns: minmax(0, 1.06fr) minmax(0, 1fr);
+    gap: clamp(2rem, 5cqi, 4rem);
+  }
+
+  .hand-guru__plate {
+    aspect-ratio: auto;
+    min-height: clamp(26rem, 50cqi, 36rem);
+  }
+
+  .hand-guru__words {
+    padding: var(--sheet-pad) clamp(var(--sheet-pad), 4cqi, 3.5rem) var(--sheet-pad) 0;
+  }
+}
+
+/* ---------- Important to know ---------- */
+
+.hand-guru__know {
+  margin-top: var(--section-y);
+  text-align: center;
+}
+
+.hand-guru__facts {
+  display: grid;
+  gap: var(--section-item-gap);
+  padding: 0;
+  list-style: none;
+}
+
+.hand-guru__facts p {
+  text-wrap: balance;
+}
+
+.hand-guru__link {
+  min-height: var(--tap);
+  align-items: center;
+  margin-top: var(--section-item-gap);
+}
+
+@media (min-width: 761px) {
+  .hand-guru__facts {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(32px, 5vw, 72px);
+  }
+}

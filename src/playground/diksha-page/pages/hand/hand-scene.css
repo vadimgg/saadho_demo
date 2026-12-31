@@ -1,0 +1,83 @@
+/* The hand and the falling gold (HandScene.jsx): one upright photograph, laid so that its gold falls down the middle of the screen, its fingers a third
+   of the way down. The dark round it is the photograph's own */
+.hand-scene {
+  --hand-w: max(94vw, 118svh);
+  --hand-tips: 33svh;
+  position: absolute;
+  inset: 0;
+  background: color-mix(in srgb, var(--night-painted) 22%, black);
+}
+
+.hand-scene__frame {
+  position: absolute;
+  /* The gold's own middle, and the fingers, in the photograph (geometry) */
+  left: calc(50% - var(--hand-w) * 0.644);
+  top: calc(var(--hand-tips) - var(--hand-w) * 0.44);
+  width: var(--hand-w);
+  aspect-ratio: 1707 / 2560;
+  transform-origin: 64% 30%;
+  /* At its right the photograph goes out into the dark it ends in */
+  mask-image: linear-gradient(90deg, #000 76%, transparent 98%);
+  animation: hand-scene-settles 9s var(--ease) both;
+  transition: opacity var(--dur-bloom) var(--ease-tone);
+}
+
+.hand-scene.is-waits .hand-scene__frame {
+  opacity: 0;
+  animation-play-state: paused;
+}
+
+/* Slowly, as a breath: out of a little closeness */
+@keyframes hand-scene-settles {
+  from {
+    transform: scale(calc(1 + 0.05 * var(--motion)));
+  }
+}
+
+.hand-scene__photo {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.hand-scene__before,
+.hand-scene__gold {
+  position: absolute;
+  max-width: none;
+}
+
+.hand-scene__gold {
+  opacity: 0;
+}
+
+.hand-scene.is-falls .hand-scene__gold {
+  opacity: 1;
+}
+
+/* It hangs still, and what is under it is the same: they change places unseen. Where nothing fell, the gold comes up by its light */
+.hand-scene.is-there .hand-scene__before {
+  opacity: 0;
+  transition: opacity var(--dur-settle) var(--ease-tone);
+}
+
+.hand-scene.is-there .hand-scene__gold {
+  transition: opacity var(--dur-settle) var(--ease-tone);
+}
+
+@media (max-width: 860px) and (min-height: 521px), (max-width: 600px) {
+  .hand-scene {
+    --hand-w: max(204vw, 96svh);
+    --hand-tips: 35svh;
+  }
+}
+
+/* Without script nothing falls: the photograph is there as it was taken */
+@media (scripting: none) {
+  .hand-scene.is-waits .hand-scene__frame {
+    opacity: 1;
+  }
+
+  .hand-scene__before {
+    display: none;
+  }
+}
