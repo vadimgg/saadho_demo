@@ -1,0 +1,112 @@
+/* One night, one morning (Dawn.jsx): what is this page's own. The long night is one ground that goes on getting darker from section to section:
+   --dawn-dusk      where evening ends and Gurudev sits: the first screen's slate, a little deeper
+   --night-painted  under Important to Know, and where the remembrances begin
+   --dk-night-deep  how much black lies in it at the last of them: the darkest place, from which the pillar lifts it back (DkLit, DkInitiation) */
+.dawn {
+  --dawn-dusk: color-mix(in oklab, var(--bark), var(--night-painted) 40%);
+  --dk-night-deep: 36%;
+}
+
+/* ---------- The moon's night ---------- */
+
+/* Its clouds come up out of the first screen's dark: nothing of them begins at the edge between the two. It ends above the first words */
+.dawn-moon {
+  position: relative;
+}
+
+.dawn-moon::before {
+  content: '';
+  position: absolute;
+  z-index: 1;
+  inset: 0 0 auto;
+  height: calc(var(--seam-room) + 0.5rem);
+  background: linear-gradient(
+    var(--bark),
+    color-mix(in srgb, var(--bark) 82%, transparent) 25%,
+    color-mix(in srgb, var(--bark) 42%, transparent) 55%,
+    color-mix(in srgb, var(--bark) 12%, transparent) 80%,
+    transparent
+  );
+  pointer-events: none;
+}
+
+/* ---------- The evening (DawnEvening.jsx) ---------- */
+.dawn-evening {
+  /* Its last part lies over the top of his photograph and thins out there, so that no strip of plain dark stands between the sky and him */
+  --dawn-evening-over: 6.5rem;
+  position: relative;
+  z-index: 1;
+  height: calc(clamp(20rem, 33vw, 33rem) + var(--dawn-evening-over));
+  margin-bottom: calc(-1 * var(--dawn-evening-over));
+  background: linear-gradient(in oklab, var(--paper) 20%, var(--dawn-dusk) 80%);
+  mask-image: linear-gradient(to top, transparent, rgb(0 0 0 / 0.16) calc(var(--dawn-evening-over) * 0.25), rgb(0 0 0 / 0.5) calc(var(--dawn-evening-over) * 0.5), rgb(0 0 0 / 0.84) calc(var(--dawn-evening-over) * 0.75), #000 var(--dawn-evening-over));
+  pointer-events: none;
+}
+
+.dawn-evening img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  mask-image: linear-gradient(transparent, #000 12%);
+}
+
+/* On a phone the sky is not pressed together: one sees the part of it over him */
+@media (max-width: 860px) {
+  .dawn-evening img {
+    object-fit: cover;
+    object-position: 64% 50%;
+  }
+}
+
+/* The evening is the breath between the day's last section and the night */
+:where(.page-part):has(+ :where(.page-part) .dawn-evening) .program-section {
+  padding-bottom: var(--section-y-half);
+}
+
+/* ---------- From his night down into the deeper one ---------- */
+
+/* The night Gurudev sits in is the evening's last colour */
+.dawn-dusk {
+  --night-painted: var(--dawn-dusk);
+}
+
+/* What is important to know lies at his feet, on a ground that goes on into the dark: the section lets it through */
+.dawn-falling {
+  background: linear-gradient(in oklab, var(--dawn-dusk), var(--night-painted));
+}
+
+.dawn-falling__clear {
+  --night-painted: transparent;
+}
+
+/* ---------- The sunrise under the pillar (DawnSunrise.jsx) ---------- */
+.dawn-sunrise {
+  /* The painting's width; its sun stands at this share of it, and there it lies on the page's axis, under the pillar */
+  --dawn-sun-w: max(900px, 102vw);
+  --dawn-sun-x: 50.3%;
+  position: relative;
+  height: calc(var(--dawn-sun-w) * 0.29);
+  overflow: clip;
+  background: linear-gradient(in oklab, var(--night-painted) 20%, var(--paper-2) 90%);
+}
+
+.dawn-sunrise img {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  width: var(--dawn-sun-w);
+  max-width: none;
+  height: auto;
+  translate: calc(-1 * var(--dawn-sun-x)) 0;
+  mask-image: linear-gradient(transparent 13%, #000 28%, #000 88%, transparent);
+}
+
+/* It is the breath between the night and the day */
+:where(.page-part):has(+ :where(.page-part) .dawn-sunrise) .program-section {
+  padding-bottom: var(--section-y-half);
+}
+
+:where(.page-part):has(.dawn-sunrise) + :where(.page-part) .program-section {
+  padding-top: var(--section-y-half);
+}
