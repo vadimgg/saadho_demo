@@ -26,8 +26,9 @@ export function MoonSky({ sky, sizes, range }) {
   return (
     <div ref={room} className={cx('dk-moon-sky', sky.behind && 'dk-moon-sky--bank')} data-state={state} data-come={arrived || undefined} aria-hidden="true">
       {sky.behind && (
-        <div ref={clouds}>
-          <NightPainting className="dk-moon-sky__clouds" backdrop={sky.behind} />
+        <div ref={clouds} className="dk-moon-sky__clouds">
+          {/* The moon lights it, not its own coming into view */}
+          <NightPainting className="dk-moon-sky__painting" backdrop={sky.behind} lit />
         </div>
       )}
       <canvas ref={canvas} className="dk-moon-sky__light" />
