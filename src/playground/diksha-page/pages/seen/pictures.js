@@ -19,8 +19,8 @@ export function picture(name) {
   return { name, src, width, height, ...about, ...(focus && { focus: { x, y } }) };
 }
 
-/** The first screen: `seva-garden`, its left four fifths, so that he stands in the middle, over the words. */
-export const FIRST = { ...picture('seva-garden'), src: first.src ?? first, width: 1880, height: 1600, position: '50% 30%', positionNarrow: '49% 30%' };
+/** The first screen: `seva-garden`, its left three quarters, so that he stands in the middle, over the words. */
+export const FIRST = { ...picture('seva-garden'), src: first.src ?? first, width: 1850, height: 1600, position: '50% 30%', positionNarrow: '49% 30%' };
 
 /**
  * The photograph that opens, and THE PLACE OF HIS EYES in it: to put another photograph in, change these three lines and nothing else.

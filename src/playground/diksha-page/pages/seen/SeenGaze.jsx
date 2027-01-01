@@ -40,7 +40,7 @@ export function SeenGaze({ guru, request }) {
             <p className="seen-gaze__gold t-statement-m">{guru.lead}</p>
             <p className="t-body">{guru.text}</p>
             <p className="t-body">{guru.closing}</p>
-            <div><RequestButton words={request} sign={() => <SeenSign />} /></div>
+            <div><RequestButton className="seen-gaze__offer" words={request} sign={() => <SeenSign />} /></div>
           </div>
         </div>
       </div>

@@ -26,7 +26,7 @@ export default function Seen({ words }) {
   return (
     <main>
       <div className="page-part"><DkHero words={words.hero} know={words.know} photo={FIRST} align="centre" /></div>
-      <div className="page-part"><DkWhat words={words.what} painting={FACE} vow="pairs" /></div>
+      <div className="page-part"><DkWhat words={words.what} painting={FACE} vow="lamp" /></div>
       <div className="page-part"><DkWelcome words={words.welcome} photo={WELCOME} form="sheet" /></div>
       <div className="page-part"><DkPath words={words.path} drawings="petals" backdrop={picture('misty-mountains')} /></div>
       <div className="page-part"><DkPrayer words={words.prayer} form="beside" /></div>
