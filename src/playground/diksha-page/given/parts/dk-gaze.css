@@ -1,0 +1,169 @@
+/* "The Guru knows when you are ready" (DkGaze.jsx): he is there, one screen high, the words at his side */
+.dk-gaze {
+  /* Where his eyes stand on the screen, and how wide his face is there */
+  --dk-gaze-x: 62vw;
+  --dk-gaze-y: 38svh;
+  --dk-gaze-size: 17vw;
+
+  /* The words beside him, from the side they stand at */
+  --dk-gaze-words-at: max(var(--gutter), (100vw - var(--container)) / 2);
+  --dk-gaze-words-w: 28rem;
+  --dk-gaze-words-end: calc(var(--dk-gaze-words-at) + var(--dk-gaze-words-w));
+  --dk-gaze-side: 90deg;
+
+  /* Its night is the page's deeper one, as every night after the first screen's */
+  --bark: var(--night-painted);
+  --dk-gaze-top-fade: linear-gradient(
+    180deg,
+    var(--bark),
+    color-mix(in srgb, var(--bark) 84%, transparent) 4%,
+    color-mix(in srgb, var(--bark) 46%, transparent) 10%,
+    color-mix(in srgb, var(--bark) 14%, transparent) 17%,
+    transparent 24%
+  );
+  --dk-gaze-foot-fade: linear-gradient(
+    0deg,
+    var(--bark),
+    color-mix(in srgb, var(--bark) 86%, transparent) 7%,
+    color-mix(in srgb, var(--bark) 50%, transparent) 18%,
+    color-mix(in srgb, var(--bark) 16%, transparent) 31%,
+    transparent 42%
+  );
+
+  position: relative;
+  background: var(--bark);
+  color: var(--on-dark);
+}
+
+.dk-gaze--top-straight {
+  --dk-gaze-top-fade: linear-gradient(transparent, transparent);
+}
+
+.dk-gaze--bottom-straight {
+  --dk-gaze-foot-fade: linear-gradient(transparent, transparent);
+}
+
+.dk-gaze--end {
+  --dk-gaze-x: 38vw;
+  --dk-gaze-side: 270deg;
+}
+
+.dk-gaze__stage {
+  position: relative;
+  isolation: isolate;
+  height: 100svh;
+  min-height: 620px;
+  overflow: clip;
+}
+
+/* As wide as his face wants it, and never so small that the screen shows beyond it, wherever his eyes are in it */
+.dk-gaze__photo {
+  position: absolute;
+  left: calc(var(--dk-gaze-x) - var(--dk-gaze-wide) * var(--dk-gaze-eyes-x));
+  top: calc(var(--dk-gaze-y) - var(--dk-gaze-wide) / var(--dk-gaze-shape) * var(--dk-gaze-eyes-y));
+  width: var(--dk-gaze-wide);
+  max-width: none;
+  height: auto;
+  --dk-gaze-wide: max(
+    var(--dk-gaze-size) / var(--dk-gaze-face),
+    var(--dk-gaze-x) / var(--dk-gaze-eyes-x),
+    (100vw - var(--dk-gaze-x)) / (1 - var(--dk-gaze-eyes-x)),
+    var(--dk-gaze-y) / var(--dk-gaze-eyes-y) * var(--dk-gaze-shape),
+    (100svh - var(--dk-gaze-y)) / (1 - var(--dk-gaze-eyes-y)) * var(--dk-gaze-shape)
+  );
+}
+
+/* The ground the words stand on: deep at their side, gone before it reaches his face; and the picture comes out of the night at its top and sinks into it at its foot,
+   so that the crossings above and below find the night they begin in */
+.dk-gaze__shade {
+  position: absolute;
+  inset: 0;
+  background:
+    var(--dk-gaze-top-fade),
+    var(--dk-gaze-foot-fade),
+    linear-gradient(
+      var(--dk-gaze-side),
+      color-mix(in srgb, var(--bark) 95%, transparent),
+      color-mix(in srgb, var(--bark) 91%, transparent) calc(var(--dk-gaze-words-end) * 0.6),
+      color-mix(in srgb, var(--bark) 74%, transparent) var(--dk-gaze-words-end),
+      color-mix(in srgb, var(--bark) 36%, transparent) calc(var(--dk-gaze-words-end) + 8vw),
+      color-mix(in srgb, var(--bark) 9%, transparent) calc(var(--dk-gaze-words-end) + 16vw),
+      transparent calc(var(--dk-gaze-words-end) + 22vw)
+    );
+}
+
+.dk-gaze__words {
+  position: absolute;
+  inset-inline-start: var(--dk-gaze-words-at);
+  top: calc(var(--nav-h) + 24px);
+  bottom: 24px;
+  display: grid;
+  align-content: center;
+  justify-items: start;
+  gap: var(--section-title-gap);
+  width: var(--dk-gaze-words-w);
+}
+
+.dk-gaze--end .dk-gaze__words {
+  inset-inline-start: auto;
+  inset-inline-end: var(--dk-gaze-words-at);
+}
+
+.dk-gaze__lead {
+  color: var(--ochre);
+}
+
+.dk-gaze__call {
+  margin-top: var(--line-gap);
+}
+
+/* ---------- On a phone: his face as wide as the screen allows, and the words under him ---------- */
+@media (max-width: 860px) {
+  .dk-gaze,
+  .dk-gaze--end {
+    --dk-gaze-x: 50vw;
+    --dk-gaze-y: 23svh;
+    --dk-gaze-size: min(46vw, 24svh);
+    /* How high the words under him reach, in shares of the screen */
+    --dk-gaze-rise: 58%;
+  }
+
+  .dk-gaze__words,
+  .dk-gaze--end .dk-gaze__words {
+    inset-inline: var(--gutter);
+    top: auto;
+    bottom: 28px;
+    gap: 14px;
+    grid-template-columns: minmax(0, 36rem);
+    width: auto;
+  }
+
+  /* The longest call of the page, on one line on the narrowest phone */
+  .dk-gaze__words .dk-gaze__offer {
+    --type-label-track: var(--type-label-track-tight);
+    padding-inline: 16px;
+  }
+
+  .dk-gaze__shade {
+    background:
+      var(--dk-gaze-top-fade),
+      linear-gradient(
+        0deg,
+        var(--bark) calc(var(--dk-gaze-rise) - 28%),
+        color-mix(in srgb, var(--bark) 92%, transparent) calc(var(--dk-gaze-rise) - 14%),
+        color-mix(in srgb, var(--bark) 66%, transparent) calc(var(--dk-gaze-rise) - 4%),
+        color-mix(in srgb, var(--bark) 22%, transparent) calc(var(--dk-gaze-rise) + 6%),
+        transparent calc(var(--dk-gaze-rise) + 14%)
+      );
+  }
+}
+
+/* On a short phone the words need more of it, and he stands higher and smaller over them */
+@media (max-width: 860px) and (max-height: 700px) {
+  .dk-gaze,
+  .dk-gaze--end {
+    --dk-gaze-y: 16svh;
+    --dk-gaze-size: 34vw;
+    --dk-gaze-rise: 74%;
+  }
+}

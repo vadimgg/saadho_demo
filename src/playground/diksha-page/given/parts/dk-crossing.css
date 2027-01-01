@@ -1,0 +1,143 @@
+/* The passage from day to night and back (DkCrossing.jsx). The ground is drawn from the light to the dark end (--dk-crossing-way turns it over where the
+   night is above), the warm light is laid over its middle, and both end in the very colour of the sections beside it */
+.dk-crossing {
+  --dk-crossing-h: clamp(12rem, 30vw, 26rem);
+  --dk-crossing-way: to bottom;
+  --dk-crossing-warmth: 0.34;
+  /* The ends of the ground: the day's, and the dark's; and the two warm colours, the lighter first */
+  --dk-crossing-lit: var(--paper);
+  --dk-crossing-dim: var(--night-painted);
+  --dk-crossing-warm-1: var(--clay-300);
+  --dk-crossing-warm-2: var(--clay-600);
+  --dk-crossing-ground: linear-gradient(
+    var(--dk-crossing-way) in oklab,
+    var(--dk-crossing-lit),
+    color-mix(in oklab, var(--dk-crossing-lit), var(--dk-crossing-dim) 4%) 8%,
+    color-mix(in oklab, var(--dk-crossing-lit), var(--dk-crossing-dim) 14%) 19%,
+    color-mix(in oklab, var(--dk-crossing-lit), var(--dk-crossing-dim) 33%) 31%,
+    color-mix(in oklab, var(--dk-crossing-lit), var(--dk-crossing-dim) 55%) 44%,
+    color-mix(in oklab, var(--dk-crossing-lit), var(--dk-crossing-dim) 74%) 57%,
+    color-mix(in oklab, var(--dk-crossing-lit), var(--dk-crossing-dim) 88%) 70%,
+    color-mix(in oklab, var(--dk-crossing-lit), var(--dk-crossing-dim) 96%) 83%,
+    color-mix(in oklab, var(--dk-crossing-lit), var(--dk-crossing-dim) 99%) 93%,
+    var(--dk-crossing-dim)
+  );
+  position: relative;
+  isolation: isolate;
+  height: var(--dk-crossing-h);
+}
+
+.dk-crossing--from-sand,
+.dk-crossing--to-sand {
+  --dk-crossing-lit: var(--paper-2);
+}
+
+.dk-crossing--from-slate {
+  --dk-crossing-way: to top;
+}
+
+/* 'dusk': the evening of a long day, by way of apricot, rose and a grey violet (rose and slate-blue, mixed) to the night; a little taller */
+.dk-crossing--dusk {
+  --dk-crossing-h: clamp(16rem, 32vw, 28.75rem);
+  --dk-crossing-ground: linear-gradient(
+    var(--dk-crossing-way) in oklab,
+    var(--dk-crossing-lit),
+    color-mix(in oklab, var(--dk-crossing-lit), var(--pigment-apricot) 20%) 16%,
+    color-mix(in oklab, var(--dk-crossing-lit), var(--clay-300) 65%) 32%,
+    color-mix(in oklab, var(--clay-300) 70%, var(--bark-2)) 47%,
+    color-mix(in oklab, var(--clay-300) 28%, var(--bark-2)) 62%,
+    color-mix(in oklab, var(--bark-2) 70%, var(--dk-crossing-dim)) 78%,
+    var(--dk-crossing-dim)
+  );
+}
+
+/* 'stone': the mist of a mountain range between night and day, a grey like stone */
+.dk-crossing--stone {
+  --dk-crossing-h: clamp(12.5rem, 20vw, 20rem);
+  --dk-crossing-stone: color-mix(in oklab, var(--on-dark-2) 70%, var(--bark));
+  --dk-crossing-ground: linear-gradient(
+    var(--dk-crossing-way) in oklab,
+    var(--dk-crossing-lit) 10%,
+    color-mix(in oklab, var(--on-dark-2) 75%, var(--dk-crossing-lit)) 42%,
+    color-mix(in oklab, var(--dk-crossing-dim), var(--dk-crossing-stone) 60%) 68%,
+    var(--dk-crossing-dim)
+  );
+}
+
+.dk-crossing--dusk::before,
+.dk-crossing--stone::before {
+  content: none;
+}
+
+/* Between two days (no night in it): paper into sand or sand into paper */
+.dk-crossing--from-paper.dk-crossing--to-sand {
+  --dk-crossing-lit: var(--paper);
+  --dk-crossing-dim: var(--paper-2);
+}
+
+.dk-crossing--from-sand.dk-crossing--to-paper {
+  --dk-crossing-lit: var(--paper-2);
+  --dk-crossing-dim: var(--paper);
+}
+
+.dk-crossing--gold {
+  --dk-crossing-warm-1: var(--pigment-apricot);
+  --dk-crossing-warm-2: color-mix(in oklab, var(--pigment-ember), var(--clay-600) 55%);
+  --dk-crossing-warmth: 0.32;
+}
+
+/* Through the sky's own colours: laid straight on one another, paper and slate meet in a khaki. Eased, in a colour space that mixes as the eye does */
+.dk-crossing::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  background: var(--dk-crossing-ground);
+}
+
+/* The warm light: two soft swells, the lighter nearer the day and the deeper nearer the night, each a bell (no edge, no corner) that is nothing at both its ends */
+.dk-crossing::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  opacity: var(--dk-crossing-warmth);
+  background:
+    linear-gradient(
+      var(--dk-crossing-way) in oklab,
+      transparent 26%,
+      color-mix(in srgb, var(--dk-crossing-warm-2) 15%, transparent) 35%,
+      color-mix(in srgb, var(--dk-crossing-warm-2) 50%, transparent) 44%,
+      color-mix(in srgb, var(--dk-crossing-warm-2) 85%, transparent) 53%,
+      var(--dk-crossing-warm-2) 62%,
+      color-mix(in srgb, var(--dk-crossing-warm-2) 85%, transparent) 71%,
+      color-mix(in srgb, var(--dk-crossing-warm-2) 50%, transparent) 80%,
+      color-mix(in srgb, var(--dk-crossing-warm-2) 15%, transparent) 89%,
+      transparent 98%
+    ),
+    linear-gradient(
+      var(--dk-crossing-way) in oklab,
+      transparent 4%,
+      color-mix(in srgb, var(--dk-crossing-warm-1) 15%, transparent) 13%,
+      color-mix(in srgb, var(--dk-crossing-warm-1) 50%, transparent) 22%,
+      color-mix(in srgb, var(--dk-crossing-warm-1) 85%, transparent) 31%,
+      var(--dk-crossing-warm-1) 40%,
+      color-mix(in srgb, var(--dk-crossing-warm-1) 85%, transparent) 49%,
+      color-mix(in srgb, var(--dk-crossing-warm-1) 50%, transparent) 58%,
+      color-mix(in srgb, var(--dk-crossing-warm-1) 15%, transparent) 67%,
+      transparent 76%
+    );
+}
+
+.dk-crossing--plain::before {
+  content: none;
+}
+
+/* The strip is the breath between its two sections, which keep half of their padding next to it */
+:where(.page-part):has(.dk-crossing) + :where(.page-part) .program-section {
+  padding-top: var(--section-y-half);
+}
+
+:where(.page-part):has(+ :where(.page-part) .dk-crossing) .program-section {
+  padding-bottom: var(--section-y-half);
+}

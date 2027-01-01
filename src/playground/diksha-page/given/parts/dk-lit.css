@@ -1,0 +1,174 @@
+/* The eight remembrances, each sentence grown light as one comes to it (DkLit.jsx) */
+@property --dk-lit-reach {
+  syntax: '<percentage>';
+  inherits: false;
+  initial-value: 0%;
+}
+
+@property --dk-lit-gold {
+  syntax: '<percentage>';
+  inherits: false;
+  initial-value: 100%;
+}
+
+.dk-lit {
+  isolation: isolate;
+  overflow: clip;
+}
+
+/* The page's night, the one every night after the first screen's begins and ends in, so that two of them meet with no edge and no hairline */
+.dk-lit--dark {
+  --bark: var(--night-painted);
+}
+
+.dk-lit--deep {
+  background: linear-gradient(var(--night-painted), color-mix(in oklab, var(--night-painted), black var(--dk-night-deep, 34%)));
+}
+
+/* With a photograph: its height, which the words begin in the lowest part of */
+.dk-lit.dk-lit--photo {
+  --dk-lit-h: clamp(20rem, 46vw, 46rem);
+  --dk-lit-pos-now: var(--dk-lit-pos);
+  padding-top: calc(var(--dk-lit-h) * 0.93);
+}
+
+.dk-lit__photo {
+  position: absolute;
+  z-index: -1;
+  inset: 0 0 auto;
+  height: var(--dk-lit-h);
+  overflow: hidden;
+  background: color-mix(in srgb, var(--night-painted) 22%, black);
+  mask-image: linear-gradient(#000 58%, transparent);
+}
+
+.dk-lit__photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: var(--dk-lit-pos-now);
+  filter: var(--photo-unlit);
+}
+
+.dk-lit__photo.is-lit img {
+  filter: none;
+  transition: filter calc(var(--dur-settle) * 1.6) var(--ease-tone);
+}
+
+/* 'middle': the photograph stands in the night on its own black, 54vw wide, and thins out on every side */
+.dk-lit.dk-lit--middle {
+  --dk-lit-w: clamp(28rem, 54vw, 52rem);
+  /* As high as the photograph is: the heading begins where it has thinned out */
+  --dk-lit-h: calc(var(--dk-lit-w) * var(--dk-lit-ratio));
+  padding-top: calc(var(--dk-lit-h) * 0.92);
+}
+
+.dk-lit--middle .dk-lit__photo {
+  background: none;
+  mask-image: none;
+  mix-blend-mode: lighten;
+}
+
+.dk-lit--middle .dk-lit__photo img {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: var(--dk-lit-w);
+  height: auto;
+  max-width: none;
+  translate: -50% 0;
+  object-fit: initial;
+  mask-image:
+    linear-gradient(90deg, transparent, #000 22% 78%, transparent),
+    linear-gradient(transparent, #000 14%, #000 66%, transparent 90%);
+  mask-composite: intersect;
+}
+
+/* What it opens is no paragraph but the eight, so the head keeps its whole gap under its mark */
+.dk-lit__head {
+  margin-bottom: var(--section-head-gap);
+}
+
+/* Two columns, each item over two of the rows, so that the right one begins half an item lower than the left */
+.dk-lit__list {
+  display: grid;
+  gap: var(--section-head-gap);
+  max-width: 64rem;
+  margin-inline: auto;
+  padding: 0;
+  list-style: none;
+}
+
+/* The letters are cut out of a light: gold where it has just come, and dim beyond it */
+.dk-lit__first {
+  --dk-lit-dim: color-mix(in srgb, var(--section-ink) 34%, transparent);
+  --dk-lit-heart: color-mix(in srgb, var(--pigment-gold) var(--dk-lit-gold), var(--section-ink));
+  --dk-lit-pace: 3s;
+  padding-block: 0.08em;
+  color: transparent;
+  background: radial-gradient(circle farthest-corner at 0% 0%, var(--dk-lit-heart) calc(var(--dk-lit-reach) - 50%), var(--dk-lit-dim) var(--dk-lit-reach));
+  background-clip: text;
+  text-wrap: balance;
+}
+
+.dk-lit__first.is-lit {
+  --dk-lit-reach: 150%;
+  --dk-lit-gold: 0%;
+  transition:
+    --dk-lit-reach var(--dk-lit-pace) var(--ease),
+    --dk-lit-gold 2.8s var(--ease-tone) 0.7s;
+}
+
+.dk-lit__rest {
+  margin-top: calc(var(--section-text-gap) - 0.08em);
+  max-width: 28em;
+  color: var(--section-ink-2);
+  text-wrap: pretty;
+}
+
+@media (min-width: 761px) {
+  .dk-lit__list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-auto-rows: minmax(5.5rem, auto);
+    gap: 0 clamp(48px, 8vw, 112px);
+  }
+
+  .dk-lit__item {
+    grid-row: var(--n) / span 2;
+    padding-bottom: calc(var(--section-item-gap) * 1.75);
+  }
+
+  .dk-lit__item:nth-child(odd) {
+    grid-column: 1;
+  }
+
+  .dk-lit__item:nth-child(even) {
+    grid-column: 2;
+  }
+}
+
+/* On a phone the picture is cut at its sides, to what it shows */
+@media (max-width: 600px) {
+  .dk-lit.dk-lit--photo {
+    --dk-lit-pos-now: var(--dk-lit-pos-narrow);
+  }
+}
+
+/* Without script nothing comes to them: they stand in the section's ink, the photograph as it is */
+@media (scripting: none) {
+  .dk-lit__first {
+    --dk-lit-reach: 150%;
+    --dk-lit-gold: 0%;
+  }
+
+  .dk-lit__photo img {
+    filter: none;
+  }
+}
+
+@media (forced-colors: active) {
+  .dk-lit__first {
+    color: CanvasText;
+    background: none;
+  }
+}

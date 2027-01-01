@@ -4,7 +4,15 @@ import { PAGES } from './given/pages.jsx';
 export default {
   part: ['diksha/page'],
   tab: 'The whole page',
+  groups: {
+    'Put together from your picks': ['ridge', 'dawn', 'gold', 'lamp'],
+    'Earlier designs': [],
+  },
   names: {
+    ridge: 'The same mountains',
+    dawn: 'One night, one morning',
+    gold: 'From silver to gold',
+    lamp: 'The small lamp',
     line: 'The line stops where the Guru decides',
     moon: 'The waning moon',
     vow: 'The declaration',
@@ -18,6 +26,10 @@ export default {
     bow: 'The bow',
   },
   notes: {
+    ridge: 'One range of mountains at three hours: under the moon, in the morning, and at night with the light standing on it. A first putting-together of the parts you picked: the moon and its mountains are not drawn yet, so the small moon’s section stands in its place. Watch where the page is day and where night, and the mist between them.',
+    dawn: 'After the day it gets dark only once, deeper and deeper, until the light stands up in it; from there on it stays day. A first putting-together: the evening goes from paper through rose and a grey violet to slate, the night deepens to its darkest at the last remembrance, and the pillar lifts it back. The moon and the sunrise are not drawn yet.',
+    gold: 'The page begins without colour, in silver, and every night on it is warmer than the last; every edge is straight. A first putting-together: the great moon is not drawn yet, so its section stands in its place. Watch the falling gold over the remembrances, straight at the top.',
+    lamp: 'Two days and two nights: the first night lit from above by the moon, the second from below by a lamp that burns until the last word. A first putting-together: the moon is not drawn yet, and the first screen’s garden is a stand-in. Watch the lamps standing in the night without an edge, over the remembrances.',
     line: 'The gold line of the Mahashivratri page leads through the three steps, with photographs left and right, and stops. After an open night with only a few words in it, a second line rises to meet you from the other side. Watch the light at the end of the line go down with you as you scroll and stay behind where the steps end; past the button, wait a moment, and the other line comes up by itself.',
     moon: 'The full moon stands in the clouds over “What is Diksha?”. Over the three steps it wanes, until it is dark where the request is made; at the end it is found again, thin and new, on the head of Shiva. Watch one moon cross the path, light the clouds and leave each step its light, and then the last of it go out.',
     vow: 'Diksha is a declaration, so the page is a vow: one hears it at the beginning, in Hindi and English, very large on clay, and speaks it at the end, in the window of the request. Watch the words take their ink as someone says them, and each sentence of the window as you confirm it.',

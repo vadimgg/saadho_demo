@@ -17,9 +17,11 @@ const unsigned = (by) => by.replace(/^[–—-]\s*/, '');
  * painting: 'shrine' only: { src, width, height, focus: { x, y }, night }
  * surface:  'clay' only: 'sand' (default) or 'dawn' (the warm paper the dawn paintings come to), or 'paper'
  * foot:     'clay' only: a painting laid along the section's foot (Section's `foot`: { src, width, height, focus })
+ * from:     'shrine' only: how its ground begins at the top. left out: the shrine's own dark, as it always was; 'night': the page's night, --night-painted, so that a night before it meets it with no edge; 'deep': the
+ *           darkest place of the page (DkLit `surface="deep"`: --night-painted with --dk-night-deep black, 34%), which the painting lifts back into the night
  * rebirth:  false leaves the rebirth out, for a design that sets it itself: what is left is the heading and the four paragraphs
  */
-export function DkInitiation({ words, form = 'shrine', painting, surface = 'sand', foot, rebirth = true }) {
+export function DkInitiation({ words, form = 'shrine', painting, surface = 'sand', foot, from, rebirth = true }) {
   const { heading, paragraphs, rebirth: said } = words;
   if (form === 'clay') {
     return (
@@ -42,7 +44,7 @@ export function DkInitiation({ words, form = 'shrine', painting, surface = 'sand
       </Section>
     );
   }
-  return (
+  const shrine = (
     <ProseShrine
       id="initiation"
       title={heading}
@@ -54,4 +56,6 @@ export function DkInitiation({ words, form = 'shrine', painting, surface = 'sand
       quote={rebirth ? { text: [said.lead, ...said.lines].join('\n'), name: unsigned(said.by), accent: said.lines } : undefined}
     />
   );
+  // Its ground begins in its own dark, --bark; the page's night is put in its place
+  return from ? <div className={`dk-initiation__night dk-initiation__night--${from}`}>{shrine}</div> : shrine;
 }

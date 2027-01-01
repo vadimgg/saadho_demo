@@ -15,3 +15,13 @@
   background: var(--paper-2);
   color: var(--ink-2);
 }
+
+/* On the page's night (DkFaq `painted`) */
+.dk-faq--painted {
+  --bark: var(--night-painted);
+}
+
+/* Wrapping the parts changes nothing of where they stand */
+.dk-faq--painted {
+  display: contents;
+}

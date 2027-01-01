@@ -500,6 +500,12 @@ golden-pillar:
   file: paintings/golden-pillar.webp
   focus: '50% 55%'
 
+# The same, in colour only, on the slate night of the dusk theme (#172024, its --night-painted); the edges are that colour
+golden-pillar-slate:
+  file: paintings/golden-pillar-slate.webp
+  focus: '50% 55%'
+  night: '#172024'
+
 # 900 × 900 px, transparent: the moon of moon-face at five of its hours, the lit side at the left as it wanes, as moonLight.js draws it (playground/diksha-page/pages/moon)
 moon-full:
   file: paintings/moon-full.webp
