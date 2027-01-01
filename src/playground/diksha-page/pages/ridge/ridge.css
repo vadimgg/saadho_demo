@@ -1,0 +1,66 @@
+/* The same mountains (Ridge.jsx). At every hour they are as wide, and stand at the same place across the screen: as MoonSky has them, and everything here reads it from here */
+.ridge {
+  --ridge-w: max(100vw, 1000px);
+  /* Their middle. On a phone they go to the left, so that the highest peak is on the screen: it stands 20.4% of their width right of their middle */
+  --ridge-x: calc(50vw + min(0px, 24vw - var(--ridge-w) * 0.204));
+}
+
+/* By night, behind the moon's words: their place is counted there from the moon, which is in the middle */
+.ridge .dk-moon-sky__range {
+  left: calc(50% - 50vw + var(--ridge-x));
+}
+
+/* The first screen's foot is this same night: no hairline between them */
+.ridge .dk-moon {
+  box-shadow: 0 -1px 0 var(--bark);
+}
+
+/* By morning, behind the path: not stretched to the section's height. They rise out of the same paper the welcome is on, and the section after them goes on in it */
+.ridge__morning {
+  --paper-2: var(--paper);
+}
+
+.ridge__morning .program-section__foot {
+  right: auto;
+  left: var(--ridge-x);
+  width: var(--ridge-w);
+  max-width: none;
+  height: auto;
+  translate: -50% 0;
+}
+
+/* Its opening lines end without a word alone */
+.ridge__morning .section-head__intro {
+  text-wrap: balance;
+}
+
+/* The mist and the hours are the breath between two sections: these keep half of their room beside them */
+.ridge__before .program-section {
+  padding-bottom: var(--section-y-half);
+}
+
+.ridge__after .program-section {
+  padding-top: var(--section-y-half);
+}
+
+/* Two nights are one: one room between them, not two */
+.ridge__on .program-section {
+  padding-bottom: 0;
+}
+
+/* The sand of the questions thins out into the last paper */
+.ridge__last {
+  background: linear-gradient(var(--paper-2), var(--paper) calc(var(--section-y) * 1.6));
+}
+
+/* On a phone the link to the Mahashivratri page comes after the three it belongs to */
+@media (max-width: 860px) {
+  .ridge .dk-know__head {
+    display: contents;
+  }
+
+  .ridge .dk-know__more--columns {
+    order: 1;
+    justify-self: start;
+  }
+}

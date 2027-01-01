@@ -1,0 +1,53 @@
+/* The mountains between two sections (RidgeHour.jsx). How wide they are and where across the screen they stand is the page's (ridge.css: --ridge-w, --ridge-x), one for every hour */
+.ridge-hour {
+  /* Of the painting: its shape, how far down it the highest peak is, and where its foot has become the ground under it */
+  --shape: 0.5625;
+  --peak: 0.446;
+  --foot: 0.93;
+  /* How much sky there is over the highest peak */
+  --sky: calc(var(--ridge-w) * 0.09);
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  height: calc(var(--sky) + var(--ridge-w) * var(--shape) * (var(--foot) - var(--peak)));
+}
+
+.ridge-hour__range {
+  position: absolute;
+  z-index: -1;
+  top: calc(var(--sky) - var(--ridge-w) * var(--shape) * var(--peak));
+  left: var(--ridge-x);
+  width: var(--ridge-w);
+  max-width: none;
+  height: auto;
+  translate: -50% 0;
+  /* Its clouds come out of the sky a little under the strip's upper edge */
+  mask-image: linear-gradient(transparent 29%, #000 41%);
+}
+
+/* Its foot is the very colour of what comes under it */
+.ridge-hour::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 0;
+  height: 16%;
+  background: linear-gradient(transparent, var(--under) 92%);
+}
+
+.ridge-hour--evening {
+  --under: var(--night-painted);
+  background: linear-gradient(var(--paper), color-mix(in oklab, var(--paper), var(--pigment-apricot) 22%) 62%);
+}
+
+/* The sky grows light from the land up */
+.ridge-hour--first-light {
+  --under: var(--paper-2);
+  --sky: calc(var(--ridge-w) * 0.15);
+  background: linear-gradient(
+    in oklab,
+    var(--night-painted),
+    color-mix(in oklab, var(--night-painted), var(--bark-2) 70%) 18%,
+    color-mix(in oklab, var(--bark-2) 62%, var(--on-dark-2)) 42%,
+    color-mix(in oklab, color-mix(in oklab, var(--on-dark-2) 72%, var(--clay-300)), var(--ochre-soft) 30%) 68%
+  );
+}
