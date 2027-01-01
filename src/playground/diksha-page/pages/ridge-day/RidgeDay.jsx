@@ -15,6 +15,7 @@ import { RidgeHero } from '../ridge/RidgeHero.jsx';
 import { RidgeHour } from '../ridge/RidgeHour.jsx';
 import { RidgeMist } from '../ridge/RidgeMist.jsx';
 import '../ridge/ridge.css';
+import '../ridge/polished.css';
 import { DayGaze } from './DayGaze.jsx';
 import { GARDEN, PAINTINGS } from './pictures.js';
 import './ridge-day.css';
@@ -28,8 +29,8 @@ export const theme = 'dusk';
 export default function RidgeDay({ words: given }) {
   const words = useMemo(() => laidOut(given), [given]);
   return (
-    <main className="ridge ridge-day">
-      <div className="page-part"><RidgeHero words={words.hero} know={words.know} photo={BLISS} /></div>
+    <main className="ridge ridge--polished ridge-day">
+      <div className="page-part"><RidgeHero words={words.hero} know={words.know} photo={BLISS} goldLine /></div>
       <div className="page-part ridge__before"><DkMoon words={words.what} layout="beside" range={PAINTINGS.night} /></div>
       <div className="page-part ridge-day__mist"><RidgeMist picture={PAINTINGS.mist} /></div>
       <div className="page-part ridge__after ridge-day__morning"><DkWelcome words={words.welcome} form="sheet" photo={pictureOf('sangha-tilak')} /></div>
@@ -41,10 +42,10 @@ export default function RidgeDay({ words: given }) {
         <div className="page-part"><RidgeHour hour="evening" picture={PAINTINGS.evening} /></div>
       </div>
       <div className="page-part ridge__after ridge__on"><DkLit words={words.remember} surface="deep" /></div>
-      <div className="page-part ridge__before"><DkInitiation words={words.initiation} form="shrine" painting={PAINTINGS.pillar} from="deep" /></div>
+      <div className="page-part ridge__before"><DkInitiation words={words.initiation} form="shrine" painting={PAINTINGS.pillar} from="deep" clear /></div>
       <div className="page-part"><RidgeHour hour="first-light" picture={PAINTINGS.firstLight} /></div>
       <div className="page-part ridge__after"><DkFaq words={words.faq} surface="sand" /></div>
-      <div className="page-part ridge__last"><DkClosing words={words.closing} painting={pictureOf('linga-no-ring')} /></div>
+      <div className="page-part ridge__last"><DkClosing words={words.closing} painting={pictureOf('linga-no-ring')} bySense /></div>
     </main>
   );
 }
