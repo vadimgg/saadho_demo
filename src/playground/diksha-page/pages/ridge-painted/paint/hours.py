@@ -5,7 +5,7 @@
 """
 The mountains of the Path at their hours, and the crossings between night and day, painted with the footer's own strokes (brush.py) along the form of the range (form.py).
 
-    uv run src/playground/diksha-page/pages/ridge-painted/paint/hours.py <folder> [night mist morning evening first-light pillar]
+    uv run src/playground/diksha-page/pages/ridge-painted/paint/hours.py <folder> [night mist morning evening first-light]
 
 It lays <folder>/<name>.png, 2880 wide; save.mjs makes the pictures of the page out of them. Needs resvg.
 Every colour is [lightness, strength, hue] in OKLCH. The bare sheet is transparent: there the page's own ground is seen.
@@ -17,7 +17,7 @@ import cv2
 import numpy as np
 
 from form import Form
-from painter import W, Brush, Sheet, from_rgb, hexa, lch, noise, soft
+from painter import W, Brush, Sheet, hexa, lch, noise, soft
 
 NIGHT, PAPER, SAND = hexa("#172024"), hexa("#fef2dc"), hexa("#f7e6c9")
 SLANT = -24.0  # the way the footer's hand goes over the sky and the field
@@ -167,45 +167,7 @@ def morning():
     return s
 
 
-def pillar():
-    """The light of the rebirth, which stands over small mountains in the night: as in assets/paintings/golden-pillar-slate.webp, in this hand. Upright strokes, and no flame."""
-    s = Sheet(H, NIGHT, brush, 3)
-    aside, side = np.abs(f.x - 802), np.sign(f.x - 802)
-    # The night round it: a few strokes of slate that rise to the light from both sides
-    glow = np.exp(-(aside / 430) ** 2) * np.exp(-((y - 560) / 210) ** 2)
-    air = glow * (1 + .55 * wide_slow) + .1 * wide_quick * (glow > .1)
-    slate = [NIGHT, lch(.258, .021, 227), lch(.28, .025, 238), lch(.305, .029, 248), lch(.33, .03, 236), lch(.355, .034, 256), lch(.345, .028, 285)]
-    s.lay(steps(air, [(-9, NIGHT), (.3, lch(.265, .023, 232)), (.5, lch(.295, .028, 242)), (.72, lch(.33, .031, 248)), (.98, lch(.36, .033, 255))]),
-          (glow > .12) & (y < 800), -20 * side, slate, [200, 130, 84, 52], gain=[.0001, .00014, .0002, .0005], tries=12, stray=.014, width=(.9, 1.3), **LONG_ONES)
-    # The light: gold in the middle, ochre round it, then the last warmth on the air low down
-    wide = 6 + 10 * soft(230, 640, y)
-    core = np.exp(-(aside / (wide * 1.75)) ** 2) * soft(235, 470, y) * (y < 700)
-    warm = .34 * np.exp(-(aside / 210) ** 2) * np.exp(-((y - 655) / 62) ** 2) * (1 + .5 * wide_slow) * (y < 720)
-    light = np.maximum(core, warm)
-    gold = steps(light, [(-9, NIGHT), (.1, lch(.35, .035, 50)), (.19, lch(.42, .06, 54)), (.31, lch(.52, .10, 58)), (.48, lch(.66, .135, 64)), (.62, lch(.76, .145, 74)), (.76, lch(.85, .135, 84)), (.9, lch(.925, .1, 91))])
-    board = [lch(.325, .026, 48), lch(.37, .042, 52), lch(.42, .06, 54), lch(.49, .09, 56), lch(.56, .115, 59), lch(.66, .135, 64), lch(.76, .145, 74), lch(.81, .145, 80), lch(.86, .13, 85), lch(.925, .1, 91)]
-    s.lay(gold, (light > .1) & (core < .3) & (y > 560), -11 * side, board[:6], [150, 100, 62], gain=[.0003, .0005, .001], tries=14, stray=.014, slim=(3.8, 9.5), turn=6, outside=.004)
-    s.lay(gold, core >= .2, 90.0, board[2:], [230, 150, 96, 60], gain=[.0004, .0007, .0012, .0026], tries=24, stray=.02, slim=(5.5, 12), turn=.8, outside=.12, width=(.5, .85), keep=aside > 2.1 * wide)
-    # Small mountains before it; the slopes that look to the light have a little of its gold
-    ridges = [([(180, 790), (270, 712), (330, 664), (400, 612), (450, 628), (500, 622), (566, 596), (610, 622), (660, 640), (720, 656), (790, 690)], 1), ([(800, 690), (880, 656), (960, 632), (1010, 612), (1064, 592), (1100, 610), (1150, 608), (1210, 640), (1290, 676), (1370, 730), (1440, 790)], 2), ([(520, 740), (600, 694), (690, 668), (735, 640), (778, 626), (812, 642), (850, 664), (930, 682), (1010, 700), (1090, 738)], 3)]
-    for points, seed in ridges:
-        edge = np.interp(np.arange(W), *zip(*points), left=2000, right=2000) + np.interp(np.arange(W), np.arange(0, W + 20, 9), np.random.default_rng(seed).normal(0, 2, len(np.arange(0, W + 20, 9))))
-        under = y - edge
-        fall = np.gradient(cv2.GaussianBlur(np.minimum(edge, 760).reshape(1, -1).astype(np.float32), (0, 0), 7)[0])
-        faces = (fall * side[0] < 0)[None] if seed < 3 else np.ones((1, W), bool)  # it falls toward the light
-        lit = (under < (1 - aside / 330) * (9 + 12 * quick)) & faces
-        body = np.clip(under / 75 + .3 * slow, 0, 1)[..., None]
-        t = (lch(.315, .03, 242) + (NIGHT - lch(.315, .03, 242)) * body).astype(np.float32)
-        t[lit] = np.where((aside < 120)[..., None], lch(.66, .125, 66), lch(.47, .07, 58))[lit]
-        where = (under >= 0) & (under < 110)
-        s.coat(soft(1, 4, under) * (under < 84 + 26 * slow), lch(.262, .022, 230))
-        s.lay(t, where, np.degrees(np.arctan(np.clip(fall, -.8, .8)))[None].repeat(H, 0), [*slate, lch(.38, .045, 55), lch(.47, .07, 58), lch(.56, .1, 60), lch(.66, .125, 64), lch(.76, .13, 74)], [64, 42, 27, 17], slim=(2.4, 7), gain=[.0002, .0004, .0009, .002], tries=14, turn=8, outside=.03, stray=.02, keep=under < -3)
-    low = (y - 715) / 60 + .5 * slow
-    s.lay(np.where((low > .2)[..., None], NIGHT, s.look), (low > .2) & (y < 860), -12 * side, [NIGHT], [150, 96, 60, 36], gain=.0001, tries=10, keep=y < 690, **LONG_ONES)
-    return s
-
-
-ALL = {"pillar": pillar, "evening": evening, "night": night, "first-light": first_light, "mist": mist, "morning": morning}
+ALL = {"evening": evening, "night": night, "first-light": first_light, "mist": mist, "morning": morning}
 GROUNDS = (NIGHT, PAPER, SAND)
 if __name__ == "__main__":
     brush, folder = Brush(), sys.argv[1]
