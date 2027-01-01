@@ -1,0 +1,25 @@
+/* From the night into the paper by way of mist (RidgeMist.jsx) */
+.ridge-mist {
+  position: relative;
+  height: clamp(14rem, 25vw, 26rem);
+  overflow: clip;
+  /* What is there until the picture is */
+  background: linear-gradient(in oklab, var(--night-painted), var(--on-dark-2) 55%, var(--paper));
+}
+
+.ridge-mist__picture {
+  position: absolute;
+  inset: 0 auto 0 50%;
+  width: var(--ridge-w);
+  max-width: none;
+  height: 100%;
+  translate: -50% 0;
+}
+
+/* Its two ends are the very colours of the sections beside it */
+.ridge-mist::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(var(--night-painted), transparent 8%, transparent 92%, var(--paper));
+}

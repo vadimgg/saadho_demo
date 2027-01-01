@@ -1,40 +1,52 @@
+import { useMemo } from 'react';
 import { DkClosing } from '../../given/parts/DkClosing.jsx';
-import { DkCrossing } from '../../given/parts/DkCrossing.jsx';
 import { DkFaq } from '../../given/parts/DkFaq.jsx';
 import { DkGaze } from '../../given/parts/DkGaze.jsx';
-import { DkHero } from '../../given/parts/DkHero.jsx';
 import { DkInitiation } from '../../given/parts/DkInitiation.jsx';
 import { DkKnow } from '../../given/parts/DkKnow.jsx';
 import { DkLit } from '../../given/parts/DkLit.jsx';
+import { DkMoon } from '../../given/parts/DkMoon.jsx';
 import { DkPath } from '../../given/parts/DkPath.jsx';
 import { DkPrayer } from '../../given/parts/DkPrayer.jsx';
 import { DkWelcome } from '../../given/parts/DkWelcome.jsx';
-import { DkWhat } from '../../given/parts/DkWhat.jsx';
 import { GAZE, PILLAR, pictureOf } from '../../given/pictures.js';
+import { BLISS, MORNING } from './pictures.js';
+import { RidgeHero } from './RidgeHero.jsx';
+import { RidgeHour } from './RidgeHour.jsx';
+import { RidgeMist } from './RidgeMist.jsx';
+import './ridge.css';
 
 export const theme = 'dusk';
 
+/** The vow in Hindi is parted only where it pauses: after a comma, and before “and” (और). */
+const byPauses = (said) => said.replaceAll(' ', '\u00a0').replaceAll(',\u00a0', ', ').replaceAll('\u00a0और\u00a0', ' और\u00a0');
+/** No line ends in the “A” of the next sentence. */
+const keepingA = (path) => ({ ...path, intro: path.intro.replaceAll('. A ', '. A\u00a0') });
+const pausing = (what) => ({ ...what, vow: what.vow.map(({ hindi, ...rest }) => ({ ...rest, hindi: byPauses(hindi) })) });
+
 /**
- * The same mountains: one range at three hours, under the moon, in the morning, and at night with the light standing on it.
- * A first version of the parts as they are (DIRECTIONS-4.md, `ridge`); `DkWhat` stands where the moon over the range will be, and the mist is a crossing.
+ * The same mountains: one range at four hours. The moon comes up from behind it; by morning the path lies before it; in the evening, after the Guru, night comes up out of its
+ * valleys; and after the rebirth its highest snow has the first sun. Where it is, night and day pass into one another; the only straight edges are those of the Guru's photograph.
+ * Behind the pillar of light it is not: that painting has mountains of its own.
  */
 export default function Ridge({ words }) {
+  const what = useMemo(() => pausing(words.what), [words.what]);
   return (
-    <main>
-      <div className="page-part"><DkHero words={words.hero} know={words.know} photo={pictureOf('gurudev-speaking', { position: '60% 30%', positionNarrow: '74% 30%' })} /></div>
-      <div className="page-part"><DkWhat words={words.what} vow="lamp" /></div>
-      <div className="page-part"><DkCrossing from="slate" to="paper" tone="stone" /></div>
-      <div className="page-part"><DkWelcome words={words.welcome} form="sheet" photo={pictureOf('sangha-tilak')} /></div>
-      <div className="page-part"><DkPath words={words.path} drawings="petals" backdrop={pictureOf('misty-mountains')} /></div>
+    <main className="ridge">
+      <div className="page-part"><RidgeHero words={words.hero} know={words.know} photo={BLISS} /></div>
+      <div className="page-part ridge__before"><DkMoon words={what} layout="beside" /></div>
+      <div className="page-part"><RidgeMist /></div>
+      <div className="page-part ridge__after"><DkWelcome words={words.welcome} form="sheet" photo={pictureOf('sangha-tilak')} /></div>
+      <div className="page-part ridge__morning"><DkPath words={keepingA(words.path)} drawings="petals" backdrop={MORNING} /></div>
       <div className="page-part"><DkPrayer words={words.prayer} form="beside" /></div>
       <div className="page-part"><DkGaze words={words.guru} request={words.request} photo={GAZE} top="straight" bottom="straight" /></div>
-      <div className="page-part"><DkKnow words={words.know} form="columns" surface="paper" /></div>
-      <div className="page-part"><DkCrossing from="paper" to="slate" tone="stone" height="clamp(18.75rem, 36vw, 36rem)" /></div>
-      <div className="page-part"><DkLit words={words.remember} /></div>
-      <div className="page-part"><DkInitiation words={words.initiation} form="shrine" painting={PILLAR} from="night" /></div>
-      <div className="page-part"><DkCrossing from="slate" to="sand" tone="stone" height="clamp(16rem, 30vw, 30rem)" /></div>
-      <div className="page-part"><DkFaq words={words.faq} surface="sand" /></div>
-      <div className="page-part"><DkClosing words={words.closing} painting={pictureOf('linga-no-ring')} /></div>
+      <div className="page-part ridge__before"><DkKnow words={words.know} form="columns" surface="paper" /></div>
+      <div className="page-part"><RidgeHour hour="evening" /></div>
+      <div className="page-part ridge__after ridge__on"><DkLit words={words.remember} /></div>
+      <div className="page-part ridge__before"><DkInitiation words={words.initiation} form="shrine" painting={PILLAR} from="night" /></div>
+      <div className="page-part"><RidgeHour hour="first-light" /></div>
+      <div className="page-part ridge__after"><DkFaq words={words.faq} surface="sand" /></div>
+      <div className="page-part ridge__last"><DkClosing words={words.closing} painting={pictureOf('linga-no-ring')} /></div>
     </main>
   );
 }
