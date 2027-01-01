@@ -33,7 +33,7 @@ const PAINTINGS = { mist: MIST, morning: MORNING, evening: HOURS.evening, firstL
 export default function RidgeVoice({ words: given }) {
   const words = useMemo(() => laidOut(given), [given]);
   return (
-    <main className="ridge ridge--know-row ridge--facts-grid ridge-voice">
+    <main className="ridge ridge--welcome-room ridge--know-row ridge--facts-grid ridge-voice">
       <div className="page-part"><RidgeHero words={words.hero} know={words.know} photo={BLISS} goldLine="large" /></div>
       <div className="page-part ridge__before"><DkMoon words={words.what} layout="beside" range={PAINTINGS.night} titleSize="small"><VoiceVow words={words.what} /></DkMoon></div>
       <div className="page-part"><RidgeMist picture={PAINTINGS.mist} /></div>

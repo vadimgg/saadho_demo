@@ -37,7 +37,7 @@
 /* Spoken over the sheet, as large as a title */
 .dk-welcome__call--large {
   max-width: 24em;
-  margin: var(--section-item-gap) auto var(--section-head-gap);
+  margin: 0 auto var(--section-head-gap);
   text-align: center;
 }
 

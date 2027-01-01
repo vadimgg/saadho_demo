@@ -8,10 +8,14 @@
   }
 }
 
-/* On the narrowest phones the call is a step smaller, or it would be a wall of seven lines */
+/* On the narrowest phones the call is a step smaller, or it would be a wall of seven lines; and each fact of the first screen keeps to its line */
 @media (max-width: 380px) {
   .ridge-voice #welcome {
     --dk-spoken-size: var(--type-statement-l-size);
+  }
+
+  .ridge-voice .ridge-hero .fact-strip {
+    column-gap: 10px;
   }
 }
 
