@@ -64,6 +64,15 @@
   color: var(--section-ink-2);
 }
 
+/* ---------- under: the heading stands over lit clouds, which are darker there ---------- */
+
+.dk-moon--under {
+  --hush: 0.22;
+  --hush-up: calc(var(--moon-w) / 2 + var(--section-head-gap) + 4.9rem);
+  --hush-w: 17rem;
+  --hush-h: 7.6rem;
+}
+
 /* ---------- between: the moon between the two tongues ---------- */
 
 .dk-moon--between {

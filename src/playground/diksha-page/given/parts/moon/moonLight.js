@@ -2,12 +2,13 @@
   The full moon and its light (WebGL). As it comes up its light falls on the clouds round it, the nearest of them stand before its foot, and a thin one goes by over it
   and takes some of its light.
 
-    const light = await moonLight(canvas, { face, clouds, sky, isFine });      null where the browser has no WebGL
+    const light = await moonLight(canvas, { face, clouds, sky, isFine, night });      null where the browser has no WebGL
     light.size(width, height, dpr);
     light.draw({ x, y, r, light }, { clouds: { x, y, w, h }, drift });      as often as something changes
 
   face      the picture of the moon, an <img> that has loaded;  clouds: the address of the picture of the clouds;  sky: what kind of sky it is (pictures.js, SKIES)
   isFine    the moon is drawn so large that its picture is kept twice as fine
+  night     the colour of the night it stands in, of 255: what it is before its light comes
   x, y, r   its middle and half its width, in the canvas's px;  light: 0–1, how far it has come up
   clouds    where the picture of the clouds lies, in the same px. Of a sky with clouds `behind` that is exactly where the page has it: where it is light a cloud shines, where it is
             dark, low before the moon, it is thick. `veils` are drawn here alone
@@ -34,11 +35,13 @@ uniform float glowing;
 uniform float ring;
 uniform float silver;
 uniform float rounded;
+uniform vec3 night;
 
 const float DISC = 0.47;       // half the disc's width in the picture (paint/face.mjs)
 const vec3 GOLD = vec3(0.90, 0.65, 0.33);
 const vec3 IVORY = vec3(1.0, 0.87, 0.64);
 const vec3 WARM = vec3(1.0, 0.76, 0.56);      // thin over slate, where gold would turn to olive
+const vec3 EMBER = vec3(1.0, 0.84, 0.66);     // what the air leaves of its first light
 const vec3 SILVER = vec3(0.88, 0.89, 0.86);
 const vec3 BRONZE = vec3(0.47, 0.38, 0.27);
 const vec3 SLATE = vec3(0.33, 0.37, 0.39);
@@ -76,7 +79,7 @@ void main() {
     // In a high veil it is one wide breath of warm ivory, which has gone out before it reaches the words over and under the moon
     vec3 light = colour * shine * (1.0 - smoothstep(3.0, 4.5, d));
     float out1 = 1.0 - smoothstep(0.9, 1.56, d);
-    light = mix(light, colour * inCloud + (IVORY * 0.34 * exp(-far * 16.0) + WARM * 0.2 * out1 * out1) * (0.85 + 0.5 * cloud), ring) * lit;
+    light = mix(light, colour * inCloud + (IVORY * 0.34 * exp(-far * 16.0) + WARM * 0.2 * out1 * out1) * (0.85 + 0.5 * cloud), ring) * pow(lit, 1.8);
     // Light on light: it comes near white and never past it
     all = vec4(light, 0.85 * max(light.r, max(light.g, light.b)));
 
@@ -91,10 +94,11 @@ void main() {
       // A thin cloud goes by before it, and takes its light
       float thin = mix(smoothstep(0.0, 0.8, cloud), smoothstep(0.04, 0.5, cloudAt(at - off + vec2(0.13, 0.06) * cloudsAt.zw)) * smoothstep(-0.7, 0.8, p.y), bank);
       shown = mix(shown, mix(mix(BRONZE, SLATE, silver), mix(IVORY, SILVER, silver), mix(0.25, 0.5, bank)), thick * thin);
-      // It shines through before it is clear of the cloud, so as it comes up nothing is ever darker than it was
-      float cover = disc * (1.0 - before);
-      float clear = cover * pow(lit, 1.4);
-      all = vec4(shown * lit * cover, clear) + all * (1.0 - clear);
+      // One never sees through a moon: it is whole from its first light on, only dim then, and warm, and hides the clouds behind it. What it
+      // lights comes after it, never before (the clouds of the page too: useMoonRise, cloudsLit)
+      vec3 dim = mix(night, shown * mix(EMBER, vec3(1.0), lit), pow(lit, 0.8));
+      float cover = disc * (1.0 - before) * smoothstep(0.0, 0.08, lit);
+      all = vec4(dim * cover, cover) + all * (1.0 - cover);
     }
   }
   // Too fine to see, and no ring shows where the glow thins
@@ -116,7 +120,7 @@ function shader(gl, kind, source) {
   return made;
 }
 
-export async function moonLight(canvas, { face, clouds, sky, isFine }) {
+export async function moonLight(canvas, { face, clouds, sky, isFine, night }) {
   const gl = canvas.getContext('webgl', { alpha: true, premultipliedAlpha: true, antialias: false, powerPreference: 'low-power' });
   if (!gl) return null;
   const pictures = [face, await pictured(clouds)];
@@ -132,7 +136,7 @@ export async function moonLight(canvas, { face, clouds, sky, isFine }) {
   gl.enableVertexAttribArray(corner);
   gl.vertexAttribPointer(corner, 2, gl.FLOAT, false, 0, 0);
 
-  const at = Object.fromEntries(['room', 'px', 'face', 'clouds', 'cloudsAt', 'drift', 'moon', 'lit', 'bank', 'thick', 'glowing', 'ring', 'silver', 'rounded'].map((name) => [name, gl.getUniformLocation(program, name)]));
+  const at = Object.fromEntries(['room', 'px', 'face', 'clouds', 'cloudsAt', 'drift', 'moon', 'lit', 'bank', 'thick', 'glowing', 'ring', 'silver', 'rounded', 'night'].map((name) => [name, gl.getUniformLocation(program, name)]));
   pictures.forEach((picture, unit) => {
     gl.activeTexture(gl.TEXTURE0 + unit);
     gl.bindTexture(gl.TEXTURE_2D, gl.createTexture());
@@ -152,6 +156,7 @@ export async function moonLight(canvas, { face, clouds, sky, isFine }) {
   gl.uniform1f(at.ring, sky.ring);
   gl.uniform1f(at.silver, sky.silver);
   gl.uniform1f(at.rounded, sky.round);
+  gl.uniform3fv(at.night, night.map((c) => c / 255));
 
   return {
     size(width, height, dpr) {

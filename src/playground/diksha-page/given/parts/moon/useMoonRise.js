@@ -18,6 +18,9 @@ const smooth = (t) => {
   const c = Math.min(1, Math.max(0, t));
   return c * c * (3 - 2 * c);
 };
+/** How far the clouds of the page are lit when the moon is: they have their light from it, so they are never ahead of it. */
+const cloudsLit = (light) => light ** 1.7;
+const rgb = (colour) => colour.match(/[\d.]+/g).slice(0, 3).map(Number);
 /** Gently off, and slower and slower to its place. */
 const calm = (t) => 1 - (1 - smooth(t)) ** 1.6;
 
@@ -32,7 +35,8 @@ const calm = (t) => 1 - (1 - smooth(t)) ** 1.6;
  * arrived  the reader has come to it;  isStill: they came to it unseen, so it is up already
  *
  * Returns 'waiting' | 'drawn' | 'plain': plain where the browser has no WebGL, and the still picture stands instead.
- * Reduced motion: nothing goes by; the moon is there, full, and only its light comes up (moon-sky.css).
+ * `--moon-lit` on the place says how far the clouds of the page are lit (moon-sky.css).
+ * Reduced motion: the moon stands in its place and nothing goes by; only the light comes up.
  */
 export function useMoonRise({ canvas, place, face, clouds, sky, arrived, isStill }) {
   const [state, setState] = useState('waiting');
@@ -66,7 +70,15 @@ export function useMoonRise({ canvas, place, face, clouds, sky, arrived, isStill
       light.size(width, height, Math.min(devicePixelRatio, 2, Math.sqrt(MOST_POINTS / (width * height))));
       draw();
     }
-    const draw = () => moon && light.draw({ ...moon, y: moon.y + lower * 2 * moon.r * (1 - calm(up / WAY)), light: smooth(up / RISE) }, { clouds: cloudsAt, drift: DRIFT.far * Math.sin((clock / DRIFT.seconds) * Math.PI * 2) });
+    function draw() {
+      if (!moon) return;
+      const lit = smooth(up / RISE);
+      place.current.style.setProperty('--moon-lit', cloudsLit(lit).toFixed(3));
+      light.draw(
+        { ...moon, y: moon.y + (still ? 0 : lower * 2 * moon.r * (1 - calm(up / WAY))), light: lit },
+        { clouds: cloudsAt, drift: still ? 0 : DRIFT.far * Math.sin((clock / DRIFT.seconds) * Math.PI * 2) },
+      );
+    }
 
     function run(now) {
       frame = requestAnimationFrame(run);
@@ -79,14 +91,15 @@ export function useMoonRise({ canvas, place, face, clouds, sky, arrived, isStill
       clock += dt;
       if (live.current.arrived) up += dt;
       draw();
+      if (still && up >= END) cancelAnimationFrame(frame);
     }
     function go() {
       if (!light || isOver) return;
       // Come to unseen, or left behind before it was up: it is as it is at the end
-      if (live.current.arrived && (still || live.current.isStill || (!isNear && last))) up = END;
+      if (live.current.arrived && (live.current.isStill || (!isNear && last))) up = END;
       cancelAnimationFrame(frame);
       last = 0;
-      if (still || !isNear) draw();
+      if (!isNear || (still && up >= END)) draw();
       else frame = requestAnimationFrame(run);
     }
     wake.current = go;
@@ -104,7 +117,7 @@ export function useMoonRise({ canvas, place, face, clouds, sky, arrived, isStill
       picture.loading = 'eager';
       await picture.decode();
       const isFine = picture.getBoundingClientRect().width * Math.min(devicePixelRatio, 2) > FINE;
-      return moonLight(box, { face: picture, clouds: (behind ?? veils).src, sky, isFine });
+      return moonLight(box, { face: picture, clouds: (behind ?? veils).src, sky, isFine, night: rgb(getComputedStyle(place.current).color) });
     }
     made()
       .catch(() => null)
