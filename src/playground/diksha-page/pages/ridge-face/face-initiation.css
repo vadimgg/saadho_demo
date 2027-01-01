@@ -1,0 +1,6 @@
+/* "The Sacred Initiation" with him over the mountains (FaceInitiation.jsx) */
+.face-initiation {
+  /* The lamp as small as DkInitiation has it */
+  --diya-scale: 0.6;
+  background: var(--night-painted);
+}

@@ -1,0 +1,129 @@
+/* He in the place of the moon, over the mountains (FaceOverRange.jsx). Everything counts from his painting: how wide it is, and where in it his hair begins and the mountains stand */
+.face-over-range {
+  --face-w: min(var(--ridge-w), 1760px);
+  --face-h: calc(var(--face-w) * 937 / 1678);
+  /* Down the painting: the top of his hair, and where the mountains' line in the middle of the screen lies before him */
+  --hair: 0.235;
+  --line: 0.755;
+  /* Down the mountains' picture: that same line */
+  --range-line: 0.561;
+  --clear: 48px;
+  position: relative;
+  z-index: -1;
+  /* As far as the mountains have become the night; the words begin there */
+  height: calc(var(--clear) + var(--face-h) * (var(--line) - var(--hair)) + var(--ridge-w) * 0.15);
+
+  /* How long each light takes to come, and when. Each begins while the one before it is still coming */
+  --first: 2.8s 0s;
+  --dusk: 3.4s 1.2s;
+  --him: 4.6s 2.4s;
+  --moon: 2.4s 5.8s;
+}
+
+.face-over-range__sky {
+  position: absolute;
+  top: calc(var(--clear) - var(--face-h) * var(--hair));
+  left: 50%;
+  width: var(--face-w);
+  height: var(--face-h);
+  /* His face is in the middle of the screen: 50.6% across the painting */
+  translate: -50.6% 0;
+}
+
+.face-over-range__sky img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  max-width: none;
+  height: 100%;
+}
+
+/* ---------- The mountains, as they were when the moon rose ---------- */
+
+.face-over-range__range {
+  position: absolute;
+  top: calc(var(--clear) + var(--face-h) * (var(--line) - var(--hair)) - var(--ridge-w) * var(--range-shape) * var(--range-line));
+  left: calc(50% - 50vw + var(--ridge-x));
+  width: var(--ridge-w);
+  translate: -50% 0;
+}
+
+.face-over-range__range img {
+  display: block;
+  width: 100%;
+  max-width: none;
+  height: auto;
+}
+
+.face-over-range__range .face-over-range__range-lit {
+  position: absolute;
+  inset: 0;
+}
+
+/* Their foot goes out into the night, where the words stand */
+.face-over-range__range::after {
+  content: '';
+  position: absolute;
+  inset: 50% 0 0;
+  background: linear-gradient(transparent 14%, var(--night-painted) 72%);
+}
+
+/* ---------- The moon: where the painting has its own ---------- */
+
+.face-over-range__sky .face-over-range__moon {
+  inset: 26.6% auto auto 41.5%;
+  width: 6.56%;
+  height: auto;
+  filter: drop-shadow(0 0 10px color-mix(in srgb, var(--ochre-soft) 40%, transparent));
+}
+
+/* ---------- One sheet of paper under both paintings: where the light thins out, no ring shows ---------- */
+
+.face-over-range__paper {
+  position: absolute;
+  inset: calc(var(--clear) - var(--face-h) * var(--hair)) calc(50% - 50vw) 0;
+  background-size: 120px;
+  mask-image: linear-gradient(transparent, #000 20%, #000 80%, transparent);
+}
+
+/* ---------- One light after another ---------- */
+
+@media (scripting: enabled) {
+  .face-over-range__sky img,
+  .face-over-range__range-lit,
+  .face-over-range__paper {
+    opacity: 0;
+  }
+
+  .face-over-range[data-come] .face-over-range__sky img,
+  .face-over-range[data-come] .face-over-range__range-lit,
+  .face-over-range[data-come] .face-over-range__paper {
+    opacity: 1;
+    transition: opacity var(--comes) var(--ease-tone);
+  }
+
+  .face-over-range[data-still] .face-over-range__sky img,
+  .face-over-range[data-still] .face-over-range__range-lit,
+  .face-over-range[data-still] .face-over-range__paper {
+    transition: none;
+  }
+}
+
+.face-over-range__first,
+.face-over-range__range-lit,
+.face-over-range__paper {
+  --comes: var(--first);
+}
+
+.face-over-range__dusk {
+  --comes: var(--dusk);
+}
+
+.face-over-range__him,
+.face-over-range__mist {
+  --comes: var(--him);
+}
+
+.face-over-range__moon {
+  --comes: var(--moon);
+}
