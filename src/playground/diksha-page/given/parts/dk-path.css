@@ -1,0 +1,6 @@
+/* The path (DkPath.jsx): a step's link on a line of its own, at a finger's height, standing as the step's words do (centred in a row, at the left in a column) */
+.dk-path__link {
+  display: block;
+  margin-top: var(--line-gap);
+  padding-block: 10px;
+}
