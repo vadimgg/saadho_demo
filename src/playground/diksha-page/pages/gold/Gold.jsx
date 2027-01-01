@@ -1,3 +1,4 @@
+import { useMemo } from 'react';
 import { DkClosing } from '../../given/parts/DkClosing.jsx';
 import { DkFaq } from '../../given/parts/DkFaq.jsx';
 import { DkGaze } from '../../given/parts/DkGaze.jsx';
@@ -8,10 +9,11 @@ import { DkMoon } from '../../given/parts/DkMoon.jsx';
 import { DkPath } from '../../given/parts/DkPath.jsx';
 import { DkPrayer } from '../../given/parts/DkPrayer.jsx';
 import { DkWelcome } from '../../given/parts/DkWelcome.jsx';
+import { laidOut, whole } from '../../given/lineBreaks.js';
 import { GAZE, PILLAR, pictureOf } from '../../given/pictures.js';
 import { ProgramHero } from '#sections/Hero/ProgramHero.jsx';
 import fall from './falling-gold.webp';
-import { inPhrases, whole } from './phrases.jsx';
+import { LastWords } from './LastWords.jsx';
 import './gold.css';
 
 export const theme = 'dusk';
@@ -27,19 +29,21 @@ const MOON_PLACE = { x: 'var(--gold-moon-x)', y: 'var(--gold-moon-y)' };
  * the pillar of light. All its edges are straight, and the sections keep one room above and under them (gold.css).
  */
 export default function Gold({ words: given }) {
-  const words = inPhrases(given);
+  const laid = useMemo(() => laidOut(given), [given]);
+  // The last words stand line under line, as the rebirth's do
+  const words = { ...laid, closing: { lines: [<LastWords key="last" text={given.closing.lines[0]} />, laid.closing.lines[1]] } };
   return (
     <main>
       <div className="page-part"><Opening words={words.hero} know={words.know} /></div>
       <div className="page-part gold-moon"><DkMoon words={words.what} layout="left" place={MOON_PLACE} /></div>
       <div className="page-part"><DkWelcome words={words.welcome} form="sheet" photo={pictureOf('sangha-tilak')} /></div>
       <div className="page-part"><DkPath words={words.path} drawings="petals" backdrop={pictureOf('misty-mountains')} /></div>
-      <div className="page-part gold-prayer"><DkPrayer words={words.prayer} form="beside" surface="sand" /></div>
+      <div className="page-part"><DkPrayer words={words.prayer} form="beside" surface="sand" /></div>
       <div className="page-part"><DkGaze words={words.guru} request={words.request} photo={GAZE} top="straight" /></div>
       <div className="page-part gold-know"><DkKnow words={words.know} surface="sand" /></div>
       <div className="page-part gold-fall"><DkLit words={words.remember} photo={FALL} /></div>
       <div className="page-part"><DkInitiation words={words.initiation} form="shrine" painting={PILLAR} from="night" /></div>
-      <div className="page-part gold-ask"><DkFaq words={words.faq} surface="sand" /></div>
+      <div className="page-part"><DkFaq words={words.faq} surface="sand" /></div>
       <div className="page-part gold-end"><DkClosing words={words.closing} painting={pictureOf('linga-no-ring')} /></div>
     </main>
   );

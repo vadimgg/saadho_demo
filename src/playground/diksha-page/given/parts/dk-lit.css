@@ -21,6 +21,11 @@
   --bark: var(--night-painted);
 }
 
+/* The shrine after it (DkInitiation) lies a pixel over its end: where the two meet between two pixels, the night under both is whole, and no paper shows through */
+:where(.page-part):has(.dk-lit--dark):has(+ :where(.page-part) .dk-initiation__night) {
+  margin-bottom: -1px;
+}
+
 .dk-lit--deep {
   background: linear-gradient(var(--night-painted), color-mix(in oklab, var(--night-painted), black var(--dk-night-deep, 34%)));
 }

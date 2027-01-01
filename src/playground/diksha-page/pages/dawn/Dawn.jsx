@@ -1,3 +1,4 @@
+import { useMemo } from 'react';
 import { ProgramHero } from '#sections/Hero/ProgramHero.jsx';
 import { DkClosing } from '../../given/parts/DkClosing.jsx';
 import { DkFaq } from '../../given/parts/DkFaq.jsx';
@@ -9,33 +10,21 @@ import { DkMoon } from '../../given/parts/DkMoon.jsx';
 import { DkPath } from '../../given/parts/DkPath.jsx';
 import { DkPrayer } from '../../given/parts/DkPrayer.jsx';
 import { DkWelcome } from '../../given/parts/DkWelcome.jsx';
+import { laidOut, whole } from '../../given/lineBreaks.js';
 import { GAZE, PILLAR, pictureOf } from '../../given/pictures.js';
 import { DawnEvening } from './DawnEvening.jsx';
 import { DawnSunrise } from './DawnSunrise.jsx';
-import { afterPause, bySense, tied, whole } from './lineBreaks.js';
 import './dawn.css';
 
 export const theme = 'dusk';
-
-/** The page's words with the places where their lines may break (lineBreaks.js). */
-function laidOut({ what, path, guru, know, remember, initiation }) {
-  return {
-    what: { ...what, vow: what.vow.map((said) => ({ ...said, hindi: bySense(said.hindi) })) },
-    path: { ...path, steps: path.steps.map((step) => ({ ...step, text: tied(step.text) })) },
-    guru: { ...guru, lead: afterPause(guru.lead) },
-    know: { ...know, items: know.items.map((item) => ({ ...item, text: tied(item.text) })) },
-    remember: { ...remember, items: remember.items.map(({ first, rest }) => ({ first, rest: tied(rest, 3) })) },
-    initiation: { ...initiation, paragraphs: initiation.paragraphs.map((text) => tied(text)) },
-  };
-}
 
 /**
  * One night, one morning: after the day it gets dark only once, deeper and deeper, until the light stands up in it (the pillar); under it the sun rises, and from there on it stays day.
  * The parts are the shared ones (given/parts/); the page's own are the evening (DawnEvening), the sunrise (DawnSunrise) and how the night goes on from one section to the next (dawn.css).
  */
-export default function Dawn({ words }) {
-  const { hero, welcome, prayer, faq, closing, request } = words;
-  const { what, path, guru, know, remember, initiation } = laidOut(words);
+export default function Dawn({ words: given }) {
+  const words = useMemo(() => laidOut(given), [given]);
+  const { hero, welcome, prayer, faq, closing, request, what, path, guru, know, remember, initiation } = words;
   return (
     <main className="dawn">
       <div className="page-part">

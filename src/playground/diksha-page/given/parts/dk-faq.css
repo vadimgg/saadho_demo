@@ -1,3 +1,11 @@
+/* The Hindi over the title as large as the Hindi over "What is Diksha?" (dk-moon.css, dk-moon__asks), its sister */
+.dk-faq__hindi {
+  font-family: var(--font-devanagari);
+  font-size: var(--type-highlight-size);
+  font-weight: var(--type-hindi-weight);
+  letter-spacing: 0;
+}
+
 /* The line under the questions (DkFaq.jsx): it lies in the room their section keeps at its foot, so the ground is one */
 .dk-faq__more {
   position: relative;

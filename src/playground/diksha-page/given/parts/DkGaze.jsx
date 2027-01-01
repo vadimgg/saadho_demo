@@ -13,7 +13,7 @@ import './dk-gaze.css';
  *          is how wide his face is, cheek to cheek, as a share of the picture's width. How large and where he stands on the screen follows from them
  *          (dk-gaze.css, its first lines). Put another photograph in by changing these three.
  * top, bottom: how the section's edges are: 'night' (default): the photograph comes up out of the page's night at its top and sinks into it at its foot, so that a
- *          crossing (DkCrossing) or a night section beside it meets the very same ground; 'straight': the photograph runs to the edge. On a phone the foot is always the night,
+ *          night section beside it meets the very same ground; 'straight': the photograph runs to the edge. On a phone the foot is always the night,
  *          for the words stand on it
  * side:    'start' (default): he stands at the right, the words at the left; 'end': the other way round. On a phone the words are under him either way
  * sign:    what stands before each confirmation in the window (RequestButton's)
