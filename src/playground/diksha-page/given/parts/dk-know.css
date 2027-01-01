@@ -1,5 +1,5 @@
 /* "Important to Know" (DkKnow.jsx) */
-.dk-know {
+.dk-know--row {
   padding-top: var(--section-y-half);
 }
 
@@ -27,4 +27,87 @@
   --clay-600: var(--section-accent);
   margin-top: var(--section-head-gap);
   text-align: center;
+}
+
+/* ---------- 'night': left-aligned, under a hairline, in the page's night ---------- */
+.dk-know--night {
+  --bark: var(--night-painted);
+  padding-block: 64px 60px;
+}
+
+.dk-know__facts--start {
+  margin: var(--section-item-gap) 0 0;
+  padding-top: var(--section-item-gap);
+  border-top: 1px solid var(--night-seam);
+  text-align: start;
+}
+
+.dk-know__facts--start p {
+  max-width: 20em;
+  margin-inline: 0;
+  text-wrap: pretty;
+}
+
+.dk-know__more--start {
+  margin-top: var(--section-item-gap);
+  text-align: start;
+}
+
+/* ---------- 'columns': the title and the link at the left, the three at the right ---------- */
+.dk-know__sides {
+  display: grid;
+  gap: var(--section-head-gap);
+}
+
+.dk-know__head {
+  display: grid;
+  align-content: start;
+  justify-items: start;
+  gap: var(--section-item-gap);
+}
+
+.dk-know__more--columns {
+  --clay-600: var(--section-accent);
+  margin: 0;
+  text-align: start;
+}
+
+.dk-know__list {
+  display: grid;
+  gap: var(--section-item-gap);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.dk-know__list p {
+  max-width: 34em;
+  text-wrap: pretty;
+}
+
+.dk-know__list .section-item__name {
+  color: var(--section-accent);
+}
+
+@media (min-width: 861px) {
+  .dk-know__sides {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+    align-items: start;
+    gap: clamp(48px, 8vw, 128px);
+  }
+
+  .dk-know__list li + li {
+    padding-top: var(--section-item-gap);
+  }
+}
+
+/* The sheet (the look of the Welcome's, dk-welcome.css): soft, on the page, as wide */
+.dk-know__sheet {
+  max-width: 68rem;
+  margin-inline: auto;
+  padding: clamp(28px, 4.5vw, 64px);
+  border-radius: var(--r-lg);
+  background: color-mix(in srgb, var(--paper-sheet) 80%, transparent);
+  box-shadow: var(--shadow-card);
+  color: var(--section-ink);
 }

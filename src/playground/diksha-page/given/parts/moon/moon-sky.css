@@ -1,0 +1,128 @@
+/* The full moon in its sky (MoonSky.jsx). Its box is as wide as the moon (--moon-w, the section's); clouds and light go past it on every side.
+   A section may say how far its light goes, in widths of the moon: --light-x, --light-up, --light-down;
+   and where its moon isn't in the middle of the screen, the length itself: --light-side */
+
+.dk-moon-sky {
+  position: relative;
+  width: var(--moon-w);
+  aspect-ratio: 1;
+}
+
+/* As large beside the moon as they are in the sky when one looks at it closely, and gone before the picture ends */
+.dk-moon-sky__clouds {
+  position: absolute;
+  inset: 0;
+  --painting-w: calc(var(--moon-w) * 5.3);
+  --painting-mask:
+    linear-gradient(90deg, transparent 3%, #000 34%, #000 66%, transparent 97%),
+    linear-gradient(transparent 16%, rgb(0 0 0 / 0.3) 30%, #000 46%, #000 66%, transparent 97%);
+}
+
+/* Well past the moon; on a phone as far as the screen goes */
+.dk-moon-sky__light {
+  --side: var(--light-side, max(50% - 50vw, var(--moon-w) * -1 * var(--light-x, 1.8)));
+  position: absolute;
+  z-index: -1;
+  top: calc(var(--moon-w) * -1 * var(--light-up, 1.2));
+  left: var(--side);
+  width: calc(100% - 2 * var(--side));
+  height: calc(100% + var(--moon-w) * (var(--light-up, 1.2) + var(--light-down, 1.2)));
+  pointer-events: none;
+}
+
+/* ---------- What lies before it: as wide as the screen, its highest point a little under the moon ---------- */
+
+.dk-moon-sky__range {
+  --range-w: max(100vw, 1000px);
+  position: absolute;
+  z-index: -1;
+  left: 50%;
+  top: calc(100% + var(--range-gap, 130px) - var(--range-w) * var(--range-shape) * var(--range-peak));
+  width: var(--range-w);
+  translate: -50% 0;
+}
+
+/* Its foot goes out into the night, where the words stand. Laid over, not masked: the moon is behind it still */
+.dk-moon-sky__range::after {
+  content: '';
+  position: absolute;
+  inset: 50% 0 0;
+  background: linear-gradient(transparent 14%, var(--night-painted) 72%);
+}
+
+.dk-moon-sky__range img {
+  display: block;
+  width: 100%;
+  max-width: none;
+  height: auto;
+}
+
+/* The same mountains in the moon's light, most under it */
+.dk-moon-sky__range .dk-moon-sky__range-lit {
+  position: absolute;
+  inset: 0;
+  filter: brightness(1.75) sepia(0.12);
+  mask-image: radial-gradient(48% 62% at 50% 36%, #000, transparent);
+  opacity: 0;
+}
+
+.dk-moon-sky[data-come] .dk-moon-sky__range-lit {
+  opacity: 1;
+  transition: opacity calc(var(--dur-settle) * 3) var(--ease-calm);
+}
+
+/* ---------- Where nothing is drawn: no script, no WebGL ---------- */
+
+/* The picture is wider than the moon in it (moonLight.js, DISC) */
+.dk-moon-sky__still {
+  position: absolute;
+  z-index: -1;
+  inset: -3.2%;
+  width: 106.4%;
+  max-width: none;
+  height: auto;
+  opacity: 0;
+}
+
+/* Its light round it */
+.dk-moon-sky::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: -40%;
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--ochre-soft) 32%, transparent) 54%, color-mix(in srgb, var(--ochre) 10%, transparent) 66%, transparent);
+  opacity: 0;
+}
+
+.dk-moon-sky[data-state='plain'] .dk-moon-sky__still,
+.dk-moon-sky[data-state='plain']::before {
+  opacity: 1;
+}
+
+/* Its foot goes down into the bank of cloud */
+.dk-moon-sky--bank[data-state='plain'] .dk-moon-sky__still {
+  mask-image: linear-gradient(#000 58%, transparent 84%);
+}
+
+.dk-moon-sky--bank[data-state='plain']::before {
+  mask-image: linear-gradient(#000 50%, transparent 68%);
+}
+
+@media (scripting: none) {
+  .dk-moon-sky__still,
+  .dk-moon-sky::before {
+    opacity: 1;
+  }
+}
+
+/* Reduced motion: the moon stands there, and its light comes up */
+@media (prefers-reduced-motion: reduce) {
+  .dk-moon-sky__light {
+    opacity: 0;
+    transition: opacity var(--dur-settle) var(--ease-calm);
+  }
+
+  .dk-moon-sky[data-come] .dk-moon-sky__light {
+    opacity: 1;
+  }
+}

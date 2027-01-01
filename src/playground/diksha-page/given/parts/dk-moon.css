@@ -1,0 +1,167 @@
+/* "What is Diksha?" under the full moon (DkMoon.jsx) */
+
+.dk-moon {
+  --moon-w: calc(clamp(210px, 21vw, 310px) * var(--moon-size));
+  isolation: isolate;
+  overflow: clip;
+  background: linear-gradient(var(--bark), var(--night-painted) 26%);
+}
+
+/* Straight after the hero, whose foot is this same night: as ProseShrine there */
+:where(.page-part):has([data-nav='dark']:not(.program-section)) + :where(.page-part) .dk-moon {
+  padding-top: max(var(--seam-room), var(--tabbar-room-top, 0px));
+}
+
+.dk-moon__asks {
+  font-family: var(--font-devanagari);
+  font-size: var(--type-highlight-size);
+  letter-spacing: 0;
+  font-weight: var(--type-hindi-weight);
+}
+
+/* Behind all words, with its clouds and its light */
+.dk-moon__room {
+  position: relative;
+  z-index: -1;
+  display: grid;
+  justify-items: center;
+  margin-top: var(--section-head-gap);
+  translate: var(--moon-x, 0) var(--moon-y, 0);
+}
+
+/* ---------- The words ---------- */
+
+.dk-moon__words {
+  display: grid;
+  gap: max(52px, var(--section-head-gap));
+  max-width: 46rem;
+  margin: calc(var(--section-head-gap) * 1.1) auto 0;
+  text-align: center;
+}
+
+.dk-moon__tongue {
+  display: grid;
+  align-content: start;
+  gap: var(--section-text-gap);
+}
+
+.dk-moon__words p {
+  margin: 0;
+  text-wrap: balance;
+}
+
+/* Hindi in a role of the serif: its own letters, and room for what stands over them */
+.dk-moon__hindi {
+  font-family: var(--font-devanagari);
+  line-height: var(--type-hindi-line-lh);
+}
+
+.dk-moon__hindi--said {
+  color: var(--section-accent);
+}
+
+.dk-moon__lead {
+  color: var(--section-ink-2);
+}
+
+/* ---------- between: the moon between the two tongues ---------- */
+
+.dk-moon--between {
+  --moon-w: calc(clamp(240px, 27vw, 400px) * var(--moon-size));
+}
+
+.dk-moon--between .dk-moon__words {
+  gap: calc(var(--section-head-gap) * 1.5);
+  margin-top: var(--section-item-gap);
+}
+
+.dk-moon--between .dk-moon__room {
+  margin-top: 0;
+}
+
+/* Where nothing is drawn its light keeps clear of the words too */
+.dk-moon--between .dk-moon-sky::before {
+  inset: -26%;
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--ochre-soft) 34%, transparent) 62%, color-mix(in srgb, var(--ochre-soft) 10%, transparent) 76%, transparent);
+}
+
+/* ---------- beside: small and high, over the mountains ---------- */
+
+.dk-moon--beside {
+  --moon-w: calc(clamp(120px, 11vw, 160px) * var(--moon-size));
+  /* Its light reaches down to where it comes up from */
+  --light-down: 3.4;
+  --light-x: 2.2;
+}
+
+.dk-moon--beside .dk-moon__words {
+  max-width: 62rem;
+  margin-top: max(29vw, 330px);
+  text-align: start;
+}
+
+@media (min-width: 900px) {
+  /* Each sentence level with its own in the other tongue */
+  .dk-moon--beside .dk-moon__words {
+    grid-template: repeat(3, auto) / 1fr 1fr;
+    gap: var(--section-text-gap) clamp(48px, 7vw, 104px);
+  }
+
+  .dk-moon--beside .dk-moon__tongue {
+    grid-row: 1 / -1;
+    grid-template-rows: subgrid;
+  }
+}
+
+/* ---------- left: near, and cut by the edge of the screen ---------- */
+
+.dk-moon--left {
+  --moon-w: calc(min(128vw, 760px) * var(--moon-size));
+  --light-side: calc(var(--moon-w) * -0.4);
+  --light-up: 0.3;
+  --light-down: 0.3;
+}
+
+.dk-moon--left .dk-moon__head {
+  max-width: none;
+  /* On a phone the words begin under it */
+  padding-top: calc(var(--moon-w) * 0.82 - var(--section-y) * 0.5);
+  text-align: start;
+}
+
+.dk-moon--left .dk-moon__mark {
+  justify-content: start;
+}
+
+.dk-moon--left .dk-moon__room {
+  position: absolute;
+  top: calc(var(--moon-w) * -0.18);
+  right: calc(var(--moon-w) * -0.36);
+  margin: 0;
+}
+
+.dk-moon--left .dk-moon__words {
+  max-width: 31rem;
+  margin: var(--section-item-gap) 0 0;
+  text-align: start;
+}
+
+@media (min-width: 900px) {
+  .dk-moon--left {
+    --moon-w: calc(min(58vw, 1100px) * var(--moon-size));
+    min-height: calc(var(--moon-w) * 1.07);
+  }
+
+  .dk-moon--left .dk-moon__head {
+    padding-top: 0;
+  }
+
+  .dk-moon--left .dk-moon__room {
+    top: calc(var(--moon-w) * 0.035);
+    right: calc(var(--moon-w) * -0.26);
+  }
+
+  .dk-moon--left .dk-moon__words {
+    max-width: min(31rem, 44vw);
+  }
+}

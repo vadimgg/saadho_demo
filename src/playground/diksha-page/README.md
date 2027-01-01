@@ -35,15 +35,26 @@ The five older designs don't use them. Photographs given are placeholders.
 | --- | --- |
 | `DkHero` | `words` (hero), `know`, `photo` (with `position`, `positionNarrow`, `lift`), `align` `start`\|`centre`\|`end`, `titleScale` 1.3, `mark`. Gold line kept on a phone, of the facts only the names |
 | `DkWhat` | `words` (what), `painting?`, `vow` `lamp` (Hindi gold above, English over the lamp) \| `pairs` (each sentence Hindi gold, English under, the name signed) |
+| `DkMoon` | `words` (what): the real moon comes up as one reaches it; first all the Hindi, the declaration in gold, then all the English, no name. `layout` `under` (between broken clouds, words under it) \| `left` (very large, cut by the right edge, words at its left) \| `beside` (small, up from behind the mountains, Hindi left and English right) \| `between` (Hindi, the moon in a breath of warm light, English). `size` 1, `place` `{ x, y }`, `sky` (another layout's, or a picture of clouds), `range` (a picture before the moon; no sky in it). For the slate night of `dusk`. Where its pictures are from, and their licences: `given/parts/moon/pictures.js` |
 | `DkWelcome` | `words`, `photo`, `form` `letter` (centred, photograph full width at its foot) \| `sheet` (photograph left, words right) |
 | `DkPath` | `words` (path), `drawings` (`petals`, `seed-to-lotus`, none), `backdrop` (painted ground), `ground`. `id="path"` |
 | `DkPrayer` | `words`, `form` `line` \| `beside` (heading left, three right), `surface` for `beside`, `drawings` for `line` |
 | `DkGuru` | `words` (guru), `request`, `photo`, `side` `start`\|`end`, `sign` (RequestButton's), `dark` (0.9), `onActiveChange`. The dark under the gold is deep |
-| `DkKnow` | `words` (know), `surface` `night`\|`sand`\|`paper` |
+| `DkKnow` | `words` (know), `form` `row` (three in a row, centred; `surface` `night`\|`sand`\|`paper`) \| `columns` (title and link left, the three at the right; `surface`, `sheet` lays it on a soft sheet) \| `night` (left-aligned under a hairline, gold names, on the page's night) |
 | `DkRemember` | `words` (remember), `surface`: the cards to leaf through, without flames |
-| `DkInitiation` | `words`, `form` `shrine` (+ `painting`) \| `clay` (+ `surface` `sand`\|`dawn`\|`paper`, `foot`), `rebirth={false}` leaves the rebirth to the design |
-| `DkFaq` | `words` (faq), `surface` `night`\|`sand`; the line "For anything else, write to …" is a line of its own under the questions |
+| `DkInitiation` | `words`, `form` `shrine` (+ `painting`, `from` `night`\|`deep`: begins in the page's night or its darkest place) \| `clay` (+ `surface` `sand`\|`dawn`\|`paper`, `foot`), `rebirth={false}` leaves the rebirth to the design |
+| `DkFaq` | `words` (faq), `surface` `night`\|`sand`, `painted` (night: on `--night-painted`); the line "For anything else, write to …" is a line of its own under the questions |
 | `DkClosing` | `words` (closing), `painting` (`linga-no-ring`): ProgramClosing |
+
+The fourth round's four designs (`ridge`, `dawn`, `gold`, `lamp`, first versions) are made of these, and four more, for a page in `theme = 'dusk'`. Every night after the first screen's is `--night-painted` (so that two meet with no edge, no hairline); the slate painting of the pillar is `golden-pillar-slate` (`assets/paintings/`, the same size as `golden-pillar`, in colour only):
+
+| Part | Props |
+| --- | --- |
+| `DkGaze` | `words` (guru), `request`, `photo` (`{ …, eyes: { x, y }, face }`: the place of his eyes and how wide his face is), `side` `start`\|`end`, `top`, `bottom` `night`\|`straight`, `sign`. One screen high, he is there from the start: nothing opens, no script follows the scroll. Face 17vw at 62vw / 38svh, the words 28rem; on a phone he is above |
+| `DkLit` | `words` (remember), `photo` or none, `form` `band` (full width at the top, straight upper edge) \| `middle` (54vw in the night, `mix-blend-mode: lighten`, no edge), `surface` `night`\|`deep` (deepens to the darkest place, `--dk-night-deep` 34% black)\|`sand`\|`paper`. Each sentence grows gold as one comes to it |
+| `DkCrossing` | `from`, `to` (`paper`\|`sand`\|`slate`, one of them slate), `tone` `clay`\|`gold`\|`dusk` (rose and grey violet)\|`stone` (mist)\|`plain`, `height`. A strip between two sections in its own `.page-part`; the sections beside it keep half their padding |
+
+`given/pictures.js` has the pictures of these four pages by name (`pictureOf`), the place of his eyes (`GAZE`) and the pillar (`PILLAR`).
 
 `given/nights.css` has the three nights `earth`, `ember`, `grove` (`:root[data-theme='…']`, all that `nightfall` sets). A page that wears one imports it and exports its name:
 `import '../../given/nights.css'; export const theme = 'earth';`. Nothing of it is in `src/styles/`.

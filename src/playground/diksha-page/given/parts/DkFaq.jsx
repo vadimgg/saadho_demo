@@ -12,11 +12,12 @@ const HIDE_ALL = 'Hide all answers';
  *
  * words:   words.faq
  * surface: 'night' (default) or 'sand'
+ * painted: 'night' only: the page's night, --night-painted, is its ground instead of the first screen's, so that it meets another night with no edge
  */
-export function DkFaq({ words, surface = 'night' }) {
+export function DkFaq({ words, surface = 'night', painted = false }) {
   const { heading, hindi, items, more } = words;
   return (
-    <>
+    <Ground painted={painted && surface === 'night'}>
       <FaqAsk
         id="faq"
         surface={surface}
@@ -31,6 +32,9 @@ export function DkFaq({ words, surface = 'night' }) {
           <RichText value={[`${more.text} `, { text: more.mail, href: more.href }]} />
         </p>
       </div>
-    </>
+    </Ground>
   );
 }
+
+/** The page's night in place of the first screen's, or nothing round it */
+const Ground = ({ painted, children }) => (painted ? <div className="dk-faq--painted">{children}</div> : children);
