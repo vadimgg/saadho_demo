@@ -1,0 +1,38 @@
+/* A small piece of the night with a stroke of ash on it, before each confirmation in the window (MarkSign.jsx) */
+
+.mark-sign {
+  display: grid;
+  place-items: center;
+  width: 68px;
+  height: 44px;
+  border-radius: var(--r-sm);
+  background: linear-gradient(var(--bark-2), var(--bark));
+  overflow: clip;
+}
+
+/* Broader than the large ones are for their length: at this size it would be a thread */
+.mark-sign .mark-ash {
+  width: 60px;
+  aspect-ratio: auto;
+  height: 32px;
+  translate: 0 4px;
+  clip-path: inset(0 100% 0 0);
+  transition: clip-path var(--dur-bloom) var(--ease-calm);
+}
+
+.mark-sign[data-on] .mark-ash {
+  clip-path: inset(0);
+}
+
+/* Reduced motion: it comes up by its light */
+@media (prefers-reduced-motion: reduce) {
+  .mark-sign .mark-ash {
+    clip-path: none;
+    opacity: 0;
+    transition-property: opacity;
+  }
+
+  .mark-sign[data-on] .mark-ash {
+    opacity: 1;
+  }
+}
