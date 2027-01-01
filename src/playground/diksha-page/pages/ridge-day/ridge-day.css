@@ -44,9 +44,3 @@
 .ridge-day__know .program-section {
   padding-bottom: 0;
 }
-
-/* The last words: each phrase begins its own line, on a phone too */
-.ridge-day .dk-closing__phrase {
-  display: block;
-  text-wrap: balance;
-}
