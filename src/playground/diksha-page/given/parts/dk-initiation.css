@@ -1,0 +1,32 @@
+/* "The Sacred Initiation", in the clay (DkInitiation.jsx) */
+.dk-initiation__paragraphs {
+  max-width: var(--measure-letter);
+  margin-inline: auto;
+  text-align: center;
+}
+
+.dk-initiation__paragraphs p {
+  text-wrap: balance;
+}
+
+.dk-initiation__rebirth {
+  display: grid;
+  justify-items: center;
+  gap: var(--section-title-gap);
+  max-width: 30em;
+  margin: var(--section-head-gap) auto 0;
+  text-align: center;
+}
+
+.dk-initiation__lead {
+  color: var(--section-ink);
+}
+
+.dk-initiation__line {
+  color: var(--section-accent);
+  text-wrap: balance;
+}
+
+.dk-initiation__by {
+  margin-top: var(--section-title-gap);
+}

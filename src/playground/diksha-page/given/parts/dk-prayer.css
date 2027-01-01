@@ -1,0 +1,36 @@
+/* "From Prayer to Diksha", heading beside the three (DkPrayer.jsx) */
+.dk-prayer__sides {
+  display: grid;
+  gap: var(--section-head-gap);
+}
+
+.dk-prayer__list {
+  display: grid;
+  gap: var(--section-item-gap);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.dk-prayer__item > p {
+  max-width: 34em;
+  text-wrap: pretty;
+}
+
+@media (min-width: 861px) {
+  .dk-prayer__sides {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+    align-items: start;
+    gap: clamp(48px, 8vw, 128px);
+  }
+
+  .dk-prayer__head {
+    position: sticky;
+    top: calc(var(--nav-h) + var(--section-flow-gap));
+  }
+
+  /* Each of the three stands on its own line of the right column, with the room a step keeps */
+  .dk-prayer__item + .dk-prayer__item {
+    padding-top: var(--section-item-gap);
+  }
+}
