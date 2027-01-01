@@ -7,7 +7,7 @@ const SHOW_ALL = 'Show all answers';
 const HIDE_ALL = 'Hide all answers';
 
 /**
- * The questions, as on both program pages (FaqAsk, the Hindi of the heading as its small line), and the document's one line for all other questions, on a line of its own
+ * The questions, as on both program pages (FaqAsk, the Hindi of the heading as its line over the title, as large as the Hindi over "What is Diksha?"), and the document's one line for all other questions, on a line of its own
  * under them on the same ground, so that it isn't one more question.
  *
  * words:   words.faq
@@ -21,7 +21,7 @@ export function DkFaq({ words, surface = 'night', painted = false }) {
       <FaqAsk
         id="faq"
         surface={surface}
-        eyebrow={<span lang="hi">{hindi}</span>}
+        eyebrow={<span lang="hi" className="dk-faq__hindi">{hindi}</span>}
         title={heading}
         items={items.map(({ question, answer }) => ({ q: question, a: answer }))}
         showAll={SHOW_ALL}

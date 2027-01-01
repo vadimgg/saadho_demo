@@ -46,13 +46,12 @@ The five older designs don't use them. Photographs given are placeholders.
 | `DkFaq` | `words` (faq), `surface` `night`\|`sand`, `painted` (night: on `--night-painted`); the line "For anything else, write to …" is a line of its own under the questions |
 | `DkClosing` | `words` (closing), `painting` (`linga-no-ring`): ProgramClosing |
 
-The fourth round's four designs (`ridge`, `dawn`, `gold`, `lamp`, first versions) are made of these, and four more, for a page in `theme = 'dusk'`. Every night after the first screen's is `--night-painted` (so that two meet with no edge, no hairline); the slate painting of the pillar is `golden-pillar-slate` (`assets/paintings/`, the same size as `golden-pillar`, in colour only):
+The fourth round's four designs (`ridge`, `dawn`, `gold`, `lamp`, first versions) are made of these, and the two below, for a page in `theme = 'dusk'`. Every night after the first screen's is `--night-painted` (so that two meet with no edge, no hairline); the slate painting of the pillar is `golden-pillar-slate` (`assets/paintings/`, the same size as `golden-pillar`, in colour only):
 
 | Part | Props |
 | --- | --- |
 | `DkGaze` | `words` (guru), `request`, `photo` (`{ …, eyes: { x, y }, face }`: the place of his eyes and how wide his face is), `side` `start`\|`end`, `top`, `bottom` `night`\|`straight`, `sign`. One screen high, he is there from the start: nothing opens, no script follows the scroll. Face 17vw at 62vw / 38svh, the words 28rem; on a phone he is above |
 | `DkLit` | `words` (remember), `photo` or none, `form` `band` (full width at the top, straight upper edge) \| `middle` (54vw in the night, `mix-blend-mode: lighten`, no edge), `surface` `night`\|`deep` (deepens to the darkest place, `--dk-night-deep` 34% black)\|`sand`\|`paper`. Each sentence grows gold as one comes to it |
-| `DkCrossing` | `from`, `to` (`paper`\|`sand`\|`slate`, one of them slate), `tone` `clay`\|`gold`\|`dusk` (rose and grey violet)\|`stone` (mist)\|`plain`, `height`. A strip between two sections in its own `.page-part`; the sections beside it keep half their padding |
 
 `given/pictures.js` has the pictures of these four pages by name (`pictureOf`), the place of his eyes (`GAZE`) and the pillar (`PILLAR`).
 

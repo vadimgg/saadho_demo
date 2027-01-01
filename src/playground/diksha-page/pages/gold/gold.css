@@ -34,24 +34,12 @@
 
 /* ---------- Day ---------- */
 
-/* One under another, the title keeps one gap from the three, not two */
-@media (max-width: 860px) {
-  .gold-prayer .dk-prayer__head {
-    margin-bottom: 0;
-  }
-}
-
 /* A short day between two pictures: the same room on both sides of it */
 .gold-know .dk-know--row {
   padding-top: var(--section-y);
 }
 
 /* ---------- Gold: the fall, and the light it becomes ---------- */
-
-/* The night after it lies a pixel over its end: where they meet between two pixels, no paper shows through */
-.gold-fall {
-  margin-bottom: -1px;
-}
 
 /* About one screen of it, as the portrait and the Guru have: from the hand to the flowers */
 .gold-fall .dk-lit.dk-lit--photo {
@@ -99,14 +87,6 @@
 }
 
 /* ---------- The end ---------- */
-
-/* The small Hindi line as large as the moon's, whose sister it is */
-.gold-ask .faq-ask__head :lang(hi) {
-  font-family: var(--font-devanagari);
-  font-size: var(--type-highlight-size);
-  font-weight: var(--type-hindi-weight);
-  letter-spacing: 0;
-}
 
 .gold-end .closing-call__text {
   max-width: none;

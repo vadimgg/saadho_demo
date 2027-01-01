@@ -12,6 +12,13 @@
   list-style: none;
 }
 
+/* One under another, the heading keeps one gap from the three, not two (its own margin and the grid's) */
+@media (max-width: 860px) {
+  .dk-prayer__head {
+    margin-bottom: 0;
+  }
+}
+
 .dk-prayer__item > p {
   max-width: 34em;
   text-wrap: pretty;

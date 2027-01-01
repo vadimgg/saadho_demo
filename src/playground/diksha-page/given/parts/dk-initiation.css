@@ -39,3 +39,8 @@
 .dk-initiation__night--deep {
   --bark: color-mix(in oklab, var(--night-painted), black var(--dk-night-deep, 34%));
 }
+
+/* His name under the last gold line has the room a signature has under large words in the site's Quote (quote.css: --l) */
+.dk-initiation__shrine .quote figcaption {
+  margin-top: 30px;
+}

@@ -1,3 +1,4 @@
+import { useMemo } from 'react';
 import { DkClosing } from '../../given/parts/DkClosing.jsx';
 import { DkFaq } from '../../given/parts/DkFaq.jsx';
 import { DkGaze } from '../../given/parts/DkGaze.jsx';
@@ -9,8 +10,8 @@ import { DkMoon } from '../../given/parts/DkMoon.jsx';
 import { DkPath } from '../../given/parts/DkPath.jsx';
 import { DkPrayer } from '../../given/parts/DkPrayer.jsx';
 import { DkWelcome } from '../../given/parts/DkWelcome.jsx';
+import { laidOut } from '../../given/lineBreaks.js';
 import { GAZE, PILLAR, pictureOf } from '../../given/pictures.js';
-import { bySense } from './bySense.js';
 import garden from './garden.webp';
 import './lamp.css';
 
@@ -24,7 +25,7 @@ const GARDEN = { src: garden.src ?? garden, width: 2050, height: 1600, alt: 'Gur
  * round the Shivalinga, and it lasts until the last word, which is morning. Each day has a sheet on it: the Welcome's at its beginning, "Important to Know" at the end.
  */
 export default function Lamp({ words: given }) {
-  const words = bySense(given);
+  const words = useMemo(() => laidOut(given), [given]);
   // Their sentences are said where they are told, in "Important to Know"
   const names = { ...words.know, items: words.know.items.map(({ title }) => ({ title })) };
   return (
@@ -38,7 +39,7 @@ export default function Lamp({ words: given }) {
       <div className="page-part lamp-know"><DkKnow words={words.know} form="columns" surface="sand" sheet /></div>
       <div className="page-part lamp-lit"><DkLit words={words.remember} photo={pictureOf('glimpse-swayambhu')} form="middle" /></div>
       <div className="page-part lamp-initiation"><DkInitiation words={words.initiation} form="shrine" painting={PILLAR} from="night" /></div>
-      <div className="page-part lamp-questions"><DkFaq words={words.faq} surface="night" painted /></div>
+      <div className="page-part"><DkFaq words={words.faq} surface="night" painted /></div>
       <div className="page-part"><DkClosing words={words.closing} painting={pictureOf('linga-no-ring')} /></div>
     </main>
   );

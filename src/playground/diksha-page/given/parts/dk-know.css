@@ -89,6 +89,13 @@
   color: var(--section-accent);
 }
 
+/* One under another, the title keeps one gap from the three, not two (its own margin and the grid's): as DkPrayer's */
+@media (max-width: 860px) {
+  .dk-know__head > .section-head {
+    margin-bottom: 0;
+  }
+}
+
 @media (min-width: 861px) {
   .dk-know__sides {
     grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);

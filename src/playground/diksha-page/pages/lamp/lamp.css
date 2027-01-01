@@ -55,15 +55,3 @@
 .lamp-initiation .prose-shrine__painting {
   margin-top: calc(var(--section-item-gap) * 1.75);
 }
-
-.lamp-initiation .quote figcaption {
-  margin-top: var(--section-flow-gap);
-}
-
-/* The Hindi over the questions as the Hindi over the moon */
-.lamp-questions .section-head__eyebrow [lang='hi'] {
-  font-family: var(--font-devanagari);
-  font-size: var(--type-highlight-size);
-  font-weight: var(--type-hindi-weight);
-  letter-spacing: 0;
-}

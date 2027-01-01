@@ -1,8 +1,6 @@
 import { ProgramHero } from '#sections/Hero/ProgramHero.jsx';
+import { whole } from '../../given/lineBreaks.js';
 import './ridge-hero.css';
-
-/** A phrase is never parted. */
-const whole = (phrase) => phrase.replaceAll(' ', '\u00a0');
 
 /**
  * The first screen, the program pages' own (ProgramHero), with a photograph that isn't as wide as a screen: on a laptop it stands at the right, no larger than the screen is

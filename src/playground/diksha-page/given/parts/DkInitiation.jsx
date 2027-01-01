@@ -1,3 +1,4 @@
+import { cx } from '#lib/cx.js';
 import { StrokesAround } from '#components/StrokesAround.jsx';
 import { ProseShrine } from '#sections/Prose/ProseShrine.jsx';
 import { Section } from '#sections/parts/Section.jsx';
@@ -57,5 +58,5 @@ export function DkInitiation({ words, form = 'shrine', painting, surface = 'sand
     />
   );
   // Its ground begins in its own dark, --bark; the page's night is put in its place
-  return from ? <div className={`dk-initiation__night dk-initiation__night--${from}`}>{shrine}</div> : shrine;
+  return <div className={cx('dk-initiation__shrine', from && `dk-initiation__night dk-initiation__night--${from}`)}>{shrine}</div>;
 }
