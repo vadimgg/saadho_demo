@@ -29,6 +29,11 @@
   text-align: center;
 }
 
+/* A row straight after a photograph with a hard edge keeps a whole section's room above it */
+.dk-know--row.dk-know--top-full {
+  padding-top: var(--section-y);
+}
+
 /* ---------- 'night': left-aligned, under a hairline, in the page's night ---------- */
 .dk-know--night {
   --bark: var(--night-painted);
