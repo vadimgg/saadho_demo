@@ -4,8 +4,8 @@
 .linga-light {
   --linga-w: clamp(860px, 104vw, 1640px);
   --linga-h: calc(var(--linga-w) * 941 / 1672);
-  /* When each part begins and how long it takes, in beats */
-  --beat: var(--dur-settle);
+  /* When each part begins and how long it takes, in beats. The moon is there after six seconds: whoever reads on must not miss it */
+  --beat: calc(var(--dur-settle) * 0.75);
   position: relative;
   z-index: -1;
   /* From where its light begins to where its folds have gone out */
@@ -81,7 +81,7 @@
 .linga-light__linga--third { --from: 3.1; --takes: 1.8; }
 .linga-light__linga--fourth { --from: 3.6; --takes: 1.8; }
 .linga-light__linga--whole { --from: 4.1; --takes: 1.8; }
-.linga-light__moon { --from: 5.6; --takes: 1.8; }
+.linga-light__moon { --from: 5; --takes: 1.7; }
 
 @media (scripting: none) {
   .linga-light__linga--whole,
