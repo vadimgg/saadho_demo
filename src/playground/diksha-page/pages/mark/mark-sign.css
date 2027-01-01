@@ -10,24 +10,26 @@
   overflow: clip;
 }
 
-/* Broader than the large ones are for their length: at this size it would be a thread */
+/* Broader than the large ones are for their length, and lighter: at this size it would be a thread. What fell from it is cut away */
 .mark-sign .mark-ash {
-  width: 60px;
+  --mark-foot: 26%;
+  width: 62px;
   aspect-ratio: auto;
-  height: 32px;
-  translate: 0 4px;
-  clip-path: inset(0 100% 0 0);
+  height: 40px;
+  translate: 0 5px;
+  background: var(--on-dark);
+  clip-path: inset(0 100% var(--mark-foot) 0);
   transition: clip-path var(--dur-bloom) var(--ease-calm);
 }
 
 .mark-sign[data-on] .mark-ash {
-  clip-path: inset(0);
+  clip-path: inset(0 0 var(--mark-foot) 0);
 }
 
 /* Reduced motion: it comes up by its light */
 @media (prefers-reduced-motion: reduce) {
   .mark-sign .mark-ash {
-    clip-path: none;
+    clip-path: inset(0 0 var(--mark-foot) 0);
     opacity: 0;
     transition-property: opacity;
   }

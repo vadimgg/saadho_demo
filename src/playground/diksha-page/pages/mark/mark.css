@@ -1,0 +1,6 @@
+/* The page of the mark (Mark.jsx): only what its sections ask of one another */
+
+/* The mark comes out of the same night as the words before it, with no seam: its own first screen is the room between them */
+.mark-page__initiation .program-section {
+  padding-bottom: 0;
+}
