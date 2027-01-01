@@ -28,7 +28,7 @@ export default {
     bow: 'The bow',
   },
   notes: {
-    'ridge-painted': 'The page of “The same mountains”, its mountains and mist painted with a brush. For now the same pictures as the first.',
+    'ridge-painted': 'The page of “The same mountains”, painted in the footer’s hand: strokes one can count, and bare paper between them. Night comes over the paper and goes from it in strokes, not in a gradient. Watch the evening after “Strictly in person”, and the gold on the highest snow above the questions.',
     'ridge-abstract': 'The page of “The same mountains”, its mountains reduced to a few soft shapes. For now the same pictures as the first.',
     ridge: 'One range of mountains at four hours: the moon comes up from behind it, by morning the three steps lie before it, in the evening night rises out of its valleys, and after the rebirth its highest snow has the first sun. Made of the parts you picked. Scroll slowly where day and night meet, and wait a moment for the moon. The colour photograph of Gurudev at the top is a small placeholder: the original will be sharper.',
     dawn: 'The nearest to your list: the portrait, the moon between lit clouds, all the Hindi and then all the English. After the day it gets dark only once: evening falls before Gurudev, and it grows darker and darker through “Important to Know” and the eight remembrances, where the gold coming into each sentence is the only light. In the darkest place the pillar of light stands up, and under it the sun rises; from there on it stays day. Scroll slowly from “From Prayer to Diksha” to the questions, and watch the sky.',
