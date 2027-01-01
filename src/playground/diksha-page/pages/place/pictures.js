@@ -17,8 +17,8 @@ function picture(name) {
 
 /* Photographs are placeholders. Wanted for the first screen: Gurudev seated on the ground by lamplight, a few people before him seen from behind and a gap between them; for the
    welcome: the Sangha making room for somebody */
-export const LAMPLIGHT = picture('gurudev-by-lamplight');
-export const WELCOME = { ...picture('sangha-open-arms'), position: '50% 42%' };
+export const LAMPLIGHT = { ...picture('gurudev-by-lamplight'), positionNarrow: '47% 0%' };
+export const WELCOME = { ...picture('sangha-open-arms'), position: '40% 42%' };
 export const MOUNTAINS = picture('misty-mountains');
 export const DAWN = picture('dawn-clouds');
 export const LINGA = picture('linga-no-ring');

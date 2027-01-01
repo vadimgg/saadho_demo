@@ -79,7 +79,7 @@
   width: calc(360 * var(--u));
   height: calc(210 * var(--u));
   opacity: 0;
-  transition: opacity calc(var(--dur-settle) * 4) var(--ease-tone) calc(var(--dur-settle) * 0.5);
+  transition: opacity calc(var(--dur-settle) * 3.75) var(--ease-tone) calc(var(--dur-settle) * 0.3);
 }
 
 .place-gather:not([data-lit='0']) .place-gather__painting,
