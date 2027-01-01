@@ -8,6 +8,13 @@
   }
 }
 
+/* On the narrowest phones the call is a step smaller, or it would be a wall of seven lines */
+@media (max-width: 380px) {
+  .ridge-voice #welcome {
+    --dk-spoken-size: var(--type-statement-l-size);
+  }
+}
+
 /* Reduced motion: the light doesn't go through a sentence, its colour changes */
 @media (prefers-reduced-motion: reduce) {
   .ridge-voice {

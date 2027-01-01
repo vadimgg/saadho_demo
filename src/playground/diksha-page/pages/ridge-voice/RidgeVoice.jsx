@@ -18,6 +18,7 @@ import { RidgeMist } from '../ridge/RidgeMist.jsx';
 import { VoiceRebirth } from './VoiceRebirth.jsx';
 import { VoiceVow } from './VoiceVow.jsx';
 import '../ridge/ridge.css';
+import '../ridge/polished.css';
 import './ridge-voice.css';
 
 export const theme = 'dusk';
@@ -32,21 +33,21 @@ const PAINTINGS = { mist: MIST, morning: MORNING, evening: HOURS.evening, firstL
 export default function RidgeVoice({ words: given }) {
   const words = useMemo(() => laidOut(given), [given]);
   return (
-    <main className="ridge ridge-voice">
-      <div className="page-part"><RidgeHero words={words.hero} know={words.know} photo={BLISS} /></div>
+    <main className="ridge ridge--know-row ridge--facts-grid ridge-voice">
+      <div className="page-part"><RidgeHero words={words.hero} know={words.know} photo={BLISS} goldLine="large" /></div>
       <div className="page-part ridge__before"><DkMoon words={words.what} layout="beside" range={PAINTINGS.night} titleSize="small"><VoiceVow words={words.what} /></DkMoon></div>
       <div className="page-part"><RidgeMist picture={PAINTINGS.mist} /></div>
       <div className="page-part ridge__after"><DkWelcome words={words.welcome} form="sheet" photo={pictureOf('sangha-tilak')} isCallLarge /></div>
       <div className="page-part ridge__morning"><DkPath words={words.path} drawings="petals" backdrop={PAINTINGS.morning} /></div>
       <div className="page-part"><DkPrayer words={words.prayer} form="row" /></div>
       <div className="page-part"><DkGaze words={words.guru} request={words.request} photo={GAZE} top="straight" bottom="straight" isLeadSpoken /></div>
-      <div className="page-part ridge__before"><DkKnow words={words.know} form="row" surface="paper" /></div>
+      <div className="page-part ridge__before"><DkKnow words={words.know} form="row" surface="paper" top="full" /></div>
       <div className="page-part"><RidgeHour hour="evening" picture={PAINTINGS.evening} /></div>
       <div className="page-part ridge__after ridge__on"><DkLit words={words.remember} size="large" /></div>
-      <div className="page-part ridge__before"><DkInitiation words={words.initiation} form="shrine" painting={PAINTINGS.pillar} from="night" voice={<VoiceRebirth said={words.initiation.rebirth} />} /></div>
+      <div className="page-part ridge__before"><DkInitiation words={words.initiation} form="shrine" painting={PAINTINGS.pillar} from="night" clear voice={<VoiceRebirth said={words.initiation.rebirth} />} /></div>
       <div className="page-part"><RidgeHour hour="first-light" picture={PAINTINGS.firstLight} /></div>
       <div className="page-part ridge__after"><DkFaq words={words.faq} surface="sand" /></div>
-      <div className="page-part ridge__last"><DkClosing words={words.closing} painting={pictureOf('linga-no-ring')} /></div>
+      <div className="page-part ridge__last"><DkClosing words={words.closing} painting={pictureOf('linga-no-ring')} bySense /></div>
     </main>
   );
 }

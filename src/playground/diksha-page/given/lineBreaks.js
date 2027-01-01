@@ -48,6 +48,9 @@ const PHRASES = [
   'commitment to the path.',
   'at Saadho Ashram',
 ];
+/** The first line of the last words, in the four pieces where its sense breaks (DkClosing `bySense` sets each as one, where there is room). */
+export const CLOSING_PHRASES = ['A sacred bond that carries you', 'from illusion to truth,', 'from ignorance to knowing,', 'from bondage to eternal liberation.'];
+
 const HYPHEN = /((\p{L}|\d)-|\d–)(?=\p{L})/gu;
 
 const held = (text) => PHRASES.reduce((said, phrase) => said.replaceAll(phrase, whole), text).replace(HYPHEN, (mark) => mark + JOINER);

@@ -16,14 +16,15 @@ import './prose-shrine.css';
  * his words burns (LampVoice), the painting fades into the dark before the flame.
  * `voice`: Gurudev's words as a design sets them, over the lamp in place of the `quote`.
  * Without a backdrop it is the letter alone. `wide`: our words run on his wider measure.
+ * `clear`: the painting keeps twice the room from our last words (32px more), so that its light does not begin in them.
  */
-export function ProseShrine({ id, eyebrow, title, titleEm, titleSize, body, wide, quote, voice, emblem, backdrop, iconSize }) {
+export function ProseShrine({ id, eyebrow, title, titleEm, titleSize, body, wide, clear, quote, voice, emblem, backdrop, iconSize }) {
   return (
     <Section
       id={id}
       surface="night"
       column={false}
-      className={cx('prose-shrine', wide && 'prose-shrine--wide', backdrop && 'prose-shrine--painted')}
+      className={cx('prose-shrine', wide && 'prose-shrine--wide', clear && 'prose-shrine--clear', backdrop && 'prose-shrine--painted')}
       style={{ '--night-painted': backdrop?.night, '--diya-scale': PAINTED_SIZES[iconSize] }}
     >
       <SectionHead

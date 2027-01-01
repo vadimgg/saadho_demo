@@ -15,10 +15,11 @@ import './dk-know.css';
  *          'night': in the page's night, with no look of a section of its own: the title at the left, a hairline under it, the three as columns beside one another,
  *                   left-aligned, their names in gold, the link under them: the facts at the foot of the first screen, now with their sentences
  * surface: 'night' (default of 'row' and 'night'), 'sand' or 'paper' (default of 'columns'): the ground it stands on
+ * top:     'row' only: 'half' (default) the room above it is half a section's; 'full' a section's, for a row that comes straight after a photograph that ends in a straight edge
  * sheet:   'columns' only: the sheet (best on 'sand')
  * 'row' also says what happens after the request (DkPrayer 'row'): `id` is its own then, the names are in the ink (`isQuiet`), and there is no `link`
  */
-export function DkKnow({ words, form = 'row', surface, sheet = false, id = 'know', isQuiet = false }) {
+export function DkKnow({ words, form = 'row', surface, sheet = false, top = 'half', id = 'know', isQuiet = false }) {
   const { heading, items, link } = words;
   if (form === 'columns') {
     const facts = (
@@ -62,7 +63,7 @@ export function DkKnow({ words, form = 'row', surface, sheet = false, id = 'know
     );
   }
   return (
-    <Section id={id} surface={surface ?? 'night'} column={false} className={cx('dk-know dk-know--row', isQuiet && 'dk-know--quiet')}>
+    <Section id={id} surface={surface ?? 'night'} column={false} className={cx('dk-know dk-know--row', top === 'full' && 'dk-know--top-full', isQuiet && 'dk-know--quiet')}>
       <SectionHead id={id} title={heading} titleSize="small" align="center" />
       <ul className="dk-know__facts">
         {items.map(({ title, text }) => (
