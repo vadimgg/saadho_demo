@@ -12,6 +12,17 @@
   margin-top: max(17.5vw, 205px);
 }
 
+/* On a low laptop screen all of it moves together, mountains too, so that the last words are still on it */
+@media (min-width: 900px) and (max-height: 820px) {
+  .ridge-sky .dk-moon--beside {
+    --range-gap: 86px;
+  }
+
+  .ridge-sky .dk-moon--beside .dk-moon__words {
+    margin-top: 205px;
+  }
+}
+
 /* Night lies over the slopes sooner, and the words stand in it */
 .ridge-sky .dk-moon-sky__range::after {
   inset: 44% 0 0;
@@ -21,7 +32,7 @@
 /* ---------- The facts, in the evening sky: its air is under them ---------- */
 
 .ridge-sky__facts .program-section {
-  padding-block: var(--section-y) 0;
+  padding-bottom: 0;
 }
 
 /* ---------- The pillar stands alone, and its stones are gone before the sky of the first light begins ---------- */
@@ -32,4 +43,13 @@
 
 .ridge-sky__pillar .program-section {
   padding-bottom: calc(clamp(700px, 100vw, 1400px) * 0.1);
+}
+
+/* ---------- The last words on a phone: each phrase begins a line there too ---------- */
+
+@media (max-width: 759.98px) {
+  .ridge-sky .dk-closing__phrase {
+    display: block;
+    text-wrap: balance;
+  }
 }

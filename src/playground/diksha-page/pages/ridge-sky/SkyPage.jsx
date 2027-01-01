@@ -17,11 +17,12 @@ import { RidgeMist } from '../ridge/RidgeMist.jsx';
 import { SkyHour } from './SkyHour.jsx';
 import { SkyRebirth } from './SkyRebirth.jsx';
 import '../ridge/ridge.css';
+import '../ridge/polished.css';
 import './ridge-sky.css';
 
 /**
  * The page of `ridge`, each of its paintings with the words of its hour in it: the vow on the dark slopes under the moon, the three facts in the evening sky, and the rebirth
- * where day breaks. No picture stands between two texts.
+ * where day breaks. No picture stands between two texts. The repairs of polished.css are on it, all but the first: here the vow stands nearer still.
  *
  * words:     every word of the page
  * paintings: as RidgePage's
@@ -29,8 +30,8 @@ import './ridge-sky.css';
 export function SkyPage({ words: given, paintings }) {
   const words = useMemo(() => laidOut(given), [given]);
   return (
-    <main className="ridge ridge-sky">
-      <div className="page-part"><RidgeHero words={words.hero} know={words.know} photo={BLISS} /></div>
+    <main className="ridge ridge--vow-middle ridge--welcome-room ridge--know-row ridge--facts-grid ridge-sky">
+      <div className="page-part"><RidgeHero words={words.hero} know={words.know} photo={BLISS} goldLine /></div>
       <div className="page-part ridge__before"><DkMoon words={words.what} layout="beside" range={paintings.night} /></div>
       <div className="page-part"><RidgeMist picture={paintings.mist} /></div>
       <div className="page-part ridge__after"><DkWelcome words={words.welcome} form="sheet" photo={pictureOf('sangha-tilak')} /></div>
@@ -39,14 +40,14 @@ export function SkyPage({ words: given, paintings }) {
       <div className="page-part"><DkGaze words={words.guru} request={words.request} photo={GAZE} top="straight" bottom="straight" /></div>
       <div className="page-part ridge-sky__facts">
         <SkyHour hour="evening" picture={paintings.evening}>
-          <DkKnow words={words.know} form="row" surface="paper" />
+          <DkKnow words={words.know} form="row" surface="paper" top="full" />
         </SkyHour>
       </div>
       <div className="page-part ridge__after ridge__on"><DkLit words={words.remember} /></div>
-      <div className="page-part ridge-sky__pillar"><DkInitiation words={words.initiation} form="shrine" painting={paintings.pillar ?? PILLAR} from="night" rebirth={false} /></div>
+      <div className="page-part ridge-sky__pillar"><DkInitiation words={words.initiation} form="shrine" painting={paintings.pillar ?? PILLAR} from="night" rebirth={false} clear /></div>
       <div className="page-part"><SkyRebirth words={words.initiation.rebirth} picture={paintings.firstLight} /></div>
       <div className="page-part ridge__after"><DkFaq words={words.faq} surface="sand" /></div>
-      <div className="page-part ridge__last"><DkClosing words={words.closing} painting={pictureOf('linga-no-ring')} /></div>
+      <div className="page-part ridge__last"><DkClosing words={words.closing} painting={pictureOf('linga-no-ring')} bySense /></div>
     </main>
   );
 }

@@ -14,7 +14,8 @@ The five: `line`, `moon`, `vow`, `home`, `hand`; each one's idea is its `notes` 
        export const theme = 'dusk';       // unless the address asks for another (?theme=)
        export const marks = 'leaf-gold';  // the set Ornament draws with; left out: the brush's own
 
-A variation of a design may take that design's page and give it other pictures (`pages/ridge-painted/`: `RidgePage` from `ridge`, its own `pictures.js`).
+A variation of a design may take that design's page and give it other pictures (`pages/ridge-painted/`: `RidgePage` from `ridge`, its own `pictures.js`). `pages/ridge-sky/` composes its page anew (`SkyPage`), with
+the first screen, the mist and the pictures of `ridge`, and lays words into the paintings themselves (`SkyHour`): it takes the same `paintings`.
 
 `RidgePage` takes `polished` (default false): eight repairs of the walk's findings, on `<main class="ridge--polished">`. `pages/ridge/polished.css` says at its top which class or prop of a part is which, so that a page of its own can take some of them
 (`DkKnow` `top`, `DkInitiation` `clear`, `DkClosing` `bySense`, `RidgeHero` `goldLine`; their defaults change nothing for any other version).
