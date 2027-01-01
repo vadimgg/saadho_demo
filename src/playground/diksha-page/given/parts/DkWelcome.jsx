@@ -19,10 +19,12 @@ import './dk-welcome.css';
 export function DkWelcome({ words, photo, form = 'letter', isCallLarge = false }) {
   const { heading, call, text, blessing } = words;
   if (form === 'sheet') {
+    // Large, it breaks where its first sentence ends
+    const [asks, ...blessed] = call.split(/(?<=\.) /);
     return (
       <Section id="welcome" column={false} className="dk-welcome dk-welcome--sheet">
         <SectionHead id="welcome" title={heading} titleSize="small" align="center" mark={<TitleMark name="rule-m" />} />
-        {isCallLarge && <DkSpoken className="dk-welcome__call dk-welcome__call--large" isStill large>{call}</DkSpoken>}
+        {isCallLarge && <DkSpoken className="dk-welcome__call dk-welcome__call--large" isStill large>{asks} <span className="dk-welcome__blessing">{blessed.join(' ')}</span></DkSpoken>}
         <div className="dk-welcome__frame">
           <div className="dk-welcome__sheet">
             {photo && (

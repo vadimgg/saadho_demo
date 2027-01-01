@@ -41,6 +41,11 @@
   text-align: center;
 }
 
+/* One piece where there is room for it; on a phone it breaks by itself, not in the sentence before */
+.dk-welcome__blessing {
+  display: inline-block;
+}
+
 /* ---------- The sheet (the look of related-sheet.css) ---------- */
 
 .dk-welcome__frame {

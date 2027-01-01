@@ -50,10 +50,7 @@ const PHRASES = [
 ];
 const HYPHEN = /((\p{L}|\d)-|\d–)(?=\p{L})/gu;
 
-/** These phrases of a text each stay on one line. */
-export const keeping = (text, phrases) => phrases.reduce((said, phrase) => said.replaceAll(phrase, whole), text);
-
-const held = (text) => keeping(text, PHRASES).replace(HYPHEN, (mark) => mark + JOINER);
+const held = (text) => PHRASES.reduce((said, phrase) => said.replaceAll(phrase, whole), text).replace(HYPHEN, (mark) => mark + JOINER);
 
 /** Every string of the words with these phrases held together; the addresses are left alone. */
 function hold(words) {

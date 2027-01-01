@@ -120,7 +120,7 @@
 /* The seed's sentence spoken: a column wide enough for its two lines; the text keeps to its own measure */
 .dk-gaze--spoken {
   --section-accent: var(--ochre);
-  --dk-gaze-words-w: min(30rem, 41vw);
+  --dk-gaze-words-w: min(30rem, 46vw);
 }
 
 .dk-gaze--spoken .t-body {

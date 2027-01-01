@@ -9,7 +9,7 @@ import { DkMoon } from '../../given/parts/DkMoon.jsx';
 import { DkPath } from '../../given/parts/DkPath.jsx';
 import { DkPrayer } from '../../given/parts/DkPrayer.jsx';
 import { DkWelcome } from '../../given/parts/DkWelcome.jsx';
-import { keeping, laidOut } from '../../given/lineBreaks.js';
+import { laidOut } from '../../given/lineBreaks.js';
 import { GAZE, PILLAR, pictureOf } from '../../given/pictures.js';
 import { HOURS, MIST, MORNING, BLISS } from '../ridge/pictures.js';
 import { RidgeHero } from '../ridge/RidgeHero.jsx';
@@ -25,18 +25,12 @@ export const theme = 'dusk';
 /** Every painting of the page, as RidgePage takes them: another range takes its place here (`night` left out: DkMoon's own). */
 const PAINTINGS = { mist: MIST, morning: MORNING, evening: HOURS.evening, firstLight: HOURS['first-light'], pillar: PILLAR };
 
-/** Large, the call breaks where its sense does. */
-const CALL = ['urging you', 'grace of Guru Diksha.', 'This is a rare blessing.', 'Receive it with reverence.'];
-
 /**
  * "The same mountains", and one hears who speaks: what is spoken (the vow, the call, the seed, the eight remembrances, the rebirth) is large, with room round it, and on the night grows light as one
  * reaches it (DkSpoken); what is only told (the steps, what happens next, the facts) is small and short. Never two large things on one screen.
  */
 export default function RidgeVoice({ words: given }) {
-  const words = useMemo(() => {
-    const { welcome, ...rest } = laidOut(given);
-    return { ...rest, welcome: { ...welcome, call: keeping(welcome.call, CALL) } };
-  }, [given]);
+  const words = useMemo(() => laidOut(given), [given]);
   return (
     <main className="ridge ridge-voice">
       <div className="page-part"><RidgeHero words={words.hero} know={words.know} photo={BLISS} /></div>
