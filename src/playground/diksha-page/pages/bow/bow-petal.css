@@ -1,0 +1,35 @@
+/* A petal put down (BowPetal.jsx): its trace on the paper, and over it the petal itself, which comes down the last of its way as the row is confirmed */
+.bow-petal {
+  position: relative;
+  display: block;
+  width: 44px;
+  aspect-ratio: 4 / 3;
+}
+
+.bow-petal img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.bow-petal img:first-child {
+  opacity: 0.2;
+  filter: grayscale(0.7);
+}
+
+.bow-petal img:last-child {
+  opacity: 0;
+  translate: 4px calc(-12px * var(--motion));
+  rotate: calc(-16deg * var(--motion));
+  transition:
+    opacity var(--dur-slow) var(--ease-tone),
+    translate var(--dur-bloom) var(--ease),
+    rotate var(--dur-bloom) var(--ease);
+}
+
+.bow-petal.is-down img:last-child {
+  opacity: 1;
+  translate: 0;
+  rotate: 0deg;
+}

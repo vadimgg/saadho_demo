@@ -28,7 +28,7 @@ export default {
     thread: 'Gurudev stands at the left of the first screen, the words at the right, and the three steps are wound as a red and yellow thread round a tree, once for each; after the third it hangs loose, and at the end of the page it is tied. Watch each winding go round, and the knot at the end. The photographs are placeholders.',
     mark: 'Three strokes of ash, one for each line of “Diksha is truly a rebirth”, are drawn as you scroll, on a night of their own, the brown of earth after a fire; after the third one small point of gold comes by itself. Watch the strokes, and the sign of each confirmation in the request window. The photographs are placeholders.',
     seen: 'Where “The Guru knows when you are ready” is said, evening comes down over the page. A line of light opens as you scroll, and Gurudev’s eyes are in it; then he is seen whole, with the request beside him. Watch the light become his eyes, and how long it stays there. The photographs are placeholders: here he is to look straight at you.',
-    bow: 'One tall photograph, from Gurudev’s eyes down to his feet: as you scroll down you bow, and at his feet lies the request. Watch how the words stand at the face, the hands and the feet. The photographs are placeholders.',
+    bow: 'To read the passage of the Guru is to bow: as you scroll, you go from Gurudev’s face past his hand down to the ground at his feet, slower and slower, and there lies the request. Watch the light go down with you, wait a moment at the lowest point, and then scroll on and rise into the light. The photograph that belongs there, with his feet, isn’t taken yet: the page says so in its place. The petals are painted; all photographs are placeholders.',
   },
   on: ['paper'],
   wide: 'page',
