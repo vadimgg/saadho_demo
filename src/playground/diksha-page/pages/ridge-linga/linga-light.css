@@ -1,0 +1,91 @@
+/* The pillar of light, and who stands in it (LingaLight.jsx).
+
+   Places are shares of the painting, 1672 × 941, as paint/linga.py has them. */
+.linga-light {
+  --linga-w: clamp(860px, 104vw, 1640px);
+  --linga-h: calc(var(--linga-w) * 941 / 1672);
+  /* When each part begins and how long it takes, in beats */
+  --beat: var(--dur-settle);
+  position: relative;
+  z-index: -1;
+  /* From where its light begins to where its folds have gone out */
+  height: calc(var(--linga-h) * 0.73);
+  margin-top: var(--section-item-gap);
+}
+
+.linga-light__painting {
+  position: absolute;
+  top: calc(var(--linga-h) * -0.065);
+  /* By the seam between night and fire */
+  left: calc(50% - var(--linga-w) * 0.503);
+  width: var(--linga-w);
+  height: var(--linga-h);
+  mask: url('./edge.webp') 0 0 / 100% 100% no-repeat;
+}
+
+.linga-light img {
+  position: absolute;
+  max-width: none;
+  height: auto;
+}
+
+/* The pillar's painting lies with its light on the seam (PILLAR in paint/linga.py) */
+.linga-light__pillar img {
+  left: -2.73%;
+  top: -7.34%;
+  width: 106%;
+}
+
+.linga-light__linga {
+  inset: 0;
+  width: 100%;
+  mask: var(--opening, none) 0 0 / 100% 100% no-repeat;
+}
+
+.linga-light__linga--first { --opening: url('./open-1.webp'); }
+.linga-light__linga--second { --opening: url('./open-2.webp'); }
+.linga-light__linga--third { --opening: url('./open-3.webp'); }
+.linga-light__linga--fourth { --opening: url('./open-4.webp'); }
+
+/* The disc is 94% of its picture; on the painting 93 wide, its middle at 752, 276 */
+.linga-light .linga-light__moon {
+  --moon-w: calc(var(--linga-w) * 93 / 1672 / 0.94);
+  top: calc(var(--linga-h) * (276 / 941 - 0.065) - var(--moon-w) / 2);
+  left: calc(50% + var(--linga-w) * (752 / 1672 - 0.503) - var(--moon-w) / 2);
+  width: var(--moon-w);
+  filter: drop-shadow(0 0 8px color-mix(in srgb, var(--ochre-soft) 35%, transparent));
+}
+
+/* ---------- The light: one part after the other. Nothing travels, so reduced motion keeps it ---------- */
+
+.linga-light__pillar,
+.linga-light__linga,
+.linga-light__moon {
+  opacity: 0;
+}
+
+.linga-light.is-lit :is(.linga-light__pillar, .linga-light__linga, .linga-light__moon) {
+  opacity: 1;
+  transition: opacity calc(var(--beat) * var(--takes)) var(--ease-calm) calc(var(--beat) * var(--from, 0));
+}
+
+.linga-light__pillar { --takes: 1.5; }
+
+.linga-light.is-lit .linga-light__mountains {
+  opacity: 0;
+  transition: opacity calc(var(--beat) * 1.4) var(--ease-tone) calc(var(--beat) * 1.2);
+}
+
+.linga-light__linga--first { --from: 2.1; --takes: 1.7; }
+.linga-light__linga--second { --from: 2.6; --takes: 1.7; }
+.linga-light__linga--third { --from: 3.1; --takes: 1.8; }
+.linga-light__linga--fourth { --from: 3.6; --takes: 1.8; }
+.linga-light__linga--whole { --from: 4.1; --takes: 1.8; }
+.linga-light__moon { --from: 5.6; --takes: 1.8; }
+
+@media (scripting: none) {
+  .linga-light__linga--whole,
+  .linga-light__moon {
+    opacity: 1;
+  }
+}
