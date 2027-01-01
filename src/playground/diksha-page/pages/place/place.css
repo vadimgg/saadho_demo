@@ -13,14 +13,11 @@
   --bark: transparent;
 }
 
-/* The portrait stands in the middle of its picture, and its dark is the night's own: beside the words it is moved to the right, and the night goes on where it ends */
-@media (min-width: 861px) {
-  .place-hero .hero__media {
-    background: var(--night-painted);
-  }
+/* The sand after the night warms, as one goes down it, into the dawn's paper of the section after it: one ground, and no line between the two */
+.place-remember {
+  background: linear-gradient(var(--paper-2) 25%, var(--paper-dawn));
+}
 
-  .place-hero .hero__img {
-    translate: 17% 0;
-    mask-image: linear-gradient(to right, transparent, #000 14%);
-  }
+.place-remember > * {
+  --paper-2: transparent;
 }

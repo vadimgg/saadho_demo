@@ -10,7 +10,7 @@ import { DkWelcome } from '../../given/parts/DkWelcome.jsx';
 import { DkWhat } from '../../given/parts/DkWhat.jsx';
 import { PlaceGather } from './PlaceGather.jsx';
 import { PlaceSky } from './PlaceSky.jsx';
-import { DAWN, LAMPLIGHT, LINGA, MOUNTAINS, WELCOME } from './pictures.js';
+import { DAWN, LINGA, MOUNTAINS, POURING, WELCOME } from './pictures.js';
 import './place.css';
 
 export const theme = 'nightfall';
@@ -26,7 +26,7 @@ export default function Place({ words }) {
   const { hero, what, welcome, path, prayer, guru, know, remember, initiation, faq, closing, request } = words;
   return (
     <main className="place-page">
-      <div className="page-part place-hero"><DkHero words={hero} know={know} photo={LAMPLIGHT} /></div>
+      <div className="page-part"><DkHero words={hero} know={know} photo={POURING} /></div>
       <div className="page-part"><DkWhat words={what} /></div>
       <div className="page-part"><DkWelcome words={welcome} photo={WELCOME} /></div>
       <div className="page-part"><DkPath words={path} drawings="petals" backdrop={MOUNTAINS} /></div>
@@ -37,7 +37,7 @@ export default function Place({ words }) {
       </div>
       <div className="page-part place-know"><DkKnow words={know} /></div>
       <div className="page-part"><PlaceSky hour="morning" /></div>
-      <div className="page-part"><DkRemember words={remember} surface="sand" /></div>
+      <div className="page-part place-remember"><DkRemember words={remember} surface="sand" /></div>
       <div className="page-part"><DkInitiation words={initiation} form="clay" surface="dawn" foot={DAWN} /></div>
       <div className="page-part"><DkFaq words={faq} surface="sand" /></div>
       <div className="page-part"><DkClosing words={closing} painting={LINGA} /></div>
