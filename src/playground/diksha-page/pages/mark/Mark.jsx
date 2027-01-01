@@ -26,13 +26,13 @@ export default function Mark({ words }) {
   return (
     <main className="mark-page">
       <div className="page-part">
-        <DkHero words={hero} know={know} align="centre" photo={pictureOf('gurudev-folded-hands', { position: '50% 24%', positionNarrow: '47% 30%' })} />
+        <DkHero words={hero} know={know} align="centre" photo={pictureOf('gurudev-folded-hands', { position: '50% 24%', positionNarrow: '47% 30%', lift: 0.1, liftNarrow: 0 })} />
       </div>
-      <div className="page-part"><DkWhat words={what} painting={SEPIA} vow="pairs" /></div>
+      <div className="page-part mark-page__what"><DkWhat words={what} painting={SEPIA} vow="pairs" /></div>
       <div className="page-part"><DkWelcome words={welcome} form="sheet" photo={pictureOf('sangha-tilak')} /></div>
       <div className="page-part"><DkPath words={path} backdrop={pictureOf('misty-mountains')} /></div>
       <div className="page-part"><DkPrayer words={prayer} form="beside" /></div>
-      <div className="page-part"><DkGuru words={guru} request={request} side="end" sign={MarkSign} photo={pictureOf('satsang-hero')} /></div>
+      <div className="page-part"><DkGuru words={guru} request={request} side="end" sign={MarkSign} photo={pictureOf('satsang-hero', { position: '82% 22%' })} /></div>
       <div className="page-part"><DkKnow words={know} surface="sand" /></div>
       <div className="page-part"><DkRemember words={remember} surface="paper" /></div>
       <div className="page-part mark-page__initiation"><DkInitiation words={initiation} rebirth={false} /></div>

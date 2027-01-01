@@ -5,17 +5,17 @@ import { ashPainter } from './ashPainter.js';
 
 /** The first stroke begins as the mark's top has come up to here, as a share of the window; the last is due at this share of the stay. */
 const BEGINS = 0.74;
-const DUE = 0.86;
+const DUE = 0.74;
 /** Strokes a second: the slowest, by which a stroke once begun goes on by itself, and the fastest, however one hurries. */
 const SLOWEST = 0.34;
-const FASTEST = 0.95;
+const FASTEST = 1.45;
 /** How closely the hand follows the scrolling, and how softly it takes up another pace. */
-const PULL = 2.4;
+const PULL = 2.8;
 const GIVES = 4.5;
 /** Between two strokes the hand goes back, s. */
-const GOES_BACK = 0.32;
+const GOES_BACK = 0.2;
 /** After the third nothing for a breath, and then the point, s. */
-const BREATH = 1.1;
+const BREATH = 0.85;
 const POINT_TAKES = 1.5;
 
 const clamp = (x) => Math.max(0, Math.min(1, x));
@@ -46,7 +46,7 @@ export function useLaying(url) {
   const [isDrawn, setDrawn] = useState(false);
   const [state, setState] = useState(NOTHING);
   // Kept for as long as the page is open, and never set back
-  const hand = useRef({ far: 0, pace: 0, rests: 0, press: 0, waited: 0, given: 0, seen: false });
+  const hand = useRef({ far: 0, pace: 0, rests: 0, press: 0, waited: 0, given: 0 });
 
   useEffect(() => {
     const now = hand.current;
@@ -88,10 +88,8 @@ export function useLaying(url) {
       then = time;
       const target = due();
       // Opened below it, or gone by in one leap
-      if (wasDue === null ? target >= 3 : target - wasDue > 2.2 && now.far === 0) {
-        Object.assign(now, { far: 3, given: 1, press: 0 });
-        tell(true);
-      }
+      const isLeapt = wasDue === null ? target >= 3 : target - wasDue > 2.2 && now.far === 0;
+      if (isLeapt) Object.assign(now, { far: 3, given: 1, press: 0 });
       wasDue = target;
 
       if (now.far < 3) {
@@ -113,7 +111,7 @@ export function useLaying(url) {
         if (now.waited > BREATH) now.given = Math.min(1, now.given + dt / POINT_TAKES);
       }
       paint(time);
-      tell(now.far === 3 && now.given === 1 && now.waited === 0);
+      tell(isLeapt);
       const isBusy = now.far < 3 ? now.far < target || now.far % 1 > 0 || now.press > 0.01 : now.given < 1;
       if (isBusy && isNear) go();
       else then = 0;
@@ -122,18 +120,25 @@ export function useLaying(url) {
     function go() {
       if (!frame && painter && isNear) frame = requestAnimationFrame(step);
     }
+    /** Gone by above the screen, seen or not: when one comes back up it is whole. */
+    function settleWherePassed() {
+      if (!painter || now.given === 1 || room.current.getBoundingClientRect().bottom > 0) return;
+      Object.assign(now, { far: 3, given: 1, press: 0 });
+      paint(0);
+      tell(true);
+    }
+
     // Once the point is there nothing of it follows the page any more
-    const onScroll = () => now.given < 1 && go();
+    const onScroll = () => {
+      if (now.given === 1) return;
+      if (isNear) go();
+      else settleWherePassed();
+    };
 
     const near = new IntersectionObserver(([entry]) => {
       isNear = entry.isIntersecting;
-      // Gone by above, and never seen
-      if (!isNear && entry.boundingClientRect.bottom < 0 && painter && now.given < 1) {
-        Object.assign(now, { far: 3, given: 1, press: 0 });
-        paint(0);
-        tell(true);
-      }
-      go();
+      if (isNear) go();
+      else settleWherePassed();
     }, { rootMargin: '20% 0px' });
     const size = new ResizeObserver(() => {
       if (!painter) return;

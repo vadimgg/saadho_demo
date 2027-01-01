@@ -1,6 +1,16 @@
 /* The page of the mark (Mark.jsx): only what its sections ask of one another */
 
+/* The painting comes after the vow and its name, and keeps clear of them */
+.mark-page__what .prose-shrine__painting {
+  margin-top: var(--section-head-gap);
+}
+
 /* The mark comes out of the same night as the words before it, with no seam: its own first screen is the room between them */
 .mark-page__initiation .program-section {
   padding-bottom: 0;
+}
+
+/* The sentence on which those words turn: "When this resolve becomes steady in the heart…" */
+.mark-page__initiation .section-text > :nth-child(3) {
+  color: var(--section-accent);
 }
