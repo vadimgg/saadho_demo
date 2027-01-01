@@ -44,7 +44,7 @@ The five older designs don't use them. Photographs given are placeholders.
 | `DkGuru` | `words` (guru), `request`, `photo`, `side` `start`\|`end`, `sign` (RequestButton's), `dark` (0.9), `onActiveChange`. The dark under the gold is deep |
 | `DkKnow` | `words` (know), `form` `row` (three in a row, centred; `surface` `night`\|`sand`\|`paper`) \| `columns` (title and link left, the three at the right; `surface`, `sheet` lays it on a soft sheet) \| `night` (left-aligned under a hairline, gold names, on the page's night) |
 | `DkRemember` | `words` (remember), `surface`: the cards to leaf through, without flames |
-| `DkInitiation` | `words`, `form` `shrine` (+ `painting`, `from` `night`\|`deep`: begins in the page's night or its darkest place) \| `clay` (+ `surface` `sand`\|`dawn`\|`paper`, `foot`), `rebirth={false}` leaves the rebirth to the design |
+| `DkInitiation` | `words`, `form` `shrine` (+ `painting`, `from` `night`\|`deep`: begins in the page's night or its darkest place; `scene`: an element of the design's own in the painting's place, `pages/ridge-linga/`) \| `clay` (+ `surface` `sand`\|`dawn`\|`paper`, `foot`), `rebirth={false}` leaves the rebirth to the design |
 | `DkFaq` | `words` (faq), `surface` `night`\|`sand`, `painted` (night: on `--night-painted`); the line "For anything else, write to …" is a line of its own under the questions |
 | `DkClosing` | `words` (closing), `painting` (`linga-no-ring`): ProgramClosing |
 
