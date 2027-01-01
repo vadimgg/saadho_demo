@@ -1,0 +1,46 @@
+/* One whole day (RidgeDay.jsx): the grounds. What the mountains are and where they stand is ridge's (ridge.css) */
+.ridge-day {
+  /* The first light on the paper, where the mist lifts */
+  --day-morning: color-mix(in oklab, var(--paper), var(--clay-300) 12%);
+  /* The darkest place of the page, between the eighth remembrance and the Initiation (DkLit, DkInitiation) */
+  --dk-night-deep: 24%;
+}
+
+/* The mist lifts into the morning's colour, slowly, for it is painted towards plain paper; and by the end of the welcome it has become that */
+.ridge-day__mist .ridge-mist::after {
+  background: linear-gradient(
+    var(--night-painted),
+    transparent 8%,
+    transparent 42%,
+    color-mix(in srgb, var(--day-morning) 40%, transparent) 62%,
+    color-mix(in srgb, var(--day-morning) 86%, transparent) 84%,
+    var(--day-morning)
+  );
+}
+
+.ridge-day__morning {
+  background: linear-gradient(in oklab, var(--day-morning), var(--paper) 60%);
+}
+
+/* From midday to the evening: one ground from Gurudev's feet up into the sky over the mountains, so that nothing tells where one section ends. It is warmest at the peaks */
+.ridge-day__late {
+  --late: var(--pigment-apricot);
+  --peaks: calc(100% - var(--ridge-w) * 0.24);
+  background: linear-gradient(
+    in oklab,
+    var(--paper) calc(var(--peaks) * 0.38),
+    color-mix(in oklab, var(--paper), var(--late) 3%) calc(var(--peaks) * 0.52),
+    color-mix(in oklab, var(--paper), var(--late) 9%) calc(var(--peaks) * 0.68),
+    color-mix(in oklab, var(--paper), var(--late) 18%) calc(var(--peaks) * 0.84),
+    color-mix(in oklab, var(--paper), var(--late) 29%) var(--peaks)
+  );
+}
+
+.ridge-day__late .ridge-hour--evening {
+  background: none;
+}
+
+/* The sky begins right under the three */
+.ridge-day__know .program-section {
+  padding-bottom: 0;
+}

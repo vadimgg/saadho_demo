@@ -1,0 +1,99 @@
+/* "The Guru knows when you are ready", by day (DayGaze.jsx). The section is as high as the part of the picture that is seen, and that is one screen where the screen is wide */
+.day-gaze {
+  --day-gaze-words-at: max(var(--gutter), (100vw - var(--container)) / 2);
+  --day-gaze-words-w: 28rem;
+  /* Where his eyes are across the screen: never so near that the words touch his beard */
+  --day-gaze-x: max(62vw, var(--day-gaze-words-at) + var(--day-gaze-words-w) + 18vw);
+  /* The part of the picture that is seen, from its top, as shares of its height. A little of it is over that already: it begins in the room under the words before */
+  --day-gaze-from: 0.068;
+  --day-gaze-to: 0.706;
+  /* The picture's width: his face 17vw wide, or less so that all of him is on one screen; and always as far as the right edge */
+  --day-gaze-wide: max(min(17vw / var(--day-gaze-face), 100svh * var(--day-gaze-shape) / (var(--day-gaze-to) - var(--day-gaze-from))), (100vw - var(--day-gaze-x)) / (1 - var(--day-gaze-eyes-x)));
+  --day-gaze-high: calc(var(--day-gaze-wide) / var(--day-gaze-shape));
+  --day-gaze-light: var(--day-gaze-beside);
+
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  align-items: center;
+  overflow-x: clip;
+  min-height: calc(var(--day-gaze-high) * (var(--day-gaze-to) - var(--day-gaze-from)));
+  padding: calc(var(--nav-h) + 24px) var(--day-gaze-words-at) 48px;
+  color: var(--ink);
+  scroll-margin-top: 0;
+}
+
+.day-gaze__photo {
+  position: absolute;
+  z-index: -2;
+  top: calc(var(--day-gaze-high) * var(--day-gaze-from) * -1);
+  left: calc(var(--day-gaze-x) - var(--day-gaze-wide) * var(--day-gaze-eyes-x));
+  width: var(--day-gaze-wide);
+  max-width: none;
+  height: auto;
+  mask: var(--day-gaze-light) 0 0 / 100% 100% no-repeat;
+}
+
+.day-gaze__words {
+  position: relative;
+  display: grid;
+  justify-items: start;
+  gap: var(--section-title-gap);
+  width: var(--day-gaze-words-w);
+}
+
+/* The light is fullest where the words are: what is left of the leaves under them goes out in it */
+.day-gaze__words::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: -20% -19% -20% -40%;
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--paper) 92%, transparent) 60%, color-mix(in srgb, var(--paper) 56%, transparent) 80%, transparent);
+}
+
+.day-gaze__lead {
+  color: var(--clay-600);
+}
+
+/* A little narrower than the rest, so that no line ends over the leaves */
+.day-gaze__text {
+  max-width: 27rem;
+  color: var(--ink-2);
+}
+
+.day-gaze__call {
+  margin-top: var(--line-gap);
+}
+
+/* ---------- On a phone: his face as wide as the screen allows, and the words where the light has taken the rest of him ---------- */
+@media (max-width: 960px) {
+  .day-gaze {
+    --day-gaze-x: 50vw;
+    --day-gaze-from: 0.143;
+    --day-gaze-to: 0.545;
+    --day-gaze-wide: calc(min(47vw, 26svh) / var(--day-gaze-face));
+    --day-gaze-light: var(--day-gaze-over);
+    align-items: start;
+    padding: calc(var(--day-gaze-high) * (var(--day-gaze-to) - var(--day-gaze-from))) var(--gutter) 48px;
+  }
+
+  .day-gaze__words {
+    gap: 14px;
+    grid-template-columns: minmax(0, 36rem);
+    width: auto;
+  }
+
+  .day-gaze__words::before {
+    content: none;
+  }
+
+  .day-gaze__text {
+    max-width: none;
+  }
+
+  /* The longest call of the page, on one line on the narrowest phone */
+  .day-gaze__words .day-gaze__offer {
+    --type-label-track: var(--type-label-track-tight);
+    padding-inline: 16px;
+  }
+}
