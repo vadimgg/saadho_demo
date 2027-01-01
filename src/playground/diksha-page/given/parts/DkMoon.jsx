@@ -32,8 +32,10 @@ const sizesOf = ([wide, narrow], size) => {
  * sky:     another than the layout's: 'broken' | 'clear' | 'range' (two thin clouds) | 'ring', or a picture of clouds of your own, `{ src, width, height, focus: { x, y } }`, lit by a moon
  *          at its focus, and as dark as the night (--night-painted) where no cloud is. The same object each time
  * range:   a picture to lie before the moon (MoonSky's `range`): `beside` has the mountains of the Path by night; null, none
+ * titleSize: 'small': the title a step smaller, where the declaration is larger than it
+ * children: the declaration as the page sets it, in place of the part's own
  */
-export function DkMoon({ words, layout = 'under', size = 1, place, sky = LAYOUTS[layout].sky, range = LAYOUTS[layout].range }) {
+export function DkMoon({ words, layout = 'under', size = 1, place, sky = LAYOUTS[layout].sky, range = LAYOUTS[layout].range, titleSize, children }) {
   const { heading, hindi, lead, vow } = words;
   const inSky = useMemo(() => (typeof sky === 'string' ? SKIES[sky] : skyWith(sky)), [sky]);
   const moon = (
@@ -48,25 +50,28 @@ export function DkMoon({ words, layout = 'under', size = 1, place, sky = LAYOUTS
         className="dk-moon__head"
         eyebrow={<span lang="hi" className="dk-moon__asks">{hindi}</span>}
         title={heading}
+        titleSize={titleSize}
         align="center"
         mark={<TitleMark name="rule-m" className="dk-moon__mark" />}
       />
       {layout !== 'between' && moon}
-      <div className="dk-moon__words">
-        <div className="dk-moon__tongue" lang="hi">
-          <p className="dk-moon__hindi t-statement-m">{lead.hindi}</p>
-          {vow.map(({ hindi: said }) => (
-            <p key={said} className="dk-moon__hindi dk-moon__hindi--said t-statement-m">{said}</p>
-          ))}
+      {children ?? (
+        <div className="dk-moon__words">
+          <div className="dk-moon__tongue" lang="hi">
+            <p className="dk-moon__hindi t-statement-m">{lead.hindi}</p>
+            {vow.map(({ hindi: said }) => (
+              <p key={said} className="dk-moon__hindi dk-moon__hindi--said t-statement-m">{said}</p>
+            ))}
+          </div>
+          {layout === 'between' && moon}
+          <div className="dk-moon__tongue">
+            <p className="dk-moon__lead t-body">{lead.english}</p>
+            {vow.map(({ english }) => (
+              <p key={english} className="t-statement-m">{english}</p>
+            ))}
+          </div>
         </div>
-        {layout === 'between' && moon}
-        <div className="dk-moon__tongue">
-          <p className="dk-moon__lead t-body">{lead.english}</p>
-          {vow.map(({ english }) => (
-            <p key={english} className="t-statement-m">{english}</p>
-          ))}
-        </div>
-      </div>
+      )}
     </Section>
   );
 }

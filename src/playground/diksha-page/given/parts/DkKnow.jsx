@@ -17,8 +17,9 @@ import './dk-know.css';
  * surface: 'night' (default of 'row' and 'night'), 'sand' or 'paper' (default of 'columns'): the ground it stands on
  * top:     'row' only: 'half' (default) the room above it is half a section's; 'full' a section's, for a row that comes straight after a photograph that ends in a straight edge
  * sheet:   'columns' only: the sheet (best on 'sand')
+ * 'row' also says what happens after the request (DkPrayer 'row'): `id` is its own then, the names are in the ink (`isQuiet`), and there is no `link`
  */
-export function DkKnow({ words, form = 'row', surface, sheet = false, top = 'half' }) {
+export function DkKnow({ words, form = 'row', surface, sheet = false, top = 'half', id = 'know', isQuiet = false }) {
   const { heading, items, link } = words;
   if (form === 'columns') {
     const facts = (
@@ -62,8 +63,8 @@ export function DkKnow({ words, form = 'row', surface, sheet = false, top = 'hal
     );
   }
   return (
-    <Section id="know" surface={surface ?? 'night'} column={false} className={cx('dk-know dk-know--row', top === 'full' && 'dk-know--top-full')}>
-      <SectionHead id="know" title={heading} titleSize="small" align="center" />
+    <Section id={id} surface={surface ?? 'night'} column={false} className={cx('dk-know dk-know--row', top === 'full' && 'dk-know--top-full', isQuiet && 'dk-know--quiet')}>
+      <SectionHead id={id} title={heading} titleSize="small" align="center" />
       <ul className="dk-know__facts">
         {items.map(({ title, text }) => (
           <li key={title}>
@@ -72,9 +73,11 @@ export function DkKnow({ words, form = 'row', surface, sheet = false, top = 'hal
           </li>
         ))}
       </ul>
-      <p className="dk-know__more">
-        <MoreLink label={link.label} href={link.href} />
-      </p>
+      {link && (
+        <p className="dk-know__more">
+          <MoreLink label={link.label} href={link.href} />
+        </p>
+      )}
     </Section>
   );
 }

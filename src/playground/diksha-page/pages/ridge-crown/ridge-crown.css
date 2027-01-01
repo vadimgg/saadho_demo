@@ -1,0 +1,21 @@
+/* The mountain wears the moon (RidgeCrown.jsx): what is its own beside ridge.css */
+
+/* The last quarter in the morning sky over the path. It is found, not shown: small, where the sky is empty, far from the words. Where there is no such place it isn't there */
+.ridge-crown__morning {
+  position: relative;
+}
+
+.ridge-crown__day-moon {
+  position: absolute;
+  top: 88px;
+  left: calc(var(--ridge-x) + var(--ridge-w) * 0.31);
+  width: clamp(60px, 5.2vw, 84px);
+  height: auto;
+  pointer-events: none;
+}
+
+@media (max-width: 1000px) {
+  .ridge-crown__day-moon {
+    display: none;
+  }
+}
