@@ -6,16 +6,29 @@
   position: relative;
   width: var(--moon-w);
   aspect-ratio: 1;
+  /* The night it stands in: before its light comes it is this (read by useMoonRise) */
+  color: var(--night-painted);
 }
 
-/* As large beside the moon as they are in the sky when one looks at it closely, and gone before the picture ends */
+/* The clouds of the page have their light from the moon: as much as it has (--moon-lit, useMoonRise) */
 .dk-moon-sky__clouds {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  opacity: var(--moon-lit, 0);
+}
+
+/* As large beside the moon as they are in the sky when one looks at it closely, and gone before the picture ends.
+   Where words stand over the moon, a section has the clouds and the light in them darker there: --hush, how much of them is left (1: all), --hush-up, how far over the moon's middle
+   the words' middle is, --hush-w and --hush-h, how far it reaches to the sides and up and down */
+.dk-moon-sky__painting {
   position: absolute;
   inset: 0;
   --painting-w: calc(var(--moon-w) * 5.3);
   --painting-mask:
     linear-gradient(90deg, transparent 3%, #000 34%, #000 66%, transparent 97%),
-    linear-gradient(transparent 16%, rgb(0 0 0 / 0.3) 30%, #000 46%, #000 66%, transparent 97%);
+    linear-gradient(transparent 16%, rgb(0 0 0 / 0.3) 30%, #000 46%, #000 66%, transparent 97%),
+    radial-gradient(var(--hush-w, 1px) var(--hush-h, 1px) at var(--focus-x, 50%) calc(var(--focus-y, 50%) - var(--hush-up, 0px)), rgb(0 0 0 / var(--hush, 1)) 40%, #000);
 }
 
 /* Well past the moon; on a phone as far as the screen goes */
@@ -28,6 +41,10 @@
   width: calc(100% - 2 * var(--side));
   height: calc(100% + var(--moon-w) * (var(--light-up, 1.2) + var(--light-down, 1.2)));
   pointer-events: none;
+}
+
+.dk-moon-sky--bank .dk-moon-sky__light {
+  mask-image: radial-gradient(var(--hush-w, 1px) var(--hush-h, 1px) at 50% calc(50% - var(--hush-up, 0px)), rgb(0 0 0 / var(--hush, 1)) 40%, #000);
 }
 
 /* ---------- What lies before it: as wide as the screen, its highest point a little under the moon ---------- */
@@ -99,6 +116,11 @@
   opacity: 1;
 }
 
+.dk-moon-sky[data-state='plain'][data-come] .dk-moon-sky__clouds {
+  opacity: 1;
+  transition: opacity var(--dur-settle) var(--ease-calm);
+}
+
 /* Its foot goes down into the bank of cloud */
 .dk-moon-sky--bank[data-state='plain'] .dk-moon-sky__still {
   mask-image: linear-gradient(#000 58%, transparent 84%);
@@ -109,20 +131,9 @@
 }
 
 @media (scripting: none) {
+  .dk-moon-sky__clouds,
   .dk-moon-sky__still,
   .dk-moon-sky::before {
-    opacity: 1;
-  }
-}
-
-/* Reduced motion: the moon stands there, and its light comes up */
-@media (prefers-reduced-motion: reduce) {
-  .dk-moon-sky__light {
-    opacity: 0;
-    transition: opacity var(--dur-settle) var(--ease-calm);
-  }
-
-  .dk-moon-sky[data-come] .dk-moon-sky__light {
     opacity: 1;
   }
 }
