@@ -19,22 +19,23 @@ import './lamp-voice.css';
  * that one sees it being lit.
  *
  * quote:  { text, name, accent?, size? } (Quote)
+ * children: the words as the parent sets them, in place of a quote; they come to their light by themselves, in no dusk, so the lamp is lit as the first of them comes into view
  * emblem: a brush emblem's name (Emblem) or a small painting's (BurningLamp)
  */
-export function LampVoice({ quote, emblem, className }) {
+export function LampVoice({ quote, emblem, className, children }) {
   const voice = useRef(null);
   const words = useRef(null);
   const burns = emblem in PAINTED_ICONS;
   // Lit once, on the way down: passed unseen, the lamp is simply lit (useArrival)
-  const { arrived, mark } = useArrival(burns ? words : voice, 0.5);
+  const { arrived, mark } = useArrival(burns ? words : voice, children ? 0.1 : 0.5);
   const isNear = useNear(voice, arrived);
   const Diya = burns ? BurningLamp : Emblem;
   return (
     <div ref={voice} className={cx('lamp-voice', burns && 'lamp-voice--burns', arrived && 'is-lit', !isNear && 'is-away', className)} data-arrived={mark}>
       <Lamplight lit={arrived} blend={burns ? 'add' : undefined} />
       {emblem && <Diya className="lamp-voice__diya" name={emblem} {...{ [burns ? 'lit' : 'drawn']: arrived }} />}
-      <div ref={words} className="lamp-voice__words">
-        <Quote quote={quote.text} name={quote.name} accent={quote.accent} size={quote.size ?? 'm'} align="center" />
+      <div ref={words} className={children ? undefined : 'lamp-voice__words'}>
+        {children ?? <Quote quote={quote.text} name={quote.name} accent={quote.accent} size={quote.size ?? 'm'} align="center" />}
       </div>
     </div>
   );

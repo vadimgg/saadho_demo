@@ -1,0 +1,40 @@
+/* The declaration under the moon (VoiceVow.jsx) */
+.voice-vow {
+  display: grid;
+  gap: calc(var(--section-head-gap) * 1.25);
+  /* From the moon to the first word: on the dark foot of the mountains, and still on one screen with the moon */
+  margin-top: max(22vw, 300px);
+}
+
+.voice-vow__tongue {
+  display: grid;
+  gap: var(--section-text-gap);
+}
+
+.voice-vow__lead {
+  color: var(--section-ink-2);
+  text-wrap: balance;
+}
+
+.voice-vow__lead:lang(hi) {
+  font-family: var(--font-devanagari);
+  font-weight: var(--type-hindi-weight);
+  line-height: var(--type-hindi-line-lh);
+}
+
+.voice-vow__english {
+  max-width: 21em;
+  margin-inline: auto;
+}
+
+.voice-vow {
+  text-align: center;
+}
+
+/* On a phone the Hindi is the large one, and each phrase of the English keeps to its line */
+@media (max-width: 600px) {
+  .voice-vow__english {
+    font-size: var(--type-statement-m-size);
+    line-height: var(--type-statement-m-lh);
+  }
+}

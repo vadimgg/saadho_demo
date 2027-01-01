@@ -34,6 +34,18 @@
   object-fit: cover;
 }
 
+/* Spoken over the sheet, as large as a title */
+.dk-welcome__call--large {
+  max-width: 24em;
+  margin: 0 auto var(--section-head-gap);
+  text-align: center;
+}
+
+/* One piece where there is room for it; on a phone it breaks by itself, not in the sentence before */
+.dk-welcome__blessing {
+  display: inline-block;
+}
+
 /* ---------- The sheet (the look of related-sheet.css) ---------- */
 
 .dk-welcome__frame {

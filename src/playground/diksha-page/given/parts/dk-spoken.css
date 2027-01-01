@@ -1,0 +1,74 @@
+/* A sentence that is spoken, grown light from its beginning (DkSpoken.jsx). Around it may be set:
+     --dk-spoken-pace  how long the light is on its way through it (3s)
+     --dk-spoken-size  how large a large one is (a section's title) */
+@property --dk-spoken-reach {
+  syntax: '<percentage>';
+  inherits: false;
+  initial-value: 0%;
+}
+
+@property --dk-spoken-gold {
+  syntax: '<percentage>';
+  inherits: false;
+  initial-value: 100%;
+}
+
+.dk-spoken {
+  text-wrap: balance;
+}
+
+/* The letters are cut out of a light: gold where it has just come, and dim beyond it */
+.dk-spoken--grows {
+  --dk-spoken-ink: var(--section-ink);
+  --dk-spoken-dim: color-mix(in srgb, var(--dk-spoken-ink) 34%, transparent);
+  --dk-spoken-heart: color-mix(in srgb, var(--pigment-gold) var(--dk-spoken-gold), var(--dk-spoken-ink));
+  /* The light is drawn as far as this box goes: a letter that leans out at the side is in it too */
+  padding: 0.08em 0.1em;
+  margin-inline: -0.1em;
+  color: transparent;
+  background: radial-gradient(circle farthest-corner at 0% 0%, var(--dk-spoken-heart) calc(var(--dk-spoken-reach) - 50%), var(--dk-spoken-dim) var(--dk-spoken-reach));
+  background-clip: text;
+}
+
+.dk-spoken--grows.is-lit {
+  --dk-spoken-reach: 150%;
+  --dk-spoken-gold: 0%;
+  transition:
+    --dk-spoken-reach var(--dk-spoken-pace, 3s) var(--ease) var(--dk-spoken-wait, 0s),
+    --dk-spoken-gold 2.8s var(--ease-tone) calc(var(--dk-spoken-wait, 0s) + 0.7s);
+}
+
+.dk-spoken--gold {
+  --dk-spoken-ink: var(--section-accent);
+}
+
+.dk-spoken--large {
+  font: var(--font-title);
+  font-size: var(--dk-spoken-size, var(--type-title-size));
+  font-variation-settings: var(--serif-axes);
+  line-height: var(--type-statement-l-lh);
+  letter-spacing: var(--type-title-track);
+}
+
+/* Hindi: its own letters. What they have over and under them is part of the light too, or it would be cut off there */
+.dk-spoken:lang(hi) {
+  padding-block: 0.2em;
+  font-family: var(--font-devanagari);
+  line-height: var(--type-hindi-line-lh);
+  letter-spacing: 0;
+}
+
+/* Without script nothing comes to them: they stand in their own ink */
+@media (scripting: none) {
+  .dk-spoken--grows {
+    --dk-spoken-reach: 150%;
+    --dk-spoken-gold: 0%;
+  }
+}
+
+@media (forced-colors: active) {
+  .dk-spoken--grows {
+    color: CanvasText;
+    background: none;
+  }
+}

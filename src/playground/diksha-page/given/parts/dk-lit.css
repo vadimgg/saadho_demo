@@ -1,16 +1,4 @@
 /* The eight remembrances, each sentence grown light as one comes to it (DkLit.jsx) */
-@property --dk-lit-reach {
-  syntax: '<percentage>';
-  inherits: false;
-  initial-value: 0%;
-}
-
-@property --dk-lit-gold {
-  syntax: '<percentage>';
-  inherits: false;
-  initial-value: 100%;
-}
-
 .dk-lit {
   isolation: isolate;
   overflow: clip;
@@ -104,31 +92,16 @@
   list-style: none;
 }
 
-/* The letters are cut out of a light: gold where it has just come, and dim beyond it */
-.dk-lit__first {
-  --dk-lit-dim: color-mix(in srgb, var(--section-ink) 34%, transparent);
-  --dk-lit-heart: color-mix(in srgb, var(--pigment-gold) var(--dk-lit-gold), var(--section-ink));
-  --dk-lit-pace: 3s;
-  padding-block: 0.08em;
-  color: transparent;
-  background: radial-gradient(circle farthest-corner at 0% 0%, var(--dk-lit-heart) calc(var(--dk-lit-reach) - 50%), var(--dk-lit-dim) var(--dk-lit-reach));
-  background-clip: text;
-  text-wrap: balance;
-}
-
-.dk-lit__first.is-lit {
-  --dk-lit-reach: 150%;
-  --dk-lit-gold: 0%;
-  transition:
-    --dk-lit-reach var(--dk-lit-pace) var(--ease),
-    --dk-lit-gold 2.8s var(--ease-tone) 0.7s;
-}
-
 .dk-lit__rest {
   margin-top: calc(var(--section-text-gap) - 0.08em);
   max-width: 28em;
   color: var(--section-ink-2);
   text-wrap: pretty;
+}
+
+/* Larger sentences: each column wide enough for them to keep to two or three lines */
+.dk-lit--large .dk-lit__list {
+  max-width: 70rem;
 }
 
 @media (min-width: 761px) {
@@ -159,21 +132,9 @@
   }
 }
 
-/* Without script nothing comes to them: they stand in the section's ink, the photograph as it is */
+/* Without script nothing comes to it: the photograph is as it is */
 @media (scripting: none) {
-  .dk-lit__first {
-    --dk-lit-reach: 150%;
-    --dk-lit-gold: 0%;
-  }
-
   .dk-lit__photo img {
     filter: none;
-  }
-}
-
-@media (forced-colors: active) {
-  .dk-lit__first {
-    color: CanvasText;
-    background: none;
   }
 }

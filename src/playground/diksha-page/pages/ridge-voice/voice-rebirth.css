@@ -1,0 +1,22 @@
+/* The rebirth, large (VoiceRebirth.jsx). Wider than the letter it ends: each line is one line where there is room */
+.voice-rebirth {
+  margin: 0 calc(50% - min(50vw - var(--gutter), 24rem));
+  text-align: center;
+}
+
+.voice-rebirth__lines {
+  display: grid;
+  gap: var(--line-gap);
+  margin: 0;
+}
+
+/* On a phone each but the last is still one line */
+@media (max-width: 600px) {
+  .voice-rebirth {
+    --dk-spoken-size: var(--type-statement-l-size);
+  }
+}
+
+.voice-rebirth__by {
+  margin-top: 30px;
+}

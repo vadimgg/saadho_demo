@@ -22,6 +22,15 @@
   text-wrap: balance;
 }
 
+/* What happens next: sentences a little longer than the facts */
+.dk-know--quiet .dk-know__facts p {
+  max-width: 19em;
+}
+
+.dk-know--quiet .dk-know__name {
+  color: var(--section-ink);
+}
+
 /* The link is in the section's own colour, on the night too */
 .dk-know__more {
   --clay-600: var(--section-accent);

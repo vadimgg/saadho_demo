@@ -14,9 +14,8 @@ The five: `line`, `moon`, `vow`, `home`, `hand`; each one's idea is its `notes` 
        export const theme = 'dusk';       // unless the address asks for another (?theme=)
        export const marks = 'leaf-gold';  // the set Ornament draws with; left out: the brush's own
 
-A variation of a design may take that design's page and give it other pictures (`pages/ridge-painted/`: `RidgePage` from `ridge`, its own `pictures.js`).
-One that changes more than pictures has its own composition and takes the rest of that design's parts (`pages/ridge-crown/`: the moon in the morning sky, and a last dawn of its own).
 A variation of a design may take that design's page and give it other pictures (`pages/ridge-painted/`: `RidgePage` from `ridge`, its own `pictures.js`), or take its parts and grounds and compose anew (`pages/ridge-day/`).
+One that changes more than pictures has its own composition and takes the rest of that design's parts (`pages/ridge-crown/`: the moon in the morning sky, and a last dawn of its own).
 
 `RidgePage` takes `polished` (default false): eight repairs of the walk's findings, on `<main class="ridge--polished">`. `pages/ridge/polished.css` says at its top which class or prop of a part is which, so that a page of its own can take some of them
 (`DkKnow` `top`, `DkInitiation` `clear`, `DkClosing` `bySense`, `RidgeHero` `goldLine`; their defaults change nothing for any other version).
@@ -59,6 +58,9 @@ The fourth round's four designs (`ridge`, `dawn`, `gold`, `lamp`, first versions
 | --- | --- |
 | `DkGaze` | `words` (guru), `request`, `photo` (`{ …, eyes: { x, y }, face }`: the place of his eyes and how wide his face is), `side` `start`\|`end`, `top`, `bottom` `night`\|`straight`, `sign`. One screen high, he is there from the start: nothing opens, no script follows the scroll. Face 17vw at 62vw / 38svh, the words 28rem; on a phone he is above |
 | `DkLit` | `words` (remember), `photo` or none, `form` `band` (full width at the top, straight upper edge) \| `middle` (54vw in the night, `mix-blend-mode: lighten`, no edge), `surface` `night`\|`deep` (deepens to the darkest place, `--dk-night-deep` 34% black)\|`sand`\|`paper`. Each sentence grows gold as one comes to it |
+
+`ridge-voice` sets what is spoken large. Its means are in the parts, each left out by default: `DkSpoken` (a sentence that grows light, gold first; several in turn: `useSpoken`), `DkMoon` `titleSize`, `children`
+(the declaration as the page sets it), `DkWelcome` `isCallLarge`, `DkPrayer` `form="row"`, `DkGaze` `isLeadSpoken`, `DkLit` `size="large"`, `DkInitiation` `voice`, `RidgeHero` `goldLine="large"`.
 
 `given/pictures.js` has the pictures of these four pages by name (`pictureOf`), the place of his eyes (`GAZE`) and the pillar (`PILLAR`).
 
