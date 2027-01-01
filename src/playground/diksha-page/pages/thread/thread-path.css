@@ -1,0 +1,88 @@
+/* The three steps, each beside its winding round the tree (ThreadPath.jsx) */
+.thread-path {
+  --tree-w: 380px;
+  --step-room: clamp(440px, 64svh, 600px);
+  position: relative;
+  background-color: var(--paper-2);
+  color: var(--ink);
+}
+
+/* The tree and the words are one: near to each other, in the middle of the page */
+.thread-path__inner {
+  position: relative;
+  display: grid;
+  grid-template-columns: var(--tree-w) minmax(0, 30rem);
+  column-gap: clamp(20px, 3.4vw, 48px);
+  justify-content: center;
+  padding-inline: var(--gutter);
+}
+
+/* It fills its column of the grid, from the section's top to its foot */
+.thread-path__inner > .thread-tree {
+  grid-column: 1;
+}
+
+.thread-path__words {
+  grid-column: 2;
+  padding-top: var(--section-y);
+}
+
+.thread-path__intro {
+  margin-top: var(--section-title-gap);
+  color: var(--ink-2);
+  text-wrap: pretty;
+}
+
+.thread-path__steps {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.thread-path__step {
+  display: grid;
+  align-items: center;
+  min-height: var(--step-room);
+}
+
+/* Under the last the loose end hangs, and the tree runs out */
+.thread-path__step:last-child {
+  margin-bottom: 200px;
+}
+
+.thread-path__label {
+  margin-bottom: var(--section-eyebrow-gap);
+  color: var(--clay-600);
+}
+
+.thread-path__text {
+  margin-top: var(--section-text-gap);
+  color: var(--ink-2);
+  text-wrap: pretty;
+}
+
+.thread-path__link {
+  margin-top: var(--section-text-gap);
+}
+
+@media (width < 800px) {
+  .thread-path {
+    --tree-w: 210px;
+    --step-room: clamp(400px, 60svh, 480px);
+  }
+
+  .thread-path__inner {
+    display: block;
+  }
+
+  .thread-path .thread-tree {
+    /* Half of it is off the screen: one sees the side the light falls on */
+    left: -96px;
+    top: var(--tree-top, 0);
+    --thread-breadth: 15;
+  }
+
+  .thread-path__steps {
+    padding-left: 96px;
+  }
+}
