@@ -27,7 +27,7 @@ export function SeenGaze({ guru, request }) {
       <div ref={room} className="seen-gaze__room" data-nav="dark" style={PLACE}>
         <div ref={stage} className="seen-gaze__stage" data-here={isHere || undefined}>
           <img className="seen-gaze__photo" src={photo.src} alt={photo.alt} width={photo.width} height={photo.height} loading="lazy" decoding="async" />
-          <div className="seen-gaze__glare" />
+          <div className="seen-gaze__first-light" />
           <div className="seen-gaze__sides" />
           <div className="seen-gaze__night seen-gaze__night--over" />
           <div className="seen-gaze__night seen-gaze__night--under" />
