@@ -93,6 +93,11 @@
   margin-block: var(--section-item-gap) calc(var(--shrine-fade) + var(--section-text-gap));
 }
 
+/* `clear`: the light begins further from the last paragraph */
+.prose-shrine--clear .prose-shrine__painting--above-lamp {
+  margin-top: calc(var(--section-item-gap) * 2);
+}
+
 /* The diya and its light belong with his words. */
 .prose-shrine__voice {
   max-width: var(--letter-w);

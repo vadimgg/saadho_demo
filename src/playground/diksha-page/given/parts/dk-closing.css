@@ -1,0 +1,16 @@
+/* The last words (DkClosing.jsx), broken where their sense does: the line may be as wide as its longest phrase, and no two phrases fit in it */
+.dk-closing--by-sense .closing-call__text {
+  max-width: 30ch;
+}
+
+/* On a phone the longest of them don't fit in one line: each begins a line of its own, and breaks in its middle */
+.dk-closing__phrase {
+  display: block;
+  text-wrap: balance;
+}
+
+@media (min-width: 760px) {
+  .dk-closing__phrase {
+    white-space: nowrap;
+  }
+}

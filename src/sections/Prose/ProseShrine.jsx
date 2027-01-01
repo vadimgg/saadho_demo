@@ -16,14 +16,15 @@ import './prose-shrine.css';
  * his words burns (LampVoice), the painting fades into the dark before the flame.
  * `scene`: a painting that does more than come up, in the place of the backdrop's, with its own room (its component's).
  * Without either it is the letter alone. `wide`: our words run on his wider measure.
+ * `clear`: the painting keeps twice the room from our last words (32px more), so that its light does not begin in them.
  */
-export function ProseShrine({ id, eyebrow, title, titleEm, titleSize, body, wide, quote, emblem, backdrop, scene, iconSize }) {
+export function ProseShrine({ id, eyebrow, title, titleEm, titleSize, body, wide, clear, quote, emblem, backdrop, scene, iconSize }) {
   return (
     <Section
       id={id}
       surface="night"
       column={false}
-      className={cx('prose-shrine', wide && 'prose-shrine--wide', (scene || backdrop) && 'prose-shrine--painted')}
+      className={cx('prose-shrine', wide && 'prose-shrine--wide', clear && 'prose-shrine--clear', (scene || backdrop) && 'prose-shrine--painted')}
       style={{ '--night-painted': backdrop?.night, '--diya-scale': PAINTED_SIZES[iconSize] }}
     >
       <SectionHead

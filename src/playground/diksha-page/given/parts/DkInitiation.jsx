@@ -21,9 +21,10 @@ const unsigned = (by) => by.replace(/^[–—-]\s*/, '');
  * foot:     'clay' only: a painting laid along the section's foot (Section's `foot`: { src, width, height, focus })
  * from:     'shrine' only: how its ground begins at the top. left out: the shrine's own dark, as it always was; 'night': the page's night, --night-painted, so that a night before it meets it with no edge; 'deep': the
  *           darkest place of the page (DkLit `surface="deep"`: --night-painted with --dk-night-deep black, 34%), which the painting lifts back into the night
+ * clear:    'shrine' only: the painting keeps twice the room from the fourth paragraph (ProseShrine `clear`); left out, as it was
  * rebirth:  false leaves the rebirth out, for a design that sets it itself: what is left is the heading and the four paragraphs
  */
-export function DkInitiation({ words, form = 'shrine', painting, scene, surface = 'sand', foot, from, rebirth = true }) {
+export function DkInitiation({ words, form = 'shrine', painting, scene, surface = 'sand', foot, from, rebirth = true, clear = false }) {
   const { heading, paragraphs, rebirth: said } = words;
   if (form === 'clay') {
     return (
@@ -51,6 +52,7 @@ export function DkInitiation({ words, form = 'shrine', painting, scene, surface 
       id="initiation"
       title={heading}
       wide
+      clear={clear}
       backdrop={painting}
       scene={scene}
       body={paragraphs}
