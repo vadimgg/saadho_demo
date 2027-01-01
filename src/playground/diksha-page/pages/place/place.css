@@ -1,0 +1,23 @@
+/* What the parts of this page share (Place.jsx) */
+.place-page {
+  /* The one night of the page, darker than any other on the site: the ground its painting is painted on */
+  --place-night: #0b0212;
+}
+
+/* "Important to Know" lies on the way from that night back into the violet: the ground is drawn here, and the section's own (the bark) is left out */
+.place-know {
+  background: linear-gradient(var(--place-night), var(--bark));
+}
+
+.place-know > * {
+  --bark: transparent;
+}
+
+/* The sand after the night warms, as one goes down it, into the dawn's paper of the section after it: one ground, and no line between the two */
+.place-remember {
+  background: linear-gradient(var(--paper-2) 25%, var(--paper-dawn));
+}
+
+.place-remember > * {
+  --paper-2: transparent;
+}
