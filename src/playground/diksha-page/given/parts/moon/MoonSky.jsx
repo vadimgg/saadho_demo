@@ -1,6 +1,7 @@
 import { useRef } from 'react';
 import { cx } from '#lib/cx.js';
 import { useArrival } from '#lib/hooks.js';
+import { PaintedImage } from '../../PaintedImage.jsx';
 import { NightPainting } from '#sections/parts/NightPainting.jsx';
 import { MOON_FACE } from './pictures.js';
 import { useMoonRise } from './useMoonRise.js';
@@ -12,7 +13,7 @@ import './moon-sky.css';
  *
  * sky:   one of pictures.js SKIES, or skyWith(a picture of clouds). The same object each time
  * sizes: how wide the picture of the moon is drawn, for the browser to choose by: 1.064 times the moon
- * range: a picture that lies before the moon as wide as the screen and takes its light, `{ src, width, height, peak }`: no sky over it (transparent), `peak` how far down it its
+ * range: a picture that lies before the moon as wide as the screen and takes its light, `{ src, width, height, peak, srcSet?, narrow? }` (PaintedImage): no sky over it (transparent), `peak` how far down it its
  *        highest point is. The moon comes up from behind it
  * Decorative.
  */
@@ -35,8 +36,8 @@ export function MoonSky({ sky, sizes, range }) {
       <img ref={face} className="dk-moon-sky__still" {...MOON_FACE} sizes={sizes} alt="" loading="lazy" decoding="async" />
       {range && (
         <div className="dk-moon-sky__range" style={{ '--range-shape': range.height / range.width, '--range-peak': range.peak }}>
-          <img src={range.src} width={range.width} height={range.height} alt="" loading="lazy" decoding="async" />
-          <img className="dk-moon-sky__range-lit" src={range.src} width={range.width} height={range.height} alt="" loading="lazy" decoding="async" />
+          <PaintedImage picture={range} loading="lazy" decoding="async" />
+          <PaintedImage picture={range} className="dk-moon-sky__range-lit" loading="lazy" decoding="async" />
         </div>
       )}
     </div>
