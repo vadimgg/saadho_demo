@@ -1,0 +1,28 @@
+/* "What is Diksha?" (DkWhat.jsx): the vow's Hindi in the gold of the shrine */
+.dk-what__hindi {
+  color: var(--section-accent);
+}
+
+/* A sentence of the vow is set in the statement's size, and its Hindi needs its taller line */
+.dk-what__hindi--said {
+  line-height: var(--type-hindi-line-lh);
+}
+
+/* The vow sentence by sentence: each pair is a block of its own in the letter's run of paragraphs */
+.dk-what__pair {
+  display: grid;
+  gap: var(--section-text-gap);
+}
+
+.dk-what__pair + .dk-what__pair {
+  margin-top: var(--section-item-gap);
+}
+
+.dk-what__english {
+  color: var(--section-ink);
+}
+
+/* Where the run of paragraphs puts a gap after the vow, and the name stands a little apart */
+.dk-what__by {
+  margin-top: var(--section-item-gap);
+}
