@@ -1,0 +1,378 @@
+/*
+  The bow (BowPassage.jsx). Layers, one over another:
+    the stage   as high as the screen, and it stays: in it the world, one tall picture from his face down to the ground
+    the way     the words, going by with the page
+    the last    the sentence at his feet and the request: it comes to rest with the world, and stays
+    the rise    the next section's light, which comes up over them all
+
+  The way down takes --bow-way of scrolling. Over it the world goes down too, by all it is higher than the screen: at first with the words, at last
+  hardly at all. The nearer to the ground, the stiller. What one has left behind above goes dark; the ground has the last light.
+*/
+.bow-passage {
+  --bow-night: var(--night-painted);
+  /* How much scrolling the way down takes, the stillness at its end, and the rising */
+  --bow-way: 200svh;
+  --bow-still: 26svh;
+  --bow-rise: 72svh;
+  /* Where the sentence comes to rest */
+  --bow-rest: 42svh;
+  /* The photograph: how wide, and where it begins from the left */
+  --bow-photo-w: 78vw;
+  --bow-photo-x: 29vw;
+  --bow-photo-h: calc(var(--bow-photo-w) * 1.5);
+  /* The ground, and how far down from the photograph's foot its middle lies; and the world's own foot */
+  --bow-ground-w: 92vw;
+  --bow-ground-x: 17vw;
+  --bow-ground-shape: 16 / 9;
+  --bow-ground-y: 42svh;
+  --bow-below: 86svh;
+  --bow-world: calc(var(--bow-photo-h) + var(--bow-below));
+  /* How far the ground sinks as one rises from it */
+  --bow-sinks: calc(14svh * var(--motion));
+  --bow-left: max(var(--gutter), calc((100vw - var(--container)) / 2));
+  --bow-pace: cubic-bezier(0.32, 0.4, 0.55, 1);
+
+  position: relative;
+  isolation: isolate;
+  background: var(--bow-night);
+  color: var(--on-dark);
+  view-timeline: --bow-passage block;
+}
+
+/* ---------- The stage ---------- */
+.bow-passage__stage {
+  position: sticky;
+  top: 0;
+  z-index: -1;
+  height: 100svh;
+  overflow: clip;
+}
+
+.bow-passage__world {
+  position: absolute;
+  inset: 0 0 auto;
+  height: var(--bow-world);
+}
+
+.bow-passage__photo {
+  position: absolute;
+  top: 0;
+  left: var(--bow-photo-x);
+  width: var(--bow-photo-w);
+  height: var(--bow-photo-h);
+}
+
+.bow-passage__photo img {
+  width: 100%;
+  height: 100%;
+}
+
+/* As it was taken; the night lies over its left side, over the writing on the cloth behind him, and over its foot */
+.bow-passage__photo::after {
+  content: '';
+  position: absolute;
+  inset: 0 -1px -1px;
+  background:
+    linear-gradient(90deg, var(--bow-night) 2%, color-mix(in srgb, var(--bow-night) 84%, transparent) 17%, color-mix(in srgb, var(--bow-night) 30%, transparent) 30%, transparent 42%),
+    radial-gradient(ellipse 24% 12% at 15% 42%, var(--bow-night) 40%, color-mix(in srgb, var(--bow-night) 60%, transparent) 72%, transparent),
+    linear-gradient(transparent 80%, color-mix(in srgb, var(--bow-night) 30%, transparent) 91%, var(--bow-night));
+}
+
+.bow-passage__ground {
+  position: absolute;
+  top: calc(var(--bow-photo-h) + var(--bow-ground-y));
+  left: var(--bow-ground-x);
+  width: var(--bow-ground-w);
+  aspect-ratio: var(--bow-ground-shape);
+  translate: 0 -50%;
+}
+
+.bow-passage__ground img {
+  width: 100%;
+  height: 100%;
+}
+
+.bow-passage__wanted {
+  position: absolute;
+  top: 43%;
+  left: 45%;
+  width: 20em;
+  translate: -50% 0;
+  color: var(--on-dark-2);
+  text-align: center;
+  text-wrap: balance;
+}
+
+/* The dark that comes down after the reader, over what lies above */
+.bow-passage__above {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(var(--bow-night) 4%, color-mix(in srgb, var(--bow-night) 70%, transparent) 26%, color-mix(in srgb, var(--bow-night) 20%, transparent) 48%, transparent 62%);
+}
+
+/* The dark at the words' side, and at the foot of the screen: where one hasn't looked yet */
+.bow-passage__side {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg, color-mix(in srgb, var(--bow-night) 78%, transparent) 8%, color-mix(in srgb, var(--bow-night) 46%, transparent) 30%, transparent 48%),
+    linear-gradient(0deg, color-mix(in srgb, var(--bow-night) 80%, transparent), transparent 40%);
+}
+
+/* ---------- The way ---------- */
+.bow-passage__way {
+  position: relative;
+  height: calc(100svh + var(--bow-way));
+  margin-top: -100svh;
+}
+
+.bow-passage__words {
+  width: min(13em, 100vw - 2 * var(--gutter));
+  text-wrap: pretty;
+}
+
+.bow-passage__way .bow-passage__words {
+  position: absolute;
+  left: var(--bow-left);
+}
+
+.bow-passage__way .bow-passage__words--face {
+  top: 32svh;
+  display: grid;
+  gap: var(--section-title-gap);
+  width: min(25rem, 100vw - 2 * var(--gutter));
+}
+
+.bow-passage__words--heart {
+  top: 104svh;
+}
+
+.bow-passage__words--hand {
+  top: 153svh;
+}
+
+.bow-passage__words--face p,
+.bow-passage__words--heart,
+.bow-passage__words--hand {
+  text-wrap: balance;
+}
+
+.bow-passage__gold {
+  color: var(--ochre);
+}
+
+/* ---------- The last ---------- */
+.bow-passage__last {
+  position: absolute;
+  inset: calc(var(--bow-way) + var(--bow-rest)) auto 0 var(--bow-left);
+  pointer-events: none;
+}
+
+.bow-passage__words--feet {
+  position: sticky;
+  top: var(--bow-rest);
+  width: min(31rem, 100vw - 2 * var(--gutter));
+  pointer-events: auto;
+}
+
+.bow-passage__offer {
+  margin-top: var(--cta-gap-above);
+}
+
+/* The button comes once the sentence has been there for a moment, and stays */
+@media (scripting: enabled) {
+  .bow-passage__words--feet:not(.is-offered) .bow-passage__offer:not(:focus-within) {
+    opacity: 0;
+    translate: 0 calc(14px * var(--motion));
+  }
+
+  .bow-passage__offer {
+    transition:
+      opacity var(--dur-settle) var(--ease-tone) 900ms,
+      translate var(--dur-settle) var(--ease) 900ms;
+  }
+}
+
+/* ---------- The rise ---------- */
+/* One raises one's head: the light of the next section comes up over the ground, from its middle first, and the ground sinks away */
+.bow-passage__rise {
+  position: relative;
+  height: var(--bow-rise);
+  margin-top: var(--bow-still);
+  pointer-events: none;
+}
+
+.bow-passage__rise::before {
+  content: '';
+  position: absolute;
+  inset: -12svh 0 0;
+  background:
+    linear-gradient(transparent 52%, var(--paper-2) 97%),
+    radial-gradient(
+      ellipse 240% 100% at 56% 100% in oklab,
+      var(--paper-2) 22%,
+      color-mix(in oklab, var(--paper-2), var(--pigment-apricot) 30%) 42%,
+      color-mix(in srgb, color-mix(in oklab, var(--pigment-apricot), var(--pigment-ember) 30%) 58%, transparent) 64%,
+      color-mix(in srgb, var(--pigment-ember) 18%, transparent) 83%,
+      transparent
+    );
+}
+
+/* ---------- What the scroll drives ---------- */
+@keyframes bow-down {
+  from {
+    transform: translateY(0);
+  }
+
+  to {
+    transform: translateY(calc(100svh - var(--bow-world)));
+  }
+}
+
+/* …not before he has passed out of his own light */
+@keyframes bow-darkens {
+  from,
+  38% {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+/* The words at his feet are gone before the light lies over all of it */
+@keyframes bow-dissolves {
+  32% {
+    opacity: 1;
+  }
+
+  66%,
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes bow-sinks {
+  to {
+    translate: 0 var(--bow-sinks);
+  }
+}
+
+.bow-passage__world {
+  animation:
+    bow-down 1s var(--bow-pace) calc(var(--bow-at, 0) * -1s) both paused,
+    bow-sinks 1s linear calc(var(--bow-risen, 0) * -1s) both paused;
+}
+
+.bow-passage__above {
+  animation: bow-darkens 1s linear calc(var(--bow-at, 0) * -1s) both paused;
+}
+
+.bow-passage__words--feet > * {
+  animation: bow-dissolves 1s linear calc(var(--bow-risen, 0) * -1s) both paused;
+}
+
+/* Come to with the keyboard from below: the request is there over the light */
+.bow-passage__last:has(:focus-visible) {
+  z-index: 1;
+}
+
+.bow-passage__offer:has(:focus-visible) {
+  animation: none;
+}
+
+@supports (animation-timeline: view()) {
+  .bow-passage__world,
+  .bow-passage__above,
+  .bow-passage__words--feet > * {
+    animation-delay: 0s;
+    animation-duration: auto;
+    animation-play-state: running;
+    animation-timeline: --bow-passage;
+    animation-range: contain 0% contain var(--bow-way);
+  }
+
+  .bow-passage__world {
+    animation-range:
+      contain 0% contain var(--bow-way),
+      contain calc(var(--bow-way) + var(--bow-still)) contain 100%;
+  }
+
+  .bow-passage__words--feet > * {
+    animation-range: contain calc(var(--bow-way) + var(--bow-still)) contain 100%;
+  }
+}
+
+/* ---------- On a phone: one thumb's way down ---------- */
+/* He fills the screen from edge to edge. Each group of words lies on a dark of its own, and at the end the sentence lies under the ground at his feet */
+@media (max-width: 52rem) {
+  .bow-passage {
+    --bow-way: 215svh;
+    --bow-rest: 54svh;
+    --bow-photo-w: max(104svh, 130vw);
+    --bow-photo-x: calc(50vw - var(--bow-photo-w) * 0.5);
+    --bow-ground-w: 124vw;
+    --bow-ground-x: -12vw;
+    --bow-ground-shape: 1;
+    --bow-ground-y: 50svh;
+    --bow-below: 122svh;
+    --bow-sinks: calc(5svh * var(--motion));
+  }
+
+  .bow-passage__photo::after {
+    background: linear-gradient(transparent 80%, color-mix(in srgb, var(--bow-night) 30%, transparent) 91%, var(--bow-night));
+  }
+
+  .bow-passage__above {
+    background: linear-gradient(var(--bow-night), color-mix(in srgb, var(--bow-night) 50%, transparent) 10%, transparent 22%);
+  }
+
+  .bow-passage__side {
+    background: linear-gradient(0deg, var(--bow-night), color-mix(in srgb, var(--bow-night) 62%, transparent) 26%, transparent 50%);
+  }
+
+  .bow-passage__way .bow-passage__words::before {
+    content: '';
+    position: absolute;
+    inset: -8rem calc(-1 * var(--gutter)) -5rem;
+    z-index: -1;
+    background: linear-gradient(transparent, color-mix(in srgb, var(--bow-night) 74%, transparent) 42% 70%, transparent);
+  }
+
+  .bow-passage__way .bow-passage__words {
+    width: calc(100vw - 2 * var(--gutter));
+  }
+
+  .bow-passage__way .bow-passage__words--face {
+    top: 64svh;
+  }
+
+  .bow-passage__words--heart {
+    top: 103svh;
+  }
+
+  .bow-passage__words--hand {
+    top: 150svh;
+  }
+
+  .bow-passage__wanted {
+    top: 38.5%;
+    left: 49%;
+    width: 14em;
+  }
+}
+
+/* Reduced motion: the picture goes by with the page and the words, as any picture does; neither it nor the ground moves by itself. The light still changes */
+@media (prefers-reduced-motion: reduce) {
+  .bow-passage {
+    --bow-way: calc(var(--bow-world) - 100svh);
+    --bow-pace: linear;
+  }
+
+  @media (max-width: 52rem) {
+    .bow-passage__words--hand {
+      top: 170svh;
+    }
+  }
+}

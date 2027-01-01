@@ -1,0 +1,159 @@
+/* The mark of ash (MarkRebirth.jsx). Its measures are shares of its own width, --mark-wide, and come from ashPainter.js */
+
+.mark-rebirth {
+  /* How long the mark stays before one while it is laid: what one scrolls for the strokes */
+  --mark-stay: 115svh;
+  /* Never so wide that the whole of it, with its first line and the name, doesn't fit between the header and the foot of the screen */
+  --mark-wide: min(60vw, 100vw - 540px, 1120px, (100svh - var(--nav-h) - 200px) / var(--mark-tall));
+  /* How much thicker the strokes are than they are drawn (ashPainter.js) */
+  --mark-thick: 1;
+  /* From a stroke's end to its word */
+  --mark-beside: 28px;
+  position: relative;
+  min-height: calc(100svh + var(--mark-stay));
+  background: var(--bark);
+  color: var(--on-dark);
+}
+
+.mark-rebirth__stage {
+  position: sticky;
+  top: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100svh;
+  padding-block: var(--nav-h) 40px;
+  overflow: clip;
+  text-align: center;
+}
+
+.mark-rebirth__lead {
+  margin-bottom: clamp(20px, 4.4svh, 44px);
+}
+
+.mark-rebirth__mark {
+  position: relative;
+  width: var(--mark-wide);
+}
+
+.mark-rebirth__mark canvas,
+.mark-rebirth__plain {
+  display: block;
+  width: 100%;
+  height: calc(var(--mark-tall) * var(--mark-thick) * var(--mark-wide));
+}
+
+/* Until the canvas is there, and where there is none, the plain strokes stand for it; only the last is ever seen */
+.mark-rebirth__plain {
+  position: absolute;
+  inset: 0;
+  display: none;
+}
+
+.mark-rebirth__plain .mark-ash {
+  position: absolute;
+  inset-inline: 0;
+  top: calc(var(--i) * var(--mark-pitch) * var(--mark-thick) * var(--mark-wide));
+  height: calc(3 / 14 * var(--mark-thick) * var(--mark-wide));
+}
+
+.mark-rebirth__point {
+  position: absolute;
+  left: calc(var(--mark-point-x) * 100%);
+  top: calc(var(--mark-point-y) * var(--mark-thick) * var(--mark-wide));
+  width: calc(0.026 * var(--mark-wide));
+  height: calc(0.041 * var(--mark-wide));
+  translate: -50% -50%;
+  border-radius: 50%;
+  background: var(--ochre);
+}
+
+.mark-rebirth[data-arrived='still']:not(.is-drawn) .mark-rebirth__plain {
+  display: block;
+}
+
+/* The words beside it: each line's two halves at the two ends of its own stroke, where the bow is highest */
+.mark-rebirth__line {
+  position: absolute;
+  top: calc((var(--i) * var(--mark-pitch) + 0.058) * var(--mark-wide));
+  left: 50%;
+  display: grid;
+  --mark-side: calc((100vw - 2 * var(--gutter) - var(--mark-wide)) / 2);
+  grid-template-columns: calc(var(--mark-side) + var(--from) * var(--mark-wide) - var(--mark-beside)) 1fr calc(var(--mark-side) + (1 - var(--to)) * var(--mark-wide) - var(--mark-beside));
+  align-items: center;
+  width: calc(100vw - 2 * var(--gutter));
+  translate: -50% -50%;
+}
+
+.mark-rebirth__from {
+  grid-column: 1;
+  text-align: right;
+}
+
+.mark-rebirth__to {
+  grid-column: 3;
+  text-align: left;
+}
+
+.mark-rebirth__from,
+.mark-rebirth__to {
+  opacity: 0;
+  text-wrap: balance;
+  transition: opacity 1.4s var(--ease-calm);
+}
+
+.mark-rebirth :is(.mark-rebirth__from, .mark-rebirth__to).is-come {
+  opacity: 1;
+}
+
+.mark-rebirth__by {
+  margin-top: 22px;
+  color: var(--ochre);
+  opacity: 0;
+  transition: opacity 1.6s var(--ease-calm) 0.7s;
+}
+
+.mark-rebirth.is-given .mark-rebirth__by {
+  opacity: 1;
+}
+
+/* Where there is no room beside it: the mark as wide as the screen, running out of it a little, and its three lines under it */
+@media (max-width: 67.99rem) {
+  .mark-rebirth {
+    --mark-thick: 1.34;
+    --mark-wide: min(106vw, 46rem, (100svh - var(--nav-h) - 330px) / var(--mark-tall) / var(--mark-thick));
+    --mark-stay: 100svh;
+  }
+
+  .mark-rebirth__lines {
+    display: grid;
+    gap: 10px;
+    width: min(100vw - 2 * var(--gutter), 34rem);
+    margin: clamp(20px, 4svh, 36px) auto 0;
+    margin-left: 50%;
+    translate: -50% 0;
+  }
+
+  .mark-rebirth__line {
+    position: static;
+    display: block;
+    width: auto;
+    translate: none;
+    text-wrap: balance;
+  }
+}
+
+@media (scripting: none) {
+  .mark-rebirth {
+    min-height: 0;
+  }
+
+  .mark-rebirth__plain {
+    display: block;
+  }
+
+  .mark-rebirth :is(.mark-rebirth__from, .mark-rebirth__to, .mark-rebirth__by) {
+    opacity: 1;
+  }
+}
