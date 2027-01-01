@@ -1,0 +1,5 @@
+/* What the parts of this page share (Place.jsx) */
+.place-page {
+  /* The one night of the page, darker than any other on the site: the ground its painting is painted on */
+  --place-night: #0b0212;
+}

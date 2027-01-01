@@ -1,0 +1,191 @@
+/* The place kept for you: one painting that stays while one scrolls (PlaceGather.jsx).
+
+   The painting's own measure is `--u`, one of its pixels: he sits in the middle of it, the others' seats end 500 of them under its top, and everything
+   laid over it is placed by them, on every screen. It stands on the foot of the screen, over the room for the button, and grows with what the words above
+   it leave free, so they stand in the dark and never on his light. */
+
+.place-gather {
+  --u: min((100svh - 340px) / 361, 100vw / 760);
+  --painting-w: 940;
+  --painting-h: 610;
+  --seats: 500;
+  --ask-room: 7rem;
+  /* How far one scrolls from one sentence to the next */
+  --step: 78svh;
+  /* Nothing but night, before he is seen */
+  --pause: 20svh;
+  position: relative;
+  height: calc(var(--pause) + 100svh + var(--step) * 2 + 70svh);
+  padding-top: var(--pause);
+  background: var(--place-night);
+  color: var(--on-dark);
+}
+
+.place-gather__mark {
+  position: absolute;
+  top: calc(var(--pause) + 50svh + var(--i) * var(--step));
+}
+
+/* His light begins while he is still coming up */
+.place-gather__mark:first-of-type {
+  top: calc(var(--pause) + 12svh);
+}
+
+.place-gather__stage {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  overflow: clip;
+  isolation: isolate;
+}
+
+/* ---------- The painting, and the dark over it ---------- */
+
+.place-gather__painting {
+  position: absolute;
+  z-index: -1;
+  left: 50%;
+  bottom: calc(var(--ask-room) - (var(--painting-h) - var(--seats)) * var(--u));
+  width: calc(var(--painting-w) * var(--u));
+  height: calc(var(--painting-h) * var(--u));
+  translate: -50% 0;
+  opacity: 0;
+  transition: opacity calc(var(--dur-settle) * 2.5) var(--ease-calm);
+}
+
+.place-gather__painting img {
+  position: absolute;
+}
+
+.place-gather :is(.place-gather__all, .place-gather__two, .place-gather__alone) {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* The nearest are seen first, and the rest only after them */
+.place-gather__alone {
+  transition: opacity calc(var(--dur-settle) * 3) var(--ease-tone);
+}
+
+.place-gather__two {
+  transition: opacity calc(var(--dur-settle) * 3.5) var(--ease-tone) calc(var(--dur-settle) * 1.6);
+}
+
+/* A piece of it, 360 by 210, that reaches 180 to either side of him */
+.place-gather__light {
+  left: calc((var(--painting-w) / 2 - 180) * var(--u));
+  top: calc(335 * var(--u));
+  width: calc(360 * var(--u));
+  height: calc(210 * var(--u));
+  opacity: 0;
+  transition: opacity calc(var(--dur-settle) * 4) var(--ease-tone) calc(var(--dur-settle) * 0.5);
+}
+
+.place-gather:not([data-lit='0']) .place-gather__painting,
+.place-gather[data-lit='3'] .place-gather__light {
+  opacity: 1;
+}
+
+.place-gather:is([data-lit='2'], [data-lit='3']) :is(.place-gather__alone, .place-gather__two) {
+  opacity: 0;
+}
+
+/* ---------- The words ---------- */
+
+.place-gather__words {
+  padding-top: calc(var(--nav-h) + clamp(0.5rem, 3.4svh, 3rem));
+  text-align: center;
+  text-wrap: balance;
+}
+
+/* All three stand in one place, and one of them is seen: as one goes, the next comes */
+.place-gather__says {
+  display: grid;
+  justify-items: center;
+  margin-top: var(--section-title-gap);
+}
+
+.place-gather__say {
+  grid-area: 1 / 1;
+  max-width: 29em;
+  text-wrap: balance;
+  color: var(--on-dark);
+  opacity: 0;
+  transition: opacity var(--dur-slow) var(--ease-tone);
+}
+
+.place-gather__say--gold {
+  color: var(--ochre);
+}
+
+.place-gather__say.is-now {
+  opacity: 1;
+  transition: opacity var(--dur-settle) var(--ease-tone) calc(var(--dur-slow) * 0.8);
+}
+
+.place-gather__ask {
+  position: absolute;
+  inset: auto 0 calc(var(--ask-room) * 0.26);
+  display: flex;
+  justify-content: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--dur-slow) var(--ease-tone);
+}
+
+/* It comes once the light has begun to lie there */
+.place-gather__ask.is-now {
+  opacity: 1;
+  pointer-events: auto;
+  transition: opacity var(--dur-settle) var(--ease-tone) calc(var(--dur-settle) * 1.5);
+}
+
+.place-gather__ask:focus-within {
+  opacity: 1;
+}
+
+/* ---------- A screen higher than wide: its own painting, closer ---------- */
+
+@media (max-aspect-ratio: 4/5) {
+  .place-gather {
+    --u: min((100svh - 300px) / 424, 100vw / 300);
+    --painting-w: 400;
+    --ask-room: 6.5rem;
+  }
+
+  /* Where the screen is wider than it (a tablet), it goes out into the night at its sides */
+  .place-gather__painting {
+    mask-image: linear-gradient(to right, transparent, #000 12% 88%, transparent);
+  }
+}
+
+/* Without script: all of it lit, and its words one under another */
+@media (scripting: none) {
+  .place-gather {
+    height: auto;
+    padding-top: 0;
+  }
+
+  .place-gather__stage {
+    position: relative;
+    height: auto;
+    padding-bottom: calc((var(--seats) - 180) * var(--u) + var(--ask-room));
+  }
+
+  .place-gather :is(.place-gather__alone, .place-gather__two) {
+    display: none;
+  }
+
+  .place-gather__says {
+    gap: var(--section-text-gap);
+  }
+
+  .place-gather__say {
+    grid-area: auto;
+  }
+
+  .place-gather :is(.place-gather__painting, .place-gather__light, .place-gather__say, .place-gather__ask) {
+    opacity: 1;
+  }
+}
