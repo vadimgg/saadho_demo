@@ -10,6 +10,12 @@ export default {
     vow: 'The declaration',
     home: 'The lamp in the hall',
     hand: 'What falls from the hand',
+    beside: 'Beside you',
+    place: 'The place kept for you',
+    thread: 'The thread',
+    mark: 'The mark of ash',
+    seen: 'He sees you',
+    bow: 'The bow',
   },
   notes: {
     line: 'The gold line of the Mahashivratri page leads through the three steps, with photographs left and right, and stops. After an open night with only a few words in it, a second line rises to meet you from the other side. Watch the light at the end of the line go down with you as you scroll and stay behind where the steps end; past the button, wait a moment, and the other line comes up by itself.',
