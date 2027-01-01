@@ -1,0 +1,65 @@
+/*
+  The three nights the third round's pages may wear (their `export const theme = 'earth'`, and `import '../../given/nights.css'`): made as `dusk` and
+  `nightfall` are (src/styles/theme.css), so a theme only sets the palette; paper, gold and the red button stay. Nothing of it is in src/styles/ until one is picked.
+
+  earth   the brown of turned soil: "prepare the ground within" (beside)
+  ember   the brown of earth after a fire (mark)
+  grove   deep green, under trees (seen)
+*/
+
+:root[data-theme='earth'] {
+  --paper: var(--paper-painted);
+  --paper-2: #f8e4cb;
+  --paper-3: #f0d6b8;
+  --paper-sheet: #fff8ef;
+  --surface: #fffaf3;
+  --bark: #33201a;
+  --bark-2: #432c23;
+  --night-painted: #271407;
+  --ochre: #e3a548;
+  --ochre-soft: #f4ddb0;
+  --on-dark: #f7efe9;
+  --on-dark-2: #cdb9a6;
+  --line: #eedccc;
+  --line-strong: #d9c0ab;
+  --glass-milky: #fff8ee;
+  --glass-smoky: #1b100b;
+}
+
+:root[data-theme='ember'] {
+  --paper: var(--paper-painted);
+  --paper-2: #f6e5cb;
+  --paper-3: #ecd6b8;
+  --paper-sheet: #fff8ea;
+  --surface: #fffbf1;
+  --bark: #2c1e15;
+  --bark-2: #3b2a1f;
+  --night-painted: #22150c;
+  --ochre: #e0a244;
+  --ochre-soft: #f4ddb0;
+  --on-dark: #f6eee3;
+  --on-dark-2: #c9b9a8;
+  --line: #eedcc2;
+  --line-strong: #d9c09f;
+  --glass-milky: #fff9ec;
+  --glass-smoky: #170f0a;
+}
+
+:root[data-theme='grove'] {
+  --paper: var(--paper-painted);
+  --paper-2: #f5e7c9;
+  --paper-3: #ebdbb8;
+  --paper-sheet: #fff8ea;
+  --surface: #fffbf1;
+  --bark: #1f2b25;
+  --bark-2: #2b3a32;
+  --night-painted: #16201b;
+  --ochre: #e0a944;
+  --ochre-soft: #f3e0b0;
+  --on-dark: #f4f0e4;
+  --on-dark-2: #b9c4ba;
+  --line: #ecdec0;
+  --line-strong: #d6c49f;
+  --glass-milky: #fff9ec;
+  --glass-smoky: #0f1612;
+}

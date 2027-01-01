@@ -4,7 +4,7 @@
   The page's own address on the site isn't made yet: no title or description here, for the document has none.
 
     hero        heading, lines [three phrases, one to a line], button { label, to }
-    what        heading, hindi (the heading in Hindi), lead { hindi, english }, vow [{ hindi, english }, …], by
+    what        heading, hindi (the heading in Hindi), lead { hindi, english }, vow [{ hindi, english }, …], accent [2 phrases of the English vow], by
     welcome     heading, call, text, blessing
     path        heading, intro, steps [{ step, title, text, link? }], mail { label, href }
     prayer      heading, items [{ title, text }]
@@ -22,6 +22,7 @@
     seed's sentence, `text` what follows it. Put together with a space they are the document's words.
   - `hero.lines`, `rebirth.lines`, `request.back` are divided where the document's sentence breaks or turns to a link. Put together with a space they are the document's words.
   - `title` of an item is its first words, as the document sets them apart. A design may set it apart too; it needs no mark of its own.
+  - `what.accent` are the words of the English vow that a design may set in gold (the last phrase of each of its two sentences). They are part of the vow, as it stands.
   - The Hindi: `what.hindi` is the heading, `what.lead.hindi` the line before the vow, and `what.vow[n].hindi` the vow's Hindi, each beside its English.
 
   A button is { label, to }; `to` is where it leads: '#path' is the section of the path (give it id="path"). The button of `guru` opens the request's window
@@ -53,6 +54,7 @@ export const words = {
         english: 'I surrender myself at the feet of the Guru, embrace the Guru’s teachings, and commit myself to the journey within.”',
       },
     ],
+    accent: ['Truth, Love, Peace, and Bliss.', 'the journey within.”'],
     by: '– Gurudev Sri Anish',
   },
 

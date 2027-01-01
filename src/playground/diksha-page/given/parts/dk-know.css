@@ -1,0 +1,30 @@
+/* "Important to Know" (DkKnow.jsx) */
+.dk-know {
+  padding-top: var(--section-y-half);
+}
+
+.dk-know__facts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  gap: var(--section-item-gap) clamp(32px, 5vw, 72px);
+  padding: 0;
+  list-style: none;
+  text-align: center;
+}
+
+.dk-know__name {
+  color: var(--section-accent);
+}
+
+.dk-know__facts p {
+  max-width: 17em;
+  margin-inline: auto;
+  text-wrap: balance;
+}
+
+/* The link is in the section's own colour, on the night too */
+.dk-know__more {
+  --clay-600: var(--section-accent);
+  margin-top: var(--section-head-gap);
+  text-align: center;
+}
