@@ -26,7 +26,7 @@ const sizesOf = ([wide, narrow], size) => {
  * layout:  'under'    the moon in the middle under the title, between broken clouds lit from behind; then the Hindi, then the English
  *          'left'     the moon near and very large, cut by the right edge of the screen, in a clear sky with a thin cloud before its limb; the words at its left. On a phone they begin under it
  *          'beside'   the moon small and high, over mountains it comes up from behind; at their foot the Hindi left and the English right, each sentence level with its own
- *          'between'  first the Hindi, then the moon in a high veil with a wide ring of light, then the English
+ *          'between'  first the Hindi, then the moon in a high veil with a breath of warm light round it, then the English
  * size:    1 is the width the layout gives it; 1.2 a fifth larger
  * place:   moved from where the layout has it, `{ x, y }`, CSS lengths
  * sky:     another than the layout's: 'broken' | 'clear' | 'range' (two thin clouds) | 'ring', or a picture of clouds of your own, `{ src, width, height, focus: { x, y } }`, lit by a moon

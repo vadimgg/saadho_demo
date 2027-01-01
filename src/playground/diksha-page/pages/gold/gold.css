@@ -1,0 +1,118 @@
+/*
+  From silver to gold (Gold.jsx). The parts are the shared ones (given/parts); here is only what this page asks of them: one room above and under every section, two
+  nights that meet without a line, and where the moon and the falling gold stand.
+*/
+
+/* ---------- Silver: the portrait and the moon are one night ---------- */
+
+.gold-moon {
+  --gold-moon-x: 0px;
+  --gold-moon-y: 0px;
+}
+
+/* No hairline between them */
+.gold-moon .dk-moon.dk-moon {
+  box-shadow: 0 -1px 0 var(--bark);
+}
+
+/* The moon's light is gone before its picture ends under the words, and before the portrait's night over it (shares of that picture: the moon begins at 19% of its height) */
+.gold-moon .dk-moon-sky__light {
+  mask-image: linear-gradient(90deg, transparent 4%, #000 20%), linear-gradient(transparent 15%, #000 19%);
+  mask-composite: intersect;
+}
+
+/* On a phone the whole round of it hangs under the first screen, cut by the right edge alone, and the words begin under it */
+@media (max-width: 899px) {
+  .gold-moon {
+    --gold-moon-y: clamp(104px, 31vw, 210px);
+  }
+
+  .gold-moon .dk-moon.dk-moon {
+    padding-top: calc(var(--section-y-half) + var(--gold-moon-y) + var(--section-flow-gap));
+  }
+}
+
+/* ---------- Day ---------- */
+
+/* One under another, the title keeps one gap from the three, not two */
+@media (max-width: 860px) {
+  .gold-prayer .dk-prayer__head {
+    margin-bottom: 0;
+  }
+}
+
+/* A short day between two pictures: the same room on both sides of it */
+.gold-know .dk-know--row {
+  padding-top: var(--section-y);
+}
+
+/* ---------- Gold: the fall, and the light it becomes ---------- */
+
+/* The night after it lies a pixel over its end: where they meet between two pixels, no paper shows through */
+.gold-fall {
+  margin-bottom: -1px;
+}
+
+/* About one screen of it, as the portrait and the Guru have: from the hand to the flowers */
+.gold-fall .dk-lit.dk-lit--photo {
+  --dk-lit-h: min(60vw, 96svh);
+  padding-top: calc(var(--dk-lit-h) * 0.98);
+  /* The same night goes on in the Initiation: what the last sentence keeps under it is room enough */
+  padding-bottom: 0;
+  /* Its upper edge is the photograph's own */
+  box-shadow: none;
+}
+
+.gold-fall .dk-lit__photo {
+  background: var(--night-painted);
+  mask-image: linear-gradient(#000 80%, rgb(0 0 0 / 0.84) 85%, rgb(0 0 0 / 0.42) 92%, rgb(0 0 0 / 0.12) 97%, transparent);
+}
+
+/* Before one comes to it, it is not darker than the page's night but gone into it */
+.gold-fall .dk-lit__photo img {
+  filter: none;
+  opacity: 0.3;
+}
+
+.gold-fall .dk-lit__photo.is-lit img {
+  opacity: 1;
+  transition: opacity calc(var(--dur-settle) * 1.6) var(--ease-tone);
+}
+
+@media (scripting: none) {
+  .gold-fall .dk-lit__photo img {
+    opacity: 1;
+  }
+}
+
+@media (max-width: 860px) {
+  .gold-fall .dk-lit.dk-lit--photo {
+    --dk-lit-h: clamp(23rem, 112vw, 40rem);
+  }
+}
+
+/* One under another, the last sentence keeps nothing under it */
+@media (max-width: 760px) {
+  .gold-fall .dk-lit.dk-lit--photo {
+    padding-bottom: var(--section-head-gap);
+  }
+}
+
+/* ---------- The end ---------- */
+
+/* The small Hindi line as large as the moon's, whose sister it is */
+.gold-ask .faq-ask__head :lang(hi) {
+  font-family: var(--font-devanagari);
+  font-size: var(--type-highlight-size);
+  font-weight: var(--type-hindi-weight);
+  letter-spacing: 0;
+}
+
+.gold-end .closing-call__text {
+  max-width: none;
+}
+
+.gold-end__line {
+  display: block;
+  text-wrap: balance;
+}
