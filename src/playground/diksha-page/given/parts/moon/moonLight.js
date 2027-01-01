@@ -38,6 +38,7 @@ uniform float rounded;
 const float DISC = 0.47;       // half the disc's width in the picture (paint/face.mjs)
 const vec3 GOLD = vec3(0.90, 0.65, 0.33);
 const vec3 IVORY = vec3(1.0, 0.87, 0.64);
+const vec3 WARM = vec3(1.0, 0.76, 0.56);      // thin over slate, where gold would turn to olive
 const vec3 SILVER = vec3(0.88, 0.89, 0.86);
 const vec3 BRONZE = vec3(0.47, 0.38, 0.27);
 const vec3 SLATE = vec3(0.33, 0.37, 0.39);
@@ -62,7 +63,7 @@ void main() {
   vec4 all = vec4(0.0);        // premultiplied; light alone has little alpha: it is laid over what is under it
   if (d < 4.6 && lit > 0.0) {
     vec2 off = vec2(drift, 0.0) * cloudsAt.zw;
-    float cloud = cloudAt(at - off * (1.0 - bank));
+    float cloud = cloudAt(at - off * (1.0 - bank)) * (1.0 - 0.4 * ring);
     // The dark bank stands before its foot and keeps its light back: there the picture itself is seen. Its thin edge lets both through
     float before = bank * (1.0 - smoothstep(0.05, 0.3, cloud)) * smoothstep(0.3, 0.7, p.y);
 
@@ -72,10 +73,10 @@ void main() {
     float inCloud = cloud * mix(0.34, 0.6, bank) * exp(-far * 2.0);
     float shine = glow * (0.72 + cloud) * (1.0 - 0.9 * before) + inCloud;
     vec3 colour = mix(mix(GOLD, IVORY, exp(-far * 6.0)), SILVER, silver * 0.8);
-    // In a high veil the light stands round the moon in a wide ring, a trace of ochre at its rim
-    float wide = ring * (0.09 * (1.0 - smoothstep(1.0, 1.95, d)) + 0.05 * (1.0 - smoothstep(1.7, 2.05, d))) * (0.8 + 0.5 * cloud);
-    float rim = ring * 0.055 * exp(-pow((d - 1.84) / 0.12, 2.0));
-    vec3 light = (colour * shine + IVORY * wide + GOLD * rim) * lit * (1.0 - smoothstep(3.0, 4.5, d));
+    // In a high veil it is one wide breath of warm ivory, which has gone out before it reaches the words over and under the moon
+    vec3 light = colour * shine * (1.0 - smoothstep(3.0, 4.5, d));
+    float out1 = 1.0 - smoothstep(0.9, 1.56, d);
+    light = mix(light, colour * inCloud + (IVORY * 0.34 * exp(-far * 16.0) + WARM * 0.2 * out1 * out1) * (0.85 + 0.5 * cloud), ring) * lit;
     // Light on light: it comes near white and never past it
     all = vec4(light, 0.85 * max(light.r, max(light.g, light.b)));
 
