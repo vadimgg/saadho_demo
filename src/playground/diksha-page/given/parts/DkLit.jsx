@@ -4,6 +4,7 @@ import { cx } from '#lib/cx.js';
 import { Section } from '#sections/parts/Section.jsx';
 import { SectionHead } from '#sections/parts/SectionHead.jsx';
 import { TitleMark } from '#sections/parts/TitleMark.jsx';
+import { DkSpoken } from './DkSpoken.jsx';
 import './dk-lit.css';
 
 /**
@@ -20,15 +21,16 @@ import './dk-lit.css';
  * surface: 'night' (default) or 'deep', 'sand', 'paper': the ground it stands on. 'night' is the page's night, --night-painted, so it meets another night with no edge;
  *          'deep' is the same night, deepening as one goes down to the darkest place of the page at the eighth sentence (with the black share `--dk-night-deep`, 34%: set it
  *          on the page if it is to be another, and the next section, DkInitiation `from="deep"`, begins in that same place). The gold is made for the night
+ * size:    'large': the sentences a step larger (t-title-s) in a list a little wider
  */
-export function DkLit({ words, photo, form = 'band', surface = 'night' }) {
+export function DkLit({ words, photo, form = 'band', surface = 'night', size }) {
   const isDark = surface === 'night' || surface === 'deep';
   const landed = useRef(null);
   const items = useRef([]);
   const { arrived, mark } = useArrival(landed, 0.2);
   const walk = useArrivals(items);
   return (
-    <Section id="remember" surface={isDark ? 'night' : surface} column={false} className={cx('dk-lit', isDark && 'dk-lit--dark', surface === 'deep' && 'dk-lit--deep', photo && `dk-lit--photo dk-lit--${form}`)} style={photo && { '--dk-lit-pos': photo.position, '--dk-lit-pos-narrow': photo.positionNarrow ?? photo.position, '--dk-lit-ratio': photo.height / photo.width }}>
+    <Section id="remember" surface={isDark ? 'night' : surface} column={false} className={cx('dk-lit', isDark && 'dk-lit--dark', size === 'large' && 'dk-lit--large', surface === 'deep' && 'dk-lit--deep', photo && `dk-lit--photo dk-lit--${form}`)} style={photo && { '--dk-lit-pos': photo.position, '--dk-lit-pos-narrow': photo.positionNarrow ?? photo.position, '--dk-lit-ratio': photo.height / photo.width }}>
       {photo && (
         <div ref={landed} className={cx('dk-lit__photo', arrived && 'is-lit')} data-arrived={mark} aria-hidden="true">
           <img src={photo.src} srcSet={photo.srcSet} sizes={photo.srcSet && '100vw'} alt="" width={photo.width} height={photo.height} loading="lazy" decoding="async" />
@@ -38,7 +40,7 @@ export function DkLit({ words, photo, form = 'band', surface = 'night' }) {
       <ol className="dk-lit__list">
         {words.items.map(({ first, rest }, i) => (
           <li key={first} ref={(el) => (items.current[i] = el)} className="dk-lit__item" style={{ '--n': i + 1 }} data-arrived={walk.mark(i)}>
-            <p className={cx('dk-lit__first t-statement-l', i < walk.reached && 'is-lit')}>{first}</p>
+            <DkSpoken className={size === 'large' ? 't-title-s' : 't-statement-l'} isLit={i < walk.reached}>{first}</DkSpoken>
             <p className="dk-lit__rest t-body">{rest}</p>
           </li>
         ))}

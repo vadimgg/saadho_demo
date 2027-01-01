@@ -1,3 +1,4 @@
+import { cx } from '#lib/cx.js';
 import { MoreLink } from '#components/MoreLink.jsx';
 import { Section } from '#sections/parts/Section.jsx';
 import { SectionHead } from '#sections/parts/SectionHead.jsx';
@@ -15,8 +16,9 @@ import './dk-know.css';
  *                   left-aligned, their names in gold, the link under them: the facts at the foot of the first screen, now with their sentences
  * surface: 'night' (default of 'row' and 'night'), 'sand' or 'paper' (default of 'columns'): the ground it stands on
  * sheet:   'columns' only: the sheet (best on 'sand')
+ * 'row' also says what happens after the request (DkPrayer 'row'): `id` is its own then, the names are in the ink (`isQuiet`), and there is no `link`
  */
-export function DkKnow({ words, form = 'row', surface, sheet = false }) {
+export function DkKnow({ words, form = 'row', surface, sheet = false, id = 'know', isQuiet = false }) {
   const { heading, items, link } = words;
   if (form === 'columns') {
     const facts = (
@@ -60,8 +62,8 @@ export function DkKnow({ words, form = 'row', surface, sheet = false }) {
     );
   }
   return (
-    <Section id="know" surface={surface ?? 'night'} column={false} className="dk-know dk-know--row">
-      <SectionHead id="know" title={heading} titleSize="small" align="center" />
+    <Section id={id} surface={surface ?? 'night'} column={false} className={cx('dk-know dk-know--row', isQuiet && 'dk-know--quiet')}>
+      <SectionHead id={id} title={heading} titleSize="small" align="center" />
       <ul className="dk-know__facts">
         {items.map(({ title, text }) => (
           <li key={title}>
@@ -70,9 +72,11 @@ export function DkKnow({ words, form = 'row', surface, sheet = false }) {
           </li>
         ))}
       </ul>
-      <p className="dk-know__more">
-        <MoreLink label={link.label} href={link.href} />
-      </p>
+      {link && (
+        <p className="dk-know__more">
+          <MoreLink label={link.label} href={link.href} />
+        </p>
+      )}
     </Section>
   );
 }

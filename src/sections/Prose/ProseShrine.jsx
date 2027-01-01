@@ -14,9 +14,10 @@ import './prose-shrine.css';
  * passage's painting (its `backdrop`) set into the night, then Gurudev's words. The painting's
  * subject (its centre, or its `focus`) glows as it arrives (NightPainting). Where the diya above
  * his words burns (LampVoice), the painting fades into the dark before the flame.
+ * `voice`: Gurudev's words as a design sets them, over the lamp in place of the `quote`.
  * Without a backdrop it is the letter alone. `wide`: our words run on his wider measure.
  */
-export function ProseShrine({ id, eyebrow, title, titleEm, titleSize, body, wide, quote, emblem, backdrop, iconSize }) {
+export function ProseShrine({ id, eyebrow, title, titleEm, titleSize, body, wide, quote, voice, emblem, backdrop, iconSize }) {
   return (
     <Section
       id={id}
@@ -46,12 +47,12 @@ export function ProseShrine({ id, eyebrow, title, titleEm, titleSize, body, wide
       )}
       {backdrop && (
         <NightPainting
-          className={cx('prose-shrine__painting', quote && emblem in PAINTED_ICONS && 'prose-shrine__painting--above-lamp')}
+          className={cx('prose-shrine__painting', (quote || voice) && emblem in PAINTED_ICONS && 'prose-shrine__painting--above-lamp')}
           backdrop={backdrop}
           sizes="clamp(700px, 100vw, 1400px)"
         />
       )}
-      {quote && <LampVoice className="prose-shrine__voice" quote={quote} emblem={emblem} />}
+      {(quote || voice) && <LampVoice className="prose-shrine__voice" quote={quote} emblem={emblem}>{voice}</LampVoice>}
     </Section>
   );
 }

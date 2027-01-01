@@ -1,0 +1,16 @@
+/* What is spoken is large (RidgeVoice.jsx): what the page itself says beside ridge.css */
+
+/* Where something is spoken or only told, the title gives way: on a phone, where its two sizes are one, it goes a step further down */
+@media (max-width: 860px) {
+  .ridge-voice .section-head:is(#what *, #welcome *, #prayer *, #know *, #remember *) {
+    --type-title-s-size: var(--type-statement-l-size);
+    --type-title-size: var(--type-statement-l-size);
+  }
+}
+
+/* Reduced motion: the light doesn't go through a sentence, its colour changes */
+@media (prefers-reduced-motion: reduce) {
+  .ridge-voice {
+    --dk-spoken-pace: 1ms;
+  }
+}

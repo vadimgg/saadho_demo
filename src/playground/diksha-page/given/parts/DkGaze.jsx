@@ -1,5 +1,8 @@
+import { useRef } from 'react';
 import { litWhenLoaded } from '#components/arrive/litWhenLoaded.js';
 import { headingId } from '#sections/parts/SectionHead.jsx';
+import { useArrival } from '#lib/hooks.js';
+import { DkSpoken } from './DkSpoken.jsx';
 import { RequestButton } from '../RequestButton.jsx';
 import './dk-gaze.css';
 
@@ -18,13 +21,16 @@ import './dk-gaze.css';
  * side:    'start' (default): he stands at the right, the words at the left; 'end': the other way round. On a phone the words are under him either way
  * sign:    what stands before each confirmation in the window (RequestButton's)
  * onActiveChange: as RequestButton's
+ * isLeadSpoken: the seed's sentence is larger, and grows light as one reaches it (DkSpoken)
  */
-export function DkGaze({ words, request, photo, side = 'start', top = 'night', bottom = 'night', sign, onActiveChange }) {
+export function DkGaze({ words, request, photo, side = 'start', top = 'night', bottom = 'night', sign, onActiveChange, isLeadSpoken = false }) {
+  const lead = useRef(null);
+  const { arrived, mark } = useArrival(lead, 1);
   const { src, srcSet, width, height, alt, eyes, face } = photo;
   return (
     <section
       id="request"
-      className={`dk-gaze dk-gaze--${side} dk-gaze--top-${top} dk-gaze--bottom-${bottom}`}
+      className={`dk-gaze dk-gaze--${side} dk-gaze--top-${top} dk-gaze--bottom-${bottom}${isLeadSpoken ? ' dk-gaze--spoken' : ''}`}
       aria-labelledby={headingId('request')}
       data-nav="dark"
       style={{ '--dk-gaze-eyes-x': eyes.x, '--dk-gaze-eyes-y': eyes.y, '--dk-gaze-face': face, '--dk-gaze-shape': width / height }}
@@ -34,7 +40,13 @@ export function DkGaze({ words, request, photo, side = 'start', top = 'night', b
         <div className="dk-gaze__shade" />
         <div className="dk-gaze__words">
           <h2 id={headingId('request')} className="t-title">{words.heading}</h2>
-          <p className="dk-gaze__lead t-statement-m">{words.lead}</p>
+          {isLeadSpoken ? (
+            <div ref={lead} data-arrived={mark}>
+              <DkSpoken className="dk-gaze__said t-statement-l" isLit={arrived} gold>{words.lead}</DkSpoken>
+            </div>
+          ) : (
+            <p className="dk-gaze__lead t-statement-m">{words.lead}</p>
+          )}
           <p className="t-body">{words.text}</p>
           <p className="t-body">{words.closing}</p>
           <div className="dk-gaze__call">

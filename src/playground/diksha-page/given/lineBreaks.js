@@ -17,6 +17,9 @@ export const tied = (text, last = 2) => {
   return [...words.slice(0, -last), words.slice(-last).join(NBSP)].join(' ');
 };
 
+/** A phrase held whole may break after all, before this word: where its letters are larger than a phone is wide. */
+export const loosened = (text, before) => text.replaceAll(NBSP + before, ` ${before}`);
+
 /** What follows a semicolon doesn't leave its first word behind on the line before. */
 export const afterPause = (text) => text.replace(/; (\S+) /g, `; $1${NBSP}`);
 
@@ -47,7 +50,10 @@ const PHRASES = [
 ];
 const HYPHEN = /((\p{L}|\d)-|\d–)(?=\p{L})/gu;
 
-const held = (text) => PHRASES.reduce((said, phrase) => said.replaceAll(phrase, whole), text).replace(HYPHEN, (mark) => mark + JOINER);
+/** These phrases of a text each stay on one line. */
+export const keeping = (text, phrases) => phrases.reduce((said, phrase) => said.replaceAll(phrase, whole), text);
+
+const held = (text) => keeping(text, PHRASES).replace(HYPHEN, (mark) => mark + JOINER);
 
 /** Every string of the words with these phrases held together; the addresses are left alone. */
 function hold(words) {
