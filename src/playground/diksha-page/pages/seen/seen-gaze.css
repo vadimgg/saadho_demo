@@ -1,0 +1,470 @@
+/* His eyes (SeenGaze.jsx). How far it has opened is --seen-at, 0 to 1 (useOpening.js); every keyframe below is a play of one second that stands still at that
+   moment, so its percentages are shares of the way one scrolls:
+      0 to 17   the line of light draws itself out of the middle
+     17 to 42   it opens; what was light becomes the picture
+     42 to 64   his eyes
+     64 to 89   it opens wholly, and the picture draws back a little
+     80 to 94   the words come, beside him
+   Without script, and under reduced motion, it is open from the start. */
+.seen-gaze {
+  /* Where his eyes are on the screen while one meets them, and when it is open; how wide his face is when it is open, and how much nearer it is before */
+  --meet-x: 50vw;
+  --meet-y: 50svh;
+  --rest-x: 62vw;
+  --rest-y: 38svh;
+  --rest-face: 17vw;
+  --nearer: 1.62;
+
+  /* How far the night has drawn back from his eyes as one meets them, above and below, and the breadth in which it thins out */
+  --drawn-over: 25svh;
+  --drawn-under: 25svh;
+  --thins: 15svh;
+
+  /* The words beside him */
+  --words-at: max(var(--gutter), (100vw - var(--container)) / 2);
+  --words-wide: 28rem;
+  --words-end: calc(var(--words-at) + var(--words-wide));
+
+  --room: 300svh;
+  --dusk: 54svh;
+
+  position: relative;
+  background: var(--bark);
+  color: var(--on-dark);
+  scroll-margin-top: calc(-1 * var(--dusk));
+}
+
+/* ---------- From the paper into the night, and out of it into the sand ---------- */
+.seen-gaze__evening,
+.seen-gaze__morning {
+  height: var(--dusk);
+  /* Eased at both ends, so no line shows where it begins or where it is night */
+  background: linear-gradient(
+    var(--way, to bottom) in oklab,
+    var(--from),
+    color-mix(in oklab, var(--from), var(--bark) 4%) 12%,
+    color-mix(in oklab, color-mix(in oklab, var(--from), var(--bark) 22%), var(--ochre) 14%) 28%,
+    color-mix(in oklab, color-mix(in oklab, var(--from), var(--bark) 54%), var(--ochre) 18%) 48%,
+    color-mix(in oklab, color-mix(in oklab, var(--from), var(--bark) 82%), var(--ochre) 9%) 68%,
+    color-mix(in oklab, var(--from), var(--bark) 96%) 86%,
+    var(--bark)
+  );
+  --from: var(--paper);
+}
+
+.seen-gaze__morning {
+  --way: to top;
+  --from: var(--paper-2);
+}
+
+/* ---------- The stage ---------- */
+.seen-gaze__stage {
+  position: relative;
+  isolation: isolate;
+  height: 100svh;
+  min-height: 620px;
+  overflow: clip;
+}
+
+/* As wide as his face wants it, and never so small that the screen shows beyond it, wherever his eyes are in it */
+.seen-gaze__photo {
+  --wide: max(
+    var(--rest-face) / var(--face),
+    var(--rest-x) / var(--eyes-x),
+    (100vw - var(--rest-x)) / (1 - var(--eyes-x)),
+    var(--rest-y) / var(--eyes-y) * var(--shape),
+    (100svh - var(--rest-y)) / (1 - var(--eyes-y)) * var(--shape)
+  );
+  position: absolute;
+  left: calc(var(--rest-x) - var(--wide) * var(--eyes-x));
+  top: calc(var(--rest-y) - var(--wide) / var(--shape) * var(--eyes-y));
+  width: calc(var(--wide));
+  max-width: none;
+  height: auto;
+  transform-origin: calc(var(--eyes-x) * 100%) calc(var(--eyes-y) * 100%);
+}
+
+.seen-gaze__glare,
+.seen-gaze__sides,
+.seen-gaze__shade {
+  position: absolute;
+  inset: 0;
+}
+
+/* Too much light to see by: what the line is made of, before one sees him in it */
+.seen-gaze__glare {
+  background: radial-gradient(60vw 40svh at var(--meet-x) var(--meet-y), var(--cream-light), var(--ochre-soft) 55%, var(--ochre));
+  opacity: 0;
+}
+
+/* The light falls on him, and thins out to both sides */
+.seen-gaze__sides {
+  background: linear-gradient(
+    90deg,
+    var(--bark),
+    color-mix(in srgb, var(--bark) 82%, transparent) 12%,
+    color-mix(in srgb, var(--bark) 30%, transparent) 27%,
+    transparent 40%,
+    transparent 60%,
+    color-mix(in srgb, var(--bark) 30%, transparent) 73%,
+    color-mix(in srgb, var(--bark) 82%, transparent) 88%,
+    var(--bark)
+  );
+  opacity: 0;
+}
+
+/* The night over his eyes and under them: each reaches to his eyes and a little beyond, thinning out, and is drawn away */
+.seen-gaze__night {
+  --thin: linear-gradient(
+    var(--away),
+    transparent,
+    color-mix(in srgb, var(--bark) 12%, transparent) calc(var(--thins) * 0.2),
+    color-mix(in srgb, var(--bark) 50%, transparent) calc(var(--thins) * 0.5),
+    color-mix(in srgb, var(--bark) 88%, transparent) calc(var(--thins) * 0.8),
+    var(--bark) var(--thins)
+  );
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: calc(100svh + var(--thins));
+  background: var(--thin);
+  visibility: hidden;
+}
+
+.seen-gaze__night--over {
+  --away: to top;
+  bottom: calc(100% - var(--meet-y) - var(--thins));
+}
+
+.seen-gaze__night--under {
+  --away: to bottom;
+  top: calc(var(--meet-y) - var(--thins));
+}
+
+/* The line of light: its heart, and the glow it gives the dark */
+.seen-gaze__line {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: var(--meet-y);
+  height: 0;
+  opacity: 0;
+}
+
+.seen-gaze__line::before,
+.seen-gaze__line::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  translate: -50% -50%;
+}
+
+.seen-gaze__line::before {
+  width: 110vw;
+  height: 24svh;
+  background: radial-gradient(
+    50% 50%,
+    color-mix(in srgb, var(--ochre) 34%, transparent),
+    color-mix(in srgb, var(--ochre) 16%, transparent) 34%,
+    color-mix(in srgb, var(--ochre) 5%, transparent) 66%,
+    transparent
+  );
+}
+
+.seen-gaze__line::after {
+  width: 86vw;
+  height: 3px;
+  background: radial-gradient(50% 50%, var(--cream-light), var(--ochre-soft) 40%, color-mix(in srgb, var(--ochre) 60%, transparent) 74%, transparent);
+}
+
+/* ---------- The words ---------- */
+.seen-gaze__knows,
+.seen-gaze__seed {
+  position: absolute;
+  left: 50%;
+  width: min(100vw - 2 * var(--gutter), 46rem);
+  translate: -50% 0;
+  text-align: center;
+  text-wrap: balance;
+  opacity: 0;
+}
+
+.seen-gaze__knows {
+  bottom: calc(100% - 22svh);
+}
+
+.seen-gaze__seed {
+  top: 77svh;
+  width: min(100vw - 2 * var(--gutter), 34rem);
+  color: var(--ochre);
+}
+
+.seen-gaze__gold {
+  color: var(--ochre);
+}
+
+/* The ground the words stand on: deep at their side, gone before it reaches his face; and the picture comes out of the night at its top and sinks into it
+   at its foot, as the first screen's does */
+.seen-gaze__shade {
+  --from-night: linear-gradient(
+    180deg,
+    var(--bark),
+    color-mix(in srgb, var(--bark) 84%, transparent) 4%,
+    color-mix(in srgb, var(--bark) 46%, transparent) 10%,
+    color-mix(in srgb, var(--bark) 14%, transparent) 17%,
+    transparent 24%
+  );
+  background:
+    var(--from-night),
+    linear-gradient(
+      0deg,
+      var(--bark),
+      color-mix(in srgb, var(--bark) 86%, transparent) 7%,
+      color-mix(in srgb, var(--bark) 50%, transparent) 18%,
+      color-mix(in srgb, var(--bark) 16%, transparent) 31%,
+      transparent 42%
+    ),
+    linear-gradient(
+      90deg,
+      color-mix(in srgb, var(--bark) 95%, transparent),
+      color-mix(in srgb, var(--bark) 91%, transparent) calc(var(--words-end) * 0.6),
+      color-mix(in srgb, var(--bark) 74%, transparent) var(--words-end),
+      color-mix(in srgb, var(--bark) 36%, transparent) calc(var(--words-end) + 8vw),
+      color-mix(in srgb, var(--bark) 9%, transparent) calc(var(--words-end) + 16vw),
+      transparent calc(var(--words-end) + 22vw)
+    );
+}
+
+.seen-gaze__words {
+  position: absolute;
+  left: var(--words-at);
+  top: calc(var(--nav-h) + 24px);
+  bottom: 24px;
+  display: grid;
+  align-content: center;
+  justify-items: start;
+  gap: var(--section-title-gap);
+  width: var(--words-wide);
+}
+
+.seen-gaze__words > :last-child {
+  margin-top: var(--line-gap);
+}
+
+/* ---------- As one scrolls ---------- */
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  .seen-gaze__room {
+    height: max(var(--room), 620px * 2);
+  }
+
+  .seen-gaze__room[data-seen] {
+    height: auto;
+  }
+
+  .seen-gaze__stage {
+    position: sticky;
+    top: 0;
+  }
+
+  .seen-gaze__stage > *,
+  .seen-gaze__words > * {
+    animation: 1s linear calc((var(--seen-at, 0) - var(--after, 0)) * -1s) both paused;
+  }
+
+  .seen-gaze__stage > .seen-gaze__words {
+    animation: none;
+  }
+
+  .seen-gaze__photo {
+    animation-name: seen-draws-back;
+    will-change: transform;
+  }
+
+  .seen-gaze__glare {
+    animation-name: seen-becomes-him;
+  }
+
+  .seen-gaze__sides {
+    animation-name: seen-sides;
+  }
+
+  .seen-gaze__night {
+    visibility: visible;
+    will-change: transform;
+  }
+
+  .seen-gaze__night--over {
+    --drawn: calc(-1 * var(--drawn-over));
+    --gone: calc(-1 * (var(--meet-y) + var(--thins)));
+    animation-name: seen-opens;
+  }
+
+  .seen-gaze__night--under {
+    --drawn: var(--drawn-under);
+    --gone: calc(100svh - var(--meet-y) + var(--thins));
+    animation-name: seen-opens;
+  }
+
+  .seen-gaze__line {
+    animation-name: seen-line;
+  }
+
+  .seen-gaze__line::before,
+  .seen-gaze__line::after {
+    animation: seen-glows 1s linear calc(var(--seen-at, 0) * -1s) both paused;
+  }
+
+  .seen-gaze__line::after {
+    animation-name: seen-heart-goes;
+  }
+
+  .seen-gaze__knows {
+    animation-name: seen-knows;
+  }
+
+  .seen-gaze__seed {
+    animation-name: seen-seed;
+  }
+
+  .seen-gaze__shade {
+    animation-name: seen-shade;
+  }
+
+  .seen-gaze__words > * {
+    animation-name: seen-words;
+  }
+
+  .seen-gaze__words > :nth-child(2) { --after: 0.015; }
+  .seen-gaze__words > :nth-child(3) { --after: 0.03; }
+  .seen-gaze__words > :nth-child(4) { --after: 0.045; }
+  .seen-gaze__words > :nth-child(5) { --after: 0.06; }
+
+  /* Nothing one can't see yet is pressed by chance. The keyboard reaches it, and that opens it */
+  .seen-gaze__room:not([data-open]) .seen-gaze__words {
+    pointer-events: none;
+  }
+}
+
+@keyframes seen-opens {
+  0%, 17% { transform: none; }
+  42% { transform: translateY(var(--drawn)); }
+  64% { transform: translateY(calc(var(--drawn) * 1.06)); }
+  89%, 100% { transform: translateY(var(--gone)); }
+}
+
+@keyframes seen-draws-back {
+  0%, 61% { transform: translate(calc(var(--meet-x) - var(--rest-x)), calc(var(--meet-y) - var(--rest-y))) scale(var(--nearer)); }
+  91%, 100% { transform: none; }
+}
+
+@keyframes seen-becomes-him {
+  0%, 20% { opacity: 1; }
+  26% { opacity: 0.7; }
+  40%, 100% { opacity: 0; }
+}
+
+@keyframes seen-sides {
+  0%, 63% { opacity: 1; }
+  84%, 100% { opacity: 0; }
+}
+
+@keyframes seen-line {
+  0% { opacity: 0; transform: scaleX(0.2); }
+  8% { opacity: 1; }
+  16%, 100% { opacity: 1; transform: none; }
+}
+
+@keyframes seen-glows {
+  0%, 22% { opacity: 1; }
+  38%, 100% { opacity: 0; }
+}
+
+/* The line swells into a light, and is gone in the picture */
+@keyframes seen-heart-goes {
+  0%, 16% { opacity: 1; transform: none; }
+  24% { opacity: 0.8; transform: scaleY(22); }
+  34%, 100% { opacity: 0; transform: scaleY(60); }
+}
+
+@keyframes seen-knows {
+  0%, 4% { opacity: 0; }
+  14%, 63% { opacity: 1; }
+  69%, 100% { opacity: 0; }
+}
+
+@keyframes seen-seed {
+  0%, 43% { opacity: 0; }
+  51%, 63% { opacity: 1; }
+  69%, 100% { opacity: 0; }
+}
+
+@keyframes seen-shade {
+  0%, 66% { opacity: 0; }
+  86%, 100% { opacity: 1; }
+}
+
+@keyframes seen-words {
+  0%, 80% { opacity: 0; }
+  88%, 100% { opacity: 1; }
+}
+
+/* ---------- On a phone: his face as wide as the screen, then he above and the words under him ---------- */
+@media (width < 52rem) {
+  .seen-gaze {
+    --meet-y: 46svh;
+    --rest-x: 50vw;
+    --rest-y: 23svh;
+    --rest-face: 46vw;
+    --nearer: 2.1;
+    --drawn-over: 20svh;
+    --drawn-under: 21.5svh;
+    --thins: 10svh;
+    --room: 270svh;
+  }
+
+  .seen-gaze__seed {
+    top: 71svh;
+  }
+
+  .seen-gaze__sides {
+    display: none;
+  }
+
+  .seen-gaze__line::after {
+    width: 100vw;
+  }
+
+  .seen-gaze__words {
+    left: var(--gutter);
+    top: auto;
+    bottom: 28px;
+    gap: 14px;
+    width: auto;
+    right: var(--gutter);
+  }
+
+  .seen-gaze__shade {
+    background:
+      var(--from-night),
+      linear-gradient(
+        0deg,
+        var(--bark) 30%,
+        color-mix(in srgb, var(--bark) 92%, transparent) 44%,
+        color-mix(in srgb, var(--bark) 66%, transparent) 54%,
+        color-mix(in srgb, var(--bark) 22%, transparent) 64%,
+        transparent 72%
+      );
+  }
+}
+
+/* Reduced motion: nothing opens; he comes up out of the night by his light, and the words with him */
+@media (scripting: enabled) and (prefers-reduced-motion: reduce) {
+  .seen-gaze__stage > :is(.seen-gaze__photo, .seen-gaze__words) {
+    opacity: 0;
+    transition: opacity var(--dur-settle) var(--ease-tone);
+  }
+
+  .seen-gaze__stage[data-here] > :is(.seen-gaze__photo, .seen-gaze__words) {
+    opacity: 1;
+  }
+}
