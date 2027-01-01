@@ -1,0 +1,53 @@
+/* The tree and the thread on it (ThreadTree.jsx). Its width is given by whoever places it; its height is the room it has. */
+.thread-tree {
+  /* The painting: 380 wide, 1280 tall until it begins again, its foot 440 (windings.js, TREE) */
+  --tree-tall: calc(var(--tree-w) * 1280 / 380);
+  --tree-foot: calc(var(--tree-w) * 440 / 380);
+  /* How broad the thread is, px: script reads it */
+  --thread-breadth: 24;
+  /* How far over the front it lets go of the tree at the end, and hangs (0: the left edge, 1: the right) */
+  --thread-lets-go: 0.3;
+  position: absolute;
+  inset-block: 0;
+  width: var(--tree-w);
+  overflow: clip;
+  pointer-events: none;
+}
+
+/* Washes on white: they lie on whatever paper is under them */
+.thread-tree__bark,
+.thread-tree__foot {
+  position: absolute;
+  inset-inline: 0;
+  background-repeat: repeat-y;
+  background-position: left bottom;
+  background-size: 100% var(--tree-tall);
+  mix-blend-mode: multiply;
+}
+
+.thread-tree__bark {
+  /* Where it comes out of the paper, and not from under a photograph. On this alone: a mask on the whole tree would part its washes from the page */
+  mask-image: var(--tree-begins, none);
+  top: 0;
+  bottom: var(--tree-foot);
+}
+
+.thread-tree__foot {
+  bottom: 0;
+  height: var(--tree-foot);
+  background-size: 100% 100%;
+}
+
+.thread-tree__laid,
+.thread-tree__alive {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* It goes along with the thread's end */
+.thread-tree__alive {
+  height: 440px;
+}

@@ -1,0 +1,53 @@
+/* The thread, tied, and the page's last words (ThreadTied.jsx) */
+.thread-tied {
+  /* On a phone the tree's picture is wider than the screen */
+  overflow-x: clip;
+  padding-top: calc(var(--section-y) * 0.6);
+}
+
+/* The tree's washes lie on the page's paper and on the light: nothing round them may be a ground of its own */
+.thread-tied .closing-call__inner {
+  isolation: auto;
+}
+
+.thread-tied .lamplight {
+  z-index: 0;
+}
+
+.thread-tied__picture {
+  position: relative;
+  width: min(620px, 122vw);
+  aspect-ratio: 620 / 760;
+  margin-inline: -24vw;
+  margin-bottom: calc(var(--section-text-gap) * -1);
+  --lamp-heart: var(--ochre);
+  --lamp-tone: var(--ochre);
+  --lamp-at: 40%;
+  --lamp-reach: 70rem;
+  --lamp-shape: 1.15;
+  --lamp-glow: 46%;
+  --lamp-glow-mid: 16%;
+}
+
+.thread-tied__under {
+  position: absolute;
+  top: 76%;
+  width: 1px;
+  height: 1px;
+}
+
+.thread-tied__tree,
+.thread-tied__thread {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.thread-tied__tree {
+  mix-blend-mode: multiply;
+}
+
+.thread-tied .closing-call__text {
+  max-width: 24ch;
+}
