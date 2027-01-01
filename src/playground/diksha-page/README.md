@@ -25,6 +25,29 @@ the remembrances are `{ first, rest }` (a short sentence, then what it means); t
 `step` is "Step 1" without the document's colon; "Button:" isn't there; `guru.lead`/`text` and `request.back` are divided where the sentence breaks.
 A link is `{ label, href }`. The first button goes to `#path`: give the section of the path `id="path"`.
 
+## The parts of the third round: `given/parts/`
+
+The six designs of the third round (`beside`, `place`, `thread`, `mark`, `seen`, `bow`) place these and bring only their special part. Each is one component and its own `dk-*.css`;
+they are given `words.<section>` and take photographs and paintings as props (the builder brings them: `{ src, width, height, alt, position }`; a painting also `focus: { x, y }`, `night`).
+The five older designs don't use them. Photographs given are placeholders.
+
+| Part | Props |
+| --- | --- |
+| `DkHero` | `words` (hero), `know`, `photo` (with `position`, `positionNarrow`, `lift`), `align` `start`\|`centre`\|`end`, `titleScale` 1.3, `mark`. Gold line kept on a phone, of the facts only the names |
+| `DkWhat` | `words` (what), `painting?`, `vow` `lamp` (Hindi gold above, English over the lamp) \| `pairs` (each sentence Hindi gold, English under, the name signed) |
+| `DkWelcome` | `words`, `photo`, `form` `letter` (centred, photograph full width at its foot) \| `sheet` (photograph left, words right) |
+| `DkPath` | `words` (path), `drawings` (`petals`, `seed-to-lotus`, none), `backdrop` (painted ground), `ground`. `id="path"` |
+| `DkPrayer` | `words`, `form` `line` \| `beside` (heading left, three right), `surface` for `beside`, `drawings` for `line` |
+| `DkGuru` | `words` (guru), `request`, `photo`, `side` `start`\|`end`, `sign` (RequestButton's), `dark` (0.9), `onActiveChange`. The dark under the gold is deep |
+| `DkKnow` | `words` (know), `surface` `night`\|`sand`\|`paper` |
+| `DkRemember` | `words` (remember), `surface`: the cards to leaf through, without flames |
+| `DkInitiation` | `words`, `form` `shrine` (+ `painting`) \| `clay` (+ `surface` `sand`\|`dawn`\|`paper`, `foot`), `rebirth={false}` leaves the rebirth to the design |
+| `DkFaq` | `words` (faq), `surface` `night`\|`sand`; the line "For anything else, write to …" is a line of its own under the questions |
+| `DkClosing` | `words` (closing), `painting` (`linga-no-ring`): ProgramClosing |
+
+`given/nights.css` has the three nights `earth`, `ember`, `grove` (`:root[data-theme='…']`, all that `nightfall` sets). A page that wears one imports it and exports its name:
+`import '../../given/nights.css'; export const theme = 'earth';`. Nothing of it is in `src/styles/`.
+
 ## The window of the request: `given/RequestButton.jsx`
 
     <RequestButton words={words.request} sign={({ isConfirmed, index }) => <MySign on={isConfirmed} />} />

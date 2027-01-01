@@ -1,0 +1,95 @@
+/* "The Guru knows when you are ready" (DkGuru.jsx): a photograph edge to edge, the words on a dark at one side */
+.dk-guru {
+  --dk-guru-side: 90deg;
+  --dk-guru-pos-now: var(--dk-guru-pos);
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  align-items: center;
+  min-height: max(52rem, 90svh);
+  padding-block: var(--section-y);
+  overflow: hidden;
+  background: var(--bark);
+  color: var(--on-dark);
+}
+
+.dk-guru--end {
+  --dk-guru-side: 270deg;
+}
+
+.dk-guru__photo {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* The dark: deep at the words' side, and on to where the photograph's quiet part ends; the foot and the top are the page's night, so the section joins those round it */
+.dk-guru::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(var(--dk-guru-side), color-mix(in srgb, var(--bark) calc(var(--dk-guru-dark) * 100%), transparent) 4%, color-mix(in srgb, var(--bark) calc(var(--dk-guru-dark) * 78%), transparent) 34%, color-mix(in srgb, var(--bark) calc(var(--dk-guru-dark) * 30%), transparent) 56%, transparent 74%),
+    linear-gradient(0deg, var(--bark), transparent 30%),
+    linear-gradient(180deg, var(--bark), transparent 18%);
+}
+
+.dk-guru__content {
+  width: 100%;
+}
+
+.dk-guru__words {
+  max-width: 31rem;
+}
+
+.dk-guru--end .dk-guru__words {
+  margin-inline-start: auto;
+}
+
+.dk-guru__title {
+  text-wrap: balance;
+}
+
+.dk-guru__lead {
+  margin-top: var(--section-title-gap);
+  color: var(--ochre);
+  text-wrap: balance;
+}
+
+.dk-guru__text {
+  margin-top: var(--section-para-gap);
+  color: var(--on-dark);
+  text-wrap: pretty;
+}
+
+.dk-guru__lead + .dk-guru__text {
+  margin-top: var(--section-flow-gap);
+}
+
+.dk-guru__call {
+  margin-top: var(--cta-gap-above);
+}
+
+/* A phone: the photograph above, the words on the night under it, which rises into the picture */
+@media (max-width: 860px) {
+  .dk-guru {
+    align-items: end;
+    min-height: max(48rem, 100svh);
+    padding-block: var(--section-y-half);
+    --dk-guru-pos-now: var(--dk-guru-pos-narrow);
+  }
+
+  .dk-guru::before {
+    background:
+      linear-gradient(0deg, var(--bark) 42%, color-mix(in srgb, var(--bark) calc(var(--dk-guru-dark) * 80%), transparent) 58%, transparent 82%),
+      linear-gradient(180deg, var(--bark), transparent 16%);
+  }
+
+  .dk-guru--end .dk-guru__words {
+    margin-inline-start: 0;
+  }
+}
