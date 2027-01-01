@@ -9,7 +9,7 @@ import sharp from 'sharp';
 
 const [folder, ...names] = process.argv.slice(2);
 /** How finely each is saved: dark tones are lost first */
-const FINE = { night: 58, mist: 52, morning: 46, evening: 52, 'first-light': 52, pillar: 56 };
+const FINE = { night: 58, mist: 52, morning: 46, evening: 52, 'first-light': 52 };
 for (const name of names.length ? names : Object.keys(FINE)) {
   const file = `${folder}/${name}.png`;
   if (!existsSync(file)) continue;
