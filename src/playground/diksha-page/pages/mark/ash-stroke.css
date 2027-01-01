@@ -1,0 +1,12 @@
+/* A stroke of ash (AshStroke.jsx): the ash's own colour through the picture that says how much of it lies where. Its box is that picture's: 1400 × 300 */
+
+:where(.mark-ash) {
+  display: block;
+  aspect-ratio: 14 / 3;
+}
+
+.mark-ash {
+  background: color-mix(in srgb, var(--on-dark) 82%, var(--bark-2));
+  mask: var(--mark-ash) 0 calc(var(--i) * 50%) / 100% 300% no-repeat;
+  mask-mode: luminance;
+}

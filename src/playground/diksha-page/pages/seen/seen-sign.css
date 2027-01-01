@@ -1,0 +1,49 @@
+/* A small piece of the page's night before each confirmation, with the line of light in it (SeenSign.jsx). As one confirms, the line swells into a light */
+.seen-sign {
+  position: relative;
+  display: block;
+  width: 34px;
+  height: 30px;
+  overflow: clip;
+  border-radius: 7px;
+  background: var(--bark);
+}
+
+.seen-sign::before,
+.seen-sign::after {
+  content: '';
+  position: absolute;
+  left: 3px;
+  right: 3px;
+}
+
+/* The glow */
+.seen-sign::before {
+  inset: 0;
+  background: radial-gradient(50% 50%, color-mix(in srgb, var(--ochre) 70%, transparent), color-mix(in srgb, var(--ochre) 24%, transparent) 55%, transparent);
+  opacity: 0.3;
+  transition: opacity var(--dur-settle) var(--ease-tone);
+}
+
+/* The line: drawn as it is once it is a light, and pressed flat until then */
+.seen-sign::after {
+  top: calc(50% - 7px);
+  height: 14px;
+  background: radial-gradient(50% 50%, var(--cream-light), var(--ochre-soft) 45%, color-mix(in srgb, var(--ochre) 75%, transparent) 76%, transparent);
+  transform: scaleY(0.15);
+  transition: transform var(--dur-settle) var(--ease-calm);
+}
+
+[data-confirmed] > .seen-sign::before {
+  opacity: 1;
+}
+
+[data-confirmed] > .seen-sign::after {
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .seen-sign::after {
+    transition-duration: 0s;
+  }
+}
