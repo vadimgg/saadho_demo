@@ -1,0 +1,28 @@
+/* What the brush needs otherwise than the pages of `ridge` (ridge-hour.css): these paintings have a sky of their own, which goes out into the section above by itself. So there is
+   more of it over the peak, nothing is taken from its upper edge, and the strip's own ground is only what the painting lies on */
+.ridge-abstract .ridge-hour {
+  --sky: calc(var(--ridge-w) * 0.17);
+}
+
+.ridge-abstract .ridge-hour__range {
+  mask-image: none;
+}
+
+.ridge-abstract .ridge-hour--evening {
+  background: var(--paper);
+}
+
+.ridge-abstract .ridge-hour--first-light {
+  --sky: calc(var(--ridge-w) * 0.2);
+  background: linear-gradient(var(--night-painted) 30%, var(--paper-2) 88%);
+}
+
+/* The paintings reach the ground under them by themselves: this only closes the last of it, and doesn't lie over the strokes */
+.ridge-abstract .ridge-hour::after {
+  height: 4%;
+}
+
+/* In the moon's light: silver, and the bare night beside it stays blue */
+.ridge-abstract .dk-moon-sky__range .dk-moon-sky__range-lit {
+  filter: brightness(1.7) saturate(0.72);
+}

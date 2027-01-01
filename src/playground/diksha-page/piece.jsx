@@ -11,7 +11,7 @@ export default {
   names: {
     ridge: 'The same mountains',
     'ridge-painted': 'The same mountains, painted',
-    'ridge-abstract': 'The same mountains, almost nothing',
+    'ridge-abstract': 'The same mountains, a few strokes',
     dawn: 'One night, one morning',
     gold: 'From silver to gold',
     lamp: 'The small lamp',
@@ -29,7 +29,7 @@ export default {
   },
   notes: {
     'ridge-painted': 'The page of “The same mountains”, painted in the footer’s hand: strokes one can count, and bare paper between them. Night comes over the paper and goes from it in strokes, not in a gradient. Watch the evening after “Strictly in person”, and the gold on the highest snow above the questions.',
-    'ridge-abstract': 'The page of “The same mountains”, its mountains reduced to a few soft shapes. For now the same pictures as the first.',
+    'ridge-abstract': 'The page of “The same mountains”, its mountains told with as few brush strokes as will do. The mountain itself is never painted: it is the bare paper between the strokes. By night there are only three, where the moon falls on the peaks; by morning almost none; in the evening the sky is one wide pull of the brush that runs dry at the left. Watch the highest peak: the stroke that is silver under the moon is there again after the rebirth, in gold.',
     ridge: 'One range of mountains at four hours: the moon comes up from behind it, by morning the three steps lie before it, in the evening night rises out of its valleys, and after the rebirth its highest snow has the first sun. Made of the parts you picked. Scroll slowly where day and night meet, and wait a moment for the moon. The colour photograph of Gurudev at the top is a small placeholder: the original will be sharper.',
     dawn: 'The nearest to your list: the portrait, the moon between lit clouds, all the Hindi and then all the English. After the day it gets dark only once: evening falls before Gurudev, and it grows darker and darker through “Important to Know” and the eight remembrances, where the gold coming into each sentence is the only light. In the darkest place the pillar of light stands up, and under it the sun rises; from there on it stays day. Scroll slowly from “From Prayer to Diksha” to the questions, and watch the sky.',
     gold: 'The page begins without colour, in silver, and every night on it is warmer than the last: the portrait and a huge moon beside “What is Diksha?”, then the green of the garden round Gurudev, then the falling gold, then the pillar of light. Every edge is straight. Watch the moon come up as thin clouds pass before it, and further down the gold fall on the very line on which the pillar stands up later.',
