@@ -44,12 +44,3 @@
 .ridge-sky__pillar .program-section {
   padding-bottom: calc(clamp(700px, 100vw, 1400px) * 0.1);
 }
-
-/* ---------- The last words on a phone: each phrase begins a line there too ---------- */
-
-@media (max-width: 759.98px) {
-  .ridge-sky .dk-closing__phrase {
-    display: block;
-    text-wrap: balance;
-  }
-}

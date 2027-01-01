@@ -32,15 +32,18 @@
   white-space: nowrap;
 }
 
+/* Where one line would run over his beard, one phrase to a line */
+@media (max-width: 1239.98px) {
+  .ridge-hero--gold-line .ridge-hero__phrase {
+    display: block;
+  }
+}
+
+/* PageHero leaves the byline out where the words stand at a side: here it stays */
 @media (max-width: 860px) {
-  /* PageHero leaves the byline out where the words stand at a side: here it stays, and stands one phrase to a line */
   .ridge-hero--gold-line .hero:not(.hero--centred) .hero__byline {
     display: block;
     white-space: normal;
-  }
-
-  .ridge-hero--gold-line .ridge-hero__phrase {
-    display: block;
   }
 }
 
@@ -51,7 +54,7 @@
 
 /* On a phone they lie on his beard: each letter keeps a little of the page's night round it */
 @media (max-width: 860px) {
-  .ridge-hero__phrase--large {
+  .ridge-hero__phrase {
     text-shadow: 0 0 0.3em var(--bark), 0 0 0.9em var(--bark);
   }
 }

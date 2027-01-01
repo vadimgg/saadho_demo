@@ -9,7 +9,7 @@ import './ridge-hero.css';
  *
  * words: words.hero;  know: words.know (only the names of its facts)
  * photo: { src, width, height, alt, face }, `face` as in pictures.js
- * goldLine: the three phrases are the gold serif line under the name, as the other program pages have it (one line on a laptop, three on a phone), not a pale line of sans;
+ * goldLine: the three phrases are the gold serif line under the name, as the other program pages have it (one line on a laptop, three where it would run over his beard), not a pale line of sans;
  *           'large': a step larger, and under one another everywhere
  */
 export function RidgeHero({ words, know, photo, goldLine = false }) {
