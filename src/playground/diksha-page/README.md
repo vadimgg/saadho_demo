@@ -15,6 +15,7 @@ The five: `line`, `moon`, `vow`, `home`, `hand`; each one's idea is its `notes` 
        export const marks = 'leaf-gold';  // the set Ornament draws with; left out: the brush's own
 
 A variation of a design may take that design's page and give it other pictures (`pages/ridge-painted/`: `RidgePage` from `ridge`, its own `pictures.js`).
+One that changes more than pictures has its own composition and takes the rest of that design's parts (`pages/ridge-crown/`: the moon in the morning sky, and a last dawn of its own).
 
 `RidgePage` takes `polished` (default false): eight repairs of the walk's findings, on `<main class="ridge--polished">`. `pages/ridge/polished.css` says at its top which class or prop of a part is which, so that a page of its own can take some of them
 (`DkKnow` `top`, `DkInitiation` `clear`, `DkClosing` `bySense`, `RidgeHero` `goldLine`; their defaults change nothing for any other version).
@@ -47,7 +48,7 @@ The five older designs don't use them. Photographs given are placeholders.
 | `DkGuru` | `words` (guru), `request`, `photo`, `side` `start`\|`end`, `sign` (RequestButton's), `dark` (0.9), `onActiveChange`. The dark under the gold is deep |
 | `DkKnow` | `words` (know), `form` `row` (three in a row, centred; `surface` `night`\|`sand`\|`paper`) \| `columns` (title and link left, the three at the right; `surface`, `sheet` lays it on a soft sheet) \| `night` (left-aligned under a hairline, gold names, on the page's night) |
 | `DkRemember` | `words` (remember), `surface`: the cards to leaf through, without flames |
-| `DkInitiation` | `words`, `form` `shrine` (+ `painting`, `from` `night`\|`deep`: begins in the page's night or its darkest place) \| `clay` (+ `surface` `sand`\|`dawn`\|`paper`, `foot`), `rebirth={false}` leaves the rebirth to the design |
+| `DkInitiation` | `words`, `form` `shrine` (+ `painting`, `from` `night`\|`deep`: begins in the page's night or its darkest place; `scene`: an element of the design's own in the painting's place, `pages/ridge-linga/`) \| `clay` (+ `surface` `sand`\|`dawn`\|`paper`, `foot`), `rebirth={false}` leaves the rebirth to the design |
 | `DkFaq` | `words` (faq), `surface` `night`\|`sand`, `painted` (night: on `--night-painted`); the line "For anything else, write to …" is a line of its own under the questions |
 | `DkClosing` | `words` (closing), `painting` (`linga-no-ring`): ProgramClosing |
 
