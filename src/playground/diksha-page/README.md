@@ -16,6 +16,8 @@ The five: `line`, `moon`, `vow`, `home`, `hand`; each one's idea is its `notes` 
 
 A variation of a design may take that design's page and give it other pictures (`pages/ridge-painted/`: `RidgePage` from `ridge`, its own `pictures.js`), or take its parts and grounds and compose anew (`pages/ridge-day/`).
 One that changes more than pictures has its own composition and takes the rest of that design's parts (`pages/ridge-crown/`: the moon in the morning sky, and a last dawn of its own).
+`pages/ridge-sky/` composes its page anew (`SkyPage`), with
+the first screen, the mist and the pictures of `ridge`, and lays words into the paintings themselves (`SkyHour`): it takes the same `paintings`.
 
 `RidgePage` takes `polished` (default false): eight repairs of the walk's findings, on `<main class="ridge--polished">`. `pages/ridge/polished.css` says at its top which class or prop of a part is which, so that a page of its own can take some of them
 (`DkKnow` `top`, `DkInitiation` `clear`, `DkClosing` `bySense`, `RidgeHero` `goldLine`; their defaults change nothing for any other version).

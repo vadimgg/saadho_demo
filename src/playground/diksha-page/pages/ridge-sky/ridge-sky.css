@@ -1,0 +1,46 @@
+/* Words in the sky (SkyPage.jsx): what stands otherwise than on the page of `ridge` (ridge.css) */
+
+/* ---------- The vow, under the moon: on the dark slopes, so that moon and words are seen together ---------- */
+
+@media (min-width: 900px) {
+  .ridge-sky .dk-moon__room {
+    margin-top: 28px;
+  }
+}
+
+.ridge-sky .dk-moon--beside .dk-moon__words {
+  margin-top: max(17.5vw, 205px);
+}
+
+/* On a low laptop screen all of it moves together, mountains too, so that the last words are still on it */
+@media (min-width: 900px) and (max-height: 820px) {
+  .ridge-sky .dk-moon--beside {
+    --range-gap: 86px;
+  }
+
+  .ridge-sky .dk-moon--beside .dk-moon__words {
+    margin-top: 205px;
+  }
+}
+
+/* Night lies over the slopes sooner, and the words stand in it */
+.ridge-sky .dk-moon-sky__range::after {
+  inset: 44% 0 0;
+  background: linear-gradient(transparent, color-mix(in srgb, var(--night-painted) 62%, transparent) 22%, var(--night-painted) 78%);
+}
+
+/* ---------- The facts, in the evening sky: its air is under them ---------- */
+
+.ridge-sky__facts .program-section {
+  padding-bottom: 0;
+}
+
+/* ---------- The pillar stands alone, and its stones are gone before the sky of the first light begins ---------- */
+
+.ridge-sky__pillar {
+  --painting-mask: radial-gradient(50% 36% at var(--focus-x, 50%) var(--focus-y, 50%), #000 50%, rgb(0 0 0 / 0.4) 74%, transparent);
+}
+
+.ridge-sky__pillar .program-section {
+  padding-bottom: calc(clamp(700px, 100vw, 1400px) * 0.1);
+}

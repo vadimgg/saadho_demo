@@ -1,0 +1,143 @@
+/* "Diksha is truly a rebirth", over the first light (SkyRebirth.jsx) */
+@property --sky-rebirth-reach {
+  syntax: '<percentage>';
+  inherits: false;
+  initial-value: 0%;
+}
+
+@property --sky-rebirth-glow {
+  syntax: '<percentage>';
+  inherits: false;
+  initial-value: 100%;
+}
+
+.sky-rebirth {
+  display: grid;
+  justify-items: center;
+  margin: 0;
+  padding: 5.5rem var(--gutter) 0;
+  text-align: center;
+}
+
+/* ---------- The lamp, and its light down over the words ---------- */
+
+.sky-rebirth__lamp {
+  --lamp-at: 32%;
+  --lamp-reach: none;
+  --lamp-shape: 1;
+  --lamp-from: 0.4;
+  --lamp-kindle: calc(var(--dur-settle) * 1.5) var(--ease-calm) var(--dur-bloom);
+  --lamp-falloff: radial-gradient(
+    closest-side,
+    color-mix(in srgb, var(--pigment-gold) 24%, transparent),
+    color-mix(in srgb, var(--pigment-gold) 13%, transparent) 10%,
+    color-mix(in srgb, var(--pigment-ember) 7%, transparent) 26%,
+    color-mix(in srgb, var(--pigment-ember) 3%, transparent) 52%,
+    color-mix(in srgb, var(--pigment-ember) 1%, transparent) 78%,
+    transparent
+  );
+  position: relative;
+  width: clamp(44px, 3.4vw, 52px);
+}
+
+.sky-rebirth__lamp .lamplight {
+  width: min(92vw, 30rem);
+}
+
+.sky-rebirth__diya {
+  aspect-ratio: 1;
+}
+
+.sky-rebirth.is-away {
+  --lamp-play: paused;
+}
+
+/* ---------- The words ---------- */
+
+.sky-rebirth__words {
+  display: grid;
+  justify-items: center;
+  gap: var(--section-text-gap);
+  margin: var(--section-flow-gap) 0 0;
+}
+
+.sky-rebirth__words p {
+  margin: 0;
+  text-wrap: balance;
+}
+
+.sky-rebirth__lead {
+  color: var(--on-dark);
+  opacity: 0.4;
+}
+
+.sky-rebirth.is-lit .sky-rebirth__lead {
+  opacity: 1;
+  transition: opacity calc(var(--dur-settle) * 1.5) var(--ease-calm) var(--dur-slow);
+}
+
+/* The letters are cut out of a light that goes through them, brighter where it has just come, and dim beyond it */
+.sky-rebirth__line {
+  --dim: color-mix(in srgb, var(--ochre) 36%, transparent);
+  --gold: color-mix(in srgb, var(--pigment-gold) var(--sky-rebirth-glow), var(--ochre));
+  padding-block: 0.08em;
+  color: transparent;
+  background: linear-gradient(90deg, var(--gold) calc(var(--sky-rebirth-reach) - 45%), var(--dim) var(--sky-rebirth-reach));
+  background-clip: text;
+}
+
+.sky-rebirth__line.is-lit {
+  --sky-rebirth-reach: 145%;
+  --sky-rebirth-glow: 0%;
+  transition:
+    --sky-rebirth-reach 2.2s var(--ease-calm),
+    --sky-rebirth-glow 2.6s var(--ease-tone) 1.1s;
+}
+
+.sky-rebirth__by {
+  --section-accent: var(--ochre);
+  --section-ink-2: var(--on-dark-2);
+  margin-top: var(--section-flow-gap);
+  opacity: 0.45;
+}
+
+/* Who said it: once all of it is said */
+.sky-rebirth.is-said .sky-rebirth__by {
+  opacity: 1;
+  transition: opacity calc(var(--dur-settle) * 1.5) var(--ease-calm) var(--dur-bloom);
+}
+
+/* Reduced motion: each line grows light as a whole */
+@media (prefers-reduced-motion: reduce) {
+  .sky-rebirth__line {
+    color: var(--ochre);
+    background: none;
+    opacity: 0.4;
+  }
+
+  .sky-rebirth__line.is-lit {
+    opacity: 1;
+    transition: opacity calc(var(--dur-settle) * 1.5) var(--ease-calm);
+  }
+}
+
+/* Without script nobody lights them */
+@media (scripting: none) {
+  .sky-rebirth__lead,
+  .sky-rebirth__by {
+    opacity: 1;
+  }
+
+  .sky-rebirth__line {
+    color: var(--ochre);
+    background: none;
+    opacity: 1;
+  }
+}
+
+@media (forced-colors: active) {
+  .sky-rebirth__line {
+    color: CanvasText;
+    background: none;
+  }
+}

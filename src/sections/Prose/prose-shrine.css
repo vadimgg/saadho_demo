@@ -94,7 +94,7 @@
 }
 
 /* `clear`: the light begins further from the last paragraph */
-.prose-shrine--clear .prose-shrine__painting--above-lamp {
+.prose-shrine--clear .prose-shrine__painting {
   margin-top: calc(var(--section-item-gap) * 2);
 }
 
