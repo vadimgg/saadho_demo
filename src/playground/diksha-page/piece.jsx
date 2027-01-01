@@ -30,7 +30,7 @@ export default {
     bow: 'The bow',
   },
   notes: {
-    'ridge-painted': 'The page of “The same mountains”, its mountains and mist painted with a brush. For now the same pictures as the first.',
+    'ridge-painted': 'The page of “The same mountains”, painted in the footer’s hand: strokes one can count, and bare paper between them. Night comes over the paper and goes from it in strokes, not in a gradient. Watch the evening after “Strictly in person”, and the gold on the highest snow above the questions.',
     'ridge-abstract': 'The page of “The same mountains”, its mountains told with as few brush strokes as will do. The mountain itself is never painted: it is the bare paper between the strokes. By night there are only three, where the moon falls on the peaks; by morning almost none; in the evening the sky is one wide pull of the brush that runs dry at the left. Watch the highest peak: the stroke that is silver under the moon is there again after the rebirth, in gold.',
     ridge: 'One range of mountains at four hours: the moon comes up from behind it, by morning the three steps lie before it, in the evening night rises out of its valleys, and after the rebirth its highest snow has the first sun. Made of the parts you picked. Scroll slowly where day and night meet, and wait a moment for the moon. The colour photograph of Gurudev at the top is a small placeholder: the original will be sharper.',
     'ridge-linga': 'The page of “The same mountains”; only “The Sacred Initiation” is different. The pillar of light comes up there as before. Stay with it for some seconds and watch the light itself.',
