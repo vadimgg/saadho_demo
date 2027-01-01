@@ -1,0 +1,253 @@
+/* The eight remembrances in the mist (BesideWalk.jsx). */
+
+.beside-walk {
+  /* How high the sky is that leads out of the earth, and how far the painting's own sky reaches up under it */
+  --beside-dawn: clamp(15rem, 46svh, 30rem);
+  --beside-lap: calc(var(--beside-dawn) * 0.3);
+  /* Where a remembrance rests; how far it is from one to the next, and from the sixth; the room under one before the next may come; and how long the last one stays
+     before it goes with the picture */
+  --beside-rest: max(calc(var(--nav-h) + 2rem), 20svh);
+  --beside-each: 28svh;
+  --beside-breath: 7svh;
+  --beside-with: 56svh;
+  --beside-last: 16svh;
+  /* The painting: its height (16 : 9), the middle between the two across it, and where on the screen that stands */
+  --plate-h: max(100cqh, 56.25cqw);
+  --plate-mid: 0.6;
+  --plate-at: 64cqw;
+  /* How he comes out of the mist: slowly, head and shoulders first */
+  --beside-comes: 3.8s;
+  --beside-waits: 0.5s;
+  position: relative;
+  /* Under the picture's foot the earth, so that no line of the paper shows where a screen rounds the join */
+  background: linear-gradient(var(--paper-painted) calc(100% - 6svh), var(--bark) 0);
+  color: var(--ink);
+}
+
+/* The mist on the sky, out of the earth */
+.beside-walk__dawn {
+  display: block;
+  width: 100%;
+  height: var(--beside-dawn);
+  /* Clouds may be drawn out */
+  object-fit: fill;
+  /* Where a screen rounds the join between two pixels, no line of the page shows */
+  margin-top: -1px;
+  background: linear-gradient(var(--bark), var(--paper-painted) 70%);
+}
+
+.beside-walk__way {
+  display: grid;
+  margin-top: calc(var(--beside-lap) * -1);
+}
+
+.beside-walk__way > * {
+  grid-area: 1 / 1;
+}
+
+.beside-walk__scene {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  overflow: clip;
+  container-type: size;
+  pointer-events: none;
+}
+
+.beside-walk__plate {
+  --plate-w: calc(var(--plate-h) * 16 / 9);
+  position: absolute;
+  bottom: 0;
+  left: clamp(100cqw - var(--plate-w), var(--plate-at) - var(--plate-w) * var(--plate-mid), 0px);
+  width: var(--plate-w);
+  height: var(--plate-h);
+}
+
+.beside-walk__plate > *,
+.beside-walk__mist > img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.beside-walk__plate > .beside-walk__hill {
+  inset: auto 0 0;
+  height: 27.161%;
+}
+
+/* ---------- The mist ---------- */
+
+
+/* It is never quite still */
+.beside-walk__mist > img {
+  animation: beside-drift 46s var(--ease-calm) infinite alternate paused;
+}
+
+.beside-walk__mist--mid > img {
+  animation-duration: 64s;
+  animation-direction: alternate-reverse;
+}
+
+.beside-walk__mist--near > img {
+  animation-duration: 38s;
+}
+
+.beside-walk[data-near] .beside-walk__mist {
+  will-change: opacity;
+}
+
+.beside-walk[data-near] .beside-walk__mist > img {
+  animation-play-state: running;
+}
+
+@keyframes beside-drift {
+  from { transform: translateX(calc(-1.6% * var(--motion))) scale(1.05); }
+  to { transform: translateX(calc(1.6% * var(--motion))) scale(1.05); }
+}
+
+/* ---------- The two ---------- */
+
+/* They come up the last of the way: a few steps, as slowly as one reads */
+.beside-walk__two {
+  --beside-came: 0;
+  --beside-left: calc(1 - var(--beside-came));
+  transform: translate(calc(-5.2% * var(--beside-left)), calc(1.9% * var(--beside-left))) scale(calc(1 + 0.05 * var(--beside-left)));
+  transform-origin: 60% 80%;
+}
+
+.beside-walk__two > img {
+  position: absolute;
+  width: auto;
+}
+
+.beside-walk__sadhak {
+  left: 57.4%;
+  top: 57.9%;
+  height: 23.8%;
+  translate: -50% 0;
+}
+
+.beside-walk__guru {
+  left: 62.6%;
+  top: 54.7%;
+  height: 26.2%;
+  translate: -50% 0;
+  opacity: 0;
+  mask-image: linear-gradient(#000 34%, rgb(0 0 0 / 0.16) 62%, transparent);
+  mask-size: 100% 300%;
+  mask-position: 0 62%;
+}
+
+.beside-walk[data-seen] .beside-walk__guru {
+  opacity: 1;
+  mask-position: 0 0;
+  transition:
+    opacity var(--beside-comes) var(--ease-tone) var(--beside-waits),
+    mask-position calc(var(--beside-comes) * 1.25) var(--ease-calm) var(--beside-waits);
+}
+
+/* ---------- The words ---------- */
+
+.beside-walk__words {
+  position: relative;
+  width: 100%;
+  padding-top: calc(var(--nav-h) + var(--beside-lap) * 0.35);
+}
+
+.beside-walk__head {
+  max-width: 40rem;
+  text-wrap: balance;
+}
+
+.beside-walk__intro {
+  margin-top: var(--section-text-gap);
+  color: var(--ink-2);
+}
+
+.beside-walk__list {
+  margin: var(--section-head-gap) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.beside-walk__item {
+  min-height: var(--beside-each);
+  padding-bottom: var(--beside-breath);
+}
+
+.beside-walk__item--with {
+  min-height: var(--beside-with);
+}
+
+/* The last one's words reach down to the picture's foot, so that the two leave the screen together */
+.beside-walk__item:last-child {
+  min-height: 0;
+  padding-bottom: 0;
+}
+
+.beside-walk__item:last-child::after {
+  content: '';
+  display: block;
+  height: var(--beside-last);
+}
+
+.beside-walk__item:last-child .beside-walk__said {
+  min-height: calc(100svh - var(--beside-rest));
+}
+
+.beside-walk__said {
+  position: sticky;
+  top: var(--beside-rest);
+  max-width: 34rem;
+}
+
+.beside-walk__first {
+  color: var(--clay-600);
+  text-wrap: balance;
+}
+
+.beside-walk__rest {
+  margin-top: var(--section-text-gap);
+  color: var(--ink-2);
+  text-wrap: pretty;
+}
+
+/* What the sixth answers comes with him */
+.beside-walk__item--with .beside-walk__rest {
+  opacity: 0;
+}
+
+.beside-walk[data-seen] .beside-walk__item--with .beside-walk__rest {
+  opacity: 1;
+  transition: opacity var(--dur-settle) var(--ease-tone) var(--beside-waits);
+}
+
+/* ---------- On a phone ---------- */
+
+@media (max-width: 860px) {
+  .beside-walk {
+    --plate-h: 82cqh;
+    --plate-at: 50cqw;
+    --beside-rest: max(calc(var(--nav-h) + 0.5rem), 13svh);
+    --beside-each: 33svh;
+    --beside-dawn: 38svh;
+  }
+}
+
+/* ---------- Without script: first the words, then the painting, clear ---------- */
+
+@media (scripting: none) {
+  .beside-walk__way { display: block; }
+  .beside-walk__scene { position: relative; height: min(100svh, 62.5vw); }
+  .beside-walk__words { padding-bottom: var(--section-y); }
+  .beside-walk__item,
+  .beside-walk__item:last-child { min-height: 0; padding-bottom: var(--section-item-gap); }
+  .beside-walk__item:last-child::after { content: none; }
+  .beside-walk__item:last-child .beside-walk__said { min-height: 0; }
+  .beside-walk__said { position: static; }
+  .beside-walk__item--with .beside-walk__rest { opacity: 1; }
+  .beside-walk__mist { opacity: 0.1; }
+  .beside-walk__two { --beside-came: 1; }
+  .beside-walk__guru { opacity: 1; mask: none; }
+}
