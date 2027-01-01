@@ -1,0 +1,17 @@
+/* The line under the questions (DkFaq.jsx): it lies in the room their section keeps at its foot, so the ground is one */
+.dk-faq__more {
+  position: relative;
+  margin-top: calc(var(--section-y) * -0.5);
+  padding-bottom: calc(var(--section-y) * 0.75);
+}
+
+.dk-faq__more--night {
+  --section-accent: var(--ochre);
+  background: var(--bark);
+  color: var(--on-dark-2);
+}
+
+.dk-faq__more--sand {
+  background: var(--paper-2);
+  color: var(--ink-2);
+}

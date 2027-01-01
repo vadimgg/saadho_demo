@@ -3,9 +3,9 @@
   font-size: calc(var(--type-display-size) * var(--dk-hero-scale));
 }
 
-/* Each fact's sentence under its name, on two lines at most */
+/* Each fact's sentence under its name: on a line of its own where the row has room for it, as on the other program pages, else it wraps */
 .dk-hero .fact-strip__sub {
-  max-width: 18em;
+  max-width: 30em;
   white-space: normal;
   text-wrap: balance;
 }

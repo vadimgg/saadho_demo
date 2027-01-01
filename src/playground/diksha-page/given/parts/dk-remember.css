@@ -1,0 +1,51 @@
+/* The eight remembrances, a row of cards (DkRemember.jsx) */
+.dk-remember {
+  --card-w: 84%;
+  overflow-x: clip;
+}
+
+.dk-remember__row {
+  --deck-gap: 16px;
+}
+
+.dk-remember__row:focus-visible {
+  outline-offset: 4px;
+}
+
+.dk-remember__card {
+  flex: 0 0 var(--card-w);
+  display: grid;
+  grid-template-rows: auto 1fr;
+  align-content: start;
+  min-height: 19rem;
+  padding: var(--card-pad);
+  scroll-snap-align: start;
+}
+
+.dk-remember__first {
+  color: var(--section-ink);
+  text-wrap: balance;
+}
+
+.dk-remember__rest {
+  align-self: end;
+  margin-top: var(--section-item-gap);
+  color: var(--section-ink-2);
+  text-wrap: pretty;
+}
+
+@media (min-width: 40rem) {
+  .dk-remember {
+    --card-w: 22rem;
+  }
+}
+
+@media (min-width: 64rem) {
+  .dk-remember {
+    --card-w: 24.5rem;
+  }
+
+  .dk-remember__row {
+    --deck-gap: 20px;
+  }
+}
