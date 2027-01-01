@@ -15,6 +15,7 @@ The five: `line`, `moon`, `vow`, `home`, `hand`; each one's idea is its `notes` 
        export const marks = 'leaf-gold';  // the set Ornament draws with; left out: the brush's own
 
 A variation of a design may take that design's page and give it other pictures (`pages/ridge-painted/`: `RidgePage` from `ridge`, its own `pictures.js`).
+One that changes more than pictures has its own composition and takes the rest of that design's parts (`pages/ridge-crown/`: the moon in the morning sky, and a last dawn of its own).
 
 Taking one out: delete the folder and its two entries. (The loader is `tools/shared/pageVersions.jsx`, as for the Seva and Donate pages.)
 
