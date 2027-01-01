@@ -1,0 +1,69 @@
+/* The page of the small lamp (Lamp.jsx): only what its sections ask of one another */
+
+/* The first screen's night and the moon's are one: no hairline between them */
+.lamp-moon {
+  --night-seam: transparent;
+}
+
+/* One morning from the Welcome to the Prayer: the mountains come out of the paper itself */
+.lamp-path {
+  --paper-2: var(--paper);
+}
+
+/* Who sits before him, seen from behind in the lower corner, stays outside the picture */
+@media (min-width: 861px) {
+  .lamp-guru > .dk-gaze {
+    --dk-gaze-size: 18.5vw;
+    --dk-gaze-x: 64vw;
+  }
+}
+
+/* On a phone the way to the other page comes after the three it belongs to */
+@media (max-width: 860px) {
+  .lamp-know .dk-know__head {
+    display: contents;
+  }
+
+  .lamp-know .dk-know__more--columns {
+    order: 1;
+  }
+}
+
+@media (max-width: 430px) {
+  .lamp-know .dk-know__more--columns {
+    max-width: 11.5em;
+  }
+}
+
+/* The stone with all its lamps, on one screen. They burn at its foot, so the picture is whole down to the rim they stand on, and the vessel over it comes out of the dark */
+.lamp-lit > .dk-lit--middle {
+  --dk-lit-w: clamp(23rem, min(50vw, 76svh), 52rem);
+  padding-top: calc(var(--dk-lit-h) + var(--section-item-gap) * 2);
+}
+
+.lamp-lit .dk-lit__photo {
+  top: var(--section-item-gap);
+}
+
+.lamp-lit .dk-lit__photo img {
+  mask-image:
+    linear-gradient(90deg, transparent, rgb(0 0 0 / 0.5) 7%, #000 16% 84%, rgb(0 0 0 / 0.5) 93%, transparent),
+    linear-gradient(transparent, rgb(0 0 0 / 0.45) 7%, #000 16% 91%, transparent 98%);
+}
+
+/* The light stands up clear of the last words, and the name clear of his */
+.lamp-initiation .prose-shrine__painting {
+  margin-top: calc(var(--section-item-gap) * 1.75);
+}
+
+.lamp-initiation .quote figcaption {
+  margin-top: var(--section-flow-gap);
+}
+
+/* The Hindi over the questions as the Hindi over the moon */
+.lamp-questions .section-head__eyebrow [lang='hi'] {
+  font-family: var(--font-devanagari);
+  font-size: var(--type-highlight-size);
+  font-weight: var(--type-hindi-weight);
+  letter-spacing: 0;
+}

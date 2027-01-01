@@ -79,6 +79,12 @@
   margin-top: 0;
 }
 
+/* Where nothing is drawn its light keeps clear of the words too */
+.dk-moon--between .dk-moon-sky::before {
+  inset: -26%;
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--ochre-soft) 34%, transparent) 62%, color-mix(in srgb, var(--ochre-soft) 10%, transparent) 76%, transparent);
+}
+
 /* ---------- beside: small and high, over the mountains ---------- */
 
 .dk-moon--beside {

@@ -30,7 +30,7 @@ export const NIGHT_RANGE = { src: at(range), width: 1600, height: 900, peak: 0.4
     behind   the picture of clouds on the page, behind the moon; its dark bank passes before the moon's foot
     veils    instead: thin clouds, drawn with the light alone. x, y: their middle from the moon's; w: how wide
     thick    how much of the moon's light the thin cloud before it takes
-    glow     how much light there is round the moon;  ring: and the wide ring of it in a high veil
+    glow     how much light there is round the moon;  ring: 1, a high veil: one breath of warm light instead, gone before it reaches the words
     silver   0 ivory, 1 silver white;  round: how much darker it is to its left limb
     lower    how much lower it comes from
 */
@@ -39,7 +39,7 @@ export const SKIES = {
   broken: { ...plain, behind: MOONLIT_CLOUDS },
   clear: { ...plain, veils: { ...THIN_CLOUDS, x: -0.36, y: 0.16, w: 1.5 }, thick: 0.74, glow: 0.38, silver: 0.75, round: 0.5, lower: 0.05 },
   range: { ...plain, veils: { ...THIN_CLOUDS, x: 0.1, y: 0.02, w: 3.4 }, thick: 0.62, glow: 0.8, silver: 0.4, lower: 2.7 },
-  ring: { ...plain, veils: { ...THIN_CLOUDS, x: -0.05, y: 0.06, w: 3.2 }, thick: 0.45, glow: 0.55, ring: 1, silver: 0.3 },
+  ring: { ...plain, veils: { ...THIN_CLOUDS, x: -0.05, y: 0.06, w: 3.2 }, thick: 0.28, glow: 0.55, ring: 1, silver: 0.3 },
 };
 /** A sky with another picture of clouds. */
 export const skyWith = (behind) => ({ ...plain, behind });
