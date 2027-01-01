@@ -1,0 +1,49 @@
+/* The page of ridge in the footer's hand (RidgePainted.jsx). Its paintings bring their own skies, and go out in strokes: nothing is laid over them, and nothing fades them */
+
+/* ---------- Night, behind the moon ---------- */
+.ridge-painted .dk-moon-sky__range::after {
+  content: none;
+}
+
+/* Strokes are light enough by themselves: the moon only warms them */
+.ridge-painted .dk-moon-sky__range .dk-moon-sky__range-lit {
+  filter: brightness(1.28) sepia(0.2);
+}
+
+/* ---------- Evening and first light: the sheet's own ground, and the whole of the painted sky ---------- */
+.ridge-painted .ridge-hour {
+  --foot: 0.995;
+}
+
+.ridge-painted .ridge-hour__range {
+  mask-image: none;
+}
+
+/* Only its last line is laid over: a picture as it is saved may be a shade off the ground */
+.ridge-painted .ridge-hour::after {
+  height: 3%;
+}
+
+.ridge-painted .ridge-hour--evening {
+  --sky: calc(var(--ridge-w) * 0.12);
+  background: var(--paper);
+}
+
+.ridge-painted .ridge-hour--first-light {
+  --sky: calc(var(--ridge-w) * 0.245);
+  background: var(--night-painted);
+}
+
+/* ---------- The mist: as high as it is painted ---------- */
+.ridge-painted .ridge-mist {
+  height: calc(var(--ridge-w) * 0.3);
+}
+
+.ridge-painted .ridge-mist::after {
+  background: linear-gradient(var(--night-painted), transparent 2%, transparent 98%, var(--paper));
+}
+
+/* ---------- Morning, behind the path ---------- */
+.ridge-painted .ridge__morning .program-section__foot {
+  mask-image: none;
+}

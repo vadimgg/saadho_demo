@@ -22,11 +22,25 @@
   text-wrap: balance;
 }
 
+/* What happens next: sentences a little longer than the facts */
+.dk-know--quiet .dk-know__facts p {
+  max-width: 19em;
+}
+
+.dk-know--quiet .dk-know__name {
+  color: var(--section-ink);
+}
+
 /* The link is in the section's own colour, on the night too */
 .dk-know__more {
   --clay-600: var(--section-accent);
   margin-top: var(--section-head-gap);
   text-align: center;
+}
+
+/* A row straight after a photograph with a hard edge keeps a whole section's room above it */
+.dk-know--row.dk-know--top-full {
+  padding-top: var(--section-y);
 }
 
 /* ---------- 'night': left-aligned, under a hairline, in the page's night ---------- */

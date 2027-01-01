@@ -1,0 +1,55 @@
+/*
+  The eight repairs of "The same mountains" (RidgePage `polished`; the walk and the reasons are in the design notes). `ridge--polished` on <main> has all of them. A page of its own
+  takes the ones it wants instead, each by its own class on <main> (or on the .page-part it is in), or by the prop of the part that is named:
+
+    1  ridge--moon-near     the vow stands nearer the moon, so that both are on one laptop screen (from 900px; a phone has them together already)
+    2  ridge--vow-middle    the vow's two tongues stand in the middle of the page, each as wide as its longest sentence needs (from 900px)
+    3  RidgeHero goldLine   the three phrases are the gold serif line under the name (a prop, ridge-hero.css)
+    4  ridge--welcome-room  the Welcome's sheet keeps more room under its brush stroke
+    5  DkKnow form="row" surface="paper" top="full"  (props) "Important to Know" is three in a row, not a twin of the Prayer;
+       ridge--know-row    the three keep to one row down to a tablet (the part's own wraps them to two and one where each has less than 15rem)
+    6  DkInitiation clear    (prop, down to ProseShrine) the pillar's light begins further from the fourth paragraph
+    7  DkClosing bySense  (prop) the last words break where their sense does
+    8  ridge--facts-grid   on a phone the first screen's three facts stand two and one, in two columns that start alike
+
+  Only colours and sizes of the site are used (tokens.css).
+*/
+
+/* ---------- 1 ---------- */
+@media (min-width: 900px) {
+  :is(.ridge--polished, .ridge--moon-near) .dk-moon--beside .dk-moon__words {
+    margin-top: max(22vw, 300px);
+  }
+}
+
+/* ---------- 2 ---------- */
+/* 28rem keeps "Diksha is a sacred declaration made by the disciple:" on one line, level with the Hindi (it is 27.2rem wide; the design notes' 26rem still broke it) */
+@media (min-width: 900px) {
+  :is(.ridge--polished, .ridge--vow-middle) .dk-moon--beside .dk-moon__words {
+    grid-template-columns: 21rem 28rem;
+    justify-content: center;
+  }
+}
+
+/* ---------- 5 ---------- */
+:is(.ridge--polished, .ridge--know-row) .dk-know--row .dk-know__facts {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+}
+
+/* ---------- 4 ---------- */
+/* The brush stroke's own gap below is 20px; the title and the sheet are given an item's gap, 32px */
+:is(.ridge--polished, .ridge--welcome-room) .dk-welcome--sheet .section-head {
+  margin-bottom: var(--section-item-gap);
+}
+
+/* ---------- 8 ---------- */
+/* fact-strip.css sets three facts as one alone in the first row and two under it: here two, and the third under the first; the first column is as wide as its longest fact, so that the second fact keeps to its line */
+@media (max-width: 860px) {
+  :is(.ridge--polished, .ridge--facts-grid) .ridge-hero .fact-strip {
+    grid-template-columns: max-content minmax(0, 1fr);
+  }
+
+  :is(.ridge--polished, .ridge--facts-grid) .ridge-hero .fact-strip > div:first-child:nth-last-child(odd) {
+    grid-column: auto;
+  }
+}

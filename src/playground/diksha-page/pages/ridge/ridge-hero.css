@@ -24,3 +24,44 @@
     --pos-narrow: 39% 0%;
   }
 }
+
+/* ---------- goldLine: the three phrases as the gold serif line under the name (the other program pages' byline) ---------- */
+
+/* A phrase is never parted; on a laptop all three stand on one line */
+.ridge-hero--gold-line .hero__byline {
+  white-space: nowrap;
+}
+
+/* Where one line would run over his beard, one phrase to a line */
+@media (max-width: 1239.98px) {
+  .ridge-hero--gold-line .ridge-hero__phrase {
+    display: block;
+  }
+}
+
+/* PageHero leaves the byline out where the words stand at a side: here it stays */
+@media (max-width: 860px) {
+  .ridge-hero--gold-line .hero:not(.hero--centred) .hero__byline {
+    display: block;
+    white-space: normal;
+  }
+}
+
+/* `large`: one under another on a laptop too */
+.ridge-hero__phrase--large {
+  display: block;
+}
+
+/* On a phone they lie on his beard: each letter keeps a little of the page's night round it */
+@media (max-width: 860px) {
+  .ridge-hero__phrase {
+    text-shadow: 0 0 0.3em var(--bark), 0 0 0.9em var(--bark);
+  }
+}
+
+/* …but on a short phone, as on the other pages, the essentials only */
+@media (max-width: 600px) and (max-height: 700px) {
+  .ridge-hero--gold-line .hero:not(.hero--centred) .hero__byline {
+    display: none;
+  }
+}

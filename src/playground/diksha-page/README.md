@@ -14,6 +14,13 @@ The five: `line`, `moon`, `vow`, `home`, `hand`; each one's idea is its `notes` 
        export const theme = 'dusk';       // unless the address asks for another (?theme=)
        export const marks = 'leaf-gold';  // the set Ornament draws with; left out: the brush's own
 
+A variation of a design may take that design's page and give it other pictures (`pages/ridge-painted/`: `RidgePage` from `ridge`, its own `pictures.js`), or take its parts and grounds and compose anew (`pages/ridge-day/`).
+One that changes more than pictures has its own composition and takes the rest of that design's parts (`pages/ridge-crown/`: the moon in the morning sky, and a last dawn of its own).
+`pages/ridge-sky/` composes its page anew (`SkyPage`), with
+the first screen, the mist and the pictures of `ridge`, and lays words into the paintings themselves (`SkyHour`): it takes the same `paintings`.
+
+`RidgePage` takes `polished` (default false): eight repairs of the walk's findings, on `<main class="ridge--polished">`. `pages/ridge/polished.css` says at its top which class or prop of a part is which, so that a page of its own can take some of them
+(`DkKnow` `top`, `DkInitiation` `clear`, `DkClosing` `bySense`, `RidgeHero` `goldLine`; their defaults change nothing for any other version).
 A variation of a design may take that design's page and give it other pictures (`pages/ridge-painted/`: `RidgePage` from `ridge`, its own `pictures.js`).
 `pages/ridge-face/` is `ridge` with another Sacred Initiation (`FaceInitiation`): Shiva and Shakti over the mountains of the night, in several pictures of one light, all made by its `paint/face.py`.
 
@@ -45,7 +52,7 @@ The five older designs don't use them. Photographs given are placeholders.
 | `DkGuru` | `words` (guru), `request`, `photo`, `side` `start`\|`end`, `sign` (RequestButton's), `dark` (0.9), `onActiveChange`. The dark under the gold is deep |
 | `DkKnow` | `words` (know), `form` `row` (three in a row, centred; `surface` `night`\|`sand`\|`paper`) \| `columns` (title and link left, the three at the right; `surface`, `sheet` lays it on a soft sheet) \| `night` (left-aligned under a hairline, gold names, on the page's night) |
 | `DkRemember` | `words` (remember), `surface`: the cards to leaf through, without flames |
-| `DkInitiation` | `words`, `form` `shrine` (+ `painting`, `from` `night`\|`deep`: begins in the page's night or its darkest place) \| `clay` (+ `surface` `sand`\|`dawn`\|`paper`, `foot`), `rebirth={false}` leaves the rebirth to the design |
+| `DkInitiation` | `words`, `form` `shrine` (+ `painting`, `from` `night`\|`deep`: begins in the page's night or its darkest place; `scene`: an element of the design's own in the painting's place, `pages/ridge-linga/`) \| `clay` (+ `surface` `sand`\|`dawn`\|`paper`, `foot`), `rebirth={false}` leaves the rebirth to the design |
 | `DkFaq` | `words` (faq), `surface` `night`\|`sand`, `painted` (night: on `--night-painted`); the line "For anything else, write to …" is a line of its own under the questions |
 | `DkClosing` | `words` (closing), `painting` (`linga-no-ring`): ProgramClosing |
 
@@ -55,6 +62,9 @@ The fourth round's four designs (`ridge`, `dawn`, `gold`, `lamp`, first versions
 | --- | --- |
 | `DkGaze` | `words` (guru), `request`, `photo` (`{ …, eyes: { x, y }, face }`: the place of his eyes and how wide his face is), `side` `start`\|`end`, `top`, `bottom` `night`\|`straight`, `sign`. One screen high, he is there from the start: nothing opens, no script follows the scroll. Face 17vw at 62vw / 38svh, the words 28rem; on a phone he is above |
 | `DkLit` | `words` (remember), `photo` or none, `form` `band` (full width at the top, straight upper edge) \| `middle` (54vw in the night, `mix-blend-mode: lighten`, no edge), `surface` `night`\|`deep` (deepens to the darkest place, `--dk-night-deep` 34% black)\|`sand`\|`paper`. Each sentence grows gold as one comes to it |
+
+`ridge-voice` sets what is spoken large. Its means are in the parts, each left out by default: `DkSpoken` (a sentence that grows light, gold first; several in turn: `useSpoken`), `DkMoon` `titleSize`, `children`
+(the declaration as the page sets it), `DkWelcome` `isCallLarge`, `DkPrayer` `form="row"`, `DkGaze` `isLeadSpoken`, `DkLit` `size="large"`, `DkInitiation` `voice`, `RidgeHero` `goldLine="large"`.
 
 `given/pictures.js` has the pictures of these four pages by name (`pictureOf`), the place of his eyes (`GAZE`) and the pillar (`PILLAR`).
 

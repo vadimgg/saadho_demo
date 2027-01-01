@@ -17,6 +17,9 @@ export const tied = (text, last = 2) => {
   return [...words.slice(0, -last), words.slice(-last).join(NBSP)].join(' ');
 };
 
+/** A phrase held whole may break after all, before this word: where its letters are larger than a phone is wide. */
+export const loosened = (text, before) => text.replaceAll(NBSP + before, ` ${before}`);
+
 /** What follows a semicolon doesn't leave its first word behind on the line before. */
 export const afterPause = (text) => text.replace(/; (\S+) /g, `; $1${NBSP}`);
 
@@ -45,6 +48,9 @@ const PHRASES = [
   'commitment to the path.',
   'at Saadho Ashram',
 ];
+/** The first line of the last words, in the four pieces where its sense breaks (DkClosing `bySense` sets each as one, where there is room). */
+export const CLOSING_PHRASES = ['A sacred bond that carries you', 'from illusion to truth,', 'from ignorance to knowing,', 'from bondage to eternal liberation.'];
+
 const HYPHEN = /((\p{L}|\d)-|\d–)(?=\p{L})/gu;
 
 const held = (text) => PHRASES.reduce((said, phrase) => said.replaceAll(phrase, whole), text).replace(HYPHEN, (mark) => mark + JOINER);

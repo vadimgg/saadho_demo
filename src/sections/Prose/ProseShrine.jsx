@@ -14,15 +14,18 @@ import './prose-shrine.css';
  * passage's painting (its `backdrop`) set into the night, then Gurudev's words. The painting's
  * subject (its centre, or its `focus`) glows as it arrives (NightPainting). Where the diya above
  * his words burns (LampVoice), the painting fades into the dark before the flame.
- * Without a backdrop it is the letter alone. `wide`: our words run on his wider measure.
+ * `scene`: a painting that does more than come up, in the place of the backdrop's, with its own room (its component's).
+ * Without either it is the letter alone. `wide`: our words run on his wider measure.
+ * `voice`: Gurudev's words as a design sets them, over the lamp in place of the `quote`.
+ * `clear`: the painting keeps twice the room from our last words (32px more), so that its light does not begin in them.
  */
-export function ProseShrine({ id, eyebrow, title, titleEm, titleSize, body, wide, quote, emblem, backdrop, iconSize }) {
+export function ProseShrine({ id, eyebrow, title, titleEm, titleSize, body, wide, clear, quote, voice, emblem, backdrop, scene, iconSize }) {
   return (
     <Section
       id={id}
       surface="night"
       column={false}
-      className={cx('prose-shrine', wide && 'prose-shrine--wide', backdrop && 'prose-shrine--painted')}
+      className={cx('prose-shrine', wide && 'prose-shrine--wide', clear && 'prose-shrine--clear', (scene || backdrop) && 'prose-shrine--painted')}
       style={{ '--night-painted': backdrop?.night, '--diya-scale': PAINTED_SIZES[iconSize] }}
     >
       <SectionHead
@@ -44,14 +47,15 @@ export function ProseShrine({ id, eyebrow, title, titleEm, titleSize, body, wide
           ))}
         </div>
       )}
-      {backdrop && (
+      {scene}
+      {!scene && backdrop && (
         <NightPainting
-          className={cx('prose-shrine__painting', quote && emblem in PAINTED_ICONS && 'prose-shrine__painting--above-lamp')}
+          className={cx('prose-shrine__painting', (quote || voice) && emblem in PAINTED_ICONS && 'prose-shrine__painting--above-lamp')}
           backdrop={backdrop}
           sizes="clamp(700px, 100vw, 1400px)"
         />
       )}
-      {quote && <LampVoice className="prose-shrine__voice" quote={quote} emblem={emblem} />}
+      {(quote || voice) && <LampVoice className="prose-shrine__voice" quote={quote} emblem={emblem}>{voice}</LampVoice>}
     </Section>
   );
 }

@@ -2,6 +2,7 @@ import { ProcessLine } from '#sections/Process/ProcessLine.jsx';
 import { Section } from '#sections/parts/Section.jsx';
 import { SectionHead } from '#sections/parts/SectionHead.jsx';
 import '#sections/parts/section-item.css';
+import { DkKnow } from './DkKnow.jsx';
 import './dk-prayer.css';
 
 /**
@@ -10,11 +11,13 @@ import './dk-prayer.css';
  * words:    words.prayer
  * form:     'line': the site's ProcessLine, three columns on one stroke (on sand, as ProcessLine always is);
  *           'beside': the heading at the left, the three under one another at the right, on `surface`
- * surface:  'paper' (default), 'sand', 'night': the ground of 'beside'
+ *           'row': the title small and centred, the three beside one another, as DkKnow's 'row' is
+ * surface:  'paper' (default), 'sand', 'night': the ground of 'beside' and 'row'
  * drawings: the marks of 'line' (DkPath's)
  */
 export function DkPrayer({ words, form = 'line', surface = 'paper', drawings }) {
   const { heading, items } = words;
+  if (form === 'row') return <DkKnow id="prayer" words={words} form="row" surface={surface} isQuiet />;
   if (form === 'beside') {
     return (
       <Section id="prayer" surface={surface} column={false} className="dk-prayer">

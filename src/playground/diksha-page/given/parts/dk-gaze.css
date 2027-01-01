@@ -117,6 +117,23 @@
   margin-top: var(--line-gap);
 }
 
+/* The seed's sentence spoken: a column wide enough for its two lines; the text keeps to its own measure */
+.dk-gaze--spoken {
+  --section-accent: var(--ochre);
+  --dk-gaze-words-w: min(30rem, 46vw);
+}
+
+.dk-gaze--spoken .t-body {
+  max-width: 28rem;
+}
+
+@media (max-width: 600px) {
+  /* Its two lines are as long as a phone is wide */
+  .dk-gaze--spoken .dk-gaze__said {
+    font-size: var(--type-statement-m-size);
+  }
+}
+
 /* ---------- On a phone: his face as wide as the screen allows, and the words under him ---------- */
 @media (max-width: 860px) {
   .dk-gaze,
