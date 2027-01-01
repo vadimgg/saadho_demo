@@ -51,7 +51,8 @@ function makeShades(img) {
   return sheet;
 }
 
-/** A thread of the given breadth, in px: `lay(ctx, way, from, to)` draws the pieces from one to the other, `fray` its loose end. */
+/** A thread of the given breadth, in px: `lay(ctx, way, from, to)` draws the pieces from one to the other, so many together (all of
+    them, where it doesn't come to lie over itself), `fray` its loose end. */
 export async function makeTwine(breadth) {
   const shades = makeShades(await fetchTwine());
   const high = (breadth * ROW) / BREADTH;
@@ -95,10 +96,10 @@ export async function makeTwine(breadth) {
     ctx.drawImage(shades, px, Math.round(dim * (SHADES - 1)) * ROW + 1, wide, ROW - 2, -0.2, -h / 2, long * 1.3 + 0.2, h);
   }
 
-  function lay(ctx, way, from, to) {
+  function lay(ctx, way, from, to, together = TOGETHER) {
     const back = ctx.getTransform();
-    for (let i = Math.max(0, from); i < to; i += TOGETHER) {
-      const end = Math.min(to, i + TOGETHER);
+    for (let i = Math.max(0, from); i < to; i += together) {
+      const end = Math.min(to, i + together);
       const pieces = [];
       for (let n = i; n <= end; n++) pieces.push(way(n));
       shade(ctx, pieces);

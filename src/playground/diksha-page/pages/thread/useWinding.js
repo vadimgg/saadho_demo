@@ -5,20 +5,24 @@ import { makeTwine } from './twine.js';
 
 /** How closely the thread follows the reader: it sets out softly and comes to rest softly. */
 const PULL = 3.2;
-/** …and never goes faster, px of thread a second: about two and a half times round the tree. Who hurries on sees it still being wound. */
-const FASTEST = 2400;
+/** …and never goes faster, px of thread a second: about three times round the tree. Who hurries on sees it still being wound. */
+const FASTEST = 3000;
+/** Unless it is more than so many pieces behind, nearly a winding: then it makes haste, for the reader is at the next step already. */
+const BEHIND = 2800;
 /** The end that is being laid stands off the bark and comes to lie, over so much of it, px; and so high it stands at its tip. */
 const ALIVE = 300;
 const STANDS = 13;
 /** A winding begins as its step comes up to here, and is round as it has come to there, in parts of the screen from its top. */
-const BEGINS = 0.86;
+const BEGINS = 0.92;
 const ROUND = 0.5;
 /** …and of the way from step to step it takes no more than so much, so that there is some left to come down in. */
 const MOST = 0.68;
+/** How long the end is that hangs down after the last step, in breadths of the thread. */
+const HANGS = 7.5;
 /** What hangs swings once it is let go: how far (radians), how long one swing takes (s) and how soon it is still. */
 const SWINGS = { far: 0.11, takes: 2.6, calms: 0.75 };
-/** Without movement: how much comes up with each drawing. */
-const COMES_UP = 0.07;
+/** Without movement: how long a winding takes to come up, ms. */
+const COMES_UP = 900;
 
 const clamp = (n, a = 0, b = 1) => Math.min(b, Math.max(a, n));
 
@@ -37,10 +41,9 @@ function between(knots, x) {
  *
  * Returns the refs of what is measured and drawn: { tree, laid, alive, steps }. `laid` is the canvas the thread lies on, as large as the tree; `alive` a
  * smaller one that goes along with the end that is still moving.
- * hangs: how long the end is that hangs down after the last step, in breadths of the thread.
  * Reduced motion: each winding comes up by its light as its step is reached.
  */
-export function useWinding({ hangs = 9 } = {}) {
+export function useWinding() {
   const tree = useRef(null);
   const laid = useRef(null);
   const alive = useRef(null);
@@ -89,7 +92,7 @@ export function useWinding({ hangs = 9 } = {}) {
       // At its very end it comes to lie, but for what hangs
       const length = ALIVE / 2;
       const sway = hung ? SWINGS.far * Math.sin(((now - hung) / 1000 / SWINGS.takes) * Math.PI * 2) * Math.exp(-((now - hung) / 1000) * SWINGS.calms) : 0;
-      const lift = (i) => (i >= way.loose ? 0 : STANDS * (twine.breadth / 20) * clamp(1 - (tip - i) / length) ** 2 * (isHanging ? 0 : 1));
+      const lift = (i) => (i >= way.loose ? 0 : STANDS * (twine.breadth / 24) * clamp(1 - (tip - i) / length) ** 2 * (isHanging ? 0 : 1));
       const from = Math.max(fixed, 0);
       const draw = pieceAt(lift, sway);
       const at = draw(Math.max(from, tip - 1));
@@ -132,7 +135,7 @@ export function useWinding({ hangs = 9 } = {}) {
       const passedTime = Math.min(0.04, (now - then) / 1000);
       then = now;
       const to = Math.max(far, sent());
-      const most = FASTEST / 2;
+      const most = (FASTEST / 2) * Math.max(1, (to - far) / BEHIND);
       pace = clamp(pace + (PULL * PULL * (to - far) - 2 * PULL * pace) * passedTime, 0, most);
       far = Math.max(far, passed(), Math.min(to, far + pace * passedTime));
       if (to - far < 0.5) {
@@ -160,47 +163,39 @@ export function useWinding({ hangs = 9 } = {}) {
     /** Without movement: the winding whose step is reached, with what leads to it, comes up by its light. */
     let risen = 0;
     function rise() {
-      if (frame) return;
-      const reached = way.spans.findLastIndex(([begins]) => sent() > begins + 40);
-      if (reached < risen) return;
-      const from = risen ? way.spans[risen - 1][1] : 0;
+      if (frame || risen === way.spans.length || sent() <= way.spans[risen][0] + 40) return;
       const to = risen === way.spans.length - 1 ? way.count : way.spans[risen][1];
-      let count = 0;
-      const up = () => {
-        count += 1;
-        const isLast = count > 3 / COMES_UP;
-        laid.current.getContext('2d').globalAlpha = 1;
-        light(isLast ? 1 : COMES_UP, from, to);
-        frame = isLast ? 0 : requestAnimationFrame(up);
-        if (isLast) {
-          risen += 1;
-          far = to;
-          fixed = to;
-          done.current = markOf(to);
-          rise();
-        }
+      const copy = () => {
+        const canvas = document.createElement('canvas');
+        canvas.width = laid.current.width;
+        canvas.height = laid.current.height;
+        return [canvas, canvas.getContext('2d')];
+      };
+      const [before, kept] = copy();
+      kept.drawImage(laid.current, 0, 0);
+      const [after, drawn] = copy();
+      drawn.setTransform(sharp, 0, 0, sharp, 0, 0);
+      twine.lay(drawn, pieceAt(), fixed, to);
+      if (to === way.count) twine.fray(drawn, way.piece(to - 1));
+      const begun = performance.now();
+      const up = (now) => {
+        const much = clamp((now - begun) / COMES_UP);
+        ground.save();
+        ground.setTransform(1, 0, 0, 1, 0, 0);
+        ground.clearRect(0, 0, before.width, before.height);
+        ground.drawImage(before, 0, 0);
+        ground.globalAlpha = much;
+        ground.drawImage(after, 0, 0);
+        ground.restore();
+        frame = much < 1 ? requestAnimationFrame(up) : 0;
+        if (frame) return;
+        risen += 1;
+        far = to;
+        fixed = to;
+        done.current = markOf(to);
+        rise();
       };
       frame = requestAnimationFrame(up);
-    }
-    /** Lays the pieces at so much of their strength: over and over, they come up. */
-    let sheet = null;
-    function light(much, from, to) {
-      if (!sheet || sheet.from !== from) {
-        const c = document.createElement('canvas');
-        c.width = laid.current.width;
-        c.height = laid.current.height;
-        const ctx = c.getContext('2d');
-        ctx.setTransform(sharp, 0, 0, sharp, 0, 0);
-        twine.lay(ctx, pieceAt(), from, to);
-        if (to === way.count) twine.fray(ctx, way.piece(to - 1));
-        sheet = { c, from };
-      }
-      ground.save();
-      ground.setTransform(1, 0, 0, 1, 0, 0);
-      ground.globalAlpha = much;
-      ground.drawImage(sheet.c, 0, 0);
-      ground.restore();
-      if (much === 1) sheet = null;
     }
 
     function onScroll() {
@@ -218,7 +213,7 @@ export function useWinding({ hangs = 9 } = {}) {
       const wide = root.offsetWidth;
       if (!wide) return;
       const scale = wide / TREE.width;
-      const breadth = parseFloat(getComputedStyle(root).getPropertyValue('--thread-breadth'));
+      const [breadth, letsGo] = ['--thread-breadth', '--thread-lets-go'].map((name) => parseFloat(getComputedStyle(root).getPropertyValue(name)));
       if (twine?.breadth !== breadth) twine = await makeTwine(breadth);
       if (isGone) return;
       cancelAnimationFrame(frame);
@@ -230,7 +225,7 @@ export function useWinding({ hangs = 9 } = {}) {
         el.middle = t + height / 2 - box.top;
         return el.middle;
       });
-      way = windingsOf({ steps: middles, breadth, trunk: treeAt(scale, (tall / scale - TREE.foot) % TREE.tall), hangs: hangs * breadth });
+      way = windingsOf({ steps: middles, breadth, trunk: treeAt(scale, (tall / scale - TREE.foot) % TREE.tall), hangs: HANGS * breadth, letsGo });
       marks = [...way.spans.flat(), way.count];
       const screen = window.innerHeight;
       knots = way.spans.flatMap(([begins, ends], k) => {
@@ -239,7 +234,7 @@ export function useWinding({ hangs = 9 } = {}) {
         const first = at - screen * BEGINS;
         return [[first, begins], [first + Math.min(screen * (BEGINS - ROUND), next * MOST), ends]];
       });
-      knots.push([knots.at(-1)[0] + screen * 0.12, way.count]);
+      knots.push([knots.at(-1)[0] + screen * 0.07, way.count]);
       sharp = Math.min(2, window.devicePixelRatio || 1);
       for (const [el, high] of [[laid.current, tall], [alive.current, alive.current.offsetHeight]]) {
         el.width = Math.round(wide * sharp);
@@ -275,7 +270,7 @@ export function useWinding({ hangs = 9 } = {}) {
       sizes.disconnect();
       window.removeEventListener('scroll', onScroll);
     };
-  }, [hangs, isStill]);
+  }, [isStill]);
 
   return { tree, laid, alive, steps };
 }

@@ -1,5 +1,7 @@
 /* The thread, tied, and the page's last words (ThreadTied.jsx) */
 .thread-tied {
+  /* On a phone the tree's picture is wider than the screen */
+  overflow-x: clip;
   padding-top: calc(var(--section-y) * 0.6);
 }
 
@@ -25,6 +27,13 @@
   --lamp-shape: 1.15;
   --lamp-glow: 46%;
   --lamp-glow-mid: 16%;
+}
+
+.thread-tied__under {
+  position: absolute;
+  top: 76%;
+  width: 1px;
+  height: 1px;
 }
 
 .thread-tied__tree,

@@ -16,8 +16,8 @@ const SWINGS = { far: 0.06, takes: 3.1, calms: 0.7, lasts: 6 };
 const ease = (t) => (t < 0.5 ? 4 * t ** 3 : 1 - (2 - 2 * t) ** 3 / 2);
 
 /**
- * Draws the thread round the near tree, and its two ends in a knot that draws close as `isCome` turns true; `isSeen` false (it was come to in a leap): it
- * is closed already. Returns { canvas }, the ref of what it is drawn on. Reduced motion: it is closed from the beginning.
+ * Draws the thread round the near tree, and its two ends in a knot that draws close as `isCome` turns true; with `isLeapt` (it was come to in
+ * a leap) it is closed already. Returns { canvas }, the ref of what it is drawn on. Reduced motion: it is closed from the beginning.
  */
 export function useTied(isCome, isLeapt) {
   const canvas = useRef(null);

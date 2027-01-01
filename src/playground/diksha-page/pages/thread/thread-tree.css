@@ -4,7 +4,9 @@
   --tree-tall: calc(var(--tree-w) * 1280 / 380);
   --tree-foot: calc(var(--tree-w) * 440 / 380);
   /* How broad the thread is, px: script reads it */
-  --thread-breadth: 20;
+  --thread-breadth: 24;
+  /* How far over the front it lets go of the tree at the end, and hangs (0: the left edge, 1: the right) */
+  --thread-lets-go: 0.3;
   position: absolute;
   inset-block: 0;
   width: var(--tree-w);
@@ -24,6 +26,8 @@
 }
 
 .thread-tree__bark {
+  /* Where it comes out of the paper, and not from under a photograph. On this alone: a mask on the whole tree would part its washes from the page */
+  mask-image: var(--tree-begins, none);
   top: 0;
   bottom: var(--tree-foot);
 }

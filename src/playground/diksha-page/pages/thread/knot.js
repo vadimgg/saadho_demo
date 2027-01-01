@@ -70,8 +70,8 @@ export function knotOf({ at, breadth, trunk, closed, sway = 0 }) {
       const turn = Math.asin(Math.max(-1, Math.min(1, (p.x - middle) / (half + breadth * 0.16))));
       const { dim, thick } = seen({ turn, y: p.y, lift: 0, breadth, trunk });
       const isKnot = p.n > 2 && p.n < 8.5;
-      // The thread's picture runs on from where the winding has it, and is another one for each end
-      return { x: p.x, y: p.y, a: Math.atan2(q.y - o.y, q.x - o.x), u: i * STEP + end * breadth * 23, step: STEP, long: STEP, dim: dim * 0.9, thick, rim: 1, lift: isKnot ? 4 : 2, shows: true };
+      // A piece is drawn longer than it is: in a narrow bend its outer side would show gaps. The thread's picture runs on from where the winding has it, and is another one for each end
+      return { x: p.x, y: p.y, a: Math.atan2(q.y - o.y, q.x - o.x), u: i * STEP + end * breadth * 23, step: STEP, long: STEP * 1.8, dim: dim * 0.9, thick, rim: thick < 0.98 ? 0 : 1, lift: isKnot ? 4 : 2, shows: true };
     }
     return { piece, count: way.length, unders: UNDER.map(([from, to]) => [numberAt(from), numberAt(to)]) };
   });
@@ -79,19 +79,20 @@ export function knotOf({ at, breadth, trunk, closed, sway = 0 }) {
 
 /** Draws them: first what lies under, then what lies over it. */
 export function drawKnot(ctx, twine, [left, right]) {
+  const lay = (piece, from, to) => twine.lay(ctx, piece, from, to, Infinity);
   const [[a, b], [c, d]] = left.unders;
   const [[e, f], [g, h]] = right.unders;
   // The left one's middle and all the right one's loops and ends lie lowest
-  twine.lay(ctx, left.piece, a - 28, b + 28);
-  twine.lay(ctx, left.piece, c - 28, d + 28);
-  twine.lay(ctx, right.piece, 0, e);
-  twine.lay(ctx, right.piece, f, g);
-  twine.lay(ctx, right.piece, h, right.count);
+  lay(left.piece, a - 28, b + 28);
+  lay(left.piece, c - 28, d + 28);
+  lay(right.piece, 0, e);
+  lay(right.piece, f, g);
+  lay(right.piece, h, right.count);
   twine.fray(ctx, right.piece(right.count - 1));
-  twine.lay(ctx, left.piece, 0, a);
-  twine.lay(ctx, left.piece, b, c);
-  twine.lay(ctx, left.piece, d, left.count);
+  lay(left.piece, 0, a);
+  lay(left.piece, b, c);
+  lay(left.piece, d, left.count);
   twine.fray(ctx, left.piece(left.count - 1));
-  twine.lay(ctx, right.piece, e, f);
-  twine.lay(ctx, right.piece, g, h);
+  lay(right.piece, e, f);
+  lay(right.piece, g, h);
 }

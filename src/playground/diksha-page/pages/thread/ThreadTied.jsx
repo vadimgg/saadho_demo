@@ -10,8 +10,8 @@ import './thread-tied.css';
  * The page's last words, under the same tree, near. The thread is tied here. One sees it only draw close, by itself: nobody is there.
  */
 export function ThreadTied({ lines: [text, ...note] }) {
-  const picture = useRef(null);
-  const { arrived, still } = useArrival(picture, 0.5);
+  const under = useRef(null);
+  const { arrived, still } = useArrival(under);
   const canvas = useTied(arrived, still);
   return (
     <ClosingCall
@@ -19,7 +19,9 @@ export function ThreadTied({ lines: [text, ...note] }) {
       text={text}
       note={note}
       mark={
-        <div className="thread-tied__picture" ref={picture} aria-hidden="true">
+        <div className="thread-tied__picture" aria-hidden="true">
+          {/* As this comes on the screen the knot is well in sight, and begins to close */}
+          <span className="thread-tied__under" ref={under} />
           <Lamplight lit={arrived} />
           <img className="thread-tied__tree" src={tree} alt="" width="1054" height="1292" loading="lazy" decoding="async" />
           <canvas className="thread-tied__thread" ref={canvas} />

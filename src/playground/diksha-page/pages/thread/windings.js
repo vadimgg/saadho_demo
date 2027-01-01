@@ -24,14 +24,13 @@ export const nearAt = (scale) => (y) => {
 /** How each winding lies: for every time it crosses the front, how high it is at the left and at the right, in breadths of the thread from the winding's
     middle. By a hand: never quite even, and some go over the others. */
 const LAID = [
-  [[-4.2, -3.9], [-3.3, -3.1], [-2.3, -2.6], [-1.6, -1.5], [-0.7, -0.5], [0.1, 0.5], [1.3, 1.1], [1.9, 2.2], [2.9, 3.0], [3.7, 3.8]],
-  [[-3.8, -4.0], [-3.1, -2.7], [-2.0, -2.0], [-1.1, -0.9], [-0.3, 0.2], [0.9, 0.8], [1.7, 2.1], [2.6, -4.1], [-4.4, 1.1], [2.9, 2.8], [3.8, 3.6]],
-  [[-4.4, -4.1], [-3.3, -3.5], [-2.6, -2.2], [-1.4, -1.5], [-0.7, -0.4], [0.4, 0.3], [1.0, 1.4], [2.2, 2.0], [3.0, -1.6], [-3.2, 3.0], [3.1, 3.2], [4.1, 4.0]],
+  [[-3.1, -2.8], [-2.2, -2.0], [-1.2, -1.5], [-0.5, -0.2], [0.6, 0.5], [1.3, 1.7], [2.4, 2.5]],
+  [[-2.9, -3.1], [-2.1, -1.8], [-1.0, -1.1], [-0.2, 0.2], [0.9, 0.7], [1.6, -3.0], [-3.3, 1.2], [2.2, 2.4]],
+  [[-3.3, -3.0], [-2.3, -2.5], [-1.6, -1.2], [-0.4, -0.5], [0.3, 0.7], [1.5, 1.3], [2.1, -1.9], [-3.0, 2.3], [2.7, 2.9]],
 ];
 
 const STEP = 2;      // px of thread to one piece
 const SLANTS = 300;  // px it comes down for each time it is seen between two steps
-const LETS_GO = 0.3; // so far over the front it leaves the bark at the end
 
 /** A line through the heights at each half turn, without corners. */
 function heightAt(ys, at) {
@@ -71,11 +70,11 @@ export function seen({ turn, y, lift, breadth, trunk }) {
  * steps:   the height of each winding's middle, px from the top of the tree
  * laid:    how each lies (LAID)
  * breadth: of the thread;  trunk(y): the tree at that height (treeAt, nearAt)
- * hangs:   how long the loose end is that hangs down after the last winding, px (0: it ends behind the tree)
+ * hangs:   how long the loose end is that hangs down after the last winding, px (0: it ends behind the tree); letsGo: so far over the front it leaves the bark there (0-1)
  * Returns { piece(i, lift, sway), count, spans, loose }: one piece of it, standing so high over the bark (and, where it hangs, swung so far, in radians);
  * how many there are; the first and last piece of each winding; the piece from which it hangs.
  */
-export function windingsOf({ steps, laid = LAID, breadth, trunk, hangs = 0 }) {
+export function windingsOf({ steps, laid = LAID, breadth, trunk, hangs = 0, letsGo = 0.3 }) {
   const ys = [];
   const spans = [];
   steps.forEach((middle, k) => {
@@ -100,7 +99,7 @@ export function windingsOf({ steps, laid = LAID, breadth, trunk, hangs = 0 }) {
   for (let half = 0; half < ys.length - 1; half++) {
     const { half: r } = trunk(ys[half]);
     const count = Math.round(Math.hypot(Math.PI * r, ys[half + 1] - ys[half]) / STEP);
-    const lets = half > rounds ? LETS_GO : 1;
+    const lets = half > rounds ? letsGo : 1;
     for (let n = 0; n < count * lets; n++) {
       const at = half + n / count;
       points.push({ turn: (at - 0.5) * Math.PI, y: heightAt(ys, at) + Math.sin(at * 7.3 + half) * breadth * 0.035 });

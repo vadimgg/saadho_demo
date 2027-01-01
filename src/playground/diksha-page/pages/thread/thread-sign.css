@@ -1,0 +1,54 @@
+/* A step's sign in the request's window (ThreadSign.jsx): its piece of the tree, from the row above to the row under it */
+.request-row:has(.thread-sign) {
+  /* The tree lies under the row's words and its focus ring */
+  isolation: isolate;
+  padding-block: 14px;
+}
+
+.request-row__sign:has(.thread-sign) {
+  align-self: stretch;
+  margin-block: -14px;
+}
+
+.thread-sign {
+  position: relative;
+  z-index: -1;
+  display: block;
+  width: 58px;
+  /* A little into the next row, so that no seam shows */
+  height: calc(100% + 1px);
+  /* The sheet's own paper: the tree's washes lie on it, for the sheet's rows are grounds of their own as they come in */
+  isolation: isolate;
+  background: var(--paper-sheet);
+}
+
+/* The same painting, each row a little further down it */
+.thread-sign::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--bark) 0 calc(var(--row) * -90px) / 100% auto repeat-y;
+  mix-blend-mode: multiply;
+}
+
+.thread-sign__thread {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* The next row's tree would lie over the ring */
+li:has(> .request-row .thread-sign):has(:focus-visible) {
+  position: relative;
+  z-index: 1;
+}
+
+/* The tree comes out of the paper at its top and goes back into it at its foot */
+li:first-child > .request-row .thread-sign::before {
+  mask-image: linear-gradient(transparent, #000 45%);
+}
+
+li:last-child > .request-row .thread-sign::before {
+  mask-image: linear-gradient(#000 55%, transparent);
+}

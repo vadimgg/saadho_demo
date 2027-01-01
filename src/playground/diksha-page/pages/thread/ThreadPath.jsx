@@ -13,27 +13,25 @@ export function ThreadPath({ id, heading, intro, steps, mail }) {
   return (
     <section id={id} aria-labelledby={headingId(id)} className="thread-path">
       <div className="thread-path__inner">
+        <header className="thread-path__head">
+          <h2 className="t-title" id={headingId(id)}>{heading}</h2>
+          <p className="thread-path__intro t-lede">{intro}</p>
+        </header>
         <ThreadTree {...tree} />
-        <div className="thread-path__words">
-          <header className="thread-path__head">
-            <h2 className="t-title" id={headingId(id)}>{heading}</h2>
-            <p className="thread-path__intro t-lede">{intro}</p>
-          </header>
-          <ol className="thread-path__steps">
-            {steps.map(({ step, title, text, link }, i) => (
-              <li key={title} className="thread-path__step">
-                <div className="thread-path__said" ref={(el) => (items.current[i] = el)}>
-                  <p className="thread-path__label t-label">{step}</p>
-                  <h3 className="thread-path__title t-statement-l">{title}</h3>
-                  <p className="thread-path__text t-body">{text}</p>
-                  {[link, i === steps.length - 1 && mail].filter(Boolean).map(({ label, href }) => (
-                    <Button key={href} variant="text" href={href} className="thread-path__link">{label}</Button>
-                  ))}
-                </div>
-              </li>
-            ))}
-          </ol>
-        </div>
+        <ol className="thread-path__steps">
+          {steps.map(({ step, title, text, link }, i) => (
+            <li key={title} className="thread-path__step">
+              <div ref={(el) => (items.current[i] = el)}>
+                <p className="thread-path__label t-label">{step}</p>
+                <h3 className="t-statement-l">{title}</h3>
+                <p className="thread-path__text t-body">{text}</p>
+                {[link, i === steps.length - 1 && mail].filter(Boolean).map(({ label, href }) => (
+                  <Button key={href} variant="text" href={href} className="thread-path__link">{label}</Button>
+                ))}
+              </div>
+            </li>
+          ))}
+        </ol>
       </div>
     </section>
   );
