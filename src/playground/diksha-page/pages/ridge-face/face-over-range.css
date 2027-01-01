@@ -14,10 +14,10 @@
   height: calc(var(--clear) + var(--face-h) * (var(--line) - var(--hair)) + var(--ridge-w) * 0.15);
 
   /* How long each light takes to come, and when. Each begins while the one before it is still coming */
-  --first: 3.2s 0s;
-  --dusk: 4s 1.6s;
-  --him: 5.8s 3.2s;
-  --moon: 3s 8.2s;
+  --first: 2.8s 0s;
+  --dusk: 3.4s 1.2s;
+  --him: 4.6s 2.4s;
+  --moon: 2.4s 5.8s;
 }
 
 .face-over-range__sky {

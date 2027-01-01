@@ -5,9 +5,10 @@ export default {
   part: ['diksha/page'],
   tab: 'The whole page',
   groups: {
-    'Put together from your picks': ['ridge', 'ridge-painted', 'ridge-abstract', 'dawn', 'gold', 'lamp'],
-    'The same mountains, polished': ['ridge-day', 'ridge-voice', 'ridge-sky'],
+    'The same mountains, and its other paintings': ['ridge', 'ridge-painted', 'ridge-abstract'],
     'The same mountains, with Shiva and the moon': ['ridge-linga', 'ridge-crown', 'ridge-face'],
+    'The same mountains, polished': ['ridge-day', 'ridge-sky', 'ridge-voice'],
+    'The other three from your picks': ['dawn', 'gold', 'lamp'],
     'Earlier designs': [],
   },
   names: {
