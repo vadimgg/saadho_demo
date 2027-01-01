@@ -1,0 +1,143 @@
+/* The mountains at one hour, with words in their sky (SkyHour.jsx). How wide they are and where across the screen they stand is the page's (ridge.css: --ridge-w, --ridge-x) */
+.sky-hour {
+  /* Of the painting: its shape, how far down it the highest peak is, and where its foot has become the ground under it */
+  --shape: 0.5625;
+  --peak: 0.446;
+  --foot: 0.93;
+  --tall: calc(var(--ridge-w) * var(--shape));
+  /* From the highest peak down to the strip's foot, and the air between it and the last of the words */
+  --land: calc(var(--tall) * (var(--foot) - var(--peak)));
+  --air: clamp(3.5rem, 5vw, 6rem);
+  position: relative;
+  display: grid;
+  isolation: isolate;
+}
+
+.sky-hour > * {
+  grid-area: 1 / 1;
+  min-width: 0;
+}
+
+.sky-hour__words {
+  padding-bottom: calc(var(--land) + var(--air));
+}
+
+.sky-hour__painting {
+  position: relative;
+  z-index: -1;
+  overflow: clip;
+  background: var(--sky-ground);
+}
+
+.sky-hour__range {
+  position: absolute;
+  bottom: calc(var(--tall) * (var(--foot) - 1));
+  left: var(--ridge-x);
+  width: var(--ridge-w);
+  max-width: none;
+  height: auto;
+  translate: -50% 0;
+  mask-image: var(--range-mask);
+}
+
+/* Its foot is the very colour of what comes under it */
+.sky-hour__painting::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 0;
+  height: calc(var(--tall) * 0.1);
+  background: linear-gradient(transparent, var(--under) 92%);
+}
+
+/* ---------- Evening: paper that grows warm down to the land ---------- */
+
+.sky-hour--evening {
+  --under: var(--night-painted);
+  --sky-ground: linear-gradient(in oklab, var(--paper), color-mix(in oklab, var(--paper), var(--pigment-apricot) 26%) calc(100% - var(--land) * 0.72));
+  /* Its clouds come out of the sky behind the words with no edge */
+  --range-mask: linear-gradient(transparent 4%, #000 42%);
+}
+
+/* ---------- First light: night as far as the words go, and light only under the last of them ---------- */
+
+.sky-hour--first-light {
+  /* Where it meets the night over it between two pixels, no paper shows through */
+  box-shadow: 0 -1px 0 var(--night-painted);
+  --under: var(--paper-2);
+  --air: clamp(5rem, 8.5vw, 10rem);
+  --words-end: calc(100% - var(--land) - var(--air));
+  --at-peak: calc(100% - var(--land));
+  --sky-ground: linear-gradient(
+    in oklab,
+    var(--night-painted) calc(var(--words-end) - 7rem),
+    color-mix(in oklab, var(--night-painted), var(--bark-2) 62%) var(--words-end),
+    color-mix(in oklab, var(--bark-2) 82%, var(--on-dark-2)) calc(var(--at-peak) - var(--air) * 0.35),
+    color-mix(in oklab, var(--bark-2) 62%, var(--on-dark-2)) calc(var(--at-peak) + var(--land) * 0.1),
+    color-mix(in oklab, var(--bark-2) 30%, var(--on-dark-2)) calc(var(--at-peak) + var(--land) * 0.5)
+  );
+  --range-mask: linear-gradient(transparent 29%, #000 41%);
+}
+
+.sky-hour__peak {
+  position: absolute;
+  bottom: calc(var(--land) + 14svh);
+  left: 50%;
+}
+
+/* Before the sun: the same mountains, pale and cold */
+.sky-hour__range--before {
+  filter: grayscale(1) sepia(0.28) hue-rotate(172deg) brightness(0.84);
+}
+
+/* The sun: first on the highest snow alone, then on all of it, with the sky behind it */
+.sky-hour__daybreak,
+.sky-hour__range--tip,
+.sky-hour__range--sun {
+  opacity: 0;
+}
+
+/* It grows light from the land up, a little more behind the highest peak; nothing of it reaches the words */
+.sky-hour__daybreak {
+  --dawn: color-mix(in oklab, color-mix(in oklab, var(--on-dark-2) 66%, var(--clay-300)), var(--ochre-soft) 32%);
+  position: absolute;
+  inset: var(--words-end) 0 0;
+  background:
+    radial-gradient(
+      calc(var(--ridge-w) * 0.44) calc(var(--air) * 1.1) at calc(var(--ridge-x) + var(--ridge-w) * 0.204) calc(var(--air) * 1.3),
+      color-mix(in srgb, var(--ochre-soft) 24%, transparent),
+      color-mix(in srgb, var(--ochre-soft) 15%, transparent) 36%,
+      color-mix(in srgb, var(--ochre-soft) 5%, transparent) 70%,
+      transparent
+    ),
+    linear-gradient(
+      transparent,
+      color-mix(in srgb, var(--dawn) 5%, transparent) calc(var(--air) * 0.3),
+      color-mix(in srgb, var(--dawn) 20%, transparent) calc(var(--air) * 0.75),
+      color-mix(in srgb, var(--dawn) 48%, transparent) calc(var(--air) + var(--land) * 0.08),
+      color-mix(in srgb, var(--dawn) 84%, transparent) calc(var(--air) + var(--land) * 0.28),
+      var(--dawn) calc(var(--air) + var(--land) * 0.45)
+    );
+}
+
+.sky-hour__range--tip {
+  --range-mask: radial-gradient(9% 11% at 70.4% 45%, #000 20%, transparent);
+}
+
+.sky-hour.is-day .sky-hour__range--tip {
+  opacity: 1;
+  transition: opacity calc(var(--dur-settle) * 1.5) var(--ease-calm);
+}
+
+.sky-hour.is-day :is(.sky-hour__daybreak, .sky-hour__range--sun) {
+  opacity: 1;
+  transition: opacity calc(var(--dur-settle) * 3) var(--ease-calm) var(--dur-bloom);
+}
+
+/* Without script nobody brings it: it is day */
+@media (scripting: none) {
+  .sky-hour__daybreak,
+  .sky-hour__range--tip,
+  .sky-hour__range--sun {
+    opacity: 1;
+  }
+}
