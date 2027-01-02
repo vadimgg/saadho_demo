@@ -34,7 +34,7 @@
   top: var(--stays-at, 0px);
   /* The sheet is gone at its foot (the mask) */
   min-height: max(100svh, var(--sheet-h) * var(--sheet-seen));
-  padding-block: calc(var(--nav-h) + var(--section-head-gap) * 0.7) var(--section-y-half);
+  padding-block: calc(var(--nav-h) + var(--section-head-gap) * 0.3) calc(var(--section-y-half) * 0.6);
 }
 
 /* The dark of the first screen, going over into this night */
@@ -45,6 +45,11 @@
   inset: 0 calc(50% - 50vw) auto;
   height: 16rem;
   background: linear-gradient(var(--bark), var(--night-painted));
+}
+
+/* Only a phone's picture needs room of its own to stay in */
+.own-what__hold {
+  display: contents;
 }
 
 .own-what__night {
@@ -74,7 +79,7 @@
 
 .own-what__words {
   display: grid;
-  gap: var(--section-item-gap);
+  gap: calc(var(--section-item-gap) * 0.75);
   max-width: 31rem;
 }
 
@@ -112,6 +117,8 @@
     --moon-x: 50%;
     --moon-y: 51.2%;
     --sheet-from: calc(50vw - var(--sheet-w) / 2);
+    /* What the screen has over: it is shared out over and under the picture */
+    --over: max(0px, 100svh - var(--sheet-h) * var(--sheet-seen));
     --side: max(1px, (100vw - 940px) * 2);
     text-align: center;
   }
@@ -122,22 +129,29 @@
 
   .own-what__page {
     position: static;
-    display: grid;
-    grid-template-rows: calc(var(--sheet-h) * var(--sheet-seen)) var(--stay) auto;
     min-height: 0;
     padding-block: 0 var(--section-y-half);
+  }
+
+  .own-what__hold {
+    display: block;
+  }
+
+  .own-what__hold::after {
+    content: '';
+    display: block;
+    height: var(--stay);
   }
 
   .own-what__scene {
     position: sticky;
     top: var(--stays-at, 0px);
-    grid-row: 1 / 3;
-    align-self: start;
-    height: calc(var(--sheet-h) * var(--sheet-seen));
-    padding-top: max(var(--seam-room), var(--tabbar-room-top, 0px));
+    height: calc(var(--sheet-h) * var(--sheet-seen) + var(--over) * 0.8);
+    padding-top: calc(max(var(--seam-room), var(--tabbar-room-top, 0px)) + var(--over) * 0.35);
   }
 
   .own-what__night {
+    top: calc(var(--over) * 0.5);
     mask-image: linear-gradient(transparent, #000 16%, #000 calc(var(--sheet-seen) * 100% - 20%), transparent calc(var(--sheet-seen) * 100%)), linear-gradient(90deg, transparent, #000 var(--side), #000 calc(100% - var(--side)), transparent);
   }
 
@@ -146,6 +160,7 @@
   }
 
   .own-what__words {
+    gap: var(--section-item-gap);
     max-width: 34rem;
     margin-inline: auto;
   }

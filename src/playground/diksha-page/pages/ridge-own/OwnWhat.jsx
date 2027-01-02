@@ -22,14 +22,16 @@ export function OwnWhat({ words }) {
     <Section id="what" surface="night" column={false} className="own-what">
       <div ref={room} className="own-what__room">
         <div className="own-what__page" data-stays>
-          <div className="own-what__scene" data-stays>
-            <div className="own-what__night"><PaintedNight room={room} /></div>
-            <SectionHead
-              id="what"
-              eyebrow={<span lang="hi" className="own-what__asks">{hindi}</span>}
-              title={heading}
-              mark={<TitleMark name="rule-m" className="own-what__mark" />}
-            />
+          <div className="own-what__hold">
+            <div className="own-what__scene" data-stays>
+              <div className="own-what__night"><PaintedNight room={room} /></div>
+              <SectionHead
+                id="what"
+                eyebrow={<span lang="hi" className="own-what__asks">{hindi}</span>}
+                title={heading}
+                mark={<TitleMark name="rule-m" className="own-what__mark" />}
+              />
+            </div>
           </div>
           <div className="own-what__words">
             <div className="own-what__tongue" lang="hi">

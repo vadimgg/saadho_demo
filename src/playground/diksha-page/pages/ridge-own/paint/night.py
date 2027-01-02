@@ -22,10 +22,10 @@ NIGHT = hexa("#172024")  # --night-painted in dusk: what the sheet's edges are, 
 SLANT = -19
 FACE = "src/playground/diksha-page/given/parts/moon/moon-face-large.webp"
 
-# Lengths in the page's points. slope: how the clouds climb; banks: [(how far under the moon's middle, how thick, how much)]; words: where it stays calm for them
+# Lengths in the page's points. slope: how the clouds climb; fades: how soon the ash's light is gone; banks: [(how far under the moon's middle, how thick, how much)]; words: where it stays calm for them
 SHEETS = {
-    "wide": dict(w=1440, h=1040, scale=2, moon=(962, 452, 184), seed=433, slope=.30, banks=[(240, 120, 1.05), (-300, 110, .8)], words=(560, 60), calm=.4, half=336, gap=57, thick=25),
-    "tall": dict(w=800, h=860, scale=2.4, moon=(400, 440, 122), seed=680, slope=.26, banks=[(190, 90, 1.05), (-230, 90, .75)], words=None, half=188, gap=37, thick=17),
+    "wide": dict(w=1440, h=1040, scale=2, moon=(962, 452, 184), seed=433, slope=.30, banks=[(240, 120, 1.05), (-300, 110, .8)], words=(560, 60), calm=.4, half=336, gap=57, thick=25, fades=1.0),
+    "tall": dict(w=800, h=860, scale=2.4, moon=(400, 440, 122), seed=680, slope=.26, banks=[(190, 90, 1.05), (-230, 90, .75)], words=None, half=188, gap=37, thick=17, fades=.62),
 }
 
 
@@ -113,7 +113,7 @@ class Night:
     def ashlit(self, dark):
         """…and a little warmth on what is near the ash: it shines as embers do that are almost out"""
         x, y = (self.x - self.mx) / self.half, (self.y - self.my) / (self.gap * 2.2)
-        lit = self.light(.25 + 1.05 * np.sqrt(x * x + y * y), haze=.42) * 1.3
+        lit = self.light(.25 + self.fades * np.sqrt(x * x + y * y), haze=.42) * 1.3
         much = soft(.06, .62, lit)[..., None] * .82
         ember = ramp(lit, [(0, lch(.235, .02, 250)), (.2, lch(.285, .024, 280)), (.4, lch(.345, .026, 350)), (.62, lch(.42, .044, 50)), (1, lch(.54, .066, 64))])
         return (dark + (self.home(ember.astype(np.float32)) - dark) * much).astype(np.float32)
@@ -189,7 +189,7 @@ class Night:
         dark = self.moonless()
         # Where the moon was nothing is told: one even dark
         dark = dark + (cv2.GaussianBlur(dark, (0, 0), 42 * self.unit) * [.97, 1, 1] - dark) * soft(1.22, .95, self.r)[..., None]
-        how = dict(start=at, lasts=.10, order=at, cover=.98, wet=.16, load=1.3, body=.45, spread=.008)
+        how = dict(start=at, lasts=.10, order=at, cover=.98, wet=.16, load=1.3, body=.45, spread=.008, taper=.8)
         self.sky(s, dark, nway, (34,), (0,), dense=.38, **how)
         self.sky(s, dark, nway, (34, 18), (0, .006), **how)
         self.sky(s, dark, nway, (18,), (.009,), **how)
