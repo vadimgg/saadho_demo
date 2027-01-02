@@ -4,14 +4,12 @@
 
     const light = await moonLight(canvas, { face, clouds, sky, isFine, night });      null where the browser has no WebGL
     light.size(width, height, dpr);
-    light.draw({ x, y, r, light, turn, tilt }, { clouds: { x, y, w, h }, drift });      as often as something changes
+    light.draw({ x, y, r, light }, { clouds: { x, y, w, h }, drift });      as often as something changes
 
   face      the picture of the moon, an <img> that has loaded;  clouds: the address of the picture of the clouds;  sky: what kind of sky it is (pictures.js, SKIES)
   isFine    the moon is drawn so large that its picture is kept twice as fine
   night     the colour of the night it stands in, of 255: what it is before its light comes
   x, y, r   its middle and half its width, in the canvas's px;  light: 0–1, how far it has come up
-  turn      how far it has waned: 0 (left out) full, 0.5 half, 1 dark. What isn't lit of it isn't drawn: there one sees what it stands before
-  tilt      where its light is left: 0 at the left, more of it lower (radians)
   clouds    where the picture of the clouds lies, in the same px. Of a sky with clouds `behind` that is exactly where the page has it: where it is light a cloud shines, where it is
             dark, low before the moon, it is thick. `veils` are drawn here alone
   drift     how far the thin cloud before the moon has gone, in the picture's widths
@@ -38,8 +36,6 @@ uniform float ring;
 uniform float silver;
 uniform float rounded;
 uniform vec3 night;
-uniform float turn;            // 0 full … 1 dark
-uniform float tilt;
 
 const float DISC = 0.47;       // half the disc's width in the picture (paint/face.mjs)
 const vec3 GOLD = vec3(0.90, 0.65, 0.33);
@@ -69,20 +65,13 @@ void main() {
   float d = length(p);
   vec4 all = vec4(0.0);        // premultiplied; light alone has little alpha: it is laid over what is under it
   if (d < 4.6 && lit > 0.0) {
-    // Waning: the sun goes round it, and what it lights is less and less, at the left
-    float a = turn * 3.14159265;
-    float whole = 1.0 - smoothstep(0.0, 0.14, turn);
-    float full = 0.5 + 0.5 * cos(a);
-    vec2 side = vec2(-cos(tilt), sin(tilt));
     vec2 off = vec2(drift, 0.0) * cloudsAt.zw;
     float cloud = cloudAt(at - off * (1.0 - bank)) * (1.0 - 0.4 * ring);
     // The dark bank stands before its foot and keeps its light back: there the picture itself is seen. Its thin edge lets both through
     float before = bank * (1.0 - smoothstep(0.05, 0.3, cloud)) * smoothstep(0.3, 0.7, p.y);
 
     // ---- What shines round it, most in the clouds
-    float aside = 0.42 * (1.0 - full);             // its light comes from what is left of it
-    float far = max(0.0, length(p - side * aside) - (1.0 - aside));
-    float to = mix(smoothstep(-0.5, 0.9, dot(p / max(d, 0.001), side)), 1.0, whole) * mix(pow(full, 0.55), 1.0, whole);
+    float far = max(0.0, d - 1.0);
     float glow = glowing * (0.30 * exp(-far * 15.0) + 0.16 * exp(-far * 4.5) + 0.06 * exp(-far * 1.6));
     float inCloud = cloud * mix(0.34, 0.6, bank) * exp(-far * 2.0);
     float shine = glow * (0.72 + cloud) * (1.0 - 0.9 * before) + inCloud;
@@ -90,7 +79,7 @@ void main() {
     // In a high veil it is one wide breath of warm ivory, which has gone out before it reaches the words over and under the moon
     vec3 light = colour * shine * (1.0 - smoothstep(3.0, 4.5, d));
     float out1 = 1.0 - smoothstep(0.9, 1.56, d);
-    light = mix(light, colour * inCloud + (IVORY * 0.34 * exp(-far * 16.0) + WARM * 0.2 * out1 * out1) * (0.85 + 0.5 * cloud), ring) * pow(lit, 1.8) * to;
+    light = mix(light, colour * inCloud + (IVORY * 0.34 * exp(-far * 16.0) + WARM * 0.2 * out1 * out1) * (0.85 + 0.5 * cloud), ring) * pow(lit, 1.8);
     // Light on light: it comes near white and never past it
     all = vec4(light, 0.85 * max(light.r, max(light.g, light.b)));
 
@@ -108,11 +97,7 @@ void main() {
       // One never sees through a moon: it is whole from its first light on, only dim then, and warm, and hides the clouds behind it. What it
       // lights comes after it, never before (the clouds of the page too: useMoonRise, cloudsLit)
       vec3 dim = mix(night, shown * mix(EMBER, vec3(1.0), lit), pow(lit, 0.8));
-      // What isn't lit is the dark it stands before: no disc is left there
-      float high = dot(vec3(p, sqrt(max(0.0, 1.0 - d * d))), vec3(side * sin(a), cos(a)));
-      float day = mix(smoothstep(0.0, mix(0.22, 0.07, turn), high - 0.1 * (1.0 - turn) * (1.0 - dot(seen.rgb, vec3(0.3, 0.5, 0.2)))), 1.0, whole);
-      all *= 1.0 - disc * (1.0 - day);
-      float cover = disc * (1.0 - before) * smoothstep(0.0, 0.08, lit) * day;
+      float cover = disc * (1.0 - before) * smoothstep(0.0, 0.08, lit);
       all = vec4(dim * cover, cover) + all * (1.0 - cover);
     }
   }
@@ -151,7 +136,7 @@ export async function moonLight(canvas, { face, clouds, sky, isFine, night }) {
   gl.enableVertexAttribArray(corner);
   gl.vertexAttribPointer(corner, 2, gl.FLOAT, false, 0, 0);
 
-  const at = Object.fromEntries(['room', 'px', 'face', 'clouds', 'cloudsAt', 'drift', 'moon', 'lit', 'bank', 'thick', 'glowing', 'ring', 'silver', 'rounded', 'night', 'turn', 'tilt'].map((name) => [name, gl.getUniformLocation(program, name)]));
+  const at = Object.fromEntries(['room', 'px', 'face', 'clouds', 'cloudsAt', 'drift', 'moon', 'lit', 'bank', 'thick', 'glowing', 'ring', 'silver', 'rounded', 'night'].map((name) => [name, gl.getUniformLocation(program, name)]));
   pictures.forEach((picture, unit) => {
     gl.activeTexture(gl.TEXTURE0 + unit);
     gl.bindTexture(gl.TEXTURE_2D, gl.createTexture());
@@ -181,13 +166,11 @@ export async function moonLight(canvas, { face, clouds, sky, isFine, night }) {
       gl.uniform2f(at.room, canvas.width, canvas.height);
       gl.uniform1f(at.px, dpr);
     },
-    draw({ x, y, r, light, turn = 0, tilt = 0 }, { clouds: c, drift = 0 }) {
+    draw({ x, y, r, light }, { clouds: c, drift = 0 }) {
       gl.uniform4f(at.cloudsAt, c.x, c.y, c.w, c.h);
       gl.uniform1f(at.drift, drift);
       gl.uniform3f(at.moon, x, y, r);
       gl.uniform1f(at.lit, light);
-      gl.uniform1f(at.turn, turn);
-      gl.uniform1f(at.tilt, tilt);
       gl.drawArrays(gl.TRIANGLES, 0, 3);
     },
   };
