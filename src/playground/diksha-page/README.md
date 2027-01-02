@@ -24,6 +24,9 @@ the first screen, the mist and the pictures of `ridge`, and lays words into the 
 A variation of a design may take that design's page and give it other pictures (`pages/ridge-painted/`: `RidgePage` from `ridge`, its own `pictures.js`).
 `pages/ridge-face/` is `ridge` with another Sacred Initiation (`FaceInitiation`): Shiva and Shakti over the mountains of the night, in several pictures of one light, all made by its `paint/face.py`.
 
+`pages/ridge-wane/` is `ridge` with another "What is Diksha?" (`WaneWhat`): the picture stands still for about a screen while the full moon wanes with the reader's scrolling, and the mountain under it was Shiva.
+One dark shape (`him.webp`), what the moonlight paints on it (`moonlit.avif`), both by its `paint/figure.py`; the stars are drawn (`starField.js`, `starLight.js`), the moon is the given one (`moonLight`'s `turn`: how far it has waned).
+
 Taking one out: delete the folder and its two entries. (The loader is `tools/shared/pageVersions.jsx`, as for the Seva and Donate pages.)
 
     export default function Line({ words }) { … }
