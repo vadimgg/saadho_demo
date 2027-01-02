@@ -10,6 +10,10 @@ const [folder, ...names] = process.argv.slice(2);
 /** Their widths, and how finely each is saved: pale tones and dark ones are lost first */
 const PICTURES = {
   morning: [[2880, 1440], 54],
+  evening: [[2880, 1440], 54],
+  dark: [[2880, 1440], 54],
+  light: [[2880, 1440], 56],
+  dawn: [[2880, 1440], 56],
   day: [[2880, 1440], 56],
   'day-phone': [[1920, 1200], 56],
   'ash-1': [[760], 60],

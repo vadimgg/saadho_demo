@@ -1,10 +1,18 @@
 import ash1 from './ash-1-760.avif?url';
 import ash2 from './ash-2-760.avif?url';
 import ash3 from './ash-3-760.avif?url';
+import dark from './dark-1440.avif?url';
+import darkLarge from './dark-2880.avif?url';
+import dawn from './dawn-1440.avif?url';
+import dawnLarge from './dawn-2880.avif?url';
 import day from './day-1440.avif?url';
 import dayLarge from './day-2880.avif?url';
 import dayPhone from './day-phone-1200.avif?url';
 import dayPhoneLarge from './day-phone-1920.avif?url';
+import evening from './evening-1440.avif?url';
+import eveningLarge from './evening-2880.avif?url';
+import light from './light-1440.avif?url';
+import lightLarge from './light-2880.avif?url';
 import morning from './morning-1440.avif?url';
 import morningLarge from './morning-2880.avif?url';
 
@@ -19,8 +27,19 @@ export const DAY = {
   narrow: { src: dayPhone, srcSet: `${dayPhone} 1200w, ${dayPhoneLarge} 1920w`, width: 1920, height: 768 },
 };
 
+const wide = (small, large, height) => ({ src: small, srcSet: `${small} 1440w, ${large} 2880w`, width: 2880, height });
+
 /** The range by morning. */
-export const MORNING = { src: morning, srcSet: `${morning} 1440w, ${morningLarge} 2880w`, width: 2880, height: 1620 };
+export const MORNING = wide(morning, morningLarge, 1620);
+
+/** Nearer to it: the long wall of snow in the last light. */
+export const EVENING = wide(evening, eveningLarge, 1720);
+
+/** The gap between its two mountains by night, and the same with the light of the initiation in it: one lies exactly on the other. */
+export const NIGHT = { dark: wide(dark, darkLarge, 1800), light: wide(light, lightLarge, 1800) };
+
+/** The sharp peak at its other end, an hour before the sun, and the old moon. */
+export const DAWN = wide(dawn, dawnLarge, 1800);
 
 /** A stroke of ash for each step, 380 × 40. */
 export const ASH = [ash1, ash2, ash3];

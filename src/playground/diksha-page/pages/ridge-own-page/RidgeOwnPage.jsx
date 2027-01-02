@@ -8,17 +8,18 @@ import { DkLit } from '../../given/parts/DkLit.jsx';
 import { DkPrayer } from '../../given/parts/DkPrayer.jsx';
 import { DkWelcome } from '../../given/parts/DkWelcome.jsx';
 import { laidOut } from '../../given/lineBreaks.js';
-import { GAZE, PILLAR, pictureOf } from '../../given/pictures.js';
-import { BLISS, HOURS } from '../ridge/pictures.js';
+import { GAZE, pictureOf } from '../../given/pictures.js';
+import { BLISS } from '../ridge/pictures.js';
 import { RidgeHero } from '../ridge/RidgeHero.jsx';
-import { RidgeHour } from '../ridge/RidgeHour.jsx';
 import '../ridge/ridge.css';
 import '../ridge/polished.css';
 import { OwnWhat } from '../ridge-own/OwnWhat.jsx';
 import { byItself } from '../ridge-own-plays/byItself.js';
 import { byScroll } from '../ridge-own-scroll/byScroll.js';
-import { ASH, DAY, MORNING } from './pictures.js';
+import { ASH, DAWN, DAY, EVENING, MORNING, NIGHT } from './pictures.js';
 import { PaintedDay } from './PaintedDay.jsx';
+import { PaintedHour } from './PaintedHour.jsx';
+import { PaintedLight } from './PaintedLight.jsx';
 import { PaintedPath } from './PaintedPath.jsx';
 
 export const theme = 'dusk';
@@ -44,7 +45,7 @@ const PACES = {
 export default function RidgeOwnPage({ words: given, pace = 'itself' }) {
   const words = useMemo(() => laidOut(given), [given]);
   return (
-    <main className="ridge ridge--welcome-room">
+    <main className="ridge ridge--welcome-room ridge--know-row ridge--facts-grid">
       <div className="page-part own-what-over"><RidgeHero words={words.hero} know={words.know} photo={BLISS} /></div>
       <div className="page-part"><OwnWhat words={words.what} flow={PACES[pace]} /></div>
       <div className="page-part"><PaintedDay picture={DAY} /></div>
@@ -52,13 +53,13 @@ export default function RidgeOwnPage({ words: given, pace = 'itself' }) {
       <div className="page-part"><PaintedPath words={words.path} range={MORNING} ash={ASH} /></div>
       <div className="page-part"><DkPrayer words={words.prayer} form="beside" /></div>
       <div className="page-part"><DkGaze words={words.guru} request={words.request} photo={GAZE} top="straight" bottom="straight" /></div>
-      <div className="page-part ridge__before"><DkKnow words={words.know} form="columns" surface="paper" /></div>
-      <div className="page-part"><RidgeHour hour="evening" picture={HOURS.evening} /></div>
+      <div className="page-part ridge__before"><DkKnow words={words.know} form="row" surface="paper" top="full" /></div>
+      <div className="page-part"><PaintedHour hour="evening" picture={EVENING} /></div>
       <div className="page-part ridge__after ridge__on"><DkLit words={words.remember} /></div>
-      <div className="page-part ridge__before"><DkInitiation words={words.initiation} form="shrine" painting={PILLAR} from="night" /></div>
-      <div className="page-part"><RidgeHour hour="first-light" picture={HOURS['first-light']} /></div>
+      <div className="page-part ridge__before"><DkInitiation words={words.initiation} form="shrine" scene={<PaintedLight {...NIGHT} />} from="night" /></div>
+      <div className="page-part"><PaintedHour hour="dawn" picture={DAWN} /></div>
       <div className="page-part ridge__after"><DkFaq words={words.faq} surface="sand" /></div>
-      <div className="page-part ridge__last"><DkClosing words={words.closing} painting={pictureOf('linga-no-ring')} /></div>
+      <div className="page-part ridge__last"><DkClosing words={words.closing} painting={pictureOf('linga-no-ring')} bySense /></div>
     </main>
   );
 }

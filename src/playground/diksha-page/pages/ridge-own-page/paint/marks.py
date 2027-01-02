@@ -44,7 +44,8 @@ def day(w, h, scale, seed, much=1.0):
 
 
 def ash(seed, w=380, h=40, k=3.0):
-    """One finger of ash on paper. It is powder (night.py, `ash`), and on what is light one sees its shadow side: a cool grey, darker where it lies thick, and the paper through it"""
+    """One finger of ash on paper: the same finger as by night (night.py, `ash`), nearly dry. What lies there are the ways of the skin, long and thin, each with its own beginning and end; the paper is between them, and nothing is
+    rubbed in. By day it is a light cool grey"""
     g = np.random.default_rng(seed)
     W, H = round(w * k), round(h * k)
     y, x = np.mgrid[0:H, 0:W].astype(np.float32)
@@ -53,27 +54,27 @@ def ash(seed, w=380, h=40, k=3.0):
         n = cv2.GaussianBlur(g.standard_normal((H, W)).astype(np.float32), (0, 0), sigmaX=size * long * k, sigmaY=size * k)
         return n / n.std()
 
-    tooth = .5 + .17 * grain(.3, 3) + .11 * grain(.55, 5) + .08 * grain(2.0, 6)
-    u, a = (x / W - .5) * 2.16, g.uniform(0, 6, 4)
-    T = .30 * H
+    tooth = .5 + .16 * grain(.28, 2.2) + .12 * grain(.6, 2.6) + .07 * grain(2.0, 5)
+    u, a = (x / W - .5) * 2.1, g.uniform(0, 6, 4)
+    T = .27 * H
     mid = H * .5 + T * (.34 * u * u - .1) + T * .12 * np.sin(u * 2.7 + a[0]) + T * .05 * np.sin(u * 5.3 + a[1])
-    wide = T * (.86 - .34 * np.abs(u) ** 1.8 + .07 * np.sin(u * 4.1 + a[2]) + .04 * np.sin(u * 11 + a[3]))
-    v = (y - mid) / wide
-    at = [((np.clip(u, -1.3, 1.3) + 1.3) / 2.6 * 1023).astype(np.float32), ((np.clip(v, -2.5, 2.5) + 2.5) / 5 * 1023).astype(np.float32)]
-    ways = [cv2.remap(cv2.resize(g.standard_normal(size).astype(np.float32), (1024, 1024), interpolation=cv2.INTER_CUBIC), *at, cv2.INTER_LINEAR) for size in ((16, 6), (34, 11), (70, 17))]
-    streak = .20 * ways[0] + .17 * ways[1] + .11 * ways[2]
-    along, across = soft(1.1, .25, np.abs(u + .05)), np.exp(-np.abs(v) ** 2.6)
-    much = along * across * (1 + streak) + .2 * along * np.exp(-np.abs(v) / .8)
-    lies = soft(-.16, .46, much - tooth) * soft(.04, .22, much)
-    film = along ** .6 * np.exp(-np.abs(v * .95) ** 2.2) * np.clip(.46 + 1.2 * streak, .05, .85)
-    lies = np.clip(1 - (1 - lies * (.35 + .5 * np.clip(much, 0, 1))) * (1 - film), 0, .94) * soft(0, .1, x / W) * soft(1, .9, x / W)
-    tone = lch(.79, .014, 275) * np.ones((H, W, 1)) + np.stack([.05 * grain(1.0, 1.5) * .4 - .10 * np.clip(much, 0, 1) + .22 * streak * across, 0 * u, .006 * u], -1)
-    return np.dstack([to_rgb(tone), 255 * lies])
+    v = (y - mid) / (T * (.92 - .26 * np.abs(u) ** 1.8 + .06 * np.sin(u * 4.1 + a[2])))
+    body, lines = np.zeros((H, W), np.float32), 15
+    for q in (np.arange(lines) + .5) / lines * 2 - 1:
+        q += g.normal(0, .03)
+        begins, ends = -.99 + .34 * abs(q) ** 1.5 + g.uniform(0, .22), 1.0 - .36 * abs(q) ** 1.5 - g.uniform(0, .30)
+        full = g.uniform(.55, 1.12) * (1 - .30 * q * q) * (1 + .22 * np.sin(u * g.uniform(3, 8) + g.uniform(0, 6)))
+        thin = g.uniform(.040, .085)
+        body += full * np.exp(-(((v - q - .03 * np.sin(u * 3 + 6 * q)) / thin) ** 2)) * soft(begins - .03, begins + .16, u) * soft(ends + .05, ends - .34, u)
+    much = np.clip(body, 0, 1.2)
+    lies = soft(-.10, .34, much - tooth) * soft(.05, .25, much) * (.42 + .42 * np.clip(much, 0, 1))
+    tone = lch(.785, .012, 272) * np.ones((H, W, 1)) + np.stack([.014 * grain(1.0, 1.5) - .05 * np.clip(much - .6, 0, 1), 0 * u, .004 * u], -1)
+    return np.dstack([to_rgb(tone), 255 * np.clip(lies, 0, .9)])
 
 
 if __name__ == "__main__":
     folder = sys.argv[1]
-    pictures = {"day": day(1440, 420, 2, 51), "day-phone": day(800, 320, 2.4, 47), **{f"ash-{i + 1}": ash(s) for i, s in enumerate((3, 12, 21))}}
+    pictures = {"day": day(1440, 420, 2, 51), "day-phone": day(800, 320, 2.4, 75), **{f"ash-{i + 1}": ash(s) for i, s in enumerate((3, 12, 8))}}
     for name, p in pictures.items():
         order = [2, 1, 0, 3][:p.shape[2]]
         cv2.imwrite(f"{folder}/{name}.png", np.clip(p[..., order], 0, 255).round().astype(np.uint8))
