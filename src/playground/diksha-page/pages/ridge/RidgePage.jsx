@@ -32,13 +32,14 @@ import './polished.css';
  *            `pillar` (ProseShrine's backdrop) take a `srcSet`, but not a picture of their own: Section and NightPainting draw one <img>.
  * polished:  false (default) is the page as the owner picked it. true has the eight repairs of POLISH.md on it (`ridge--polished`, polished.css, says which does what); a page of
  *            its own composes them from the same classes and props instead
+ * what:      a "What is Diksha?" of the variation's own (an element) in the place of the page's
  */
-export function RidgePage({ words: given, paintings, polished = false }) {
+export function RidgePage({ words: given, paintings, polished = false, what }) {
   const words = useMemo(() => laidOut(given), [given]);
   return (
     <main className={cx('ridge', polished && 'ridge--polished')}>
       <div className="page-part"><RidgeHero words={words.hero} know={words.know} photo={BLISS} goldLine={polished} /></div>
-      <div className="page-part ridge__before"><DkMoon words={words.what} layout="beside" range={paintings.night} /></div>
+      <div className="page-part ridge__before">{what ?? <DkMoon words={words.what} layout="beside" range={paintings.night} />}</div>
       <div className="page-part"><RidgeMist picture={paintings.mist} /></div>
       <div className="page-part ridge__after"><DkWelcome words={words.welcome} form="sheet" photo={pictureOf('sangha-tilak')} /></div>
       <div className="page-part ridge__morning"><DkPath words={words.path} drawings="petals" backdrop={paintings.morning} /></div>
