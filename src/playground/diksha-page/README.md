@@ -28,6 +28,8 @@ A variation of a design may take that design's page and give it other pictures (
 `pages/ridge-remains/` is `ridge` with another "What is Diksha?" (`RemainsWhat`): one painting of clouds in two lights, the true moon between them, which wanes as one scrolls, and three strokes of ash that stay (`remainsLight.js`; its pictures: `paint/remains.py`).
 `pages/ridge-ash/` is `ridge` with another “What is Diksha?” (`AshWall`): a moon of ash on stone, and three fingers that make Shiva's three lines of it. `paint/ash.py` paints the rock and works out how much ash lies where before and after,
 and where each finger goes; `ashPainter.js` (WebGL 2) draws every moment of it from that; `useHand.js` says when.
+`pages/ridge-own/` is `ridge` with another "What is Diksha?" (`OwnWhat`): one sheet painted three times over by its own brush, `paint/oil.py` (hairs, wet paint, light on its thickness) and `paint/night.py`, and a map that
+says when each stroke comes, so that the page can lay them again (`paintedOver.js`).
 
 Taking one out: delete the folder and its two entries. (The loader is `tools/shared/pageVersions.jsx`, as for the Seva and Donate pages.)
 

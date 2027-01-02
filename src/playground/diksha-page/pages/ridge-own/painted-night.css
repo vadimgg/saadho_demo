@@ -1,0 +1,59 @@
+/* The sheet that is painted over (PaintedNight.jsx). Its four pictures and its canvas lie on one another; which is seen is its state */
+
+.painted-night__sheet,
+.painted-night__canvas {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  max-width: none;
+  height: 100%;
+}
+
+.painted-night__sheet {
+  opacity: 0;
+}
+
+/* Only drawn from */
+.painted-night__sheet--dark,
+.painted-night__sheet--when,
+.painted-night__canvas {
+  visibility: hidden;
+}
+
+.painted-night[data-state='moon'] .painted-night__sheet--moon,
+.painted-night[data-state='ash'] .painted-night__sheet--ash {
+  opacity: 1;
+}
+
+.painted-night[data-state='painting'] .painted-night__canvas {
+  visibility: visible;
+}
+
+/* Where nothing was drawn (reduced motion, no WebGL) the moon's light goes slowly, and the ash is there. After the canvas both are one picture: nothing is seen of it */
+.painted-night[data-state='ash']:not([data-still]) .painted-night__sheet {
+  transition: opacity calc(var(--dur-settle) * 2) var(--ease-calm);
+}
+
+.painted-night[data-state='ash']:not([data-still]) .painted-night__canvas {
+  transition: visibility 0s calc(var(--dur-settle) * 2);
+}
+
+/* The middle of the moon: when it is on the screen, one is there */
+.painted-night__place {
+  position: absolute;
+  left: var(--moon-x);
+  top: var(--moon-y);
+  width: 1px;
+  height: 12%;
+}
+
+@media (scripting: none) {
+  .painted-night[data-state] .painted-night__sheet--moon {
+    opacity: 0;
+  }
+
+  .painted-night[data-state] .painted-night__sheet--ash {
+    opacity: 1;
+  }
+}
