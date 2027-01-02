@@ -1,16 +1,16 @@
 /* "What is Diksha?" on the stone (AshWall.jsx) */
 .ash-wall {
-  /* On a phone the lines are as wide as the words, and 1.87 moons long (hand.json) */
-  --ash-moon-w: min(calc((100vw - 2 * var(--gutter)) / 1.84), 250px);
+  /* On a phone the lines are as wide as the words, and 1.88 moons long (hand.json) */
+  --ash-moon-w: min(calc((100vw - 2 * var(--gutter)) / 1.88), 250px);
   isolation: isolate;
   overflow: clip;
   background: linear-gradient(var(--bark), var(--night-painted) 90%);
 }
 
-/* The first screen's foot is this same night: no hairline between them, and as little room as under the other first screens */
+/* The first screen's foot is this same night: no hairline between them (nor before the mist, where a screen counts in halves), and as little room as under the other first screens */
 :where(.page-part):has(.hero) + :where(.page-part) .ash-wall {
   padding-top: max(var(--seam-room), var(--tabbar-room-top, 0px));
-  box-shadow: 0 -1px 0 var(--bark);
+  box-shadow: 0 -1px 0 var(--bark), 0 1px 0 var(--night-painted);
 }
 
 .ash-wall__asks {
@@ -59,7 +59,7 @@
 @media (min-width: 760px) {
   .ash-wall {
     /* The lines are 2.5 moons long; moon and vow are to be on one laptop screen */
-    --ash-moon-w: min(calc((100vw - 2 * var(--gutter)) / 2.5), max(320px, 42svh), 440px);
+    --ash-moon-w: min(calc((100vw - 2 * var(--gutter)) / 2.52), max(320px, 42svh), 440px);
   }
 }
 
@@ -68,7 +68,7 @@
   .ash-wall__words {
     grid-template: repeat(3, auto) / 1fr minmax(27.5rem, 1fr);
     gap: var(--section-text-gap) clamp(40px, 5vw, 80px);
-    max-width: max(calc(var(--ash-moon-w) * 2.48), 50rem);
+    max-width: max(calc(var(--ash-moon-w) * 2.52), 50rem);
   }
 
   .ash-wall__tongue {

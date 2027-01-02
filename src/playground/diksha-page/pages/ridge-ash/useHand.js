@@ -15,11 +15,11 @@ const ease = (t) => t * t * (3 - 2 * t);
  * from below or leapt over it finds the three lines. Nothing is drawn any more once the last grain has come down.
  * Reduced motion: nothing travels; the moon's light goes out, and when it comes again the lines are there.
  *
- * canvas: what it is drawn in;  moon: an element as wide and high as the moon, where it stands;  stone: the element that has the rock as its background, and its grain on ::after
- * ash, hand, still: of pictures.js, ASH;  grain, wall: STONE's
+ * canvas: what it is drawn in;  moon: an element as wide and high as the moon, where it stands;  stone: the element that has the rock as its background
+ * ash, hand, still: of pictures.js, ASH;  wall: STONE's
  * Returns whether the browser can't draw it: the still lines stand there instead.
  */
-export function useHand({ canvas, moon, stone, ash, hand, grain, wall }) {
+export function useHand({ canvas, moon, stone, ash, hand, wall }) {
   const [isPlain, setPlain] = useState(false);
 
   useEffect(() => {
@@ -37,12 +37,11 @@ export function useHand({ canvas, moon, stone, ash, hand, grain, wall }) {
       const on = stone.current.getBoundingClientRect();
       const m = moon.current.getBoundingClientRect();
       if (!from.width) return;
-      // The stone's two pictures, as the page lays them: from the middle of its upper edge (ash-moon.css)
+      // The stone's picture, as the page lays it: from the middle of its upper edge (ash-moon.css)
       const width = parseFloat(getComputedStyle(stone.current).backgroundSize);
-      const tile = parseFloat(getComputedStyle(stone.current, '::after').backgroundSize);
       painter.fit({
         moon: { x: m.left - from.left, y: m.top - from.top, width: m.width },
-        stone: { x: from.left - (on.left + on.width / 2), y: from.top - on.top, tile, width },
+        stone: { x: from.left - (on.left + on.width / 2), y: from.top - on.top, width },
       });
       draw();
     }
@@ -82,7 +81,7 @@ export function useHand({ canvas, moon, stone, ash, hand, grain, wall }) {
 
     const box = canvas.current;
     box.addEventListener('webglcontextlost', onLost);
-    ashPainter(box, { ash, hand, grain, wall })
+    ashPainter(box, { ash, hand, wall })
       .catch(() => null)
       .then((made) => {
         if (isOver) return;
@@ -104,7 +103,7 @@ export function useHand({ canvas, moon, stone, ash, hand, grain, wall }) {
       sizes.disconnect();
       box.removeEventListener('webglcontextlost', onLost);
     };
-  }, [canvas, moon, stone, ash, hand, grain, wall]);
+  }, [canvas, moon, stone, ash, hand, wall]);
 
   return isPlain;
 }

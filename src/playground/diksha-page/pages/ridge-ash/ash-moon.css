@@ -5,7 +5,7 @@
   height: var(--ash-moon-w);
 }
 
-/* The place of the ash is as wide as the longest line, in the middle of the page: so the moon stands at the left of it, and the stone at its right is free */
+/* The place of the ash is as wide as the longest line, in the middle of the page, and the moon in the middle of that */
 .ash-moon__place {
   position: absolute;
   top: 0;
@@ -32,39 +32,28 @@
   height: calc(var(--ash-moon-w) * var(--ash-high));
 }
 
-/* The rock, and over it the grain of it, light and dark round a middle value. Both begin at the middle of its upper edge: useHand counts on that, for the ash to hold on this very grain */
+/* The rock. It begins at the middle of its upper edge: useHand counts on that, for the ash to hold on this very stone. The place the moon is rubbed on lies 420/1920 of its width down */
 .ash-moon__stone {
   --wall-w: max(1920px, 100vw);
-  --tile-w: 512px;
   position: absolute;
-  top: calc(50% - 420px);
+  top: calc(50% - var(--wall-w) * 420 / 1920);
   left: 50%;
   width: 100vw;
   height: calc(var(--wall-w) * 1240 / 1920);
   translate: -50% 0;
   background: var(--ash-wall) 50% 0 / var(--wall-w) auto no-repeat;
-  mask-image: linear-gradient(transparent, #000 280px, #000 62%, transparent);
+  mask-image: linear-gradient(transparent, #000 24%, #000 62%, transparent);
 }
 
-.ash-moon__stone::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: var(--ash-grain) 50% 0 / var(--tile-w) var(--tile-w);
-  mix-blend-mode: overlay;
-  opacity: 0.42;
-}
-
-/* Where the words lie one under the other they come close to the moon: the rock is lightest at it, and gone behind them */
+/* A smaller moon, a smaller stone: as much of its light is seen, and it is as dark behind the words (paint/still.mjs knows the phone's width too) */
 @media (max-width: 899.98px) {
   .ash-moon__stone {
-    mask-image: linear-gradient(transparent 100px, #000 400px, #000 500px, transparent 900px);
+    --wall-w: 1380px;
   }
 }
 
-/* A smaller moon, a finer stone */
 @media (max-width: 759.98px) {
   .ash-moon__stone {
-    --tile-w: 384px;
+    --wall-w: 920px;
   }
 }

@@ -33,8 +33,10 @@ for (const [kind, width] of Object.entries(MOON)) {
     const canvas = document.querySelector('canvas').cloneNode();
     document.body.replaceChildren(canvas);
     Object.assign(canvas.style, { width: `${(right - left) * width}px`, height: `${(bottom - top) * width}px` });
-    const painter = await ashPainter(canvas, { ash: `/ash-${kind}.webp`, grain: '/grain.webp', wall: '/wall.webp', hand });
-    painter.fit({ moon: { x: -left * width, y: -top * width, width }, stone: { x: (left - (hand.fingers[1][0] + hand.fingers[1][1]) / 2) * width, y: 420 - width / 2 + top * width, tile: 512, width: 1920 } });
+    const painter = await ashPainter(canvas, { ash: `/ash-${kind}.webp`, wall: '/wall.webp', hand });
+    // As wide as the page lays the rock (ash-moon.css)
+    const wide = kind === 'wide' ? 1920 : 920;
+    painter.fit({ moon: { x: -left * width, y: -top * width, width }, stone: { x: (left - (hand.fingers[1][0] + hand.fingers[1][1]) / 2) * width, y: (420 / 1920) * wide - width / 2 + top * width, width: wide } });
     painter.draw(ALL_OVER);
     return canvas.toDataURL();
   }, [kind, width]);

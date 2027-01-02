@@ -11,7 +11,7 @@ export function AshMoon() {
   const stone = useRef(null);
   return (
     <div className="ash-moon" aria-hidden="true">
-      <div ref={stone} className="ash-moon__stone" style={{ '--ash-grain': `url(${STONE.grain})`, '--ash-wall': `url(${STONE.wall})` }} />
+      <div ref={stone} className="ash-moon__stone" style={{ '--ash-wall': `url(${STONE.wall})` }} />
       <Ash key={kind} {...ASH[kind]} stone={stone} />
     </div>
   );

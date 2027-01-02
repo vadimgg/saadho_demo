@@ -2,8 +2,7 @@
   Ash on stone, drawn: a full moon rubbed on, three fingers that go through it once, and what they leave. One sum says at every moment how much ash lies at every place
   (`ashAt`), and one way of looking turns that into powder on this stone (`powder`): so the moon, what is pushed along and the lines are one matter.
 
-  What is known beforehand comes from paint/ash.py: how much ash lies where before and after (one picture, the moon over the lines), and hand.json: each finger's way and how much it
-  has before it at every place. Lengths are in widths of the moon; the moon stands in 0..1, 0..1.
+  What is known beforehand comes from paint/ash.py: how much ash lies where before and after (one picture, the moon over the lines), and hand.json: each finger's way. Lengths are in widths of the moon; the moon stands in 0..1, 0..1.
 */
 
 /** How many seconds the hand takes, from the moment it is laid on until the last finger has lifted; what falls needs a little longer. */
@@ -11,7 +10,7 @@ export const HAND_TAKES = 6.2;
 export const ALL_OVER = HAND_TAKES + 2.6;
 
 /** How far the hand has come at each tenth of its time: gently on, slow and heavy through the moon, then freer, and out. */
-const GOES = [0, 0.028, 0.092, 0.18, 0.278, 0.39, 0.52, 0.665, 0.81, 0.93, 1];
+const GOES = [0, 0.05, 0.15, 0.25, 0.33, 0.408, 0.49, 0.59, 0.73, 0.89, 1];
 /** Each finger is a little behind or before the others, s. */
 const LAGS = [0.1, 0, 0.17];
 const STEPS = 32;
@@ -53,21 +52,23 @@ float soft(vec2 p) {
 
 const HAND = `
 uniform vec4 finger[3];   // from, to, the height of its way, half its breadth
-uniform vec2 bend;        // the arch of its way, and how it rises
+uniform vec2 bend;        // the one arc of their ways: how deep, and half how wide
 uniform float when[${STEPS + 1}];
 uniform float takes;
 uniform vec3 lag;
 
-// The middle of a finger's way (paint/ash.py has the same line)
+// The middle of a finger's way, how much it has on it there, and half its breadth (paint/ash.py has the same lines)
 float way(int k, float x) {
   vec4 f = finger[k];
-  float m = (x - f.x) / (f.y - f.x), n = 2. * m - 1.;
-  return f.z + bend.y * (x - .5) - bend.x * (1. + .35 * (float(k) - 1.)) * (1. - n * n) + .012 * sin(5.1 * m + 2.1 * float(k));
+  float n = (x - .5) / bend.y;
+  return f.z + bend.x * n * n + .006 * sin(4.1 * (x - f.x) / (f.y - f.x) + 2.1 * float(k)) + .0022 * sin(13. * x + 4. * float(k));
 }
-// Half its breadth there
+float fullness(int k, float x) {
+  vec4 f = finger[k];
+  return pow(smoothstep(f.x - .04, .40, x), .62) * pow(1. - smoothstep(.52, f.y + .03, x), .72);
+}
 float broad(int k, float x) {
-  float m = clamp((x - finger[k].x) / (finger[k].y - finger[k].x), 0., 1.);
-  return finger[k].w * (.86 + .14 * smoothstep(0., .22, m)) * (1. - .34 * smoothstep(.42, 1., m));
+  return finger[k].w * (.40 + .60 * smoothstep(.1, 1., fullness(k, x)));
 }
 // The moment at which a finger is at x
 float momentAt(int k, float x) {
@@ -84,12 +85,12 @@ const POWDER = `#version 300 es
 precision highp float;
 precision highp int;
 out vec4 colour;
-uniform sampler2D ash, grain, wall;
+uniform sampler2D ash, wall;
 uniform vec2 size;       // the canvas, css px
 uniform float sharp;     // its points to a css px
 uniform vec3 moon;       // where the moon's box begins on it, and how wide the moon is, css px
 uniform vec4 box;        // what the picture of the ash shows, in moons
-uniform vec4 stone;      // where the canvas begins on the stone (from its middle, from its top), the grain's tile, the wall's width, css px
+uniform vec3 stone;      // where the canvas begins on the stone (from its middle, from its top), and how wide the stone is, css px
 uniform float time;      // s since the hand was laid on; below 0, before
 uniform vec3 front;      // where each finger is
 uniform vec3 load;       // how much it has before it
@@ -104,64 +105,86 @@ float picture(vec2 p, float which) {
   return textureLod(ash, vec2(u.x, (clamp(u.y, .002, .998) + which) * .5), 0.).r;
 }
 
+// How far what lay so far from a finger's way has been drawn in to it, 0 to 1, so long after it went by
+float drawnIn(float since, float from) {
+  float t = max(0., since - 1.1 * from) / .62;
+  return 1. - exp(-t * t);
+}
 // How much ash lies here now. px: css px, for what is as small as grains
 float ashAt(vec2 p, vec2 px) {
-  if (time < 0.) return picture(p, 0.);
-  float was = picture(p, 0.), stays = picture(p, 1.);
+  float was = picture(p, 0.);
+  if (time < 0.) return was;
+  float stays = picture(p, 1.);
   float lumps = soft(px / 5.) * .6 + soft(px / 2.2) * .4;
-  float amount = was;
   // Which finger comes nearest, and how far from its middle this is
   int k = 0;
-  float v = 99., all = 0., edge = 0., moment = 0.;
+  float away = 99., all = 0., moment = 0.;
   for (int n = 0; n < 3; n++) {
-    float w = (p.y - way(n, p.x)) / broad(n, p.x);
-    if (abs(w) < abs(v)) { v = w; k = n; }
+    float d = p.y - way(n, p.x);
+    if (abs(d) < abs(away)) { away = d; k = n; }
     // Between two of them it goes over from the one's time to the other's
-    float its = exp(-7. * min(abs(w), 9.)) + 1e-9;
+    float its = exp(-34. * abs(d)) + 1e-9;
     all += its;
-    edge += its * front[n];
     moment += its * momentAt(n, p.x);
   }
-  // A fingertip's front is round
-  float tip = edge / all - .055 * min(v * v, 1.6) + (lumps - .5) * .016;
-  float ahead = p.x - tip;
-  float under = smoothstep(1.16, .98, abs(v) + (lumps - .5) * .12);
-  float since = time - moment / all - .05;
-  // Behind it lies what it leaves: at once, a little thicker until it has settled
-  float passed = smoothstep(.004, -.022, ahead);
-  float fresh = stays * (1. + .22 * exp(-max(since, 0.) * 2.2) * (lumps + .4));
-  // Between the fingers the ash is only pushed aside. It holds for a moment, then it goes, here sooner, there later, and runs down
-  float column = .6 * soft(vec2(px.x / 5.5 + .7 * soft(px / 11.), px.y / 60.)) + .4 * soft(vec2(px.x / 2.1 + soft(px / 7.), px.y / 30.));
-  float late = .04 + .34 * column + .5 * soft(px / 30. + 7.);
-  float gone = smoothstep(0., .42, since - late);
-  float down = max(0., since - .04 - .34 * column - .18);
-  float between = mix(was * (1. - .2 * smoothstep(0., .2, since)), stays, gone);
-  // In threads: what has let go higher up comes by here
-  float run = 0.;
-  if (down > 0. && down < 2.4 && p.x > -.05 && p.x < 1.05) {
-    float fell = .08 * down + .42 * down * down;
-    for (int n = 0; n < 6; n++) {
-      float from = p.y - fell * (float(n) + lot(floor(px * 1.5) + 31.)) / 6.;
-      float pushed = 9.;
-      for (int f = 0; f < 3; f++) pushed = min(pushed, abs(from - way(f, p.x)) / broad(f, p.x));
-      run += picture(vec2(p.x, from), 0.) * smoothstep(1., 1.15, pushed);
-    }
-    run *= smoothstep(${LEDGE.toFixed(2)}, ${(LEDGE - 0.14).toFixed(2)}, p.y);
-    run *= smoothstep(.30, .85, column) * (.25 + .9 * lumps) * smoothstep(0., .25, down) * exp(-down * 1.7) * .30;
+  float v = away / broad(k, p.x);
+  float since = time - moment / all;
+
+  // Where no finger goes, the moon's ash is drawn together after them, the farther out the later. What is here now lay farther out: that is from, found by halving, as nothing overtakes
+  float far = abs(away), near = far, outer = .8;
+  if (since > 0.) for (int i = 0; i < 9; i++) {
+    float mid = (near + outer) * .5;
+    if (mid * (1. - drawnIn(since, mid)) < far) near = mid; else outer = mid;
   }
-  between = max(between, run);
-  float after = mix(between, max(fresh, fresh * .7 + run * .5), under);
-  amount = mix(was, after, passed);
-  // What it pushes before it: a low bank round its tip, that rolls as it goes, and is let go little by little
-  float across = smoothstep(1.28, .7, abs(v));
-  float deep = .018 + .034 * load[k];
+  float from = near, s = since > 0. ? drawnIn(since, near) : 0., open = 1. - s;
+  float side = away < 0. ? -1. : 1.;
+  vec2 lay = vec2(p.x - .13 * s * s, way(k, p.x) + side * from);
+  // Each finger has what lies nearest to it
+  float ours = 1.;
+  if (k > 0 && side < 0.) ours = smoothstep(.52, .44, from / (way(k, p.x) - way(k - 1, p.x)));
+  if (k < 2 && side > 0.) ours = smoothstep(.52, .44, from / (way(k + 1, p.x) - way(k, p.x)));
+  ours = mix(1., ours, smoothstep(0., .3, s));
+  // It comes in streams, and thins: here sooner, there later. Under the last finger most of it isn't lifted but lets go
+  float loose = soft(vec2(lay.x * 26., from * 60.)) * .5 + soft(vec2(lay.x * 9. + 4., from * 17.)) * .3 + soft(vec2(lay.x * 90., from * 110.)) * .2;
+  float heavy = k == 2 && side > 0. ? smoothstep(.06, .2, from) : 0.;
+  float gone = smoothstep(0., .5, mix(s * 1.2, 1.2 * smoothstep(0., 1.25, since - .3 * from), heavy) - .08 - .66 * loose);
+  float gathers = s > .001 ? picture(lay, 0.) * ours * (1. - gone) * min(1.25, pow(max(open, .05), -.25)) : was;
+
+  // A fingertip's front is round; behind it lies what it leaves, and what is drawn in comes to that
+  float tip = front[k] - .030 * min(v * v, 2.) + (lumps - .5) * .012;
+  float ahead = p.x - tip;
+  float under = smoothstep(1.5, .95, abs(v) + (lumps - .5) * .2);
+  float passed = smoothstep(.004, -.02, ahead);
+  float line = stays * mix(.72 + .25 * lumps, 1., smoothstep(0., .9, since));
+  float amount = mix(gathers, max(line, gathers * .5), passed * under);
+  amount = max(amount, stays * smoothstep(.1, 1.1, since - abs(away) * 2.));
+
+  // What it can't hold lets go and runs down in threads: what was higher up comes by here
+  float column = .6 * soft(vec2(px.x / 5.5 + .7 * soft(px / 11.), px.y / 60.)) + .4 * soft(vec2(px.x / 2.1 + soft(px / 7.), px.y / 30.));
+  float down = max(0., since - .30 - .45 * column);
+  if (down > 0. && down < 2.6 && p.x > -.05 && p.x < 1.05) {
+    float fell = .07 * down + .36 * down * down, run = 0.;
+    for (int n = 0; n < 6; n++) {
+      float higher = p.y - fell * (float(n) + lot(floor(px * 1.5) + 31.)) / 6.;
+      float beside = 9.;
+      for (int f = 0; f < 3; f++) beside = min(beside, abs(higher - way(f, p.x)) / broad(f, p.x));
+      // From over the first finger it is drawn in, and hardly falls
+      run += picture(vec2(p.x, higher), 0.) * smoothstep(1., 1.6, beside) * (higher < way(0, p.x) ? .12 : 1.);
+    }
+    run *= smoothstep(${LEDGE.toFixed(2)}, ${(LEDGE - 0.14).toFixed(2)}, p.y) * smoothstep(.30, .9, column) * (.15 + 1.1 * lumps * soft(px / 1.3 + 40.)) * smoothstep(0., .3, down) * exp(-down * 1.6) * .27;
+    amount = max(amount, run + amount * .6);
+  }
+
+  // What a finger pushes before it: a low bank round its tip, that rolls as it goes, and is let go little by little
+  float across = smoothstep(1.7, .7, abs(v));
+  float deep = .012 + .026 * load[k];
   float rolls = soft(vec2((p.x - front[k] * .45) * moon.z / 4.6, px.y / 4.2)) * .55 + soft(vec2((p.x - front[k] * .2) * moon.z / 2., px.y / 1.9)) * .45;
-  float bank = across * press[k] * smoothstep(0., .18, load[k]) * smoothstep(0., .34, picture(p - vec2(.05, 0.), 1.) + .5 * load[k]);
-  float heap = smoothstep(-.035, 0., ahead) * exp(-pow(max(ahead, 0.) / deep, 1.5));
-  amount = max(amount, amount * (1. - bank * heap * .3) + bank * heap * (.34 + .9 * load[k]) * (.45 + .8 * rolls));
+  float bank = across * press[k] * smoothstep(0., .14, load[k]);
+  float heap = smoothstep(-.03, 0., ahead) * exp(-pow(max(ahead, 0.) / deep, 1.5));
+  amount = max(amount, amount * (1. - bank * heap * .3) + bank * heap * (.30 + .8 * load[k]) * (.5 + .7 * rolls));
   // Loose crumbs just before that
   amount += bank * step(.80 + .12 * (1. - load[k]), rolls) * exp(-max(ahead, 0.) / (deep * 2.2)) * smoothstep(0., .01, ahead) * .5;
-  return amount;
+  return min(amount, 1.05);
 }
 
 void main() {
@@ -169,32 +192,27 @@ void main() {
   vec2 p = (px - moon.xy) / moon.z;
   float amount = ashAt(p, px);
   if (amount < .004) { colour = vec4(0.); return; }
-  vec2 on = stone.xy + px;
-  float g = texture(grain, on / stone.z).r;
-  // The wall as it is painted: here, round here, and how much light falls on this whole part of it
-  vec2 at = vec2(on.x / stone.w + .5, on.y / stone.w * ${(1920 / 1240).toFixed(5)});
-  float w = texture(wall, at).r, round = textureLod(wall, at, 4.).r, lit = textureLod(wall, at, 6.5).r;
-  float form = clamp(w / (round + .02) - 1., -.5, .5);
-  // How high the stone is here: ash holds on its high grain and misses its hollows
-  float high = clamp(.5 + (g - .5) * 2.3 + form * .55, 0., 1.);
+  // The wall as it is painted: here, round here, and the light that falls on this whole part of it
+  vec2 at = vec2((stone.x + px.x) / stone.z + .5, (stone.y + px.y) / stone.z * ${(1920 / 1240).toFixed(5)});
+  vec3 here = texture(wall, at).rgb, round = textureLod(wall, at, 3.5).rgb, falls = textureLod(wall, at, 6.).rgb;
+  float form = clamp((here.r + here.g) / (round.r + round.g + .02) - 1., -.4, .4);
+  // Powder: finer than one sees, with a little of it in lumps; it holds on the high grain of the stone and misses its hollows
   float fine = lot(floor(px * sharp) + 3.);
-  float dusty = soft(px / .9 + 11.);
-  float rough = high * .70 + fine * .12 + dusty * .18;
-  // It lies there as single grains where there is little, and closes over the stone where there is much; a breath of it is everywhere between
-  float need = 1. - rough;
-  float there = smoothstep(need - .34, need + .34, amount * 1.42 + .02) * smoothstep(0., .12, amount);
-  float solid = clamp(max(there * (.46 + .50 * amount), amount * .50), 0., .97);
-  // Powder has no shine: it is lighter where it lies thick and where it faces the light
-  float thick = amount < .84 ? amount : .84 + .16 * (1. - exp(-(amount - .84) / .16));
-  float body = thick * .62 + there * .24 + (high - .5) * .36 + (dusty - .5) * .16 + (fine - .5) * .10;
-  vec2 lean = vec2(dFdx(body), dFdy(body)) * sharp;
-  float relief = clamp((lean.y - lean.x) * .36, -.14, .14);
-  float bright = .07 + .98 * body + relief + form * .30;
-  // Never one flat white: the lightest still has its grain
-  bright = clamp(bright < .8 ? bright : .8 + .2 * (1. - exp(-(bright - .8) / .2)), 0., 1.);
-  vec3 tone = bright < .5 ? mix(vec3(.30, .305, .305), vec3(.60, .585, .55), bright * 2.) : mix(vec3(.60, .585, .55), vec3(.925, .885, .805), bright * 2. - 1.);
-  // The one light that falls on the wall falls on it too
-  tone *= .74 + .30 * smoothstep(.08, .24, lit);
+  float dusty = soft(px / .8 + 11.) * .55 + soft(px / 1.9 + 5.) * .45;
+  float lumps = soft(px / 6. + 2.) * .6 + soft(px / 15. + 9.) * .4;
+  float high = .5 + form * 1.5 + (dusty - .5) * .62 + (fine - .5) * .26 + (lumps - .5) * .25;
+  // Where there is little it lies as a breath with single grains in it; where there is much it closes over the stone, softly
+  float veil = amount * amount * .55 + amount * .30;
+  float holds = smoothstep(.98 - high, 1.52 - high, amount * 1.55 + .18) * smoothstep(0., .25, amount);
+  float solid = clamp(mix(veil, 1., holds * (.55 + .42 * amount)), 0., .97);
+  // It has no shine: lighter where it lies thick, and where it turns to the lamp
+  vec2 lean = vec2(dFdx(amount + form * .25 + dusty * .05), dFdy(amount + form * .25 + dusty * .05)) * sharp;
+  float relief = clamp(-lean.x * 1.1 - lean.y * .25, -.16, .16);
+  float bright = clamp(.30 + .62 * amount + form * .55 + (dusty - .5) * .16 + (lumps - .5) * .12 + relief, 0., 1.);
+  // What light there is: the night's, cool, and the lamp's, which is gold
+  float lamp = smoothstep(-.02, .20, falls.r - falls.b), lit = smoothstep(.10, .36, dot(falls, vec3(.4, .5, .1)));
+  vec3 dim = mix(vec3(.40, .42, .435), vec3(.50, .395, .29), lamp), full = mix(vec3(.885, .875, .845), vec3(1., .895, .715), lamp);
+  vec3 tone = mix(dim, full, bright) * (.80 + .22 * lit);
   colour = vec4(tone * solid, solid) * light;
 }`;
 
@@ -222,10 +240,10 @@ void main() {
   drop = min(drop, mix(.16 + .44 * a * a, .2, dust));
   float side = .035 * (1. - exp(-t * 7.)) + .012 * sin(drop * 40. + a * 40.) * (1. - dust) + dust * .03 * t;
   vec2 p = vec2(seed.x + side, seed.y + drop) * moon.z + moon.xy;
-  there = since > 0. && at < 1. ? smoothstep(0., .08, at) * (1. - smoothstep(.62, 1., at)) * mix(.72, .30, dust) * (.45 + .55 * b) : 0.;
+  there = since > 0. && at < 1. ? smoothstep(0., .08, at) * (1. - smoothstep(.62, 1., at)) * mix(.85, .34, dust) * (.5 + .5 * b) : 0.;
   there *= smoothstep(${LEDGE.toFixed(2)}, ${(LEDGE - 0.12).toFixed(2)}, seed.y + drop);
   gl_Position = there > 0. ? vec4(p.x / size.x * 2. - 1., 1. - p.y / size.y * 2., 0., 1.) : vec4(2., 2., 0., 1.);
-  gl_PointSize = max(1., mix(.65 + .85 * b * b * b, .8, dust) * sharp);
+  gl_PointSize = max(1., mix(.7 + .7 * b * b * b, .85, dust) * sharp);
 }`;
 const GRAIN = `#version 300 es
 precision mediump float;
@@ -234,7 +252,7 @@ out vec4 colour;
 void main() {
   float round = smoothstep(.56, .30, length(gl_PointCoord - .5));
   float a = there * round;
-  colour = vec4(vec3(.80, .775, .73) * a, a);
+  colour = vec4(vec3(.86, .80, .68) * a, a);
 }`;
 
 /** As sharp as the screen, up to this. */
@@ -278,43 +296,44 @@ function lots(start) {
 }
 
 /** Where the grains lie that will fall: between the fingers inside the moon, and under each finger for as long as it has something to lose. */
-function seeds({ fingers, loads }, wayOf) {
+function seeds({ fingers }, wayOf) {
   const lot = lots(5);
   const all = [];
   while (all.length < GRAINS_IN_ALL * 4) {
     const k = Math.floor(lot() * 3);
     const [from, to, , half] = fingers[k];
-    if (lot() < 0.42) {
+    if (lot() < 0.6) {
       const x = lot();
-      const y = wayOf(k, x) + half * 0.95 * (1.05 + 0.5 * lot()) * (k === 0 && lot() < 0.25 ? -1 : 1);
-      if (Math.hypot(x - 0.5, y - 0.5) < 0.5) all.push(x, y, k, lot());
+      const y = k === 2 ? wayOf(2, x) + half + (1 - wayOf(2, x)) * lot() ** 1.4 : wayOf(k, x) + half * (1 + 2.4 * lot());
+      if (Math.hypot(x - 0.5, y - 0.5) < 0.49) all.push(x, y, k, lot());
     } else {
       const m = lot();
-      if (lot() < loadAt(loads[k], m) * 0.9) all.push(from + (to - from) * m, wayOf(k, from + (to - from) * m) + half * 0.85 * (0.5 + 0.55 * lot()), k, lot());
+      if (lot() < loadAt(fingers[k], from + (to - from) * m) * 0.9) all.push(from + (to - from) * m, wayOf(k, from + (to - from) * m) + half * 0.85 * (0.5 + 0.55 * lot()), k, lot());
     }
   }
   return new Float32Array(all);
 }
 
-const loadAt = (row, m) => {
-  const x = clamp(m) * (row.length - 1);
-  const i = Math.min(row.length - 2, Math.floor(x));
-  return row[i] + (row[i + 1] - row[i]) * (x - i);
+const smooth = (a, b, x) => {
+  const t = clamp((x - a) / (b - a));
+  return t * t * (3 - 2 * t);
 };
+/** How much a finger has before it at x: it gathers through the moon, and then it goes. */
+const loadAt = ([, to], x) => smooth(0, 0.75, x) * (1 - smooth(0.8, to, x));
 
 /**
  * Makes ready to draw on a canvas.
  *
- *   const painter = await ashPainter(canvas, { ash, grain, wall, hand });   // null where the browser can't: the still picture stays
- *   painter.fit({ moon: { x, y, width }, stone: { x, y, tile, width } });   // css px; the canvas has another size, or the moon another place: draw again after it
+ *   const painter = await ashPainter(canvas, { ash, wall, hand });   // null where the browser can't: the still picture stays
+ *   painter.fit({ moon: { x, y, width }, stone: { x, y, width } });   // css px; the canvas has another size, or the moon another place: draw again after it
  *   painter.draw(time);                                                      // s since the hand was laid on: below 0 the moon is whole, from ALL_OVER on nothing moves
  *
- * hand: one of hand.json;  ash: its picture;  grain, wall: the stone's, as the page lays them
+ * hand: one of hand.json;  ash: its picture;  wall: the stone, as the page lays it
  */
-export async function ashPainter(canvas, { ash, grain, wall, hand }) {
+export async function ashPainter(canvas, { ash, wall, hand }) {
   const gl = canvas.getContext('webgl2', { premultipliedAlpha: true, antialias: false, preserveDrawingBuffer: false });
   if (!gl) return null;
-  const pictures = await Promise.all([ash, grain, wall].map(pictureOf));
+  const pictures = await Promise.all([ash, wall].map(pictureOf));
   if (gl.isContextLost()) return null;
   const powder = program(gl, SHEET, POWDER);
   const grains = program(gl, GRAINS, GRAIN);
@@ -322,20 +341,19 @@ export async function ashPainter(canvas, { ash, grain, wall, hand }) {
   pictures.forEach((picture, i) => {
     gl.activeTexture(gl.TEXTURE0 + i);
     gl.bindTexture(gl.TEXTURE_2D, gl.createTexture());
-    gl.texImage2D(gl.TEXTURE_2D, 0, gl.R8, gl.RED, gl.UNSIGNED_BYTE, picture);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA8, gl.RGBA, gl.UNSIGNED_BYTE, picture);
     gl.generateMipmap(gl.TEXTURE_2D);
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR);
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
-    const wrap = i === 1 ? gl.REPEAT : gl.CLAMP_TO_EDGE;
-    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, wrap);
-    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, wrap);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
   });
 
-  const { fingers, loads, box, arch, rise } = hand;
+  const { fingers, box, arch } = hand;
+  const half = fingers[1][1] - 0.5;
   const wayOf = (k, x) => {
     const [from, to, y] = fingers[k];
-    const m = (x - from) / (to - from);
-    return y + rise * (x - 0.5) - arch * (1 + 0.35 * (k - 1)) * (1 - (2 * m - 1) ** 2) + 0.012 * Math.sin(5.1 * m + 2.1 * k);
+    return y + arch * ((x - 0.5) / half) ** 2 + 0.006 * Math.sin((4.1 * (x - from)) / (to - from) + 2.1 * k) + 0.0022 * Math.sin(13 * x + 4 * k);
   };
   const filled = (data, name, { made }, n) => {
     const array = gl.createVertexArray();
@@ -353,13 +371,13 @@ export async function ashPainter(canvas, { ash, grain, wall, hand }) {
   for (const { made, place } of [powder, grains]) {
     gl.useProgram(made);
     gl.uniform4fv(place('finger'), fingers.flat());
-    gl.uniform2f(place('bend'), arch, rise);
+    gl.uniform2f(place('bend'), arch, half);
     gl.uniform1fv(place('when'), WHEN);
     gl.uniform1f(place('takes'), HAND_TAKES - Math.max(...LAGS));
     gl.uniform3fv(place('lag'), LAGS);
   }
   gl.useProgram(powder.made);
-  ['ash', 'grain', 'wall'].forEach((name, i) => gl.uniform1i(powder.place(name), i));
+  ['ash', 'wall'].forEach((name, i) => gl.uniform1i(powder.place(name), i));
   gl.uniform4fv(powder.place('box'), box);
   gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
 
@@ -376,7 +394,7 @@ export async function ashPainter(canvas, { ash, grain, wall, hand }) {
       gl.uniform3f(place('moon'), moon.x, moon.y, moon.width);
     }
     gl.useProgram(powder.made);
-    gl.uniform4f(powder.place('stone'), stone.x, stone.y, stone.tile, stone.width);
+    gl.uniform3f(powder.place('stone'), stone.x, stone.y, stone.width);
   }
 
   function draw(time, light = 1) {
@@ -391,7 +409,7 @@ export async function ashPainter(canvas, { ash, grain, wall, hand }) {
     gl.uniform1f(powder.place('light'), light);
     // Once it has lifted, its front is out of the picture
     gl.uniform3fv(powder.place('front'), gone.map((m, k) => fingers[k][0] - 0.03 + (fingers[k][1] - fingers[k][0] + 0.03) * m + (m >= 1 ? 0.3 : 0)));
-    gl.uniform3fv(powder.place('load'), gone.map((m, k) => loadAt(loads[k], m)));
+    gl.uniform3fv(powder.place('load'), gone.map((m, k) => loadAt(fingers[k], fingers[k][0] + (fingers[k][1] - fingers[k][0]) * m)));
     gl.uniform3fv(powder.place('press'), shares.map((m) => clamp(m * 14) * clamp((1 - m) * 6)));
     gl.bindVertexArray(sheet);
     gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);

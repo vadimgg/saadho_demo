@@ -2,16 +2,16 @@
 # requires-python = ">=3.12"
 # dependencies = ["numpy", "scipy", "pillow>=11.3"]
 # ///
-"""The stone and the ash of "What is Diksha?" (AshWall.jsx). No picture of a moon that fades into a picture of lines: what is made here is how much ash lies where, and the
-hand's own path, and ashPainter.js draws powder on this very stone from it.
+"""The stone and the ash of "What is Diksha?" (AshWall.jsx). No picture of a moon that fades into a picture of lines: what is made here is how much ash lies where, before and after,
+and the hand's own path; ashPainter.js draws powder on this very stone from it.
 
-    grain.webp           the stone's fine grain, one tile (512 css px, twice as sharp): light is high, dark is hollow. The page lays it over the wall, and the ash holds by it
-    wall.webp            the rock itself, as it is painted: 1920 css px wide
+    wall.webp            a rock face by night, and a weak warm light on it from the right: 1920 css px wide, half as sharp again
     ash-wide.webp        how much ash, in two pictures one over the other: the moon as it was rubbed on; the three lines as the fingers left them
     ash-narrow.webp      the same for a phone, where the lines are shorter for the moon's size
-    hand.json            where each finger goes, how broad it is, and how much ash it has before it on its way: what the lines are made of is carried here, not invented
+    hand.json            where each finger goes and how broad it is
 
-The moon is the true one (given/parts/moon/moon-face-large.webp, NASA's): where it is dark, less ash was rubbed on.
+The moon is the true one (given/parts/moon/moon-face-large.webp, NASA's): where it is dark, less ash was rubbed on. The rock's tooth is the brushwork of the site's own painting
+tripundra-mist-dusk.png.
 
     uv run src/playground/diksha-page/pages/ridge-ash/paint/ash.py
 """
@@ -20,11 +20,12 @@ import sys
 from pathlib import Path
 import numpy as np
 from PIL import Image
-from scipy.ndimage import gaussian_filter, gaussian_filter1d, map_coordinates
+from scipy.ndimage import gaussian_filter, map_coordinates
 from scipy.signal import fftconvolve
 
 HERE = Path(__file__).resolve().parent
 OUT = HERE.parent
+PAINTINGS = HERE.parents[5] / 'assets/paintings'
 MOON = OUT.parents[1] / 'given/parts/moon/moon-face-large.webp'
 rng = np.random.default_rng(11)
 
@@ -61,42 +62,44 @@ def save(name, a, quality):
 
 # ---------- the stone ----------
 
-def grain(n=1024):
-    """The tooth of the stone, and of the paper it is painted on: fine and soft, with no mark in it that one would find again in the next tile."""
-    shape = (n, n)
-    fine, mid, wide = noise(shape, 1.1, wrap=True), noise(shape, 2.5, 3.2, wrap=True), noise(shape, 8, wrap=True)
-    high = .46 * fine + .56 * mid + .20 * wide
-    lit = np.roll(high, (-1, -1), (0, 1)) - np.roll(high, (1, 1), (0, 1))
-    return np.clip(.5 + .075 * even(high) + .045 * even(gaussian_filter(lit, .7, mode='wrap')), 0, 1)
-
-
 W, H = 1920, 1240
+# The lot it is drawn by, and how many faces it has. The moon stands at 960, 420
+ROCK, FACES = 17, 16
 
 
-def planes(n):
-    """Faces of the rock as it broke: each flat and a little tilted, the highest of them seen at every place; one of them, in the middle, is large, and what happens happens on it."""
+def rock():
+    """How high the stone is: large faces as it broke, one of them, in the middle, worn smooth, where the moon is rubbed on; old joints between them, open in places; a few hollows."""
     y, x = np.mgrid[0:H, 0:W].astype(float)
     shape = (H, W)
-    wx, wy = (v + 30 * noise(shape, 85) + 9 * noise(shape, 22) + 1.2 * noise(shape, 8) for v in (x, y))
-    high = 40 - .010 * (wx - 960) + .022 * (wy - 430) - np.maximum(0, np.abs(wx - 940 - .5 * (wy - 430)) - 560) * .16 - np.maximum(0, np.abs(wy - 430 + .10 * (wx - 960)) - 235) * .19
-    for _ in range(n):
-        cx, cy, a, slope = rng.uniform(-100, W + 100), rng.uniform(-100, H + 100), rng.normal(.7, 1.1), rng.uniform(.03, .13)
-        high = np.maximum(high, rng.uniform(0, 24) - slope * ((wx - cx) * np.cos(a) + (wy - cy) * np.sin(a)) - ((wx - cx) / rng.uniform(300, 560)) ** 2 * 20 - ((wy - cy) / rng.uniform(170, 330)) ** 2 * 20)
-    return high
+    wx, wy = (v + 38 * noise(shape, 110) + 13 * noise(shape, 30) + 3.5 * noise(shape, 9) + noise(shape, 4) for v in (x, y))
+    faces = [62 - .03 * (wx - 960) + .02 * (wy - 430) - np.maximum(0, np.abs(wx - 930 + .35 * (wy - 430)) - 470) * .20 - np.maximum(0, np.abs(wy - 420 - .12 * (wx - 960)) - 250) * .26]
+    for _ in range(FACES):
+        cx, cy, turn, slope = rng.uniform(-100, W + 100), rng.uniform(-100, H + 100), rng.uniform(0, 6.28), rng.uniform(.03, .20)
+        faces.append(rng.uniform(10, 62) - slope * ((wx - cx) * np.cos(turn) + (wy - cy) * np.sin(turn)) - ((wx - cx) / rng.uniform(260, 520)) ** 2 * 26 - ((wy - cy) / rng.uniform(160, 330)) ** 2 * 26)
+    faces = np.sort(np.stack(faces), 0)
+    high = faces[-1] - 9 * np.exp(-((faces[-1] - faces[-2]) / 2.2) ** 1.3) * smooth(noise(shape, 120), -.5, .9)
+    worn = np.exp(-(((x - 960) / 560) ** 2 + ((y - 425) / 235) ** 2) ** 1.3)
+    rough = 1 - .72 * worn
+    high += rough * (5 * noise(shape, 60, 80) + 1.9 * noise(shape, 20, 26) * smooth(noise(shape, 110), -.8, 1.3)) + .55 * noise(shape, 9, 11) * smooth(noise(shape, 80), -.3, 1.4) * rough
+    for _ in range(26):
+        cx, cy, r = rng.uniform(0, W), rng.uniform(60, H - 200), rng.uniform(5, 26)
+        if np.hypot((cx - 960) / 480, (cy - 425) / 230) > 1:
+            high -= r * .34 * np.exp(-(np.hypot((wx - cx) / 1.3, wy - cy) / r) ** 2.4)
+    return gaussian_filter(high, .9), worn
 
 
-def low_light(high, turn=222, rise=17):
-    """What a low light from above left does to it, with the shadows it throws."""
-    dy, dx = np.gradient(high)
-    a, e = np.deg2rad(turn), np.deg2rad(rise)
-    lx, ly = np.cos(a), np.sin(a)
-    falls = (-(dx * lx + dy * ly) * np.cos(e) + np.sin(e)) / np.sqrt(dx * dx + dy * dy + 1)
-    before = np.zeros_like(high)
+def grazing(high, lx, ly, lz):
+    """What a lamp at lx, ly, this far out from the wall, does to it, with the shadows it throws."""
     y, x = np.mgrid[0:H, 0:W].astype(float)
-    for i in range(1, 70):
-        t = 1.35 * i ** 1.25
-        before = np.maximum(before, (map_coordinates(high, [y + ly * t, x + lx * t], order=1, mode='nearest') - high) / t)
-    return .30 + .50 * smooth(np.tan(e) - before, -.10, .14) * np.clip(falls / np.sin(e), 0, 2.6)
+    dy, dx = np.gradient(high)
+    far = np.hypot(lx - x, ly - y)
+    ux, uy, e = (lx - x) / far, (ly - y) / far, np.arctan2(lz, far)
+    falls = (-(dx * ux + dy * uy) * np.cos(e) + np.sin(e)) / np.sqrt(dx * dx + dy * dy + 1)
+    before = np.zeros_like(high)
+    for i in range(1, 56):
+        t = 1.5 * i ** 1.25
+        before = np.maximum(before, (map_coordinates(high, [y + uy * t, x + ux * t], order=1, mode='nearest') - high) / t)
+    return np.clip(falls, 0, None) * smooth(np.tan(e) - before, -.12, .12)
 
 
 def brushed(a, r):
@@ -116,56 +119,64 @@ def brushed(a, r):
     return total / weights
 
 
-#       dark, and lighter and lighter: the page's night, and stone that a little light falls on
-TONES = [(0, (21, 28, 33)), (.28, (35, 43, 49)), (.62, (77, 84, 86)), (1, (136, 135, 127))]
-
-
-# The lot it is drawn by, and how many faces it has
-ROCK = (31, 40)
-
-
 def wall():
-    """A rock face by night in one low light from above left, painted in planes as the page's mountains are. Worn smooth where the moon is rubbed on; dark where the words stand."""
-    shape = (H, W)
-    y, x = np.mgrid[0:H, 0:W].astype(float)
+    """The rock as it is painted: slate by night, umber and a little gold where a lamp outside the picture, at the right, still reaches it; the page's night at its edges and under the words."""
     global rng
-    rng = np.random.default_rng(ROCK[0])
-    high = planes(ROCK[1])
-    rough = 1 - .7 * np.exp(-(((x - 950) / 640) ** 2 + ((y - 430) / 260) ** 2) ** 1.2)
-    high = gaussian_filter(high, 1.5) + rough * (2.3 * noise(shape, 44, 64) + .95 * noise(shape, 14, 20) * smooth(noise(shape, 90, 120), -1, 1.2) + .22 * noise(shape, 5, 6))
-    lit = gaussian_filter(low_light(high), .8)
-    # One small deep shadow at the right is painted over: it drew the eye
-    over = np.exp(-(((x - 1432) / 62) ** 2 + ((y - 236) / 96) ** 2) ** 2)
-    lit = lit * (1 - over) + gaussian_filter(np.where(over > .3, np.median(lit), lit), 34) * over
-    lit = .66 * brushed(lit, 13) + .34 * brushed(lit, 6)
-    pool = np.exp(-(((x - 860 - .25 * (y - 420)) / 860) ** 2 + ((y - 395) / 375) ** 2) ** 1.25) * (1 + .12 * noise(shape, 120, 160))
-    v = np.clip((.19 + .50 * np.clip(pool, 0, 1.2)) * lit, 0, 1)
-    return np.stack([np.interp(v, [t for t, _ in TONES], [c[i] for _, c in TONES]) for i in range(3)], -1) / 255
+    rng = np.random.default_rng(ROCK)
+    y, x = np.mgrid[0:H, 0:W].astype(float)
+    shape = (H, W)
+    high, worn = rock()
+    dy, dx = np.gradient(gaussian_filter(high, 1.2))
+    lit = grazing(high, 1990, 470, 520)
+    lit = .62 * brushed(lit, 11) + .38 * brushed(lit, 5)
+    reach = np.exp(-(((x - 1400) / np.where(x < 1400, 640, 330)) ** 2 + ((y - 400 + .10 * (x - 1400)) / 235) ** 2) ** .85)
+    sky = np.clip(.55 - 1.26 * dy + .6 * dx, 0, 1.25)
+    sky = .6 * brushed(sky, 9) + .4 * sky
+    umber = smooth(noise(shape, 150, 210) + .5 * noise(shape, 40, 60), -1, 1.2)[..., None]
+    stone = (1 - umber) * np.array([.88, .98, 1.07]) + umber * np.array([1.12, .98, .84])
+    night = np.array([.024, .035, .043]) * ((.55 + .75 * sky) * (.55 + .75 * np.exp(-(((x - 800) / 900) ** 2 + ((y - 420) / 420) ** 2))))[..., None]
+    lamp = np.array([.315, .150, .044]) * (lit * reach)[..., None]
+    a = (night + lamp) * stone + np.array([.018, .0087, .003]) * (reach ** 1.6)[..., None]
+    a = np.clip(a / (1 + .55 * a), 0, 1) ** (1 / 2.2)
+    # Its tooth, here fine, there smooth, is the brushwork of the page's own painting
+    g = np.asarray(Image.open(PAINTINGS / 'tripundra-mist-dusk.png').convert('RGB').crop((0, 330, 1672, 941)).resize((W, H), Image.BICUBIC), float).mean(-1) / 255
+    tooth = (g - gaussian_filter(g, 5)) / (gaussian_filter(g, 24) + .05)
+    wash = (gaussian_filter(g, 5) - gaussian_filter(g, 46)) / (gaussian_filter(g, 46) + .06)
+    fine = .35 + .9 * smooth(noise(shape, 90, 120), -.9, 1.3) * (1 - .35 * worn)
+    a *= (1 + np.clip(tooth, -.3, .3) * 1.5 * fine + np.clip(wash, -.35, .35) * .5)[..., None]
+    edge = np.array([23, 32, 36]) / 255
+    seen = smooth(y, 0, 210) * (1 - smooth(y, 540, 1000)) * (.45 + .55 * smooth(x, 0, 520) * (1 - smooth(x, 1560, W)))
+    a = edge + (a - edge) * (.25 + .75 * seen)[..., None]
+    big = np.stack([np.asarray(Image.fromarray(a[..., i].astype(np.float32)).resize((W * 3 // 2, H * 3 // 2), Image.LANCZOS)) for i in range(3)], -1)
+    return np.clip(big, 0, 1)
 
 
 # ---------- the ash. Everything in widths of the moon: it stands in the box 0..1, 0..1 ----------
 
 HANDS = {
-    # box: what the picture shows, left, top, right, bottom. fingers: from, to, where its middle lies, half its breadth.
-    # seas: how much ash the moon's dark places have: less on a phone, where the stone's grain is large for so small a moon
-    'wide': {'box': [-.2, -.2, 2.65, 1.26], 'fingers': [[.085, 2.19, .165, .112], [-.012, 2.46, .500, .122], [.09, 2.04, .832, .108]], 'arch': .05, 'rise': -.030, 'runs': 2.5, 'seas': .33},
-    'narrow': {'box': [-.12, -.2, 1.95, 1.26], 'fingers': [[.085, 1.64, .165, .110], [-.012, 1.82, .500, .121], [.09, 1.55, .832, .106]], 'arch': .035, 'rise': -.022, 'runs': 1.15, 'seas': .21},
+    # box: what the picture shows, left, top, right, bottom. fingers: from, to, where its middle lies under the moon's middle, half its breadth where it is fullest.
+    # seas: how much ash the moon's dark places have: less on a phone, where the grain is large for so small a moon
+    'wide': {'box': [-.90, -.12, 1.90, 1.24], 'fingers': [[-.58, 1.67, .30, .046], [-.76, 1.76, .49, .052], [-.62, 1.52, .68, .045]], 'arch': .095, 'seas': .30},
+    'narrow': {'box': [-.52, -.12, 1.52, 1.24], 'fingers': [[-.33, 1.37, .30, .048], [-.44, 1.44, .49, .054], [-.36, 1.28, .68, .047]], 'arch': .062, 'seas': .22},
 }
-PX = 440
+PX = 640
 
 
 def path(hand, k, x):
-    """The middle of a finger's way: an arm's turn, no ruler. Not quite the same for each. (ashPainter.js has the same line.)"""
+    """The middle of a finger's way: all three in one arc, as over a brow, and none by a ruler. (ashPainter.js has the same line.)"""
     a, b, y, _ = hand['fingers'][k]
-    m = (x - a) / (b - a)
-    return y + hand['rise'] * (x - .5) - hand['arch'] * (1 + .35 * (k - 1)) * (1 - (2 * m - 1) ** 2) + .012 * np.sin(5.1 * m + 2.1 * k)
+    return y + hand['arch'] * ((x - .5) / (hand['fingers'][1][1] - .5)) ** 2 + .006 * np.sin(4.1 * (x - a) / (b - a) + 2.1 * k) + .0022 * np.sin(13 * x + 4 * k)
+
+
+def fullness(hand, k, x):
+    """How much a finger has on it: almost nothing as it is laid on, all it can hold where the moon was, and then less and less. 0 to 1"""
+    a, b, *_ = hand['fingers'][k]
+    return smooth(x, a - .04, .40) ** .62 * (1 - smooth(x, .52, b + .03)) ** .72
 
 
 def breadth(hand, k, x):
-    """Half its breadth there: it is laid on, presses, and lifts. (ashPainter.js too.)"""
-    a, b, _, half = hand['fingers'][k]
-    m = np.clip((x - a) / (b - a), 0, 1)
-    return half * (.86 + .14 * smooth(m, 0, .22)) * (1 - .34 * smooth(m, .42, 1))
+    """Half its breadth there. (ashPainter.js too.)"""
+    return hand['fingers'][k][3] * (.40 + .60 * smooth(fullness(hand, k, x), .1, 1))
 
 
 def moon_in_ash(hand):
@@ -187,11 +198,11 @@ def moon_in_ash(hand):
     # Rubbed on with the flat of the hand: in short turns, thick in places; its rim is as the hand came to it
     turn = np.arctan2(y - .5, x - .5)
     shape = x.shape
-    rub = .5 * noise(shape, 7, 60) + .5 * map_coordinates(noise((1100, 1100), 6, 60), [(.5 + (y - .5) * .7 + (x - .5) * .7) * 540 + 200, (.5 + (x - .5) * .7 - (y - .5) * .7) * 540 + 200], order=1, mode='wrap')
+    rub = .5 * noise(shape, 10, 90) + .5 * map_coordinates(noise((1100, 1100), 6, 60), [(.5 + (y - .5) * .7 + (x - .5) * .7) * 540 + 200, (.5 + (x - .5) * .7 - (y - .5) * .7) * 540 + 200], order=1, mode='wrap')
     thick = hand['seas'] + (.88 - hand['seas']) * m ** 1.15
-    thick *= 1 + .13 * rub + .10 * noise(shape, 16) + .06 * noise(shape, 5)
-    rim = .492 + .0035 * noise(shape, 60) + .0035 * noise(shape, 6)
-    there = smooth(rim - inside, -.007, .018)
+    thick *= 1 + .13 * rub + .09 * noise(shape, 26) + .05 * noise(shape, 8)
+    rim = .492 + .0035 * noise(shape, 90) + .0022 * noise(shape, 9)
+    there = smooth(rim - inside, -.010, .026)
     # A breath of dust round it, more below
     off = np.maximum(0, inside - .49)
     dust = .13 * np.exp(-off / .045) * (1 + .5 * np.sin(turn)) * np.clip(1 + .5 * noise(shape, 22), 0, 2)
@@ -201,84 +212,39 @@ def moon_in_ash(hand):
 def drawn(name, hand):
     moon, x, y = moon_in_ash(hand)
     shape = moon.shape
-    # Where there is any to press on: no ash comes from nowhere
-    lying = np.clip(gaussian_filter(moon, .05 * PX) / .15, 0, 1)
     x0, y0, x1, y1 = hand['box']
     rest = np.zeros(shape)
-    loads = []
-    step = 1 / PX
-    for k, (a, b, _, half) in enumerate(hand['fingers']):
-        rows = 121
-        v = np.linspace(-1.12, 1.12, rows)
-        xs = np.arange(a, b + .12, step)
-        cols = len(xs)
-        way, broad = path(hand, k, xs), breadth(hand, k, xs)
-        # How the fingertip lies on the stone: its skin is finer and rougher across, the same all along
-        skin = .35 * even(gaussian_filter1d(rng.standard_normal(rows), 1.6)) + .6 * even(gaussian_filter1d(rng.standard_normal(rows), 6))
-        along = noise((rows, cols), 1.6, 190) * .5 + noise((rows, cols), 3.5, 90) * .5
-        load = np.zeros(rows)
-        bank = np.zeros(cols)
-        left = np.zeros((rows, cols))
-        full = smooth(1.06 - np.abs(v), 0, .16)
-        # Row after row it lifts: the last of it is a few streaks
-        ends = b - (.10 + .13 * (b - a) * np.clip(.5 + .42 * skin + .25 * noise((rows, 1), 2)[:, 0], 0, 1.5)) * (.6 + .6 * np.abs(v))
-        for i, at in enumerate(xs):
-            lies = map_coordinates(moon, [(way[i] + v * broad[i] - y0) * PX, np.full(rows, (at - x0) * PX)], order=1)
-            lies = lies * smooth(at - a, -.01, .05)
-            m = (at - a) / (b - a)
-            # Gently on, pressed, and light at the end
-            press = smooth(m, 0, .05)
-            # Where it is laid on it presses most, and most stays
-            laid = (1 - smooth(m, .05, .34)) * smooth(at - a - .10 * v ** 2, -.01, .05)
-            laid = laid * map_coordinates(lying, [(way[i] + v * broad[i] - y0) * PX, np.full(rows, (at - x0) * PX)], order=1)
-            keeps = (.10 + .3 * laid) * lies
-            load += (lies - keeps) * full
-            grip = np.clip(1 + .22 * skin + .42 * along[:, i], .12, 2.3)
-            dry = smooth(m, .42, 1)
-            gives = load * step / hand['runs'] * np.clip(grip - .55 * dry * (1 - smooth(load, 0, .25)) * (1.1 - grip), .03, 3) * 1.9 * press * (.62 + 1.15 * m)
-            gives *= smooth(ends - at, -.03, .18 * (b - a) / 2.5) ** .8
-            gives = np.minimum(gives, load)
-            load -= gives
-            load = gaussian_filter1d(load, .55)
-            bank[i] = (load * full).sum() * step
-            # What it gives lies thicker than it was: pressed on
-            left[:, i] = (keeps + gives + .22 * laid * np.clip(grip, .5, 1.4)) * full
-        loads.append((xs, bank))
-        # Onto the stone
-        vv = (y - path(hand, k, x)) / breadth(hand, k, x)
-        rr, cc = (vv + 1.12) / 2.24 * (rows - 1), (x - a) / step
-        ok = (np.abs(vv) < 1.12) & (x > a - .01) & (x < b + .11)
-        here = np.zeros(shape)
-        here[ok] = map_coordinates(left, [rr[ok], cc[ok]], order=1, mode='constant')
-        rest = np.maximum(rest, here)
-    most = np.percentile(rest[rest > .02], 96)
-    rest = np.clip(rest / most, 0, None) ** .62 * .88
-    rest = np.where(rest > .7, .7 + .25 * (1 - np.exp(-(rest - .7) / .25)), rest)
-    # Their edges are powder's, and under each lies what came down from it
-    rest = np.clip(rest * (1 + .09 * noise(shape, 5) + .08 * noise(shape, 14)), 0, 1)
+    for k, (a, b, *_) in enumerate(hand['fingers']):
+        has = fullness(hand, k, x)
+        v = (y - path(hand, k, x)) / breadth(hand, k, x)
+        # How the fingertip lies on the stone: fine streaks, long ones, each with its own end
+        rows, cols = 220, shape[1]
+        streaks = .50 * noise((rows, cols), 1.5, 150) + .34 * noise((rows, cols), 4, 260) + .30 * noise((rows, cols), 9, 120)
+        streak = map_coordinates(streaks, [np.clip((v + 1.3) / 2.6 * (rows - 1), 0, rows - 1), (x - x0) * PX], order=1)
+        edge = np.abs(v) + .035 * noise(shape, 2.5, 12) + .03 * noise(shape, 14, 120) + .12 * (1 - has) * streak
+        body = 1 - smooth(edge, .42, 1.14)
+        # Full, it is one soft body; the drier, the more only its streaks are left, and they break
+        lies = has * 1.25 - .16 - (1 - has) * (.10 - .36 * streak + .12 * noise(shape, 3, 14)) + .05 * streak
+        here = smooth(lies, -.06, .62) * body * smooth(has, .02, .12)
+        here *= 1 + .15 * streak + .10 * noise(shape, 9, 40)
+        rest = np.maximum(rest, here * (.48 + .42 * has))
+    # A breath of dust round them, and under them a little that came down
     fell = np.zeros(shape)
     run = gaussian_filter(rest, 2)
-    for i in range(1, 70):
-        run = np.roll(run, 1, 0) * .955
-        fell = np.maximum(fell, run * .17)
-    fell *= np.clip(.55 + .75 * noise(shape, 26, 2.2), 0, 2.2)
-    dust = .06 * gaussian_filter(rest, 20)
-    # Of the moon between the fingers a trace stays in the grain
-    trace = .05 * moon * np.clip(.7 + .6 * noise(shape, 20), 0, 2)
-    rest = np.clip(np.maximum(rest, fell * (1 - smooth(rest, 0, .3))) + np.maximum(dust, trace) * (1 - rest), 0, 1)
-    fade = smooth(np.minimum(np.minimum(x - x0, x1 - x), np.minimum(y - y0, y1 - y)), 0, .1)
-    save(f'ash-{name}.webp', np.vstack([moon * fade, rest * fade]), 82)
-    top = max(bank.max() for _, bank in loads)
-    return {**hand, 'loads': [[round(float(np.interp(a + (b - a) * i / 24, xs, bank) / top), 3) for i in range(25)] for (a, b, *_), (xs, bank) in zip(hand['fingers'], loads)]}
+    for _ in range(90):
+        run = np.roll(run, 1, 0) * .958
+        fell = np.maximum(fell, run * .15)
+    fell *= np.clip(.35 + .8 * noise(shape, 40, 3), 0, 2.2)
+    dust = .10 * gaussian_filter(rest, 12) + .07 * gaussian_filter(rest, 40)
+    # Of the moon a trace stays in the grain
+    trace = .035 * moon * np.clip(.7 + .7 * noise(shape, 30), 0, 2)
+    rest = np.clip(rest + (1 - smooth(rest, 0, .4)) * (np.maximum(fell, trace) + dust), 0, 1)
+    fade = smooth(np.minimum(np.minimum(x - x0, x1 - x), np.minimum(y - y0, y1 - y)), 0, .08)
+    save(f'ash-{name}.webp', np.vstack([moon * fade, rest * fade]), 84)
+    return hand
 
 
 if __name__ == '__main__':
-    if len(sys.argv) > 1:
-        # Only rocks, to choose one by: ash.py <where> <lot> <lot> …
-        for lot in sys.argv[2:]:
-            ROCK = (int(lot), ROCK[1])
-            Image.fromarray((wall() * 255).astype(np.uint8)).save(Path(sys.argv[1]) / f'rock-{lot}.png')
-        sys.exit()
-    save('grain.webp', grain(), 74)
-    save('wall.webp', wall(), 88)
+    if 'ash' not in sys.argv:
+        save('wall.webp', wall(), 82)
     (OUT / 'hand.json').write_text(json.dumps({name: drawn(name, hand) for name, hand in HANDS.items()}, indent=1).replace('\n    ', ' ').replace('\n   ]', ' ]') + '\n')
