@@ -46,7 +46,7 @@ export function starField(seed = 11) {
     // Very many faint ones, and a few bright
     const bright = Math.min(1, 0.13 * (1 - next()) ** -0.64 - 0.06);
     const first = 0.12 + 0.72 * (1 - Math.sqrt(bright)) ** 0.9;
-    stars.push((u - 0.5) * FIELD.width, v * FIELD.height, 1.5 + 3.4 * Math.sqrt(bright) * (0.8 + 0.4 * next()), 0.16 + 0.84 * bright ** 0.8, (next() - 0.42) * 1.6, Math.min(0.9, first + (next() - 0.5) * 0.22));
+    stars.push((u - 0.5) * FIELD.width, v * FIELD.height, 1.5 + 4.2 * bright ** 0.7 * (0.8 + 0.4 * next()), 0.16 + 0.84 * bright ** 0.8, (next() - 0.42) * 1.6, Math.min(0.9, first + (next() - 0.5) * 0.22));
   }
   return { stars: new Float32Array(stars), thick };
 }

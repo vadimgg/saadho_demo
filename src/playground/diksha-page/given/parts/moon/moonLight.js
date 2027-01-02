@@ -111,6 +111,7 @@ void main() {
       // What isn't lit is the dark it stands before: no disc is left there
       float high = dot(vec3(p, sqrt(max(0.0, 1.0 - d * d))), vec3(side * sin(a), cos(a)));
       float day = mix(smoothstep(0.0, mix(0.22, 0.07, turn), high - 0.1 * (1.0 - turn) * (1.0 - dot(seen.rgb, vec3(0.3, 0.5, 0.2)))), 1.0, whole);
+      all *= 1.0 - disc * (1.0 - day);
       float cover = disc * (1.0 - before) * smoothstep(0.0, 0.08, lit) * day;
       all = vec4(dim * cover, cover) + all * (1.0 - cover);
     }

@@ -42,7 +42,7 @@ export function useWaning({ way, stage, stars, moon, spot, face }) {
       stage.current.style.setProperty('--moonlight', (((full - least) / (1 - least)) ** 1.15).toFixed(4));
       const { inMoon: m, inStars } = places;
       light.draw({ ...m, light: 1, turn, tilt: LAST.tilt }, { clouds: { x: m.x - 3.2 * m.r, y: m.y - 1.66 * m.r, w: 6.8 * m.r, h: 3.4 * m.r } });
-      sky.draw({ come: is, middle: inStars.x, moon: inStars });
+      sky.draw({ come: is, middle: inStars.x, from: places.from, moon: inStars });
     }
     function measure() {
       const at = spot.current.getBoundingClientRect();
@@ -55,7 +55,7 @@ export function useWaning({ way, stage, stars, moon, spot, face }) {
       for (const [drawn, { box }] of [[light, inMoon], [sky, inStars]]) {
         drawn.size(box.width, box.height, Math.min(devicePixelRatio, 2, Math.sqrt(MOST_POINTS / (box.width * box.height))));
       }
-      places = { inMoon, inStars };
+      places = { inMoon, inStars, from: stage.current.getBoundingClientRect().top - inStars.box.top };
       draw();
     }
 

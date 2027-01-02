@@ -2,14 +2,14 @@
 # requires-python = ">=3.12"
 # dependencies = ["numpy", "scipy", "opencv-python-headless", "pillow>=11.3"]
 # ///
-"""The one dark shape of "The moon goes, and Shiva is there" (WaneSky.jsx), read twice:
+"""The one dark shape of "The moon goes, and Shiva is there" (WaneWhat.jsx), read twice:
 
   him.webp       where no star is: Shiva, seated, his knees running out into the page's own range. Only how dark (alpha): the CSS gives it the page's night
   moonlit.avif   what the moon's light paints on him while it lasts: rock and snow, and at both sides the range itself (given/parts/moon/night-range.webp)
   crescent.webp  what is left of the true moon at the end (moon-face.webp), for where nothing is drawn
   stars.webp     the sky of the end, likewise
 
-All but the last two are in one frame, FRAME. Lengths are in units: 1 is about the width of his head with its hair; 0,0 lies between his eyes. WaneSky's CSS counts in the same ones.
+All but the last two are in one frame, FRAME. Lengths are in units: 1 is about the width of his head with its hair; 0,0 lies between his eyes. wane-what.css counts in the same ones.
 
     uv run src/playground/diksha-page/pages/ridge-wane/paint/figure.py [--look <file>]     --look: the first and the last moment, flat, to judge the drawing by
 """
@@ -27,7 +27,7 @@ PX = 200  # points to a unit
 FRAME = X0, X1, Y0, Y1 = -8.5, 8.5, -1.1, 3.5
 W, H = round((X1 - X0) * PX), round((Y1 - Y0) * PX)
 NIGHT = np.array([23, 32, 36.0])  # --night-painted
-MOON = dict(x=-0.07, y=-0.40, r=0.44, turn=0.84, tilt=42)  # as WaneSky has it
+MOON = dict(x=-0.07, y=-0.40, r=0.44, turn=0.84, tilt=42)  # as wane-what.css and useWaning.js have it
 
 yy, xx = np.mgrid[0:H, 0:W]
 X, Y = xx / PX + X0, yy / PX + Y0
@@ -109,22 +109,31 @@ RANGE = np.asarray(Image.open(GIVEN / 'night-range.webp').convert('RGBA')).astyp
 RANGE_AT = dict(line=530, y=2.95, scale=118)  # its skyline's row, where that lies, and its points to a unit
 
 
+def lifted(x):
+    """The range stands higher, most far to the left: where the words begin (WaneWhat's --lap) there is no sky beside him any more."""
+    return np.where(x < 0, 0.3 + 0.085 * np.maximum(0, -x - 3), 0.1)
+
+
+def ragged_line(x):
+    return np.interp(x * PX, np.arange(-1800, 1801, 24), np.random.default_rng(4).random(151))
+
+
 def him():
     sheet = np.zeros((H, W), np.float32)
     # The hair piled high: a broad coil, a smaller one on it
     shape(sheet, [(-0.23, -0.34), (-0.28, -0.48), (-0.23, -0.62), (-0.10, -0.70), (0.13, -0.71), (0.27, -0.64), (0.33, -0.50), (0.29, -0.34), (0.03, -0.25)])
     shape(sheet, [(-0.13, -0.60), (-0.16, -0.73), (-0.04, -0.88), (0.11, -0.90), (0.205, -0.78), (0.19, -0.60)])
     # The head in its hair, widest at the ears; behind the neck it goes down to the shoulders
-    shape(sheet, both([(0, -0.42), (0.2, -0.4), (0.33, -0.29), (0.395, -0.1), (0.42, 0.08), (0.4, 0.26), (0.38, 0.4), (0.44, 0.56), (0.56, 0.72), (0.66, 0.95), (0.5, 1.3), (0, 1.3)]))
+    shape(sheet, both([(0, -0.42), (0.2, -0.4), (0.33, -0.29), (0.395, -0.1), (0.42, 0.08), (0.385, 0.26), (0.355, 0.4), (0.42, 0.56), (0.56, 0.72), (0.66, 0.95), (0.5, 1.3), (0, 1.3)]))
     # Locks over the shoulders, no two alike
     for s, way, widths in (
-        (1, [(0.33, 0), (0.46, 0.34), (0.62, 0.62), (0.8, 0.86), (0.93, 1.12), (0.96, 1.36)], [0.1, 0.2, 0.24, 0.2, 0.12, 0.03]),
-        (-1, [(0.33, 0), (0.45, 0.34), (0.6, 0.64), (0.76, 0.9), (0.88, 1.18), (1.0, 1.36)], [0.1, 0.2, 0.24, 0.2, 0.12, 0.03]),
-        (1, [(0.34, 0.1), (0.48, 0.46), (0.69, 0.7), (0.9, 0.86), (1.05, 1.0)], [0.1, 0.18, 0.18, 0.12, 0.04]),
-        (-1, [(0.34, 0.05), (0.47, 0.4), (0.67, 0.66), (0.9, 0.83), (1.07, 0.96)], [0.1, 0.18, 0.18, 0.12, 0.04]),
+        (1, [(0.3, 0), (0.37, 0.36), (0.6, 0.64), (0.8, 0.86), (0.93, 1.12), (0.96, 1.36)], [0.1, 0.2, 0.24, 0.2, 0.12, 0.03]),
+        (-1, [(0.3, 0), (0.36, 0.36), (0.58, 0.66), (0.76, 0.9), (0.88, 1.18), (1.0, 1.36)], [0.1, 0.2, 0.24, 0.2, 0.12, 0.03]),
+        (1, [(0.28, 0.1), (0.4, 0.48), (0.68, 0.72), (0.9, 0.86), (1.05, 1.0)], [0.1, 0.18, 0.18, 0.12, 0.04]),
+        (-1, [(0.28, 0.05), (0.39, 0.44), (0.66, 0.68), (0.9, 0.83), (1.07, 0.96)], [0.1, 0.18, 0.18, 0.12, 0.04]),
     ):
         limb(sheet, [(s * x, y) for x, y in way], widths)
-    shape(sheet, both([(0, 0.5), (0.36, 0.64), (0.62, 0.75), (0.9, 0.84), (1.0, 1.0), (0.94, 1.3), (0.82, 1.65), (0.61, 2.05), (0.57, 2.35), (0.72, 2.62), (0.8, 3.1), (0, 3.3)]))
+    shape(sheet, both([(0, 0.5), (0.36, 0.64), (0.62, 0.75), (0.9, 0.84), (1.0, 1.0), (0.94, 1.3), (0.82, 1.65), (0.65, 2.05), (0.62, 2.35), (0.74, 2.62), (0.8, 3.1), (0, 3.3)]))
     # The arms, loose, to the knees
     for s in (1, -1):
         limb(sheet, [(s * 0.9, 1.0), (s * 1.1, 1.45), (s * 1.27, 1.9), (s * 1.48, 2.24), (s * 1.72, 2.54)], [0.45, 0.37, 0.3, 0.22, 0.16])
@@ -136,9 +145,9 @@ def him():
     # The range, which leads up to him
     x, column = range_places()
     sky = (RANGE[..., 3] > 127).argmax(0)
-    line = RANGE_AT['y'] + (np.interp(column, np.arange(1600), sky) - RANGE_AT['line']) / RANGE_AT['scale']
+    line = RANGE_AT['y'] - lifted(x) + (np.interp(column, np.arange(1600), sky) - RANGE_AT['line']) / RANGE_AT['scale']
     k = smooth(2.45, 3.15, np.abs(x))
-    line = 3.06 * (1 - k) + line * k
+    line = np.minimum(2.9 * (1 - k) + line * k, 2.92 - 0.13 * ragged_line(x))
     return np.maximum(sheet, np.clip((Y - line) * PX + 0.5, 0, 1)).astype(np.float32)
 
 
@@ -207,9 +216,9 @@ def moonlit(shade):
     summit = smooth(0, 0.07, 0.15 + 0.8 * (Y + 0.1) + rock * 0.03 - np.abs(X + 0.02))
     alpha = shade * summit * smooth(-0.3, -0.1, Y) * smooth(3.0, 2.2, Y + rock * 0.05)
 
-    _, column = range_places()
-    rows = ((Y[:, 0] - RANGE_AT['y']) * RANGE_AT['scale'] + RANGE_AT['line']).astype(np.float32)
-    side = cv2.remap(RANGE, *np.meshgrid(column, rows), cv2.INTER_CUBIC, borderMode=cv2.BORDER_CONSTANT)
+    x, column = range_places()
+    rows = ((Y - RANGE_AT['y'] + lifted(x)) * RANGE_AT['scale'] + RANGE_AT['line']).astype(np.float32)
+    side = cv2.remap(RANGE, np.broadcast_to(column, rows.shape).copy(), rows, cv2.INTER_CUBIC, borderMode=cv2.BORDER_CONSTANT)
     k = smooth(1.75, 2.7, np.abs(X))
     beside = np.clip(side[..., 3] / 255, 0, 1) * smooth(3.45, 2.75, Y) * k
     alpha = alpha * (1 - k)
@@ -265,7 +274,7 @@ if __name__ == '__main__':
     shade = save('him.webp', np.dstack([np.broadcast_to(NIGHT, (H, W, 3)), dark * 255]), quality=40, alpha_quality=70, method=6)
     light = save('moonlit.avif', np.dstack([colour, alpha * 255]), quality=58, speed=3)
     thin = save('crescent.webp', crescent(), quality=84)
-    sky = save('stars.webp', stars(), quality=60, alpha_quality=70, method=6)
+    sky = save('stars.webp', stars(), quality=60, alpha_quality=95, method=6)
     if look:
         over = lambda ground, top: ground * (1 - top[..., 3:] / 255) + top[..., :3] * top[..., 3:] / 255
         half = round(4.7 * PX)

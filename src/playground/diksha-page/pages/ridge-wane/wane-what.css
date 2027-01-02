@@ -9,12 +9,15 @@
   --moon-y: -0.4;
   --moon-d: 0.88;
   /* From his eyes to his lap, where the words begin */
-  --lap: 2.82;
+  --lap: 2.96;
   /* How much sky is over his hair, which ends 0.9 over his eyes */
   --over: clamp(1.75rem, 6svh, 4.5rem);
-  /* As large as he can be with the words in his lap on one screen (--words-h: about what they need), and never so small that the range ends before the screen does */
-  --words-h: 31rem;
-  --u: max((100svh - var(--over) - var(--words-h)) / 3.72, 5.95vw);
+  /* As large as he can be with the words in his lap on one screen (--words-h: about what they need), and never so small that the range ends before the screen does.
+     On a phone as large as its width lets him be, his hands just inside its edges: the Hindi is in his lap, and the English follows under it on the same dark */
+  --words-h: 15rem;
+  --u: clamp(5.95vw, (100svh - var(--over) - var(--words-h)) / 3.86, 22vw);
+  /* How long the picture stands still */
+  --still: 80svh;
   background: var(--night-painted);
 }
 
@@ -24,11 +27,10 @@
   z-index: 1;
 }
 
-/* How long the picture stands still: a screen */
 .wane__way::after {
   content: '';
   display: block;
-  height: 100svh;
+  height: var(--still);
 }
 
 .wane__stage {
@@ -56,11 +58,12 @@
 
 .wane__stars {
   position: absolute;
-  top: calc(var(--up) - 3rem);
+  /* From under the title to a little before the picture ends: under that there is only his dark */
+  --above: 12rem;
+  top: calc(var(--up) - var(--above));
   left: 0;
   width: 100%;
-  /* To where the picture ends: under it there is only his dark */
-  height: calc(3rem + var(--over) + (0.9 - var(--frame-up) + var(--frame-h)) * var(--u));
+  height: calc(var(--above) + var(--over) + (0.8 - var(--frame-up) + var(--frame-h)) * var(--u));
 }
 
 /* Both lie in the picture's frame, 0,0 in the middle of the screen */
@@ -135,6 +138,17 @@
   text-wrap: balance;
 }
 
+@media (min-width: 600px) {
+  .wane {
+    --words-h: 30rem;
+    --still: 100svh;
+  }
+
+  .wane__words {
+    max-width: 31rem;
+  }
+}
+
 @media (min-width: 900px) {
   .wane {
     --words-h: 24rem;
@@ -142,6 +156,7 @@
 
   /* Each sentence level with its own in the other tongue */
   .wane__words {
+    max-width: min(70rem, 100%);
     grid-template: repeat(3, auto) / auto auto;
     gap: var(--section-text-gap) clamp(40px, 4.4vw, 72px);
   }
@@ -153,7 +168,7 @@
 }
 
 /* Where its longer lines have room, the declaration is lower, and he larger */
-@media (min-width: 1180px) {
+@media (min-width: 1100px) {
   .wane {
     --words-h: 17.5rem;
   }
@@ -170,7 +185,7 @@
 }
 
 .wane__stage[data-state='plain'] .wane__stars {
-  background: var(--stars) 50% 0 / 1920px auto;
+  background: var(--stars) 50% 0 / 1920px auto, linear-gradient(transparent, color-mix(in oklab, var(--night-painted), var(--bark-2) 65%) 30%);
 }
 
 .wane__stage[data-state='plain'] .wane__moon-light {
@@ -194,7 +209,7 @@
   }
 
   .wane__stars {
-    background: var(--stars) 50% 0 / 1920px auto;
+    background: var(--stars) 50% 0 / 1920px auto, linear-gradient(transparent, color-mix(in oklab, var(--night-painted), var(--bark-2) 65%) 30%);
   }
 
   .wane__moon-light {

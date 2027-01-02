@@ -3,12 +3,12 @@
 
     const sky = starLight(canvas);                       null where the browser has no WebGL
     sky.size(width, height, dpr);
-    sky.draw({ come, middle, moon: { x, y, r } });       as often as something changes
+    sky.draw({ come, middle, from, moon: { x, y, r } });       as often as something changes
 
   come     how far the moon has waned, 0–1: each star comes at its own time, softly, the bright ones first; with the faintest comes the light of those too faint to be seen singly
   middle   the middle of the sky, in the canvas's px
   moon     nothing is seen through the moon, whether it is lit or not
-  Towards the canvas's upper edge there are no stars: the title is there.
+  from     how far down the canvas the stars begin: over them is the title. The sky grows light from the canvas's upper edge on, so slowly that no edge is seen
 */
 import { FIELD, starField } from './starField.js';
 
@@ -18,15 +18,15 @@ attribute vec4 star;      // x, y, how wide, how bright
 attribute vec2 kind;      // how warm, when
 uniform vec2 room;
 uniform vec3 moon;
-uniform float px, come, middle;
+uniform float px, come, middle, from;
 varying vec4 light;
 varying float seed;
 void main() {
   vec2 at = vec2(star.x + middle, star.y);
-  float there = smoothstep(kind.y, kind.y + 0.1, come) * step(moon.z * 1.08, distance(at, moon.xy)) * smoothstep(0.07, 0.17, at.y / room.y * px);
+  float there = smoothstep(kind.y, kind.y + 0.1, come) * step(moon.z * 1.08, distance(at, moon.xy)) * smoothstep(from, from + 44.0, at.y);
   vec3 warm = mix(vec3(0.96, 0.95, 0.9), kind.x > 0.0 ? vec3(1.0, 0.84, 0.62) : vec3(0.72, 0.84, 1.0), abs(kind.x));
   light = vec4(warm, star.w * there);
-  seed = fract(star.x * 0.37 + star.y * 0.11) * 6.28;
+  seed = fract(abs(star.x) * 0.37 + star.y * 0.11) * 6.28;
   gl_PointSize = there > 0.0 ? (star.z + 1.0) * px : 0.0;
   gl_Position = vec4(at * px / room * vec2(2.0, -2.0) + vec2(-1.0, 1.0), 0.0, 1.0);
 }`,
@@ -37,7 +37,8 @@ varying vec4 light;
 varying float seed;
 void main() {
   vec2 p = gl_PointCoord * 2.0 - 1.0;
-  float d = length(p) * (1.0 + 0.16 * sin(atan(p.y, p.x) * 3.0 + seed));
+  p = mat2(cos(seed), sin(seed), -sin(seed), cos(seed)) * p;
+  float d = length(p * vec2(1.0, 1.0 + 0.22 * fract(seed * 7.0)));
   float a = light.a * (0.78 * smoothstep(0.62, 0.1, d) + 0.22 * smoothstep(1.0, 0.0, d));
   gl_FragColor = vec4(light.rgb * a, 0.0);
 }`,
@@ -49,12 +50,12 @@ const VEIL = {
 precision highp float;
 uniform vec2 room;
 uniform vec2 field;
-uniform float px, come, middle;
+uniform float px, come, middle, from;
 uniform sampler2D thick;
 void main() {
   vec2 at = vec2(gl_FragCoord.x, room.y - gl_FragCoord.y) / px;
   float here = texture2D(thick, vec2((at.x - middle) / field.x + 0.5, at.y / field.y)).r;
-  float much = (0.5 + 0.6 * here) * (0.72 + 0.45 * at.y / room.y * px) * smoothstep(0.0, 0.3, at.y / room.y * px) * smoothstep(0.2, 1.0, come);
+  float much = (0.5 + 0.6 * here) * (0.72 + 0.45 * at.y / room.y * px) * smoothstep(0.0, from + 40.0, at.y) * smoothstep(0.2, 1.0, come);
   // Finer than the eye sees, so that the dark has no steps
   float grain = fract(sin(dot(gl_FragCoord.xy, vec2(12.9898, 78.233))) * 43758.5453) - 0.5;
   gl_FragColor = vec4(vec3(0.068, 0.088, 0.104) * much + grain * 1.6 / 255.0 * step(0.02, much), 0.0);
@@ -93,12 +94,13 @@ export function starLight(canvas) {
   gl.blendFunc(gl.ONE, gl.ONE);
 
   let px = 1;
-  function use({ program, at }, { come, middle }) {
+  function use({ program, at }, { come, middle, from }) {
     gl.useProgram(program);
     gl.uniform2f(at('room'), canvas.width, canvas.height);
     gl.uniform1f(at('px'), px);
     gl.uniform1f(at('come'), come);
     gl.uniform1f(at('middle'), middle);
+    gl.uniform1f(at('from'), from);
   }
   return {
     size(width, height, dpr) {
