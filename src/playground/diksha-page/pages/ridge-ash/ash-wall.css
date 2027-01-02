@@ -59,7 +59,7 @@
 @media (min-width: 760px) {
   .ash-wall {
     /* The lines are 2.5 moons long; moon and vow are to be on one laptop screen */
-    --ash-moon-w: clamp(230px, min(calc((100vw - 2 * var(--gutter)) / 2.5), 42svh), 440px);
+    --ash-moon-w: min(calc((100vw - 2 * var(--gutter)) / 2.5), max(320px, 42svh), 440px);
   }
 }
 

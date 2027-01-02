@@ -163,10 +163,9 @@ def drawn(name, hand):
     moon, x, y = moon_in_ash(hand)
     shape = moon.shape
     # Where there is any to press on: no ash comes from nowhere
-    any = np.clip(gaussian_filter(moon, .022 * PX) / .24, 0, 1)
+    lying = np.clip(gaussian_filter(moon, .022 * PX) / .24, 0, 1)
     x0, y0, x1, y1 = hand['box']
     rest = np.zeros(shape)
-    touched = np.zeros(shape)
     loads = []
     step = 1 / PX
     for k, (a, b, _, half) in enumerate(hand['fingers']):
@@ -192,7 +191,7 @@ def drawn(name, hand):
             press = smooth(m, 0, .05)
             # Where it is laid on it presses most, and most stays
             laid = (1 - smooth(m, .05, .34)) * smooth(at - a - .10 * v ** 2, -.01, .05)
-            laid = laid * map_coordinates(any, [(way[i] + v * half - y0) * PX, np.full(rows, (at - x0) * PX)], order=1)
+            laid = laid * map_coordinates(lying, [(way[i] + v * half - y0) * PX, np.full(rows, (at - x0) * PX)], order=1)
             keeps = (.10 + .3 * laid) * lies
             load += (lies - keeps) * full
             grip = np.clip(1 + .22 * skin + .42 * along[:, i], .12, 2.3)
@@ -213,7 +212,6 @@ def drawn(name, hand):
         here = np.zeros(shape)
         here[ok] = map_coordinates(left, [rr[ok], cc[ok]], order=1, mode='constant')
         rest = np.maximum(rest, here)
-        touched = np.maximum(touched, smooth(1.12 - np.abs(vv), 0, .1) * (x > a - .02) * (x < b))
     most = np.percentile(rest[rest > .02], 96)
     rest = np.clip(rest / most, 0, None) ** .62 * .88
     rest = np.where(rest > .7, .7 + .25 * (1 - np.exp(-(rest - .7) / .25)), rest)

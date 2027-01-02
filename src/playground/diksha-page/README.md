@@ -23,6 +23,8 @@ the first screen, the mist and the pictures of `ridge`, and lays words into the 
 (`DkKnow` `top`, `DkInitiation` `clear`, `DkClosing` `bySense`, `RidgeHero` `goldLine`; their defaults change nothing for any other version).
 A variation of a design may take that design's page and give it other pictures (`pages/ridge-painted/`: `RidgePage` from `ridge`, its own `pictures.js`).
 `pages/ridge-face/` is `ridge` with another Sacred Initiation (`FaceInitiation`): Shiva and Shakti over the mountains of the night, in several pictures of one light, all made by its `paint/face.py`.
+`pages/ridge-ash/` is `ridge` with another “What is Diksha?” (`AshWall`): a moon of ash on stone, and three fingers that make Shiva's three lines of it. `paint/ash.py` works out how much ash lies where before and after,
+and what each finger carries; `ashPainter.js` (WebGL 2) draws every moment of it from that; `useHand.js` says when.
 
 Taking one out: delete the folder and its two entries. (The loader is `tools/shared/pageVersions.jsx`, as for the Seva and Donate pages.)
 
