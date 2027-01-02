@@ -16,10 +16,11 @@ const withLink = (text, link) => (
  *
  * words:    words.path
  * drawings: its marks: 'petals' (a flower opening along a fine thread), 'seed-to-lotus', or nothing for the plain beads and the flame
+ * markers:  false leaves the words without marks and line (ProcessLine); stacked: as ProcessLine has it
  * backdrop: a painting laid behind the section (misty-mountains, as the site's pictures are), shown where `ground` is true
  * ground:   true draws the backdrop as the section's painted ground
  */
-export function DkPath({ words, drawings, backdrop, ground = Boolean(backdrop) }) {
+export function DkPath({ words, drawings, markers, stacked, backdrop, ground = Boolean(backdrop) }) {
   const { heading, intro, steps, mail } = words;
   const last = steps.length - 1;
   return (
@@ -29,6 +30,8 @@ export function DkPath({ words, drawings, backdrop, ground = Boolean(backdrop) }
       intro={intro}
       steps={steps.map(({ step, title, text, link }, i) => ({ label: step, title, text: withLink(text, link ?? (i === last ? mail : undefined)) }))}
       drawings={drawings}
+      markers={markers}
+      stacked={stacked}
       backdrop={backdrop}
       ground={ground}
       className="dk-path"

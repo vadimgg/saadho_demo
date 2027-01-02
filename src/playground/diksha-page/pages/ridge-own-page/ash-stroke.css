@@ -1,0 +1,34 @@
+/* A stroke of ash (AshStroke.jsx): what hides it goes to the right, as the finger does */
+.ash-stroke {
+  --wait: calc(var(--at) * var(--dur-slow));
+  display: block;
+  width: 100%;
+  aspect-ratio: 380 / 40;
+  background: center / 100% 100% no-repeat;
+  mask: linear-gradient(90deg, #000 34%, transparent 62%) 100% 0 / 300% 100% no-repeat;
+}
+
+.ash-stroke.is-drawn {
+  mask-position: 0 0;
+  transition: mask-position var(--dur-bloom) var(--ease-calm) var(--wait);
+}
+
+/* Reduced motion: it is there, by its light alone */
+@media (prefers-reduced-motion: reduce) {
+  .ash-stroke {
+    mask: none;
+    opacity: 0;
+  }
+
+  .ash-stroke.is-drawn {
+    opacity: 1;
+    transition: opacity var(--dur-bloom) var(--ease-tone);
+  }
+}
+
+@media (scripting: none) {
+  .ash-stroke {
+    mask: none;
+    opacity: 1;
+  }
+}
