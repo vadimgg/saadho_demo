@@ -1,0 +1,34 @@
+/* The night thins out over the paper (PaintedDay.jsx) */
+.painted-day {
+  position: relative;
+  /* What is there until the picture is */
+  background: linear-gradient(in oklab, var(--night-painted) 20%, var(--paper) 80%);
+}
+
+.painted-day__picture {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* Its two ends are the very colours of the sections beside it */
+.painted-day::after {
+  content: '';
+  position: absolute;
+  inset: 0 0 -1px;
+  background: linear-gradient(var(--night-painted), transparent 6%, transparent 94%, var(--paper));
+}
+
+/* A phone's sheet keeps its strokes' size: it goes past the screen on both sides */
+@media (max-width: 759.98px) {
+  .painted-day {
+    display: grid;
+    justify-content: center;
+    overflow: clip;
+  }
+
+  .painted-day__picture {
+    width: max(100vw, 640px);
+    max-width: none;
+  }
+}

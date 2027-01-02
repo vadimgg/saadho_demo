@@ -1,0 +1,55 @@
+/* The path over the morning's mountains (PaintedPath.jsx) */
+
+/* The paper is the welcome's, and the section after it goes on in it */
+.painted-path {
+  --paper-2: var(--paper);
+  /* The painting's height, and how much of its foot, which is paper already, stays under the section's edge */
+  --range-h: calc(var(--ridge-w) * 0.5625);
+  --range-under: 0.12;
+}
+
+.painted-path .process-line {
+  /* The steps have no mark and no line: the strokes of ash are both */
+  --mark-h: 0px;
+  --mark-gap: calc(var(--section-text-gap) * 0.6);
+  /* The words end over its highest snow (44.6% of its height) */
+  padding-bottom: calc(var(--range-h) * (1 - 0.43 - var(--range-under)));
+  overflow: clip;
+}
+
+.painted-path .program-section__foot {
+  top: auto;
+  right: auto;
+  bottom: calc(var(--range-h) * var(--range-under) * -1);
+  left: var(--ridge-x);
+  width: var(--ridge-w);
+  max-width: none;
+  height: auto;
+  translate: -50% 0;
+  /* Its sky comes out of the paper */
+  mask-image: linear-gradient(transparent, #000 34%);
+}
+
+.painted-path .section-head__intro {
+  text-wrap: balance;
+}
+
+.painted-path .process-line__title {
+  /* The stroke lies under the letters, and isn't cut with the line's own room */
+  text-box: normal;
+}
+
+.painted-path__name {
+  display: grid;
+  justify-items: center;
+}
+
+.painted-path__name .ash-stroke {
+  width: min(100%, 21rem);
+  margin-top: -0.1em;
+}
+
+/* One under another they are drawn as one comes to each: none waits */
+.painted-path [data-layout='column'] .ash-stroke {
+  --wait: 0s;
+}

@@ -34,6 +34,10 @@ says when each stroke comes, so that the page can lay them again (`paintedOver.j
 
 `pages/ridge-own-plays/` and `pages/ridge-own-scroll/` are that page, its painting lying still under the first screen, which goes up from it (`pages/ridge-own/flow/`). They differ in one file each, the pace: `byItself.js` goes by the clock, `byScroll.js` by the scrolling.
 
+`pages/ridge-own-page/` is the whole page by that hand (`RidgeOwnPage.jsx` says what it is made of; `pace` chooses the clock or the scrolling). `paint/range.py` paints the real range of `ridge-true` in the oil of `ridge-own`,
+`paint/marks.py` what is hardly more than a ground: the night thinning out over the paper, the strokes of ash. Each hour stands at another place before the range (`VIEWS`): `PaintedPath`, `PaintedHour` (evening, dawn) and `PaintedLight`, which is the night twice, without the light of the initiation and with it, one over the other.
+Its thread is the ash: left where the moon was, then the ground under the three steps, then on the stone of the last words, which is the site's own painting.
+
 Taking one out: delete the folder and its two entries. (The loader is `tools/shared/pageVersions.jsx`, as for the Seva and Donate pages.)
 
     export default function Line({ words }) { … }

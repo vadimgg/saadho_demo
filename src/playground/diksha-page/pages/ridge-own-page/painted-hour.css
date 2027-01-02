@@ -1,0 +1,40 @@
+/* The mountains between two sections, from near by (PaintedHour.jsx) */
+.painted-hour {
+  position: relative;
+  overflow: clip;
+  height: clamp(540px, var(--shape) * 100vw, 1240px);
+  /* What is there until the picture is */
+  background: linear-gradient(in oklab, var(--over), var(--under) 90%);
+}
+
+.painted-hour__picture {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: var(--part) 50%;
+}
+
+/* Its two ends are the very colours of the sections beside it */
+.painted-hour::after {
+  content: '';
+  position: absolute;
+  inset: 0 0 -1px;
+  background: linear-gradient(var(--over), transparent 9%, transparent 92%, var(--under));
+}
+
+.painted-hour--evening {
+  --shape: 0.597;
+  --over: var(--paper);
+  --under: var(--night-painted);
+  /* A phone sees the great white mountain and the near one before it */
+  --part: 88%;
+}
+
+.painted-hour--dawn {
+  --shape: 0.625;
+  --over: var(--night-painted);
+  --under: var(--paper-2);
+  /* …the brightest of the sky, the moon over it, and the sharp peak */
+  --part: 9%;
+}

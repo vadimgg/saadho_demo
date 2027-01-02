@@ -245,3 +245,9 @@ class Sheet:
         L = lab[..., 0]
         lab[..., 0] = L + slope * much * (.35 + 1.1 * L) + np.clip(slope - .22, 0, 1) * shine
         return to_rgb(lab)
+
+
+def sides(picture, n=10):
+    """No stroke reaches the very border of a sheet: its last points are taken from beside them"""
+    picture[:, :n], picture[:, -n:] = picture[:, 2 * n - 1:n - 1:-1].copy(), picture[:, -n - 1:-2 * n - 1:-1].copy()
+    return picture
