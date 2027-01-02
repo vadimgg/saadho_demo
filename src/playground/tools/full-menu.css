@@ -8,36 +8,130 @@
   overflow: hidden;
 }
 
-/* A few only */
-.full-menu:not(:has(.full-menu__one:nth-of-type(3))) {
-  width: min(30rem, 100vw - 24px);
+/* Without the list at the left */
+.full-menu:not([data-list]) {
+  width: min(56rem, 100vw - 24px);
+}
+
+/* As high as the window has room for, so that it doesn't jump from one line to the next */
+.full-menu__both {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr);
+  height: 36rem;
+  min-height: 0;
+}
+
+.full-menu:not([data-list]) > .full-menu__both {
+  height: auto;
+}
+
+.full-menu[data-list] > .full-menu__both {
+  grid-template-columns: 17rem minmax(0, 1fr);
+}
+
+.full-menu__list {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  padding: 8px;
+  border-inline-end: 1px solid var(--line-dark);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.full-menu__line {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 8px;
+  min-height: calc(var(--step) + 2px);
+  padding: 5px 10px 5px 6px;
+  border-radius: var(--r-sm);
+  color: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+
+.full-menu__line:not([data-inner], :has(> .full-menu__small)) {
+  padding-inline-start: 10px;
+}
+
+/* Under its design */
+.full-menu__line[data-inner] {
+  padding-inline-start: 22px;
+}
+
+.full-menu__list:has(.full-menu__small) > .full-menu__line[data-inner] {
+  padding-inline-start: 62px;
+}
+
+.full-menu__small {
+  flex: none;
+  width: 48px;
+  aspect-ratio: 8 / 5;
+  border-radius: 4px;
+  object-fit: cover;
+}
+
+.full-menu__name {
+  flex: 1;
+  min-width: 0;
+  text-wrap: pretty;
+}
+
+.full-menu__line[aria-current] {
+  background: var(--on-dark);
+  color: var(--bark);
+}
+
+.full-menu__line[aria-current] :is(.full-menu__number, .full-menu__marked) {
+  color: inherit;
 }
 
 .full-menu__scrolls {
   position: relative;
   min-height: 0;
-  padding: 8px;
+  padding: 8px 8px 16px;
   overflow-y: auto;
   overscroll-behavior: contain;
   scrollbar-width: thin;
   scrollbar-color: var(--line-dark) transparent;
 }
 
-.full-menu__group {
+.full-menu__tiles {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(12rem, 50% - 2px), 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(14rem, 50% - 2px), 1fr));
   gap: 4px;
+  list-style: none;
 }
 
 .full-menu__title {
-  grid-column: 1 / -1;
-  padding: 14px 8px 2px;
+  padding: 8px 8px 4px;
+}
+
+* + section > .full-menu__title {
+  padding-top: 18px;
+}
+
+.full-menu__kind {
+  display: inline-block;
+  margin-inline-start: 10px;
+}
+
+.full-menu__none {
+  padding: 8px;
 }
 
 .full-menu__one {
+  position: relative;
+  min-width: 0;
+}
+
+.full-menu__to {
   display: flex;
   flex-direction: column;
   gap: 7px;
+  width: 100%;
   min-width: 0;
   padding: 7px 7px 9px;
   border-radius: var(--r-sm);
@@ -47,7 +141,7 @@
 }
 
 @media (hover: hover) {
-  .tool:not([data-keys]) .full-menu__one:not([aria-current]):hover {
+  .tool:not([data-keys]) :is(.full-menu__to, .full-menu__line):not([aria-current]):hover {
     background: var(--tool-lit);
   }
 }
@@ -68,10 +162,6 @@
   object-fit: cover;
 }
 
-.full-menu__about {
-  display: block;
-}
-
 .full-menu__marked {
   color: var(--ochre);
 }
@@ -82,13 +172,55 @@
   text-wrap: pretty;
 }
 
-.full-menu__one[aria-current] {
+.full-menu__to[aria-current] {
   background: var(--on-dark);
   color: var(--bark);
 }
 
-.full-menu__one[aria-current] :is(.full-menu__about, .full-menu__marked) {
+.full-menu__to[aria-current] :is(.full-menu__says, .full-menu__marked) {
   color: inherit;
+}
+
+/* Said to be no: it steps back */
+.full-menu__one[data-rating='not'] .full-menu__picture {
+  opacity: 0.4;
+}
+
+/* Under its words */
+.full-menu__more {
+  margin: -4px 0 4px;
+  color: var(--on-dark-2);
+}
+
+/* On the picture, while the pointer or the keyboard is on it. With a finger it is done at the bar */
+.full-menu__judge {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  border-radius: var(--r-sm);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.full-menu__one:hover > .full-menu__judge,
+.full-menu__one:has(:focus-visible) > .full-menu__judge {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+@media (hover: none) {
+  .full-menu__one:hover > .full-menu__judge {
+    opacity: 0;
+    pointer-events: none;
+  }
+}
+
+.full-menu__see {
+  display: flex;
+}
+
+.full-menu__filter:not([aria-pressed='true']) {
+  color: var(--on-dark-2);
 }
 
 .full-menu__foot {
@@ -109,5 +241,32 @@
 @media (pointer: coarse), (max-width: 640px) {
   .full-menu__keys {
     display: none;
+  }
+}
+
+/* The list lies over the pictures, one row for the designs */
+@media (max-width: 760px) {
+  /* The bar under it has two rows */
+  .full-menu {
+    max-height: calc(100dvh - 2 * var(--step) - 40px);
+  }
+
+  .full-menu__both,
+  .full-menu[data-list] > .full-menu__both {
+    grid-template: auto minmax(0, 1fr) / minmax(0, 1fr);
+    height: auto;
+  }
+
+  .full-menu__list {
+    flex-direction: row;
+    border-inline-end: 0;
+    border-bottom: 1px solid var(--line-dark);
+    overflow: auto hidden;
+  }
+
+  .full-menu__list > .full-menu__line,
+  .full-menu__list:has(.full-menu__small) > .full-menu__line[data-inner] {
+    max-width: 15rem;
+    padding-inline: 10px;
   }
 }

@@ -17,7 +17,8 @@ import { GROUNDS } from './grounds.js';
     ?theme=dusk         one of the site's themes
     ?fill=1             the piece alone in the window
     ?page=talk          of a piece that has a part on several pages, the one it is looked at on
-    ?part=own           over the whole window: at the part that is different in this version, not at its top;  path: at a part by its name
+    ?part=own           over the whole window: at the part that is different in this version, not at its top;  path: at a part by its name;
+                        of a design: as it is at a part that has variants, which the arrow keys then go through
                         (`parts`, pieces.js), or its id on the page
     ?tools=0            the piece alone, without any of the playground: what its frames show, and what a screenshot is made of. Here
                         `version` may be several (ring,bead) or all, `state` and `on` all: they stand beside each other. With no version, all of

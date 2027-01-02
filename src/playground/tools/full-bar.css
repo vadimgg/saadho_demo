@@ -100,7 +100,62 @@
   rotate: 135deg;
 }
 
-/* Which one it is: there for a moment, and never in the way */
+.full-bar__open {
+  min-width: 0;
+  /* As one goes from one to the next, what is beside it stays where it is */
+  width: 21rem;
+}
+
+.full-bar__name-now {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.full-bar__of {
+  margin-inline-start: auto;
+  white-space: nowrap;
+}
+
+.full-bar__judge {
+  flex: none;
+  margin-inline-start: 6px;
+  padding-inline-start: 6px;
+  border-inline-start: 1px solid var(--line-dark);
+}
+
+/* Two rows: which one it is, and what one thinks of it */
+@media (max-width: 760px) {
+  .full-bar__pill {
+    /* All five in one row, a number with them */
+    --aside: 6px;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    border-radius: var(--r-md);
+  }
+
+  .full-bar__word {
+    display: none;
+  }
+
+  .full-bar__open {
+    /* All of its row but the two beside it */
+    flex: 1 0 calc(100% - 2 * (var(--step) + 6px));
+    width: 0;
+  }
+
+  .full-bar__pill > .full-bar__step:last-child {
+    display: none;
+  }
+
+  .full-bar__judge {
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+}
+
+/* Where one is, and what is different: there for a moment, and never in the way */
 .full-bar .full-bar__name {
   --says: 2600ms;
   position: absolute;

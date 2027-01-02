@@ -1,0 +1,9 @@
+/* Good, not, archive (Judge.jsx) */
+.judge {
+  display: flex;
+}
+
+.tool .judge__one[aria-pressed='true'] {
+  background: var(--on-dark);
+  color: var(--bark);
+}

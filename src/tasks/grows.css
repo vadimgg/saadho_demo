@@ -27,11 +27,11 @@
   border: 0;
   outline: 0;
   background: none;
-  color: var(--ink);
+  color: var(--grows-ink, var(--ink));
   resize: none;
   overflow: hidden;
 }
 
 .grows > textarea::placeholder {
-  color: var(--ink-3);
+  color: var(--grows-quiet, var(--ink-3));
 }

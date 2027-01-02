@@ -15,7 +15,8 @@
   be a thin strip (a very tall thing, a very wide one) it is taken from nearer, as one begins to read it: its top, its left.
 
   A whole page (`isWholePage`, playground/tools/look.js) is taken as it fills a window: at the part that is different in this version, some
-  seconds after one has come there (`changes`, playground/tools/pieces.js), or from its top.
+  seconds after one has come there (`changes`, playground/tools/pieces.js), or from its top. Of a design that has variants there is one more at each
+  part that is different in them, as it was: tasks/stills/diksha-page/ridge@what.jpg (`shotsOf`, playground/tools/ideas.js).
 */
 import { spawn } from 'node:child_process';
 import { existsSync, mkdirSync, readdirSync, renameSync, rmdirSync, statSync, unlinkSync, writeFileSync } from 'node:fs';
@@ -114,11 +115,11 @@ async function serverFor(at) {
 
 /** Every version of every component, as the board counts them (cards.js): one that hasn't said its versions has one, called `own`. */
 const versionsAsked = async () => {
-  const [{ PIECES }, { isWholePage }, { placesOf }] = await Promise.all(['pieces', 'look', 'ideas'].map((name) => import(`/src/playground/tools/${name}.js`)));
+  const [{ PIECES }, { isWholePage }, { shotsOf }] = await Promise.all(['pieces', 'look', 'ideas'].map((name) => import(`/src/playground/tools/${name}.js`)));
   return Object.values(PIECES).map((piece) => {
-    const { name, versions, changes } = piece;
-    const pages = isWholePage(piece) && Object.fromEntries(versions.map((version) => [version, { places: placesOf(piece, version), after: changes?.[version]?.after, down: changes?.[version]?.down }]));
-    return { piece: name, versions: versions.length ? versions : ['own'], pages };
+    const { name, versions } = piece;
+    const pages = isWholePage(piece) && versions.length ? shotsOf(piece) : undefined;
+    return { piece: name, versions: pages ? Object.keys(pages) : versions.length ? versions : ['own'], pages };
   });
 };
 
@@ -225,8 +226,8 @@ function sweep(stills) {
 
 // ---------- The photographs ----------
 
-/** A whole page at the part that is different in it: { places, after, down }, as `versionsAsked` tells. */
-async function photographPage(page, address, { piece, version, page: { places, after = places.length ? AFTER : 1, down = 0 } }) {
+/** A whole page at the part that is different in it: { version, places, after, down }, as `versionsAsked` tells. */
+async function photographPage(page, address, { piece, page: { version, places, after = places.length ? AFTER : 1, down = 0 } }) {
   await page.goto(`${address}/playground/${encodeURIComponent(piece)}?${new URLSearchParams({ tools: 0, version })}`, { waitUntil: 'commit' });
   try {
     await page.waitForSelector('.stage__room > *, .alone__wrong', { timeout: COMES_UP });

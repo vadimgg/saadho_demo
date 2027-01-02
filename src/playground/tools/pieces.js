@@ -2,6 +2,7 @@ import { useSyncExternalStore } from 'react';
 import { followers } from '#lib/followers.js';
 import { inOrder, nameOf, ON_SITE, placesOf, standingOf } from './piece.js';
 import { PAGES } from './places.js';
+import { scope, written } from './written.js';
 
 /*
   The playground's collection: one folder for each component, src/playground/<name>/, and in it a
@@ -18,18 +19,21 @@ import { PAGES } from './places.js';
                   Versions in groups are unlike one another, so each is seen from its top; others at the same place of the page
 
                   The next three are for the menu of a whole page (FullMenu.jsx), each left out where there is nothing to say:
-      changes,    of a version in which something was tried: { crown: { part: 'path', says: 'A thin moon over the steps' } }
-                  part: which of `parts` it is about; it stands among the open ideas for it, whatever its group
-                  says: what is different, in a few plain words; else its name stands there
+      changes,    what was changed in a version: { crown: { part: 'path', says: 'A thin moon over the steps' } }
+                  part: which of `parts` it is about. Such a version is a variant, and lies under the design it was made from, whatever
+                        its group; one without is a design of its own
+                  from: the version it was made from, if that isn't the picked one: what it is compared with
+                  says: what is different, in five to eight plain words, under its name
+                  called: a shorter name for the menu and the bar, where the design's own is said beside it: 'Painted'
                   at:   a selector: where it is seen best, '.crown-dawn', if that isn't the place of its part. A press leads there, and
                         its small picture is taken there; of one without a part, too
-                  from: the version it was made from, if that isn't the picked one: what it is compared with
                   after: how many seconds after one has come there its small picture is taken, if not 6
                   down:  how many screens further down it is taken, where what is different comes with the scrolling: 0.6
-      parts,      the parts of the page that ideas are about, in the page's order: { path: 'The Path', hills: { name: 'The hills',
-                  at: ['.evening', '#path'] } }. Without `at` it is the element with that id; several: the first is where one is led, and
-                  from one idea to the next one stays at whichever one is at. { name } alone: all of the page, seen from its top
-      aside,      what is passed over, out of the way: names of versions, and of groups with all that is in them, ['lamp', 'Earlier designs']
+      parts,      what is changed in variants, in the page's order: { path: 'The Path', hills: { name: 'The hills', kind: 'Only the pictures',
+                  at: ['.evening', '#path'] } }. kind: what sort of change it is, if not 'A section'. Without `at` it is the element with that id; several: the first
+                  is where one is led, and from one variant to the next one stays at whichever one is at. An object without `at`: all of the page, seen from its top
+      aside,      where a version begins as an earlier design, out of the way: names of versions, and of groups with all that is in them,
+                  ['lamp', 'Earlier designs']. One the owner calls good is back among the designs (ratings.js)
 
       about,      what it is for, in one sentence, where the part's own isn't enough
       notes,      what is different in each version, and what to watch, in a sentence or two of plain words: { aside: 'The film …' }; of one
@@ -63,20 +67,7 @@ import { PAGES } from './places.js';
 const TEXTS = import.meta.glob('../*/piece.jsx', { query: '?raw', import: 'default', eager: true });
 const NAMES = Object.keys(TEXTS).map((path) => path.split('/')[1]).sort();
 
-/** Stands for whatever the file has under a name, so that a list can be read without it. */
-const anything = new Proxy(() => {}, { get: () => anything, apply: () => anything });
-const scope = new Proxy({}, { has: () => true, get: (_, key) => (key === Symbol.unscopables ? undefined : anything) });
-
-/** What a piece's file says under `field`, without running it. */
-function written(name, field, given) {
-  const [, said] = TEXTS[`../${name}/piece.jsx`].match(new RegExp(`^  ${field}: ([\\s\\S]*?),\\n(?=  \\w|};)`, 'm')) ?? [];
-  try {
-    return said && (given ? new Function('scope', `with (scope) return (${said})`)(given) : new Function(`return (${said})`)());
-  } catch {
-    // It takes something of the file's own: unsaid, as far as one can tell from here
-    return undefined;
-  }
-}
+const textOf = (name) => TEXTS[`../${name}/piece.jsx`];
 
 const partsAt = Object.entries(PAGES).flatMap(([page, { parts }]) => Object.keys(parts).map((part) => ({ page, part })));
 
@@ -90,7 +81,7 @@ function homesOf(name, said) {
 
 /** What is known of a piece before it is loaded: the fields above, with `name` and `homes`. */
 function toldOf(name) {
-  const said = (field) => written(name, field);
+  const said = (field) => written(textOf(name), field);
   const names = said('names') ?? {};
   const told = {
     name,
@@ -100,7 +91,7 @@ function toldOf(name) {
     names,
     ...Object.fromEntries(['groups', 'parts', 'changes', 'aside', 'about', 'notes', 'plays', 'uses', 'picked', 'shows', 'on', 'wide', 'screen', 'tile'].map((field) => [field, said(field)])),
   };
-  const versions = Object.keys(written(name, 'versions', scope) ?? {});
+  const versions = Object.keys(written(textOf(name), 'versions', scope) ?? {});
   return { ...told, versions: inOrder(told, versions.length ? versions : Object.keys(names)) };
 }
 
@@ -126,15 +117,6 @@ export { placesOf };
 export const isOnSite = (piece) => piece.versions.some((version) => standingOf(piece, version).status === ON_SITE);
 /** What is different in a version, and what to watch. */
 export const noteOf = ({ notes }, version) => (typeof notes === 'object' ? notes[version] : notes);
-
-/** Its versions by its groups, in the order one goes through them: [{ title, versions }]; without groups, all in one that has no title. */
-export function groupsOf({ groups, versions }) {
-  if (!groups) return [{ versions }];
-  const named = Object.values(groups).flat();
-  const all = Object.entries(groups).map(([title, own]) => ({ title, versions: own.filter((version) => versions.includes(version)) }));
-  all.at(-1).versions.push(...versions.filter((version) => !named.includes(version)));
-  return all.filter((group) => group.versions.length);
-}
 
 const byStanding = (a, b) => isOnSite(b) - isOnSite(a) || Boolean(b.uses && Object.keys(b.uses).length) - Boolean(a.uses && Object.keys(a.uses).length) || a.name.localeCompare(b.name);
 

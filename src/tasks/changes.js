@@ -15,14 +15,14 @@ function now() {
 
 const ORDER = ['review', 'progress', 'done'];
 /** The task a part is talked about in, as the server finds it (server/files.js, openAbout). */
-const openAbout = (tasks, part) => tasks.filter((task) => task.part === part && !task.isArchived)
+const openAbout = (tasks, part, called) => tasks.filter((task) => task.part === part && !task.isArchived && (!called || task.title === called))
   .sort((a, b) => ORDER.indexOf(a.state) - ORDER.indexOf(b.state) || (b.changed ?? '').localeCompare(a.changed ?? ''))[0];
 
 export function changed(tasks, change) {
-  const { id, task: name, part, to, says, unsays, on = '', title, changed: when, picture, forgets } = change;
+  const { id, task: name, part, to, says, unsays, on = '', title, isCalled, changed: when, picture, forgets } = change;
   if (part !== undefined) {
-    const about = openAbout(tasks, part);
-    const { part: _, title: __, ...rest } = change;
+    const about = openAbout(tasks, part, isCalled && title);
+    const { part: _, title: __, isCalled: ___, ...rest } = change;
     const all = about ? tasks : [...tasks, { name: id, title, state: 'progress', area: 'Your own', part, oddPart: '', changed: now(), links: [], pictures: [], references: [], answers: [], words: [], feedback: [] }];
     return changed(all, { ...rest, task: about?.name ?? id });
   }
