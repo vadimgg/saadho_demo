@@ -13,7 +13,7 @@ varying vec2 uv;
 uniform sampler2D moon, dark, ash, when;
 uniform float light, night, powder;
 /* A stroke comes over a point in this much of the whole time; the light on the clouds after the ash (late in its map) far more slowly */
-const float STROKE = 0.045, POWDER = 0.02, LIGHT = 0.1;
+const float STROKE = 0.085, POWDER = 0.02, LIGHT = 0.1;
 float over(float time, float soft, float now) { return smoothstep(time - soft, time + soft, now * (1.0 + 2.0 * soft) - soft); }
 void main() {
   float y = clamp(uv.y, 0.001, 0.999) * 0.5;

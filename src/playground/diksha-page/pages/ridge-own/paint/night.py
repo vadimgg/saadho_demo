@@ -77,11 +77,13 @@ class Night:
         a, m = np.arctan2(gx, -gy), np.hypot(gx, gy)
         m = np.minimum(1.6, m / np.percentile(m, 80))
         sl, round_ = np.radians(SLANT + 7 * self.n(300, 200, 9)), np.arctan2(y - self.my, x - self.mx) + np.pi / 2
-        w = 1.6 * np.exp(-np.maximum(0, r - 1) / .35)
-        c = .8 * m * np.cos(2 * a) + .55 * np.cos(2 * sl) + w * np.cos(2 * round_)
-        s = .8 * m * np.sin(2 * a) + .55 * np.sin(2 * sl) + w * np.sin(2 * round_)
-        c, s = cv2.GaussianBlur(c.astype(np.float32), (0, 0), 7 * u), cv2.GaussianBlur(s.astype(np.float32), (0, 0), 7 * u)
-        self.way = np.arctan2(s, c) / 2
+        ways = []
+        for w in (1.6 * np.exp(-np.maximum(0, r - 1) / .35), 0 * r):
+            c = .8 * m * np.cos(2 * a) + .55 * np.cos(2 * sl) + w * np.cos(2 * round_)
+            s = .8 * m * np.sin(2 * a) + .55 * np.sin(2 * sl) + w * np.sin(2 * round_)
+            c, s = cv2.GaussianBlur(c.astype(np.float32), (0, 0), 7 * u), cv2.GaussianBlur(s.astype(np.float32), (0, 0), 7 * u)
+            ways.append(np.arctan2(s, c) / 2)
+        self.way, self.after = ways  # after: as if no moon had been there
 
     # ---------- What is seen ----------
     def light(self, r, haze=1.0):
@@ -195,12 +197,18 @@ class Night:
         self.sky(s, dark, nway, (34, 18), (0, .006), **how)
         self.sky(s, dark, nway, (18,), (.009,), **how)
         self.sky(s, dark, nway, (9,), (.012,), **how)
-        yield "dark", s.lit(where=quiet), self.timed(s.when, at)
+        # A stroke ends as paint does, thinner and thinner: no two hairs of it leave off at once, and no end is cut
+        time_ = self.timed(s.when, at)
+        yield "dark", s.lit(where=quiet), .35 * time_ + .65 * cv2.GaussianBlur(time_, (0, 0), 2.6 * k)
         # 3. The ash
         s.when[:] = 0
         warm = self.ashlit(dark)
         late = np.full_like(at, .74)
-        self.sky(s, warm, way, (34, 18, 9), (.010, .010, .012), start=late, lasts=.12, cover=.8)
+        # Where the moon was, the night is laid once more the way the clouds go: nothing round is left of it. The paint of the warm places runs out as it goes, so that none of them ends at once
+        after, gone = self.big_way(self.after), r < 1.55
+        with_it = (.04 + .5 * np.clip(.5 + bx / (3 * R), 0, 1)).astype(np.float32)  # while the ash is drawn, and as it is: from left to right
+        self.sky(s, warm, after, (34, 18, 9), (0, 0, .004), where=gone, start=with_it, lasts=.12, cover=.9, stray=.2, body=.6)
+        self.sky(s, warm, after, (34, 18, 9), (.010, .010, .012), start=late, lasts=.12, cover=.72, stray=.2, load=.85, wet=.75)
         self.ash(s)
         yield "ash", s.lit(where=quiet), self.timed(s.when, np.full_like(at, .9))
 
