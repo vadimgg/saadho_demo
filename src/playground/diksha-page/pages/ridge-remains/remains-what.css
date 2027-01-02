@@ -21,7 +21,7 @@
   .remains-what__room::after {
     content: '';
     display: block;
-    height: 90svh;
+    height: var(--stays, 72svh);
   }
 
   .remains-what__stage {
@@ -83,6 +83,10 @@
 }
 
 @media (min-width: 900px) {
+  .remains-what {
+    --stays: 90svh;
+  }
+
   /* Each sentence level with its own in the other tongue */
   .remains-what__words {
     grid-template: repeat(3, auto) / minmax(0, 22rem) minmax(0, 35rem);

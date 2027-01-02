@@ -94,7 +94,8 @@ for x in range(620, 1100):
     y = int(round(crest[x]))
     near_ = np.arange(y - 5, y + 6)
     crest[x] = near_[np.argmax(steep[near_, x] - 0.0012 * np.abs(near_ - y))]
-crest = soft1(crest, 1.1)
+misty = smooth(np.abs(xs1 - 812), 84, 40)
+crest = soft1(crest, 1.1) * (1 - misty) + soft1(crest, 13) * misty
 # In the middle the clouds are only mist: the moon goes down into it slowly
 vague = 1.3 + 21 * smooth(np.abs(xs1 - 812), 78, 24)
 rough = soft(rng.normal(size=(941, 1672)), (4, 9))
@@ -184,7 +185,7 @@ amount = 1 - (1 - 0.86 * ash) * (1 - np.clip(0.36 * dust * cloudy, 0, 1)) * (1 -
 # Nothing reaches the picture's edge
 amount *= smooth(ax, 0, 60) * smooth(ax, AW, AW - 60) * smooth(ay, 0, 50) * smooth(ay, AH, AH - 50)
 relief = np.clip(0.16 + 0.70 * ash + 0.045 * noise(AH, AW, 0.8, 1.1) + 0.05 * noise(AH, AW, 1.8, 40) + 0.05 * noise(AH, AW, 9, 60), 0, 1)
-strokes = np.dstack([np.interp(relief, [0, 0.5, 1], [p, q, r]) for p, q, r in ((0.50, 0.70, 0.890), (0.475, 0.655, 0.835), (0.44, 0.58, 0.728))] + [amount])
+strokes = np.dstack([np.interp(relief, [0, 0.5, 1], [p, q, r]) for p, q, r in ((0.50, 0.70, 0.890), (0.475, 0.655, 0.835), (0.445, 0.59, 0.752))] + [amount])
 
 parser = argparse.ArgumentParser()
 parser.add_argument('--look')
