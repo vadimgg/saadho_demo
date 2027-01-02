@@ -1,0 +1,157 @@
+/* "What is Diksha?" beside a painted night (OwnWhat.jsx) */
+
+.own-what {
+  /* The sheet: as wide as the screen; its moon is two thirds across it */
+  --sheet-w: clamp(1240px, 100vw, 1720px);
+  --sheet-h: calc(var(--sheet-w) * 0.7222);
+  --moon-x: 66.8%;
+  --moon-y: 43.5%;
+  --sheet-seen: 0.86;
+  --sheet-from: max(66.8vw - var(--sheet-w) * 0.668, 100vw - var(--sheet-w));
+  /* How long the picture stays; where nothing moves it goes on with the page */
+  --stay: 0px;
+  isolation: isolate;
+  overflow: clip;
+  padding-block: 0;
+  background: var(--night-painted);
+}
+
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  .own-what {
+    --stay: 95svh;
+  }
+}
+
+/* What stays has the room under it to stay in. One that is higher than the screen stays when its foot is reached (--stays-at, useStays) */
+.own-what__room::after {
+  content: '';
+  display: block;
+  height: var(--stay);
+}
+
+.own-what__page {
+  position: sticky;
+  top: var(--stays-at, 0px);
+  /* The sheet is gone at its foot (the mask) */
+  min-height: max(100svh, var(--sheet-h) * var(--sheet-seen));
+  padding-block: calc(var(--nav-h) + var(--section-head-gap) * 0.7) var(--section-y-half);
+}
+
+/* The dark of the first screen, going over into this night */
+.own-what__page::before {
+  content: '';
+  position: absolute;
+  z-index: -2;
+  inset: 0 calc(50% - 50vw) auto;
+  height: 16rem;
+  background: linear-gradient(var(--bark), var(--night-painted));
+}
+
+.own-what__night {
+  position: absolute;
+  z-index: -1;
+  top: 0;
+  left: calc(50% - 50vw + var(--sheet-from));
+  width: var(--sheet-w);
+  height: var(--sheet-h);
+  /* It comes out of the first screen's dark and goes out into the mist's: nowhere is there an edge */
+  mask-image: linear-gradient(transparent, #000 16%, #000 calc(var(--sheet-seen) * 100% - 20%), transparent calc(var(--sheet-seen) * 100%)), linear-gradient(90deg, transparent, #000 max(1px, (100vw - 1720px) * 0.6));
+  mask-composite: intersect;
+}
+
+/* ---------- The words ---------- */
+
+.own-what__asks {
+  font-family: var(--font-devanagari);
+  font-size: var(--type-highlight-size);
+  letter-spacing: 0;
+  font-weight: var(--type-hindi-weight);
+}
+
+.own-what .own-what__mark {
+  justify-content: start;
+}
+
+.own-what__words {
+  display: grid;
+  gap: var(--section-item-gap);
+  max-width: 31rem;
+}
+
+.own-what__tongue {
+  display: grid;
+  gap: var(--section-text-gap);
+}
+
+.own-what__words p {
+  margin: 0;
+  text-wrap: pretty;
+}
+
+/* Hindi in a role of the serif: its own letters, and room for what stands over them */
+.own-what__hindi {
+  max-width: 25rem;
+  font-family: var(--font-devanagari);
+  line-height: var(--type-hindi-line-lh);
+}
+
+.own-what__hindi--said {
+  color: var(--section-accent);
+}
+
+.own-what__lead {
+  color: var(--section-ink-2);
+}
+
+/* ---------- Under the picture (PaintedNight.jsx, TALL): there only the title stays with it ---------- */
+
+@media (max-width: 1099.98px) {
+  .own-what {
+    --sheet-w: clamp(720px, 100vw, 940px);
+    --sheet-h: calc(var(--sheet-w) * 1.075);
+    --moon-x: 50%;
+    --moon-y: 51.2%;
+    --sheet-from: calc(50vw - var(--sheet-w) / 2);
+    --side: max(1px, (100vw - 940px) * 2);
+    text-align: center;
+  }
+
+  .own-what__room::after {
+    content: none;
+  }
+
+  .own-what__page {
+    position: static;
+    display: grid;
+    grid-template-rows: calc(var(--sheet-h) * var(--sheet-seen)) var(--stay) auto;
+    min-height: 0;
+    padding-block: 0 var(--section-y-half);
+  }
+
+  .own-what__scene {
+    position: sticky;
+    top: var(--stays-at, 0px);
+    grid-row: 1 / 3;
+    align-self: start;
+    height: calc(var(--sheet-h) * var(--sheet-seen));
+    padding-top: max(var(--seam-room), var(--tabbar-room-top, 0px));
+  }
+
+  .own-what__night {
+    mask-image: linear-gradient(transparent, #000 16%, #000 calc(var(--sheet-seen) * 100% - 20%), transparent calc(var(--sheet-seen) * 100%)), linear-gradient(90deg, transparent, #000 var(--side), #000 calc(100% - var(--side)), transparent);
+  }
+
+  .own-what .own-what__mark {
+    justify-content: center;
+  }
+
+  .own-what__words {
+    max-width: 34rem;
+    margin-inline: auto;
+  }
+
+  .own-what__words p {
+    max-width: none;
+    text-wrap: balance;
+  }
+}

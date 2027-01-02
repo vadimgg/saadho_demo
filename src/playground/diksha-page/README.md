@@ -23,6 +23,8 @@ the first screen, the mist and the pictures of `ridge`, and lays words into the 
 (`DkKnow` `top`, `DkInitiation` `clear`, `DkClosing` `bySense`, `RidgeHero` `goldLine`; their defaults change nothing for any other version).
 A variation of a design may take that design's page and give it other pictures (`pages/ridge-painted/`: `RidgePage` from `ridge`, its own `pictures.js`).
 `pages/ridge-face/` is `ridge` with another Sacred Initiation (`FaceInitiation`): Shiva and Shakti over the mountains of the night, in several pictures of one light, all made by its `paint/face.py`.
+`pages/ridge-own/` is `ridge` with another "What is Diksha?" (`OwnWhat`): one sheet painted three times over by its own brush, `paint/oil.py` (hairs, wet paint, light on its thickness) and `paint/night.py`, and a map that
+says when each stroke comes, so that the page can lay them again (`paintedOver.js`).
 
 Taking one out: delete the folder and its two entries. (The loader is `tools/shared/pageVersions.jsx`, as for the Seva and Donate pages.)
 
