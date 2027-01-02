@@ -4,13 +4,15 @@
   --ash-moon-w: min(calc((100vw - 2 * var(--gutter)) / 1.88), 250px);
   isolation: isolate;
   overflow: clip;
+  /* The mist after it lies over its last pixel: on a screen that counts in halves a light hairline stood between them */
+  margin-bottom: -1px;
   background: linear-gradient(var(--bark), var(--night-painted) 90%);
 }
 
-/* The first screen's foot is this same night: no hairline between them (nor before the mist, where a screen counts in halves), and as little room as under the other first screens */
+/* The first screen's foot is this same night: no hairline between them, and as little room as under the other first screens */
 :where(.page-part):has(.hero) + :where(.page-part) .ash-wall {
   padding-top: max(var(--seam-room), var(--tabbar-room-top, 0px));
-  box-shadow: 0 -1px 0 var(--bark), 0 1px 0 var(--night-painted);
+  box-shadow: 0 -1px 0 var(--bark);
 }
 
 .ash-wall__asks {
