@@ -8,7 +8,7 @@ import sharp from 'sharp';
 
 const [folder, ...names] = process.argv.slice(2);
 /** How finely each is saved (dark tones are lost first), and in which widths: the morning is the section's foot, which has no picture of its own for a phone */
-const FINE = { night: [60, 2880, 2000, 1440], morning: [56, 2880, 1440], evening: [56, 2880, 2000, 1440], 'first-light': [56, 2880, 2000, 1440] };
+const FINE = { night: [66, 2880, 2000, 1440], morning: [64, 2880, 1440], evening: [62, 2880, 2000, 1440], 'first-light': [62, 2880, 2000, 1440] };
 for (const name of names.length ? names : Object.keys(FINE)) {
   const [quality, ...widths] = FINE[name];
   for (const width of widths) {
