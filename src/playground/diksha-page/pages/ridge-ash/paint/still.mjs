@@ -13,7 +13,7 @@ import sharp from 'sharp';
 const [playwright, executablePath] = process.argv.slice(2);
 const { chromium } = createRequire(import.meta.url)(playwright);
 const HERE = new URL('../', import.meta.url);
-/** How wide the moon is in it, css px; the picture is twice that. */
+/** How wide the moon is in it, css px; the picture is half as large again. */
 const MOON = { wide: 380, narrow: 184 };
 const TYPES = { js: 'text/javascript', json: 'application/json', webp: 'image/webp' };
 
@@ -23,7 +23,7 @@ const server = createServer((request, answer) => {
   answer.end(name && name !== 'favicon.ico' ? readFileSync(new URL(name, HERE)) : '<!doctype html><canvas></canvas>');
 }).listen(0);
 const browser = await chromium.launch({ executablePath });
-const page = await browser.newPage({ deviceScaleFactor: 2 });
+const page = await browser.newPage({ deviceScaleFactor: 1.5 });
 await page.goto(`http://localhost:${server.address().port}/`);
 for (const [kind, width] of Object.entries(MOON)) {
   const url = await page.evaluate(async ([kind, width]) => {
@@ -38,7 +38,7 @@ for (const [kind, width] of Object.entries(MOON)) {
     painter.draw(ALL_OVER);
     return canvas.toDataURL();
   }, [kind, width]);
-  await sharp(Buffer.from(url.split(',')[1], 'base64')).webp({ quality: 62, alphaQuality: 70 }).toFile(fileURLToPath(new URL(`lines-${kind}.webp`, HERE)));
+  await sharp(Buffer.from(url.split(',')[1], 'base64')).webp({ quality: 45, alphaQuality: 50 }).toFile(fileURLToPath(new URL(`lines-${kind}.webp`, HERE)));
 }
 await browser.close();
 server.close();

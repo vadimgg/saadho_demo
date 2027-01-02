@@ -151,7 +151,7 @@ float ashAt(vec2 p, vec2 px) {
   float across = smoothstep(1.28, .7, abs(v));
   float deep = .018 + .034 * load[k];
   float rolls = soft(vec2((p.x - front[k] * .45) * moon.z / 4.6, px.y / 4.2)) * .55 + soft(vec2((p.x - front[k] * .2) * moon.z / 2., px.y / 1.9)) * .45;
-  float bank = across * press[k] * smoothstep(0., .18, load[k]);
+  float bank = across * press[k] * smoothstep(0., .18, load[k]) * smoothstep(0., .34, picture(p - vec2(.05, 0.), 1.) + .5 * load[k]);
   float heap = smoothstep(-.035, 0., ahead) * exp(-pow(max(ahead, 0.) / deep, 1.5));
   amount = max(amount, amount * (1. - bank * heap * .3) + bank * heap * (.34 + .9 * load[k]) * (.45 + .8 * rolls));
   // Loose crumbs just before that
@@ -169,7 +169,7 @@ void main() {
   float w = texture(wall, vec2(on.x / stone.w + .5, on.y / stone.w * ${(1920 / 1240).toFixed(5)})).r;
   // How high the stone is here: ash holds on its high grain and misses its hollows and its seams
   float high = clamp(.5 + (g - .515) * 2.5, 0., 1.);
-  high += (w - .47) * .9 - smoothstep(.36, .24, w) * .7;
+  high += (w - .47) * .9 - smoothstep(.38, .26, w) * .36;
   float fine = lot(floor(px * sharp) + 3.);
   float dusty = soft(px / .9 + 11.);
   float rough = high * .72 + fine * .12 + dusty * .16;

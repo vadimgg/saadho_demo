@@ -49,7 +49,7 @@ def noise(shape, sy, sx=None, wrap=False):
     if not wrap:
         ys = np.linspace(3, h - 5, shape[0])
         xs = np.linspace(3, w - 5, shape[1])
-        a = map_coordinates(a, np.meshgrid(ys, xs, indexing='ij'), order=1)
+        a = map_coordinates(a, np.meshgrid(ys, xs, indexing='ij'), order=3)
     return even(a)
 
 
@@ -93,7 +93,7 @@ def wall(w=1920, h=1240):
     step = np.roll(ledge, (-3, -2), (0, 1)) - np.roll(ledge, (3, 2), (0, 1))
     out = .47 + .050 * form + .075 * np.clip(even(lit), -2.5, 2.5) + .05 * step * np.clip(.6 + .8 * noise(shape, 110), 0, 2)
     # Seams of the rock: thin, broken, never straight, with a light edge below
-    for x0, y0, x1, y1, deep in [(-40, 300, 1180, 560, .9), (1010, 515, 1980, 250, .6), (620, 1260, 1260, 640, .7), (1480, -30, 1700, 420, .5), (200, 900, 760, 1270, .5)]:
+    for x0, y0, x1, y1, deep in [(-40, 300, 1180, 560, .9), (1010, 515, 1980, 250, .6), (1480, -30, 1700, 420, .5)]:
         t = np.linspace(0, 1, 1600)
         jag = np.cumsum(rng.standard_normal(1600))
         jag = gaussian_filter1d(jag - np.linspace(jag[0], jag[-1], 1600), 11)
@@ -106,7 +106,7 @@ def wall(w=1920, h=1240):
         part = np.clip(.55 + .6 * gaussian_filter1d(rng.standard_normal(1600), 60) * 15, 0, 1)
         np.add.at(line, (py[ok].astype(int), px[ok].astype(int)), (deep * part)[ok])
         thin, broad = np.clip(gaussian_filter(line, 1.1) * 4, 0, 1), np.clip(gaussian_filter(line, 5) * 7, 0, 1)
-        out += -.26 * thin - .045 * broad + .05 * np.roll(thin, (3, 2), (0, 1))
+        out += -.20 * thin - .045 * broad + .05 * np.roll(thin, (3, 2), (0, 1))
     rim = smooth(np.minimum(x, w - x) / 330, 0, 1) * smooth(np.minimum(y, h - y) / 200, 0, 1)
     return np.clip(.47 + (out - .47) * rim, 0, 1)
 
@@ -114,9 +114,10 @@ def wall(w=1920, h=1240):
 # ---------- the ash. Everything in widths of the moon: it stands in the box 0..1, 0..1 ----------
 
 HANDS = {
-    # box: what the picture shows, left, top, right, bottom. fingers: from, to, where its middle lies, half its breadth
-    'wide': {'box': [-.2, -.2, 2.65, 1.26], 'fingers': [[.07, 2.19, .165, .112], [-.03, 2.46, .500, .122], [.08, 2.04, .832, .108]], 'arch': .05, 'rise': -.030, 'runs': 1.9},
-    'narrow': {'box': [-.12, -.2, 1.95, 1.26], 'fingers': [[.07, 1.64, .165, .110], [-.03, 1.82, .500, .121], [.08, 1.55, .832, .106]], 'arch': .035, 'rise': -.022, 'runs': 1.0},
+    # box: what the picture shows, left, top, right, bottom. fingers: from, to, where its middle lies, half its breadth.
+    # seas: how much ash the moon's dark places have: less on a phone, where the stone's grain is large for so small a moon
+    'wide': {'box': [-.2, -.2, 2.65, 1.26], 'fingers': [[.085, 2.19, .165, .112], [-.012, 2.46, .500, .122], [.09, 2.04, .832, .108]], 'arch': .05, 'rise': -.030, 'runs': 2.5, 'seas': .33},
+    'narrow': {'box': [-.12, -.2, 1.95, 1.26], 'fingers': [[.085, 1.64, .165, .110], [-.012, 1.82, .500, .121], [.09, 1.55, .832, .106]], 'arch': .035, 'rise': -.022, 'runs': 1.15, 'seas': .21},
 }
 PX = 440
 
@@ -148,7 +149,7 @@ def moon_in_ash(hand):
     turn = np.arctan2(y - .5, x - .5)
     shape = x.shape
     rub = .5 * noise(shape, 7, 60) + .5 * map_coordinates(noise((1100, 1100), 6, 60), [(.5 + (y - .5) * .7 + (x - .5) * .7) * 540 + 200, (.5 + (x - .5) * .7 - (y - .5) * .7) * 540 + 200], order=1, mode='wrap')
-    thick = .33 + .55 * m ** 1.15
+    thick = hand['seas'] + (.88 - hand['seas']) * m ** 1.15
     thick *= 1 + .13 * rub + .10 * noise(shape, 16) + .06 * noise(shape, 5)
     rim = .492 + .0035 * noise(shape, 60) + .0035 * noise(shape, 6)
     there = smooth(rim - inside, -.007, .018)
@@ -161,6 +162,8 @@ def moon_in_ash(hand):
 def drawn(name, hand):
     moon, x, y = moon_in_ash(hand)
     shape = moon.shape
+    # Where there is any to press on: no ash comes from nowhere
+    any = np.clip(gaussian_filter(moon, .022 * PX) / .24, 0, 1)
     x0, y0, x1, y1 = hand['box']
     rest = np.zeros(shape)
     touched = np.zeros(shape)
@@ -180,7 +183,7 @@ def drawn(name, hand):
         left = np.zeros((rows, cols))
         full = smooth(1.06 - np.abs(v), 0, .16)
         # Row after row it lifts: the last of it is a few streaks
-        ends = b - (.10 + .15 * (b - a) * np.clip(.5 + .42 * skin + .25 * noise((rows, 1), 2)[:, 0], 0, 1.5)) * (.6 + .6 * np.abs(v))
+        ends = b - (.10 + .13 * (b - a) * np.clip(.5 + .42 * skin + .25 * noise((rows, 1), 2)[:, 0], 0, 1.5)) * (.6 + .6 * np.abs(v))
         for i, at in enumerate(xs):
             lies = map_coordinates(moon, [(way[i] + v * half - y0) * PX, np.full(rows, (at - x0) * PX)], order=1)
             lies = lies * smooth(at - a, -.01, .05)
@@ -189,12 +192,13 @@ def drawn(name, hand):
             press = smooth(m, 0, .05)
             # Where it is laid on it presses most, and most stays
             laid = (1 - smooth(m, .05, .34)) * smooth(at - a - .10 * v ** 2, -.01, .05)
+            laid = laid * map_coordinates(any, [(way[i] + v * half - y0) * PX, np.full(rows, (at - x0) * PX)], order=1)
             keeps = (.10 + .3 * laid) * lies
             load += (lies - keeps) * full
             grip = np.clip(1 + .22 * skin + .42 * along[:, i], .12, 2.3)
             dry = smooth(m, .42, 1)
-            gives = load * step / hand['runs'] * np.clip(grip - .55 * dry * (1 - smooth(load, 0, .25)) * (1.1 - grip), .03, 3) * 1.9 * press
-            gives *= smooth(ends - at, -.03, .26 * (b - a) / 2.5) ** .8
+            gives = load * step / hand['runs'] * np.clip(grip - .55 * dry * (1 - smooth(load, 0, .25)) * (1.1 - grip), .03, 3) * 1.9 * press * (.62 + 1.15 * m)
+            gives *= smooth(ends - at, -.03, .18 * (b - a) / 2.5) ** .8
             gives = np.minimum(gives, load)
             load -= gives
             load = gaussian_filter1d(load, .55)

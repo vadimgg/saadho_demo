@@ -3,7 +3,7 @@ import { prefersReducedMotion } from '#lib/motion.js';
 import { ALL_OVER, ashPainter } from './ashPainter.js';
 
 /** The moon is seen whole this long before the hand comes, s. */
-const MOON_STAYS = 1.5;
+const MOON_STAYS = 1.6;
 /** Reduced motion: the moon's light goes, and comes again on the lines, s. */
 const LIGHT_GOES = 1.6;
 const LIGHT_COMES = 2.4;

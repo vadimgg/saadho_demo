@@ -66,7 +66,7 @@
 /* As wide as the lines over them, each sentence level with its own in the other tongue */
 @media (min-width: 900px) {
   .ash-wall__words {
-    grid-template: repeat(3, auto) / 1fr 1fr;
+    grid-template: repeat(3, auto) / 1fr minmax(27.5rem, 1fr);
     gap: var(--section-text-gap) clamp(40px, 5vw, 80px);
     max-width: max(calc(var(--ash-moon-w) * 2.48), 50rem);
   }
