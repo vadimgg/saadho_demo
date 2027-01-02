@@ -33,14 +33,15 @@ const sizesOf = ([wide, narrow], size) => {
  *          at its focus, and as dark as the night (--night-painted) where no cloud is. The same object each time
  * range:   a picture to lie before the moon (MoonSky's `range`): `beside` has the mountains of the Path by night; null, none
  * titleSize: 'small': the title a step smaller, where the declaration is larger than it
+ * scene:    a sky of the design's own (an element) in the place of the part's moon and sky
  * children: the declaration as the page sets it, in place of the part's own
  */
-export function DkMoon({ words, layout = 'under', size = 1, place, sky = LAYOUTS[layout].sky, range = LAYOUTS[layout].range, titleSize, children }) {
+export function DkMoon({ words, layout = 'under', size = 1, place, sky = LAYOUTS[layout].sky, range = LAYOUTS[layout].range, titleSize, scene, children }) {
   const { heading, hindi, lead, vow } = words;
   const inSky = useMemo(() => (typeof sky === 'string' ? SKIES[sky] : skyWith(sky)), [sky]);
   const moon = (
     <div className="dk-moon__room">
-      <MoonSky sky={inSky} sizes={sizesOf(LAYOUTS[layout].widths, size)} range={range} />
+      {scene ?? <MoonSky sky={inSky} sizes={sizesOf(LAYOUTS[layout].widths, size)} range={range} />}
     </div>
   );
   return (

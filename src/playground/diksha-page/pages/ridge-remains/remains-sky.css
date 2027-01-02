@@ -1,0 +1,76 @@
+/* The sky over "What is Diksha?" (RemainsSky.jsx). The section says how wide its moon is (--moon-w) and how far down the stage its middle stands (--moon-at); the painting follows */
+.remains-sky {
+  position: absolute;
+  z-index: -1;
+  inset: 0 calc(50% - 50vw);
+  overflow: clip;
+  pointer-events: none;
+}
+
+.remains-sky__frame {
+  position: absolute;
+  top: calc(var(--moon-at) - var(--sky-w) / var(--sky-shape) * var(--moon-y));
+  left: 50%;
+  width: var(--sky-w);
+  aspect-ratio: var(--sky-shape);
+  translate: -50% 0;
+}
+
+.remains-sky__frame > img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  max-width: none;
+  height: 100%;
+}
+
+.remains-sky__frame > .remains-sky__ash {
+  inset: calc(var(--moon-y) * 100%) auto auto 50%;
+  width: calc(var(--moon-w) * var(--ash-w));
+  height: auto;
+  translate: -50% -50%;
+}
+
+.remains-sky__light {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* Out of the first screen's dark, and into the night where the words end */
+.remains-sky::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(var(--bark), color-mix(in srgb, var(--bark) 72%, transparent) 4rem, color-mix(in srgb, var(--bark) 26%, transparent) 9rem, transparent 15rem),
+    linear-gradient(to top, var(--night-painted), color-mix(in srgb, var(--night-painted) 82%, transparent) 5rem, color-mix(in srgb, var(--night-painted) 40%, transparent) 14rem, transparent 26rem);
+}
+
+/* ---------- Until the moon can be drawn one sees only the night: not what is left of it ---------- */
+
+@media (scripting: enabled) {
+  .remains-sky__left,
+  .remains-sky__light {
+    opacity: 0;
+    transition: opacity var(--dur-settle) var(--ease-calm);
+  }
+
+  .remains-sky[data-state='drawn'] .remains-sky__light,
+  .remains-sky:is([data-state='gone'], [data-state='plain']) .remains-sky__left {
+    opacity: 1;
+  }
+}
+
+/* Reduced motion: nothing goes over the moon; its light goes out, and the rest is there */
+@media (prefers-reduced-motion: reduce) {
+  .remains-sky[data-state='gone'] .remains-sky__left {
+    transition: none;
+  }
+
+  .remains-sky[data-state='gone'] .remains-sky__light {
+    opacity: 0;
+    transition: opacity calc(var(--dur-settle) * 3) var(--ease-tone);
+  }
+}
