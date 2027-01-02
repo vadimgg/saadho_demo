@@ -2,7 +2,8 @@ import { closeSync, lstatSync, mkdirSync, openSync, readFileSync, renameSync, st
 import { join } from 'node:path';
 
 /*
-  How anything is written in tasks/, whoever writes: the tasks (files.js) and the looks that are kept in the studies (looks.js).
+  How anything is written in tasks/, whoever writes: the tasks (files.js), the looks that are kept in the studies (looks.js), and the
+  ratings of the designs (ratings.js).
 */
 
 /** Hidden, so it is never taken for a task: a file is written here first, then takes its place in one step. Each server has its own, since

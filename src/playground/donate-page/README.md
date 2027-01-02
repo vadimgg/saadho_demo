@@ -11,6 +11,7 @@ it is deleted once the designs are here.
 2. In `piece.jsx` its name under `names` and a sentence or two under `notes`, in plain words, for the owner. They are written out there
    because the playground reads them before it loads anything. And its key into the one of `groups` it belongs to (one that is in none stands
    under “Whole pages”), and its small picture: `node src/board/stills.js donate-page`.
+   One that was made from another has a line in `changes`, too: what was changed (`part`), `from` which, a short name (`called`) and a few words (`says`).
 3. A page that wants a colour or marks of its own says so beside its component, as a content page does in its front matter:
 
        export const theme = 'dusk';       // unless the address asks for another (?theme=)

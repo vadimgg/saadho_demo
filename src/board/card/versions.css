@@ -39,6 +39,10 @@
   margin-top: 6px;
 }
 
+.versions__rating {
+  color: var(--clay-600);
+}
+
 .versions__note {
   display: -webkit-box;
   color: var(--ink-3);

@@ -1,0 +1,50 @@
+/* What one thinks of a version, in words, over the bar (Comment.jsx) */
+.comment {
+  width: min(26rem, 100vw - 24px);
+  padding: 6px;
+  border-radius: var(--r-md);
+}
+
+.comment__said {
+  display: grid;
+  gap: 10px;
+  max-height: min(16rem, 30dvh);
+  padding: 8px var(--aside) 10px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: var(--line-dark) transparent;
+  list-style: none;
+}
+
+.comment__field {
+  --grows-most: 30dvh;
+  --grows-pad: 8px var(--aside);
+  --grows-ink: var(--on-dark);
+  --grows-quiet: var(--on-dark-2);
+  border-radius: var(--r-sm);
+  background: var(--tool-lit);
+}
+
+.comment__field:focus-within {
+  box-shadow: 0 0 0 1px var(--ochre);
+}
+
+.comment__foot {
+  display: flex;
+  margin-top: 6px;
+}
+
+.comment__foot > :disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.comment__close {
+  margin-inline-start: auto;
+}
+
+.comment__wrong {
+  padding: 4px var(--aside);
+  color: var(--ochre);
+}

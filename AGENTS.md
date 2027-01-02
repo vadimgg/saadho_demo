@@ -234,12 +234,15 @@ the owner says what they think of them.
 - **Each version stands in a window of its own**, as wide as the real one and made small: `vw` and media queries are the page's,
   and a mistake in one shows there and nowhere else.
 - **A whole page is read at full size:** a piece with `wide: 'page'` and `screen: true`, and no `shows`, has “Full page” beside the screens, `?room=full`: it lies over the whole
-  window, and “Designs”, low in the corner as Studies is (or D), shows all its versions at one look: the picked one, the open ideas by the part of the page they are about, and behind one word
-  what is passed over. A press, like the left and right keys, shows a version at the part that is different, and what moves there begins then. “Compare” (or C) goes to the one it was made
-  from, at the same place, and back. What nobody has looked at yet is “New”. Without a `version` in the address the list is open from the start. Esc closes it.
-- **A new idea for a picked page** has its line in `changes`: `'ridge-linga': { part: 'initiation', says: 'The pillar of light becomes a Shivalinga' }` (`pieces.js` has the rest: `parts`, `at`, `from`, `aside`).
-  Without it, it stands under its group, by its name, and opens at its top. Then `node src/board/stills.js <name>` takes its small picture at that part. A link that leads there ends in `&part=own`; without that, at the top.
-  Once one is passed over, its name goes into `aside`; once one is picked, into `picked`.
+  window, and low in the corner, as Studies is, “Designs” (or D) shows all of it in three levels: the designs, each a page of its own, the picked one first; what was changed in one (a section, only the pictures,
+  the whole page); and the variants of that, beside the page as it is. “Earlier designs” and the archive lie under them. A press, like the left and right keys, which stay among the variants of one part, shows a version at
+  the part that is different, and what moves there begins then. “Compare” (or C) goes to the one it was made from, at the same place, and back. What nobody has looked at yet is “new”. Without a `version` in the address
+  the list is open from the start. Esc closes it.
+- **A variant of a design** has its line in `changes`: `'ridge-linga': { part: 'initiation', says: 'The light becomes a Shivalinga' }` (`pieces.js` has the rest: `parts` and their `kind`, `from`, `called`, `at`, `aside`).
+  Without `part` it stands as a design of its own. Then `node src/board/stills.js <name>` takes its small picture at that part. A link that leads there ends in `&part=own`; without that, at the top.
+  Once one is no longer worked on, its name goes into `aside`; once one is picked, into `picked`.
+- **The owner judges there,** at the bar or in the list, and what they press wins over `aside`. Only they do: never set a rating, or write to `tasks/ratings.json`. *Good*: they like it; build on it, but it is no order to put
+  it on the site. *Not*: they don't; make nothing more of it unless they ask. *Archive*: it is out of sight; we no longer propose or polish it. Its files stay where they are.
 - **The address says what is on show** (`src/playground/tools/look.js`), for a link or a screenshot:
   `/playground/button?version=text&state=pressed&on=night`, `?room=phone` (`tablet`, `laptop`, `all`, or a width: `560`),
   `?way=near.pressed&speed=0.1`, stopped in the middle, `&speed=0&at=0.4`; `?tools=0` is the piece alone. Speed reaches CSS and `el.animate()`; what a script draws by the clock, and
@@ -266,7 +269,8 @@ git: the repository is public, and these are notes. How the board is made: `src/
    version on the site (9, “Once one is picked”), `say` so and set it `done`, for the owner has said it.
 
 **Before you begin,** read what the owner said: `node src/board/card-file.js` prints all that has no answer yet (so does
-`make tasks`). Do that before anything else on that task.
+`make tasks`). Do that before anything else on that task. The command also prints what they called good, not good, or put into the archive among a page's designs (9), until you say `heard`:
+do so once you have taken it up, for no other agent is told again. A comment they write beside a design is in the task “Diksha: your comments on the designs”, with `on: piece/version`; answer it with `say <card> "…" --on piece/version`.
 
 **The file** is written by that command or by hand, and is on the page at once. Codex signs `--as Codex`; what the owner said in the chat is `--as You`.
 
