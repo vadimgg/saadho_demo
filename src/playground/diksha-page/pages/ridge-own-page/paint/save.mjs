@@ -11,8 +11,8 @@ const [folder, ...names] = process.argv.slice(2);
 const PICTURES = {
   morning: [[2880, 1440], 54],
   evening: [[2880, 1440], 54],
-  dark: [[2880, 1440], 54],
-  light: [[2880, 1440], 56],
+  dark: [[3840, 2400], 54],
+  light: [[3840, 2400], 56],
   dawn: [[2880, 1440], 56],
   day: [[2880, 1440], 56],
   'day-phone': [[1920, 1200], 56],

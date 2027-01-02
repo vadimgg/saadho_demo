@@ -1,15 +1,17 @@
 /* The light of the initiation (PaintedLight.jsx) */
 .painted-light {
-  --light-w: clamp(760px, 100vw, 1760px);
+  /* The sheet is 2.4 times as wide as it is high, and always reaches both sides of the screen */
+  --light-h: max(clamp(600px, 69.4vw, 1070px), 100vw / 2.4);
   /* How long it takes to come: a slow breath in */
   --light-comes: 2.6s;
   position: relative;
   z-index: -1;
-  width: var(--light-w);
-  aspect-ratio: 2880 / 1800;
-  /* In the middle of the screen, whatever column it is in. Its foot is the night itself: the lamp stands on it */
-  margin-inline: calc(50% - var(--light-w) / 2);
-  margin-block: calc(var(--light-w) * 0.012) calc(var(--light-w) * -0.05);
+  width: 100vw;
+  height: var(--light-h);
+  overflow: clip;
+  margin-inline: calc(50% - 50vw);
+  /* The last words above lie on its upper end, the lamp on its foot: both are the night itself */
+  margin-block: calc(var(--light-h) * -0.165) calc(var(--light-h) * -0.07);
 }
 
 .painted-light > img {
@@ -17,14 +19,7 @@
   inset: 0;
   width: 100%;
   height: 100%;
-  max-width: none;
-}
-
-/* On a screen wider than it, its sides go out in the night */
-@media (min-width: 1760px) {
-  .painted-light > img {
-    mask-image: linear-gradient(90deg, transparent, #000 30%, #000 70%, transparent);
-  }
+  object-fit: cover;
 }
 
 .painted-light__light {

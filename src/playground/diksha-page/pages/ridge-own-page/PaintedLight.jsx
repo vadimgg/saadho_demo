@@ -4,11 +4,12 @@ import { cx } from '#lib/cx.js';
 import { PaintedImage } from '../../given/PaintedImage.jsx';
 import './painted-light.css';
 
-/** How wide it is drawn (painted-light.css) */
-const SIZES = 'clamp(760px, 100vw, 1760px)';
+/** How wide it is drawn: 2.4 times its height (painted-light.css). A phone sees its middle, and is content with the smaller one */
+const SIZES = '(max-width: 759.98px) 800px, max(min(167vw, 2568px), 100vw)';
 
 /**
- * The light of the initiation, in the gap between the two mountains. The night is there first; the light comes up in it once, as one reaches it, and then it is still.
+ * The light of the initiation, behind the mountains. The night is there first; the light comes up in it once, as one reaches it, and then it is still. They stand before its foot, and its upper end is
+ * only a warmth behind the words above: nobody sees where it begins, nor where it ends.
  *
  * dark, light: the same painting without it and with it, one lying on the other, as PaintedImage takes them
  * Decorative. It is the `scene` of DkInitiation's shrine.
