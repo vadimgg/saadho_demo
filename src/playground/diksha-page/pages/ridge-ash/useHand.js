@@ -37,7 +37,7 @@ export function useHand({ canvas, moon, stone, ash, hand, grain, wall }) {
       const on = stone.current.getBoundingClientRect();
       const m = moon.current.getBoundingClientRect();
       if (!from.width) return;
-      // The stone's two pictures, as the page lays them: from the middle of its upper edge (ash-wall.css)
+      // The stone's two pictures, as the page lays them: from the middle of its upper edge (ash-moon.css)
       const width = parseFloat(getComputedStyle(stone.current).backgroundSize);
       const tile = parseFloat(getComputedStyle(stone.current, '::after').backgroundSize);
       painter.fit({

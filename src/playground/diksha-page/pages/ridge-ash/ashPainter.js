@@ -185,13 +185,13 @@ void main() {
   float there = smoothstep(need - .34, need + .34, amount * 1.42 + .02) * smoothstep(0., .12, amount);
   float solid = clamp(max(there * (.46 + .50 * amount), amount * .50), 0., .97);
   // Powder has no shine: it is lighter where it lies thick and where it faces the light
-  float thick = amount < .6 ? amount : .6 + .24 * (1. - exp(-(amount - .6) / .24));
+  float thick = amount < .84 ? amount : .84 + .16 * (1. - exp(-(amount - .84) / .16));
   float body = thick * .62 + there * .24 + (high - .5) * .36 + (dusty - .5) * .16 + (fine - .5) * .10;
   vec2 lean = vec2(dFdx(body), dFdy(body)) * sharp;
   float relief = clamp((lean.y - lean.x) * .36, -.14, .14);
   float bright = .07 + .98 * body + relief + form * .30;
   // Never one flat white: the lightest still has its grain
-  bright = clamp(bright < .7 ? bright : .7 + .3 * (1. - exp(-(bright - .7) / .3)), 0., 1.);
+  bright = clamp(bright < .8 ? bright : .8 + .2 * (1. - exp(-(bright - .8) / .2)), 0., 1.);
   vec3 tone = bright < .5 ? mix(vec3(.30, .305, .305), vec3(.60, .585, .55), bright * 2.) : mix(vec3(.60, .585, .55), vec3(.925, .885, .805), bright * 2. - 1.);
   // The one light that falls on the wall falls on it too
   tone *= .74 + .30 * smoothstep(.08, .24, lit);

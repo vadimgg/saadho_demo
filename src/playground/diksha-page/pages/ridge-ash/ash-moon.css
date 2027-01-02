@@ -55,6 +55,13 @@
   opacity: 0.42;
 }
 
+/* Where the words lie one under the other they come close to the moon: the rock is lightest at it, and gone behind them */
+@media (max-width: 899.98px) {
+  .ash-moon__stone {
+    mask-image: linear-gradient(transparent 100px, #000 400px, #000 500px, transparent 900px);
+  }
+}
+
 /* A smaller moon, a finer stone */
 @media (max-width: 759.98px) {
   .ash-moon__stone {
