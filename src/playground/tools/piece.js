@@ -8,7 +8,7 @@ const FILES = import.meta.glob('../*/piece.jsx');
 export const nameOf = (name) => name[0].toUpperCase() + name.slice(1).replaceAll('-', ' ');
 
 export const ON_SITE = 'On the site';
-const PICKED = 'Picked, on its way to the site';
+export const PICKED = 'Picked, on its way to the site';
 export const IN_STUDY = 'In a study';
 export const NOT_PICKED = 'Not picked';
 const STATUSES = [ON_SITE, PICKED, IN_STUDY, undefined, NOT_PICKED];

@@ -17,6 +17,8 @@ import { GROUNDS } from './grounds.js';
     ?theme=dusk         one of the site's themes
     ?fill=1             the piece alone in the window
     ?page=talk          of a piece that has a part on several pages, the one it is looked at on
+    ?part=own           over the whole window: at the part that is different in this version, not at its top;  path: at a part by its name
+                        (`parts`, pieces.js), or its id on the page
     ?tools=0            the piece alone, without any of the playground: what its frames show, and what a screenshot is made of. Here
                         `version` may be several (ring,bead) or all, `state` and `on` all: they stand beside each other. With no version, all of
                         them, but of what fills a page or needs a screen of its own the one on the site

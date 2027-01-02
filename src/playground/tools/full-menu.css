@@ -2,45 +2,62 @@
 .full-menu {
   display: flex;
   flex-direction: column;
-  width: min(21rem, 100vw - 24px);
-  max-height: min(44rem, 100dvh - var(--step) - 40px);
+  width: min(56rem, 100vw - 24px);
+  max-height: calc(100dvh - var(--step) - 40px);
   border-radius: var(--r-md);
   overflow: hidden;
 }
 
-/* A phone keeps half of the page to look at */
-@media (max-width: 640px) {
-  .full-menu {
-    max-height: 52dvh;
-  }
+/* A few only */
+.full-menu:not(:has(.full-menu__one:nth-of-type(3))) {
+  width: min(30rem, 100vw - 24px);
 }
 
 .full-menu__scrolls {
+  position: relative;
   min-height: 0;
-  padding: 6px;
+  padding: 8px;
   overflow-y: auto;
   overscroll-behavior: contain;
-  scrollbar-gutter: stable;
   scrollbar-width: thin;
   scrollbar-color: var(--line-dark) transparent;
 }
 
+.full-menu__group {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(12rem, 50% - 2px), 1fr));
+  gap: 4px;
+}
+
 .full-menu__title {
-  padding: 10px var(--aside) 4px;
+  grid-column: 1 / -1;
+  padding: 14px 8px 2px;
 }
 
 .full-menu__one {
-  width: 100%;
-  gap: 12px;
-  padding: 5px var(--aside) 5px 5px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  min-width: 0;
+  padding: 7px 7px 9px;
+  border-radius: var(--r-sm);
+  color: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+
+@media (hover: hover) {
+  .tool:not([data-keys]) .full-menu__one:not([aria-current]):hover {
+    background: var(--tool-lit);
+  }
 }
 
 .full-menu__picture {
-  flex: none;
-  width: 64px;
-  aspect-ratio: 64 / 45;
+  width: 100%;
+  aspect-ratio: 8 / 5;
   border-radius: 6px;
-  background: var(--tool-lit);
+  /* Until it has a picture */
+  background: color-mix(in srgb, currentcolor 10%, transparent);
   overflow: hidden;
 }
 
@@ -49,11 +66,19 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
-  /* Without the paper that lies round a whole page in its picture */
-  scale: 1.1;
 }
 
-.full-menu__name {
+.full-menu__about {
+  display: block;
+}
+
+.full-menu__marked {
+  color: var(--ochre);
+}
+
+.full-menu__says {
+  display: block;
+  overflow-wrap: anywhere;
   text-wrap: pretty;
 }
 
@@ -62,22 +87,27 @@
   color: var(--bark);
 }
 
-/* Asked for, and on its way */
-.full-menu__one[data-coming] > .full-menu__name {
-  animation: full-menu-comes calc(2 * var(--dur-release)) var(--ease-tone) infinite alternate;
-}
-
-@keyframes full-menu-comes {
-  to {
-    opacity: 0.45;
-  }
+.full-menu__one[aria-current] :is(.full-menu__about, .full-menu__marked) {
+  color: inherit;
 }
 
 .full-menu__foot {
   display: flex;
   flex: none;
+  flex-wrap: wrap;
   align-items: center;
-  justify-content: space-between;
   padding: 6px;
   border-top: 1px solid var(--line-dark);
+}
+
+.full-menu__keys {
+  margin-inline: auto;
+  padding-inline: var(--aside);
+}
+
+/* No keys */
+@media (pointer: coarse), (max-width: 640px) {
+  .full-menu__keys {
+    display: none;
+  }
 }

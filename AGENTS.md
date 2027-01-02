@@ -234,8 +234,12 @@ the owner says what they think of them.
 - **Each version stands in a window of its own**, as wide as the real one and made small: `vw` and media queries are the page's,
   and a mistake in one shows there and nowhere else.
 - **A whole page is read at full size:** a piece with `wide: 'page'` and `screen: true`, and no `shows`, has “Full page” beside the screens, `?room=full`: it lies over the whole
-  window, and “Designs”, low in the corner as Studies is, lists all its versions with their small pictures (the board's: `node src/board/stills.js <name>`). The arrow keys, too, go from version
-  to version, in the same state, at the same place of the page. Without a `version` in the address the list is open from the start. Where there are many, `groups` says which belong together, and each begins at its top. Esc closes it.
+  window, and “Designs”, low in the corner as Studies is (or D), shows all its versions at one look: the picked one, the open ideas by the part of the page they are about, and behind one word
+  what is passed over. A press, like the left and right keys, shows a version at the part that is different, and what moves there begins then. “Compare” (or C) goes to the one it was made
+  from, at the same place, and back. What nobody has looked at yet is “New”. Without a `version` in the address the list is open from the start. Esc closes it.
+- **A new idea for a picked page** has its line in `changes`: `'ridge-linga': { part: 'initiation', says: 'The pillar of light becomes a Shivalinga' }` (`pieces.js` has the rest: `parts`, `at`, `from`, `aside`).
+  Without it, it stands under its group, by its name, and opens at its top. Then `node src/board/stills.js <name>` takes its small picture at that part. A link that leads there ends in `&part=own`; without that, at the top.
+  Once one is passed over, its name goes into `aside`; once one is picked, into `picked`.
 - **The address says what is on show** (`src/playground/tools/look.js`), for a link or a screenshot:
   `/playground/button?version=text&state=pressed&on=night`, `?room=phone` (`tablet`, `laptop`, `all`, or a width: `560`),
   `?way=near.pressed&speed=0.1`, stopped in the middle, `&speed=0&at=0.4`; `?tools=0` is the piece alone. Speed reaches CSS and `el.animate()`; what a script draws by the clock, and

@@ -47,6 +47,17 @@
   min-width: calc(var(--step) + 6px);
 }
 
+/* A version is asked for, and on its way */
+.full-bar__open[data-coming] {
+  animation: full-bar-comes calc(2 * var(--dur-release)) var(--ease-tone) 200ms infinite alternate;
+}
+
+@keyframes full-bar-comes {
+  to {
+    opacity: 0.45;
+  }
+}
+
 .full-bar__open[aria-expanded='true'] {
   background: var(--tool-lit);
 }
@@ -60,6 +71,33 @@
 
 .full-bar__says > a {
   color: var(--ochre);
+}
+
+.full-bar__about {
+  display: block;
+}
+
+.full-bar__new {
+  color: var(--ochre);
+  white-space: nowrap;
+}
+
+/* A phone has room for the number */
+@media (max-width: 640px) {
+  .full-bar__new-word {
+    display: none;
+  }
+}
+
+.full-bar__to-top,
+.full-bar__to-part {
+  translate: 0 2px;
+  rotate: -45deg;
+}
+
+.full-bar__to-part {
+  translate: 0 -2px;
+  rotate: 135deg;
 }
 
 /* Which one it is: there for a moment, and never in the way */

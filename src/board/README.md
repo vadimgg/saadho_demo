@@ -56,7 +56,8 @@ step, so that Back leaves the card at once. Coming back needs the page itself to
 
 `<Still piece="play-button" version="strings" />` shows `tasks/stills/<piece>/<version>.jpg` of the main copy, or, until there is one, the component
 itself. `node src/board/stills.js` takes those that are missing or older than their component; how is told at its top. Where the first look doesn’t
-tell the alternatives apart, the piece says what does: `tile` (`AGENTS.md`, 9).
+tell the alternatives apart, the piece says what does: `tile` (`AGENTS.md`, 9). A whole page is taken at the part that is
+different in that version (`changes`).
 
 ## The files
 

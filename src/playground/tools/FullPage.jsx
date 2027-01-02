@@ -1,63 +1,56 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { link, withChanges, write } from './address.js';
 import { FullBar } from './FullBar.jsx';
+import { ideasOf, madeFrom, partOf, placesAsked, placesOf, versionsIn } from './ideas.js';
 import { ALL, frameOf, lookOf } from './look.js';
-import { groupsOf, nameOfVersion } from './pieces.js';
+import { nameOfVersion } from './pieces.js';
 import { markSeen } from './seen.js';
 import { frames } from './time.js';
 import { FIRST } from './turns.js';
 import { useAside } from './useAside.js';
 import { useFrame } from './useFrame.js';
+import { goTo, isAt, sameIn, stands, topOf } from './where.js';
 import './full-page.css';
 
 /** So many stay loaded, so that going back to one one has just seen is at once. */
 const KEPT = 3;
-/** A page stands once it has been as tall for so many frames; waited for so many at most. */
-const STILL = 6;
-const AT_MOST = 240;
 const TYPES = 'input, textarea, select, [contenteditable=""], [contenteditable="true"]';
-
-const scrolls = (win) => win.document.documentElement.scrollHeight - win.innerHeight;
-/** How far down a page one is, 0 to 1. */
-const shareOf = (win) => (scrolls(win) > 0 ? win.scrollY / scrolls(win) : 0);
-
-async function stands(win) {
-  let tall = 0;
-  for (let still = 0, all = 0; still < STILL && all < AT_MOST; all++) {
-    await frames(1);
-    const now = win.document.querySelector('.stage__room, .alone__wrong')?.offsetHeight ?? 0;
-    still = now && now === tall ? still + 1 : 0;
-    tall = now;
-  }
-}
 
 /**
  * A piece that is a whole page, over the whole window, as it is read (?room=full, look.js). Low in the corner is the list of its versions
- * (FullBar.jsx): one goes from one to another in the same state and at the same place of the page (to its top where they are in groups,
- * pieces.js). Each is a frame of its own, laid over the one before once it stands. With no version in the address the list is open from the start.
+ * (FullBar.jsx). One goes to a version at the part that is different in it (ideas.js), and what moves there begins as one comes; from one
+ * idea for a part to the next one stays at that part. To compare, one goes to what it was made from and back, at the same place, and both
+ * stay as they are. Each is a frame of its own, laid over the one before once it stands. With no version in the address the list is open from the start.
  */
 export function FullPage({ piece, address }) {
   const params = useMemo(() => new URLSearchParams(address.split('?')[1]), [address]);
   const look = useMemo(() => lookOf(params, piece), [params, piece]);
   const { states = [] } = piece;
-  const versions = useMemo(() => groupsOf(piece).flatMap((group) => group.versions), [piece]);
+  const ideas = useMemo(() => ideasOf(piece), [piece]);
   const isNamed = params.has('version');
-  const version = isNamed ? look.version : versions[0];
+  const version = isNamed ? look.version : versionsIn(ideas.open)[0];
+  const part = params.get('part');
+  // One goes through what is open, or through what is passed over
+  const versions = [ideas.open, ideas.aside].map(versionsIn).find((all) => all.includes(version)) ?? [version];
   const all = states.filter((one) => one !== ALL);
   // Its states are known once the first frame has told them: until then none is its first
   const first = all[0];
   const state = first && !all.includes(look.state) ? first : look.state;
-  const isIt = (sheet) => sheet.version === version && (sheet.state ?? first) === (state ?? first);
+  const isIt = (sheet) => !sheet.isOver && sheet.version === version && (sheet.state ?? first) === (state ?? first);
 
   const [sheets, setSheets] = useState([]);
   const [shown, setShown] = useState({});
   const [leads, setLeads] = useState(null);
   const [isOpen, open] = useState(!isNamed);
+  // How one goes to the version asked for; each press is one. isSame: to compare;  isStill: nothing was pressed
+  const [going, setGoing] = useState({ isStill: true });
+  const gone = useRef(null);
+  const [back, setBack] = useState(null);
   const wins = useRef(new Map());
   const count = useRef(0);
   const bar = useRef(null);
   const wanted = sheets.find(isIt);
-  useEffect(() => markSeen(piece, [version]), [piece, version]);
+  useEffect(() => markSeen(piece, [version])(), [piece, version]);
   useEffect(() => setLeads(null), [address]);
 
   useEffect(() => {
@@ -65,46 +58,78 @@ export function FullPage({ piece, address }) {
     const id = ++count.current;
     setSheets((were) => {
       // Never in another order: a frame that is moved is loaded anew
-      const kept = were.filter(({ id: one }) => wins.current.has(one)).slice(1 - KEPT);
+      const kept = were.filter((one) => wins.current.has(one.id) && !one.isOver).slice(1 - KEPT);
       const now = were.find((one) => one.id === shown.now);
       return [...(now && !kept.includes(now) ? [now] : []), ...kept, { id, version, state }];
     });
   }, [wanted, version, state, shown.now]);
 
-  // The one asked for stands: it is taken to the same place, or its top, and comes
+  // The one asked for stands: it is taken to its place, and comes
   const [standing, setStanding] = useState([]);
   const isStanding = wanted && standing.includes(wanted.id);
   useEffect(() => {
-    if (!isStanding || shown.now === wanted.id) return undefined;
+    if (!isStanding || (shown.now === wanted.id && gone.current === going)) return undefined;
     let isLeft = false;
+    gone.current = going;
     const win = wins.current.get(wanted.id);
     const before = sheets.find(({ id }) => id === shown.now);
-    const top = !piece.groups && before && (before.state ?? first) === (wanted.state ?? first) ? shareOf(wins.current.get(before.id)) * scrolls(win) : 0;
-    win.scrollTo({ top, behavior: 'instant' });
-    frames(2).then(() => {
-      if (!isLeft) setShown((was) => ({ now: wanted.id, before: was.now }));
+    const from = before && wins.current.get(before.id);
+    const places = placesAsked(piece, version, part);
+    const question = partOf(piece, version);
+    const isSameQuestion = () => question && partOf(piece, before.version) === question && isAt(from, places);
+    const isOtherState = () => before.version === version && (before.state ?? first) !== (wanted.state ?? first);
+    const staysThere = from && (going.isSame || isOtherState() || (places.length ? isSameQuestion() : !piece.groups && !going.isStill));
+    goTo(win, staysThere ? sameIn(from, win) : topOf(win, places)).then(() => frames(2)).then(() => {
+      if (!isLeft) setShown((was) => (was.now === wanted.id ? was : { now: wanted.id, before: was.now }));
     });
     return () => {
       isLeft = true;
     };
-  }, [isStanding, wanted?.id, shown.now]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [isStanding, wanted?.id, shown.now, going]); // eslint-disable-line react-hooks/exhaustive-deps
 
   // The keyboard is on the page, unless it is on the bar
   useEffect(() => {
     if (shown.now && !bar.current.contains(document.activeElement)) wins.current.get(shown.now).focus();
   }, [shown.now]);
 
-  const step = (by) => write({ version: versions[(versions.indexOf(version) + by + versions.length) % versions.length] });
-  const close = withChanges(address, { room: null });
+  // To a version, at the part that is different in it
+  const show = (one) => {
+    setBack(null);
+    setGoing({});
+    // What moves at that part is seen from its beginning: a new frame, if it was there before
+    if (placesOf(piece, one).length) setSheets((were) => were.map((sheet) => (sheet.version === one && wins.current.has(sheet.id) ? { ...sheet, isOver: true } : sheet)));
+    // Chosen in the list: one goes on with the page
+    if (isOpen) wins.current.get(shown.now)?.focus();
+    open(false);
+    write({ version: one, part: placesOf(piece, one).length ? 'own' : null });
+  };
+  const step = (by) => show(versions[(versions.indexOf(version) + by + versions.length) % versions.length]);
+
+  // What it is compared with: where one came from to compare; what it was made from; or the last one seen
+  const [last, setLast] = useState(null);
+  const lately = useRef(version);
+  useEffect(() => {
+    if (lately.current !== version) setLast(lately.current);
+    lately.current = version;
+  }, [version]);
+  const other = back ?? madeFrom(piece, version) ?? last;
+  const compare = () => {
+    if (!other) return;
+    setBack(back === null ? version : null);
+    setGoing({ isSame: true });
+    write({ version: other, part: partOf(piece, other) ?? partOf(piece, version) ?? null });
+  };
+  const close = withChanges(address, { room: null, part: null });
   const latest = useRef();
   latest.current = (e) => {
     if (e.defaultPrevented || e.metaKey || e.ctrlKey || e.altKey || e.shiftKey) return;
     if (e.key === 'Escape' && isOpen) return void open(false);
     if (e.key === 'Escape') return void link(close).onClick(e);
-    const by = { ArrowLeft: -1, ArrowRight: 1 }[e.key];
-    if (!by || versions.length < 2 || e.target.closest?.(TYPES)) return;
+    if (versions.length < 2 || e.target.closest?.(TYPES)) return;
+    const does = { ArrowLeft: () => step(-1), ArrowRight: () => step(1), c: compare, d: () => open(!isOpen) }[e.key];
+    if (!does) return;
     e.preventDefault();
-    step(by);
+    does();
   };
   useEffect(() => {
     const press = (e) => latest.current(e);
@@ -137,7 +162,9 @@ export function FullPage({ piece, address }) {
     }
   };
 
-  const isAside = useAside(wins.current.get(shown.now));
+  const win = wins.current.get(shown.now);
+  const { isAside, isAtTop } = useAside(win);
+  const own = part ? placesAsked(piece, version, part) : placesOf(piece, version);
   return (
     <main id="main" className="full-page">
       <h1 className="visually-hidden">{nameOfVersion(piece, version)}</h1>
@@ -153,13 +180,19 @@ export function FullPage({ piece, address }) {
       ))}
       <FullBar
         ref={bar}
-        {...{ piece, versions, version, state, close, isAside, leads, isOpen }}
+        {...{ piece, ideas, version, state, close, isAside, leads, isOpen, other }}
         states={all}
         isComing={shown.now !== wanted?.id}
+        isBack={back !== null}
         onOpen={open}
+        onShow={show}
         onStep={step}
+        onCompare={compare}
+        // Between its top and the part that is different
+        isAtTop={isAtTop}
+        onJump={own.length > 0 && win ? () => win.scrollTo({ top: isAtTop ? topOf(win, own) : 0, behavior: 'instant' }) : null}
         // Over the bar, too, the wheel moves the page
-        onWheel={(e) => wins.current.get(shown.now)?.scrollBy({ top: e.deltaY, behavior: 'instant' })}
+        onWheel={(e) => win?.scrollBy({ top: e.deltaY, behavior: 'instant' })}
       />
     </main>
   );
@@ -168,9 +201,14 @@ export function FullPage({ piece, address }) {
 /** One version in one state, in its frame. is: 'shown', 'before': under the one that comes */
 function Sheet({ sheet, address, is, title, onStand, onLeave, onHear }) {
   const box = useRef(null);
-  const { ref, src, isReady } = useFrame({ box, address, rank: FIRST, onHear: (what, detail) => onHear(sheet, what, detail) });
+  const [isAtRest, setAtRest] = useState(false);
+  const hear = (what, detail) => {
+    if (what === 'rests') setAtRest(true);
+    onHear(sheet, what, detail);
+  };
+  const { ref, src, isReady } = useFrame({ box, address, rank: FIRST, onHear: hear });
   useEffect(() => {
-    if (!isReady) return undefined;
+    if (!isReady || !isAtRest) return undefined;
     let isLeft = false;
     const win = ref.current.contentWindow;
     stands(win).then(() => isLeft || onStand(sheet.id, win));
@@ -178,7 +216,7 @@ function Sheet({ sheet, address, is, title, onStand, onLeave, onHear }) {
       isLeft = true;
       onLeave(sheet.id);
     };
-  }, [isReady, ref, sheet.id, onStand, onLeave]);
+  }, [isReady, isAtRest, ref, sheet.id, onStand, onLeave]);
   return (
     <div className="full-page__sheet" ref={box} data-is={is} inert={is !== 'shown'}>
       <iframe className="full-page__frame" ref={ref} src={src ?? undefined} title={title} />

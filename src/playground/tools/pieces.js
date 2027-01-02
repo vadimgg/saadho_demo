@@ -16,6 +16,20 @@ import { PAGES } from './places.js';
       groups,     of a whole page with many versions, which belong together, in the order one goes through them at full size:
                   { 'Only a first screen': ['food', 'gift'], 'Whole pages': [] }. Those that no group names are in the last.
                   Versions in groups are unlike one another, so each is seen from its top; others at the same place of the page
+
+                  The next three are for the menu of a whole page (FullMenu.jsx), each left out where there is nothing to say:
+      changes,    of a version in which something was tried: { crown: { part: 'path', says: 'A thin moon over the steps' } }
+                  part: which of `parts` it is about; it stands among the open ideas for it, whatever its group
+                  says: what is different, in a few plain words; else its name stands there
+                  at:   a selector: where it is seen best, '.crown-dawn', if that isn't the place of its part. A press leads there, and
+                        its small picture is taken there; of one without a part, too
+                  from: the version it was made from, if that isn't the picked one: what it is compared with
+                  after: how many seconds after one has come there its small picture is taken, if not 6
+      parts,      the parts of the page that ideas are about, in the page's order: { path: 'The Path', hills: { name: 'The hills',
+                  at: ['.evening', '#path'] } }. Without `at` it is the element with that id; several: the first is where one is led, and
+                  from one idea to the next one stays at whichever one is at. { name } alone: all of the page, seen from its top
+      aside,      what is passed over, out of the way: names of versions, and of groups with all that is in them, ['lamp', 'Earlier designs']
+
       about,      what it is for, in one sentence, where the part's own isn't enough
       notes,      what is different in each version, and what to watch, in a sentence or two of plain words: { aside: 'The film …' }; of one
                   that has no versions the sentence alone. True to what is seen: look at it first
@@ -83,7 +97,7 @@ function toldOf(name) {
     // title: what they said before they had a part
     tab: said('tab') ?? said('title') ?? nameOf(name),
     names,
-    ...Object.fromEntries(['groups', 'about', 'notes', 'plays', 'uses', 'picked', 'shows', 'on', 'wide', 'screen', 'tile'].map((field) => [field, said(field)])),
+    ...Object.fromEntries(['groups', 'parts', 'changes', 'aside', 'about', 'notes', 'plays', 'uses', 'picked', 'shows', 'on', 'wide', 'screen', 'tile'].map((field) => [field, said(field)])),
   };
   const versions = Object.keys(written(name, 'versions', scope) ?? {});
   return { ...told, versions: inOrder(told, versions.length ? versions : Object.keys(names)) };

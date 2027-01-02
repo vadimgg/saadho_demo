@@ -13,6 +13,9 @@
 
   How a thing stands in its picture (`framing`): the whole of it, as large as the picture holds; a small thing nearer. Only where the whole would
   be a thin strip (a very tall thing, a very wide one) it is taken from nearer, as one begins to read it: its top, its left.
+
+  A whole page (`isWholePage`, playground/tools/look.js) is taken as it fills a window: at the part that is different in this version, some
+  seconds after one has come there (`changes`, playground/tools/pieces.js), or from its top.
 */
 import { spawn } from 'node:child_process';
 import { existsSync, mkdirSync, readdirSync, renameSync, rmdirSync, statSync, unlinkSync, writeFileSync } from 'node:fs';
@@ -30,6 +33,8 @@ const WINDOW = { width: 1280, height: 800 };
 const SIZE = { width: 480, height: 300 };
 const SHARPNESS = 2;
 const QUALITY = 74;
+/** What moves at the part of a whole page one comes to has so long to get going, s. */
+const AFTER = 6;
 /** At most this many at once. */
 const AT_ONCE = 4;
 /** How long a version has to come up, ms; and how long a server, which compiles the first time. */
@@ -109,8 +114,12 @@ async function serverFor(at) {
 
 /** Every version of every component, as the board counts them (cards.js): one that hasn't said its versions has one, called `own`. */
 const versionsAsked = async () => {
-  const { PIECES } = await import('/src/playground/tools/pieces.js');
-  return Object.values(PIECES).map(({ name, versions }) => ({ piece: name, versions: versions.length ? versions : ['own'] }));
+  const [{ PIECES }, { isWholePage }, { placesOf }] = await Promise.all(['pieces', 'look', 'ideas'].map((name) => import(`/src/playground/tools/${name}.js`)));
+  return Object.values(PIECES).map((piece) => {
+    const { name, versions, changes } = piece;
+    const pages = isWholePage(piece) && Object.fromEntries(versions.map((version) => [version, { places: placesOf(piece, version), after: changes?.[version]?.after }]));
+    return { piece: name, versions: versions.length ? versions : ['own'], pages };
+  });
 };
 
 /** What a frame says is wrong with its piece, or nothing. */
@@ -168,15 +177,15 @@ function newestIn(folder) {
 
 const pictureOf = (stills, piece, version) => join(stills, piece, `${version}.jpg`);
 
-/** Those a run is for: [{ piece, version }]. */
+/** Those a run is for: [{ piece, version, page: of a whole page, where it is taken }]. */
 function chosen({ names, all }, pieces, stills, notes) {
   const unknown = names.filter((name) => !pieces.some(({ piece }) => piece === name));
   unknown.forEach((name) => notes.push(`There is no component called “${name}”, so nothing was photographed for it.`));
   const own = names.length ? pieces.filter(({ piece }) => names.includes(piece)) : pieces;
-  return own.flatMap(({ piece, versions }) => {
+  return own.flatMap(({ piece, versions, pages }) => {
     const dates = versions.map((version) => existsSync(pictureOf(stills, piece, version)) && statSync(pictureOf(stills, piece, version)).mtimeMs);
     const isOld = all || names.length || dates.includes(false) || newestIn(join(ROOT, 'src/playground', piece)) > Math.min(...dates);
-    return isOld ? versions.map((version) => ({ piece, version })) : [];
+    return isOld ? versions.map((version) => ({ piece, version, page: pages?.[version] })) : [];
   });
 }
 
@@ -216,9 +225,30 @@ function sweep(stills) {
 
 // ---------- The photographs ----------
 
-/** One version. Throws, in a sentence, what is the matter. */
-async function photograph(page, address, { piece, version }, stills) {
-  if (version.includes('/')) throw new Error('its name has a slash in it, which a file can’t have');
+/** A whole page at the part that is different in it: { places, after }, as `versionsAsked` tells. */
+async function photographPage(page, address, { piece, version, page: { places, after = places.length ? AFTER : 1 } }) {
+  await page.goto(`${address}/playground/${encodeURIComponent(piece)}?${new URLSearchParams({ tools: 0, version })}`, { waitUntil: 'commit' });
+  try {
+    await page.waitForSelector('.stage__room > *, .alone__wrong', { timeout: COMES_UP });
+  } catch {
+    throw new Error(`it didn’t come up in ${COMES_UP / 1000} seconds`);
+  }
+  await page.evaluate(async (at) => {
+    const [{ goTo, stands, topOf }, { settleAll }] = await Promise.all(['where', 'time'].map((name) => import(`/src/playground/tools/${name}.js`)));
+    await document.fonts.ready;
+    await settleAll();
+    await stands(window);
+    await goTo(window, topOf(window, at));
+  }, places);
+  await page.waitForTimeout(after * 1000);
+  const wrong = await page.evaluate(wrongIn);
+  if (wrong) throw new Error(`it can’t be shown: ${wrong}`);
+  // The window as it is, made small: as many pixels as the other pictures have
+  return page.screenshot({ type: 'jpeg', quality: QUALITY });
+}
+
+/** One thing, large in its picture. Throws, in a sentence, what is the matter. */
+async function photographThing(page, address, { piece, version }) {
   await page.goto(`${address}/board/still/${encodeURIComponent(piece)}/${encodeURIComponent(version)}`, { waitUntil: 'commit' });
   try {
     await page.waitForSelector('.close-up__frame[data-ready]', { timeout: COMES_UP });
@@ -240,7 +270,14 @@ async function photograph(page, address, { piece, version }, stills) {
 
   await page.evaluate(framing, FRAMING);
   await page.evaluate(() => new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done))));
-  const bytes = await page.locator('.still').screenshot({ type: 'jpeg', quality: QUALITY });
+  return page.locator('.still').screenshot({ type: 'jpeg', quality: QUALITY });
+}
+
+/** One version, and its picture in its place. */
+async function photograph(pages, address, one, stills) {
+  const { piece, version } = one;
+  if (version.includes('/')) throw new Error('its name has a slash in it, which a file can’t have');
+  const bytes = await (one.page ? photographPage(pages.whole, address, one) : photographThing(pages.thing, address, one));
 
   const file = pictureOf(stills, piece, version);
   mkdirSync(dirname(file), { recursive: true });
@@ -259,6 +296,7 @@ async function run() {
   const began = Date.now();
   try {
     const context = await browser.newContext({ viewport: WINDOW, deviceScaleFactor: SHARPNESS });
+    const wide = await browser.newContext({ viewport: WINDOW, deviceScaleFactor: (SIZE.width * SHARPNESS) / WINDOW.width });
     const first = await context.newPage();
     // A server that has just started may load the page again once it has found what it needs
     let pieces;
@@ -282,13 +320,13 @@ async function run() {
     let made = 0;
     await Promise.all(
       Array.from({ length: Math.min(AT_ONCE, queue.length) }, async () => {
-        const page = await context.newPage();
+        const pages = { thing: await context.newPage(), whole: await wide.newPage() };
         while (queue.length) {
           const one = queue.shift();
           // Once more: a server that has just compiled it can be slow the first time
           for (const isLast of [false, true]) {
             try {
-              const size = await photograph(page, server.address, one, stills);
+              const size = await photograph(pages, server.address, one, stills);
               bytes += size;
               made++;
               break;
@@ -297,7 +335,7 @@ async function run() {
             }
           }
         }
-        await page.close();
+        await Promise.all(Object.values(pages).map((page) => page.close()));
       }),
     );
 
