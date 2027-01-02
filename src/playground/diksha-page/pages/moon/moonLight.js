@@ -112,13 +112,13 @@ void main() {
   gl_FragColor = all;
 }`;
 
-const pictured = (url) => {
+export const pictured = (url) => {
   const image = new Image();
   image.src = url;
   return image.decode().then(() => image);
 };
 
-function shader(gl, kind, source) {
+export function shader(gl, kind, source) {
   const made = gl.createShader(kind);
   gl.shaderSource(made, source);
   gl.compileShader(made);
@@ -186,9 +186,9 @@ export async function moonLight(canvas, { face, clouds, night }) {
 }
 
 /** A picture on a square whose sides are a power of two: the first WebGL makes smaller ones only of those, and without them a small moon would glitter. */
-function squared(picture) {
+export function squared(picture, side = 1024) {
   const sheet = document.createElement('canvas');
-  sheet.width = sheet.height = 1024;
-  sheet.getContext('2d').drawImage(picture, 0, 0, 1024, 1024);
+  sheet.width = sheet.height = side;
+  sheet.getContext('2d').drawImage(picture, 0, 0, side, side);
   return sheet;
 }

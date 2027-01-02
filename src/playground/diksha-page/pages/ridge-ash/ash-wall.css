@@ -1,0 +1,80 @@
+/* "What is Diksha?" on the stone (AshWall.jsx) */
+.ash-wall {
+  /* On a phone the lines are as wide as the words, and 1.88 moons long (hand.json) */
+  --ash-moon-w: min(calc((100vw - 2 * var(--gutter)) / 1.88), 250px);
+  isolation: isolate;
+  overflow: clip;
+  /* The mist after it lies over its last pixel: on a screen that counts in halves a light hairline stood between them */
+  margin-bottom: -1px;
+  background: linear-gradient(var(--bark), var(--night-painted) 90%);
+}
+
+/* The first screen's foot is this same night: no hairline between them, and as little room as under the other first screens */
+:where(.page-part):has(.hero) + :where(.page-part) .ash-wall {
+  padding-top: max(var(--seam-room), var(--tabbar-room-top, 0px));
+  box-shadow: 0 -1px 0 var(--bark);
+}
+
+.ash-wall__asks {
+  font-family: var(--font-devanagari);
+  font-size: var(--type-highlight-size);
+  letter-spacing: 0;
+  font-weight: var(--type-hindi-weight);
+}
+
+.ash-wall .ash-moon {
+  margin-top: calc(var(--section-head-gap) * 0.75);
+}
+
+.ash-wall__words {
+  display: grid;
+  gap: max(44px, var(--section-head-gap));
+  /* What falls comes to rest over them (ashPainter.js, LEDGE) */
+  margin: calc(var(--ash-moon-w) * 0.25 + 12px) auto 0;
+}
+
+.ash-wall__tongue {
+  display: grid;
+  align-content: start;
+  gap: var(--section-text-gap);
+}
+
+.ash-wall__words p {
+  margin: 0;
+  text-wrap: balance;
+}
+
+/* Hindi in a role of the serif: its own letters, and room for what stands over them */
+.ash-wall__hindi {
+  font-family: var(--font-devanagari);
+  line-height: var(--type-hindi-line-lh);
+}
+
+.ash-wall__hindi--said {
+  color: var(--section-accent);
+}
+
+.ash-wall__lead {
+  color: var(--section-ink-2);
+}
+
+@media (min-width: 760px) {
+  .ash-wall {
+    /* The lines are 2.5 moons long; moon and vow are to be on one laptop screen */
+    --ash-moon-w: min(calc((100vw - 2 * var(--gutter)) / 2.52), max(320px, 42svh), 440px);
+  }
+}
+
+/* As wide as the lines over them, each sentence level with its own in the other tongue */
+@media (min-width: 900px) {
+  .ash-wall__words {
+    grid-template: repeat(3, auto) / 1fr minmax(27.5rem, 1fr);
+    gap: var(--section-text-gap) clamp(40px, 5vw, 80px);
+    max-width: max(calc(var(--ash-moon-w) * 2.52), 50rem);
+  }
+
+  .ash-wall__tongue {
+    grid-row: 1 / -1;
+    grid-template-rows: subgrid;
+  }
+}
