@@ -40,10 +40,11 @@ export function useGoing({ room, stage, canvas, painting }, pictures) {
     }
     /** How much of it the reader has come to, 0 to 1. */
     function due() {
-      const { top, bottom } = room.current.getBoundingClientRect();
-      const stay = bottom - top - stage.current.offsetHeight;
-      if (stay < 1) return top > 0 ? 0 : 1;
-      return clamp((-top / stay - BEGINS) / (DUE - BEGINS));
+      const all = room.current.getBoundingClientRect();
+      const stands = stage.current.getBoundingClientRect();
+      const stay = all.height - stands.height;
+      // How far what stands still has gone down its room, whatever it stands at
+      return stay < 1 ? Number(all.top < 0) : clamp(((stands.top - all.top) / stay - BEGINS) / (DUE - BEGINS));
     }
     function step(now) {
       const dt = last ? Math.min(0.05, (now - last) / 1000) : 0.016;

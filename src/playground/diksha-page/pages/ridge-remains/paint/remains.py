@@ -80,8 +80,8 @@ tone = np.where(tone > 0.24, 0.24 + 0.45 * (tone - 0.24), tone)
 steps = np.array([0, 0.05, 0.11, 0.2, 0.36])
 colours = np.array([[3, 8, 13], [10, 18, 26], [25, 35, 43], [55, 66, 73], [104, 112, 114]]) / 255
 night = np.dstack([np.interp(tone, steps, colours[:, c]) for c in range(3)])
-# The page's night is a breath greener than the painting's blue
-lit = lit * np.array([1.0, 1.0, 0.95]) + np.array([0.012, 0.014, 0.008])
+# Its darkest is no darker than the page's night beside it
+lit = 0.010 + lit * np.array([1.02, 0.99, 0.985])
 
 # ---------- What lies before the moon: under these crests (found by eye, and then by the edge itself) ----------
 CREST = np.array([(0, 240), (40, 290), (75, 308), (120, 305), (160, 325), (210, 320), (260, 300), (330, 302), (380, 320), (410, 345), (440, 372), (480, 374), (520, 368), (560, 380), (610, 362),
@@ -96,10 +96,10 @@ for x in range(620, 1100):
     crest[x] = near_[np.argmax(steep[near_, x] - 0.0012 * np.abs(near_ - y))]
 crest = soft1(crest, 1.1)
 # In the middle the clouds are only mist: the moon goes down into it slowly
-vague = 1.3 + 15 * smooth(np.abs(xs1 - 808), 62, 20)
-rough = soft(rng.normal(size=(941, 1672)), 3)
+vague = 1.3 + 21 * smooth(np.abs(xs1 - 812), 78, 24)
+rough = soft(rng.normal(size=(941, 1672)), (4, 9))
 rough = rough / rough.std()
-near = smooth((ys - crest) / vague + rough * 0.25 + 0.15, -1, 1.1)
+near = smooth((ys - crest) / vague + rough * 0.16 + 0.15, -1, 1.1)
 near = near * (0.80 + 0.20 * smooth(ys - crest, 0, 26))
 near = np.vstack([np.zeros((UP, W)), near]).astype('float32')
 
@@ -116,8 +116,8 @@ while len(placed) < 46:
     if abs(x - mx) < 190 and y < my:      # the heading stands there
         continue
     placed.append((x, y))
-    size = rng.choice([0.9, 1.15, 1.5, 2.0], p=[0.42, 0.32, 0.18, 0.08])
-    strength = rng.uniform(0.35, 0.75) * (0.7 + 0.22 * size)
+    size = rng.choice([1.2, 1.5, 1.9, 2.5], p=[0.42, 0.32, 0.18, 0.08])
+    strength = rng.uniform(0.5, 0.95) * (0.7 + 0.22 * size)
     warm = rng.uniform(0, 1)
     x2, y2 = x * 2, y * 2
     b = int(12 * size)
@@ -167,7 +167,7 @@ def stroke(cy, a, b, half, bow, lean):
     grain = 0.62 * noise(AH, AW, 0.95, 1.05) + 0.50 * noise(AH, AW, 2.1, 2.6) + 0.42 * noise(AH, AW, 5, 8)
     bed = 1.10 * press * across + (0.13 * streak + 0.10 * patch) * np.minimum(1, 1.7 * press * across + 0.05)
     # Powder: where little lies it is grains, where much lies one sees only that it isn't even
-    return np.clip(smooth(bed + 0.15 * grain * np.clip(1.5 - bed, 0.45, 1.3), 0.08, 1.30), 0, 1) * smooth(across * press, 0.008, 0.06)
+    return np.clip(smooth(bed + 0.17 * grain * np.clip(1.5 - bed, 0.60, 1.3), 0.08, 1.30), 0, 1) * smooth(across * press, 0.008, 0.06)
 
 
 #                middle, y    from   to   half its height   its bow   how it leans
@@ -180,11 +180,11 @@ for place in [(266, 0.105, 0.905, 37, 30, -5), (424, 0.040, 0.968, 41, 35, 1), (
     dust = np.maximum(dust, 0.60 * soft(laid, (15, 30)) + 0.40 * np.roll(soft(laid, (32, 46)), 28, 0))
 specks = np.clip(soft((rng.random((AH, AW)) < 0.010 * (dust / dust.max()) ** 0.8).astype(float), 0.9) * 3.2, 0, 1) * np.clip(0.5 + 0.3 * noise(AH, AW, 3, 3), 0, 1)
 cloudy = np.clip(0.80 + 0.30 * noise(AH, AW, 16, 34) + 0.16 * noise(AH, AW, 1, 1.2), 0, 2)
-amount = 1 - (1 - 0.88 * ash) * (1 - np.clip(0.36 * dust * cloudy, 0, 1)) * (1 - 0.55 * specks)
+amount = 1 - (1 - 0.86 * ash) * (1 - np.clip(0.36 * dust * cloudy, 0, 1)) * (1 - 0.55 * specks)
 # Nothing reaches the picture's edge
 amount *= smooth(ax, 0, 60) * smooth(ax, AW, AW - 60) * smooth(ay, 0, 50) * smooth(ay, AH, AH - 50)
 relief = np.clip(0.16 + 0.70 * ash + 0.045 * noise(AH, AW, 0.8, 1.1) + 0.05 * noise(AH, AW, 1.8, 40) + 0.05 * noise(AH, AW, 9, 60), 0, 1)
-strokes = np.dstack([np.interp(relief, [0, 0.5, 1], [p, q, r]) for p, q, r in ((0.52, 0.72, 0.915), (0.50, 0.685, 0.875), (0.475, 0.635, 0.81))] + [amount])
+strokes = np.dstack([np.interp(relief, [0, 0.5, 1], [p, q, r]) for p, q, r in ((0.50, 0.70, 0.890), (0.475, 0.655, 0.835), (0.44, 0.58, 0.728))] + [amount])
 
 parser = argparse.ArgumentParser()
 parser.add_argument('--look')
@@ -230,5 +230,5 @@ else:
     save('lit', lit, 72)
     save('night', night, 74)
     save('near', cv2.resize(near, (W // 2, H // 2), interpolation=cv2.INTER_AREA), 80, 'webp')
-    save('stars', stars, 60, 'webp', alpha_quality=90)
-    save('ash', strokes, 86, 'webp', alpha_quality=90, exact=True)
+    save('stars', stars, 60, 'webp', alpha_quality=100)
+    save('ash', strokes, 84, 'webp', alpha_quality=100, exact=True)

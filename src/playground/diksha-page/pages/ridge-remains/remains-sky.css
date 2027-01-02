@@ -44,7 +44,7 @@
   position: absolute;
   inset: 0;
   background:
-    linear-gradient(var(--bark), color-mix(in srgb, var(--bark) 72%, transparent) 5rem, color-mix(in srgb, var(--bark) 26%, transparent) 11rem, transparent 18rem),
+    linear-gradient(var(--bark), color-mix(in srgb, var(--bark) 72%, transparent) 4rem, color-mix(in srgb, var(--bark) 26%, transparent) 9rem, transparent 15rem),
     linear-gradient(to top, var(--night-painted), color-mix(in srgb, var(--night-painted) 82%, transparent) 5rem, color-mix(in srgb, var(--night-painted) 40%, transparent) 14rem, transparent 26rem);
 }
 

@@ -74,22 +74,27 @@ void main() {
   vec2 heart = SUN * 0.42 * (1.0 - full);
   float off = max(0.0, length(p - heart) - (1.0 - 0.42 * (1.0 - full)));
   float glow = shines * side * (0.40 * exp(-off * 7.5) + 0.12 * exp(-off * 2.0));
-  vec3 behind = clouds + GOLD * glow;
-  vec3 before = clouds + GOLD * glow * 0.34;
+  vec3 behind = 1.0 - (1.0 - clouds) * (1.0 - GOLD * glow);
+  vec3 before = 1.0 - (1.0 - clouds) * (1.0 - GOLD * glow * 0.34);
 
   // ---- The moon
   float lights = clamp(gold + glow, 0.0, 1.0);        // how much light there is at this place: the ash is seen where there is little
   vec3 scene = behind;
+  // Both are read everywhere, also where they aren't: at the edge of a branch the picture's smallest self would show as a line
+  vec4 paint = texture2D(faceAt, p * DISC + 0.5);
+  vec2 on = p / (ASH * 2.0) + 0.5;
+  vec4 ash = texture2D(ashAt, on);                    // premultiplied
   if (d < 1.06) {
-    vec4 paint = texture2D(faceAt, p * DISC + 0.5);
     float z = sqrt(max(0.0, 1.0 - d * d));
     float grey = 1.0 - dot(paint.rgb, vec3(0.3, 0.5, 0.2));
-    float rough = (tooth(p * 74.0) - 0.5) * 0.04 + (tooth(p * 19.0 + 7.0) - 0.5) * 0.06 - grey * 0.12;
+    float rough = (tooth(p * 74.0) - 0.5) * 0.04 + (tooth(p * 19.0 + 7.0) - 0.5) * 0.06 - grey * 0.07;
     float high = dot(vec3(p, z), vec3(SUN * sin(a), cos(a)));
-    float day = smoothstep(-0.08, 0.50, mix(high + rough, 1.0, round_ * round_ * round_));
+    float day = smoothstep(-0.08, 0.62, mix(high + rough, 1.0, round_ * round_ * round_));
     day *= mix(0.82 + 0.18 * smoothstep(0.0, 0.9, high), 1.0, round_);
-    vec3 warm = mix(paint.rgb * vec3(1.07, 0.995, 0.85), vec3(1.0, 0.94, 0.78), 0.16);
-    warm *= 1.0 - 0.10 * d * d * d;
+    // Its seas are warm earth, its bright land is cream, as the painter's gold about it asks
+    float land = 1.0 - grey;
+    vec3 warm = mix(mix(vec3(0.44, 0.35, 0.28), vec3(0.79, 0.69, 0.55), smoothstep(0.15, 0.68, land)), vec3(1.0, 0.95, 0.83), clamp((land - 0.56) / 0.50, 0.0, 1.0));
+    warm *= mix(vec3(1.0), vec3(0.98, 0.90, 0.76), 0.8 * d * d * d) * (1.0 + 0.05 * round_);
     vec3 shown = warm * mix(UMBER, vec3(1.0), smoothstep(0.0, 0.62, day)) * day;
     // Unlit it is the night, and a trace of its face in the earth's light
     vec3 earth = EARTH * (0.035 + 0.075 * paint.g * paint.g) * (0.7 + 0.3 * z);
@@ -102,10 +107,8 @@ void main() {
   lights = mix(lights, lights * 0.8, near);
 
   // ---- The ash
-  vec2 on = p / (ASH * 2.0) + 0.5;
   if (on.x > 0.0 && on.x < 1.0 && on.y > 0.0 && on.y < 1.0) {
-    vec4 ash = texture2D(ashAt, on);                  // premultiplied
-    float seen = mix(1.0, 0.13, smoothstep(0.02, 0.62, lights));
+    float seen = mix(1.0, mix(0.30, 0.12, round_), smoothstep(0.02, 0.62, lights));
     vec3 colour = ash.rgb * mix(vec3(1.0), vec3(1.08, 1.0, 0.86), smoothstep(0.0, 0.5, shines));
     scene = scene * (1.0 - ash.a * seen) + colour * seen;
   }

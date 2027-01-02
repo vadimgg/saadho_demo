@@ -3,9 +3,12 @@
   /* The painting reaches from edge to edge; the moon is 19.14% of it */
   --sky-w: max(100vw, 1400px);
   --moon-w: calc(var(--sky-w) * 0.1914);
-  --top: max(var(--seam-room), var(--tabbar-room-top, 0px));
-  /* The heading is as high as its two lines and its stroke, whatever its size */
-  --moon-at: calc(var(--top) + 7.6rem + var(--moon-w) / 2);
+  --top: max(3.5rem, var(--tabbar-room-top, 0px));
+  /* The heading, its two lines and its stroke: the moon hangs under it */
+  --head: 7.5rem;
+  --head-gap: 1.9rem;
+  --moon-at: calc(var(--top) + var(--head) + var(--head-gap) + var(--moon-w) / 2);
+  --words-gap: calc(var(--section-head-gap) * 0.95);
   padding-block: 0;
   isolation: isolate;
   overflow: clip;
@@ -23,7 +26,7 @@
 
   .remains-what__stage {
     position: sticky;
-    top: 0;
+    top: var(--stands-at, 0);
   }
 }
 
@@ -33,7 +36,7 @@
 }
 
 .remains-what__head {
-  height: 7.6rem;
+  height: var(--head);
   margin: 0 auto;
 }
 
@@ -50,7 +53,7 @@
   display: grid;
   gap: max(52px, var(--section-head-gap));
   max-width: 46rem;
-  margin: calc(var(--moon-w) + var(--section-head-gap) * 1.2) auto 0;
+  margin: calc(var(--moon-w) + var(--head-gap) + var(--words-gap)) auto 0;
   padding-bottom: var(--section-y-half);
   text-align: center;
 }
@@ -82,7 +85,7 @@
 @media (min-width: 900px) {
   /* Each sentence level with its own in the other tongue */
   .remains-what__words {
-    grid-template: repeat(3, auto) / 24rem 28rem;
+    grid-template: repeat(3, auto) / minmax(0, 22rem) minmax(0, 35rem);
     justify-content: center;
     gap: var(--section-text-gap) clamp(48px, 7vw, 104px);
     max-width: none;
@@ -92,5 +95,15 @@
   .remains-what__tongue {
     grid-row: 1 / -1;
     grid-template-rows: subgrid;
+  }
+}
+
+/* A low window: closer together, and the room over the heading goes off the top as it comes to stand */
+@media (min-width: 900px) and (max-height: 760px) {
+  .remains-what {
+    --sky-w: max(100vw, 1180px);
+    --head-gap: 0.4rem;
+    --words-gap: 0.5rem;
+    --stands-at: -3.25rem;
   }
 }
