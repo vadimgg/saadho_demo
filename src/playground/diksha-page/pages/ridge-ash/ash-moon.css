@@ -1,0 +1,59 @@
+/* The stone and the ash on it (AshMoon.jsx). The section gives --ash-moon-w, how wide the moon is; everything of the ash is counted in that */
+.ash-moon {
+  position: relative;
+  z-index: -1;
+  height: var(--ash-moon-w);
+}
+
+/* The place of the ash is as wide as the longest line, in the middle of the page, and the moon in the middle of that */
+.ash-moon__place {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: calc(var(--ash-moon-w) * var(--ash-long));
+  height: 100%;
+  translate: -50% 0;
+}
+
+.ash-moon__moon {
+  position: absolute;
+  top: 0;
+  left: calc(var(--ash-moon-w) * -1 * var(--ash-from));
+  width: var(--ash-moon-w);
+  height: var(--ash-moon-w);
+}
+
+.ash-moon__ash {
+  position: absolute;
+  top: calc(var(--ash-moon-w) * var(--ash-top));
+  left: calc(var(--ash-moon-w) * (var(--ash-left) - var(--ash-from)));
+  width: calc(var(--ash-moon-w) * var(--ash-wide));
+  max-width: none;
+  height: calc(var(--ash-moon-w) * var(--ash-high));
+}
+
+/* The rock. It begins at the middle of its upper edge: useHand counts on that, for the ash to hold on this very stone. The place the moon is rubbed on lies 420/1920 of its width down */
+.ash-moon__stone {
+  --wall-w: max(1920px, 100vw);
+  position: absolute;
+  top: calc(50% - var(--wall-w) * 420 / 1920);
+  left: 50%;
+  width: 100vw;
+  height: calc(var(--wall-w) * 1240 / 1920);
+  translate: -50% 0;
+  background: var(--ash-wall) 50% 0 / var(--wall-w) auto no-repeat;
+  mask-image: linear-gradient(transparent, #000 24%, #000 62%, transparent);
+}
+
+/* A smaller moon, a smaller stone: as much of its light is seen, and it is as dark behind the words (paint/still.mjs knows the phone's width too) */
+@media (max-width: 899.98px) {
+  .ash-moon__stone {
+    --wall-w: 1380px;
+  }
+}
+
+@media (max-width: 759.98px) {
+  .ash-moon__stone {
+    --wall-w: 920px;
+  }
+}

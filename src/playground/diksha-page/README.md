@@ -26,6 +26,9 @@ A variation of a design may take that design's page and give it other pictures (
 `pages/ridge-true/` is `ridge` with its mountains in the shape of the real ones: `paint/drawing.json` is the drawing, `paint/range.py` paints the morning from it and the other hours from the morning.
 `pages/ridge-face/` is `ridge` with another Sacred Initiation (`FaceInitiation`): Shiva and Shakti over the mountains of the night, in several pictures of one light, all made by its `paint/face.py`.
 `pages/ridge-vibhuti/` is `ridge` with another "What is Diksha?" (`RidgePage` `what`, `DkMoon` `scene`): the full moon in painted clouds wanes, and three lines of ash shine where it stood (`VibhutiSky`). Its pictures are made by its `paint/vibhuti.py`, its times are in `vibhutiWay.js`.
+`pages/ridge-remains/` is `ridge` with another "What is Diksha?" (`RemainsWhat`): one painting of clouds in two lights, the true moon between them, which wanes as one scrolls, and three strokes of ash that stay (`remainsLight.js`; its pictures: `paint/remains.py`).
+`pages/ridge-ash/` is `ridge` with another “What is Diksha?” (`AshWall`): a moon of ash on stone, and three fingers that make Shiva's three lines of it. `paint/ash.py` paints the rock and works out how much ash lies where before and after,
+and where each finger goes; `ashPainter.js` (WebGL 2) draws every moment of it from that; `useHand.js` says when.
 
 Taking one out: delete the folder and its two entries. (The loader is `tools/shared/pageVersions.jsx`, as for the Seva and Donate pages.)
 

@@ -1,0 +1,113 @@
+/* "What is Diksha?" under the moon that goes (RemainsWhat.jsx) */
+.remains-what {
+  /* The painting reaches from edge to edge; the moon is 19.14% of it */
+  --sky-w: max(100vw, 1400px);
+  --moon-w: calc(var(--sky-w) * 0.1914);
+  --top: max(3.5rem, var(--tabbar-room-top, 0px));
+  /* The heading, its two lines and its stroke: the moon hangs under it */
+  --head: 7.5rem;
+  --head-gap: 1.9rem;
+  --moon-at: calc(var(--top) + var(--head) + var(--head-gap) + var(--moon-w) / 2);
+  --words-gap: calc(var(--section-head-gap) * 0.95);
+  padding-block: 0;
+  isolation: isolate;
+  overflow: clip;
+  background: linear-gradient(var(--bark), var(--night-painted) 26%);
+  box-shadow: 0 -1px 0 var(--bark);
+}
+
+/* How long it stands still: the reader's way from the full moon to the ash */
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  .remains-what__room::after {
+    content: '';
+    display: block;
+    height: var(--stays, 72svh);
+  }
+
+  .remains-what__stage {
+    position: sticky;
+    top: var(--stands-at, 0);
+  }
+}
+
+.remains-what__stage {
+  padding-top: var(--top);
+  min-height: 100svh;
+}
+
+.remains-what__head {
+  height: var(--head);
+  margin: 0 auto;
+}
+
+.remains-what__asks {
+  font-family: var(--font-devanagari);
+  font-size: var(--type-highlight-size);
+  letter-spacing: 0;
+  font-weight: var(--type-hindi-weight);
+}
+
+/* ---------- The words, in the dark under the clouds' light ---------- */
+
+.remains-what__words {
+  display: grid;
+  gap: max(52px, var(--section-head-gap));
+  max-width: 46rem;
+  margin: calc(var(--moon-w) + var(--head-gap) + var(--words-gap)) auto 0;
+  padding-bottom: var(--section-y-half);
+  text-align: center;
+}
+
+.remains-what__tongue {
+  display: grid;
+  align-content: start;
+  gap: var(--section-text-gap);
+}
+
+.remains-what__words p {
+  margin: 0;
+  text-wrap: balance;
+}
+
+.remains-what__hindi {
+  font-family: var(--font-devanagari);
+  line-height: var(--type-hindi-line-lh);
+}
+
+.remains-what__hindi--said {
+  color: var(--section-accent);
+}
+
+.remains-what__lead {
+  color: var(--section-ink-2);
+}
+
+@media (min-width: 900px) {
+  .remains-what {
+    --stays: 90svh;
+  }
+
+  /* Each sentence level with its own in the other tongue */
+  .remains-what__words {
+    grid-template: repeat(3, auto) / minmax(0, 22rem) minmax(0, 35rem);
+    justify-content: center;
+    gap: var(--section-text-gap) clamp(48px, 7vw, 104px);
+    max-width: none;
+    text-align: start;
+  }
+
+  .remains-what__tongue {
+    grid-row: 1 / -1;
+    grid-template-rows: subgrid;
+  }
+}
+
+/* A low window: closer together, and the room over the heading goes off the top as it comes to stand */
+@media (min-width: 900px) and (max-height: 760px) {
+  .remains-what {
+    --sky-w: max(100vw, 1180px);
+    --head-gap: 0.4rem;
+    --words-gap: 0.5rem;
+    --stands-at: -3.25rem;
+  }
+}
