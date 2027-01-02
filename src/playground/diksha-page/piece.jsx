@@ -5,7 +5,7 @@ export default {
   part: ['diksha/page'],
   tab: 'The whole page',
   groups: {
-    'The same mountains, and its other paintings': ['ridge', 'ridge-painted', 'ridge-abstract'],
+    'The same mountains, and its other paintings': ['ridge', 'ridge-painted', 'ridge-abstract', 'ridge-true'],
     'The same mountains, with Shiva and the moon': ['ridge-linga', 'ridge-crown', 'ridge-face', 'ridge-vibhuti'],
     'The same mountains, polished': ['ridge-day', 'ridge-sky', 'ridge-voice'],
     'The other three from your picks': ['dawn', 'gold', 'lamp'],
@@ -15,6 +15,7 @@ export default {
     ridge: 'The same mountains',
     'ridge-painted': 'The same mountains, painted',
     'ridge-abstract': 'The same mountains, a few strokes',
+    'ridge-true': 'The same mountains, as they really stand',
     'ridge-linga': 'The pillar was Shiva',
     'ridge-crown': 'The mountain wears the moon',
     'ridge-day': 'One whole day',
@@ -40,6 +41,7 @@ export default {
   notes: {
     'ridge-painted': 'The page of “The same mountains”, painted in the footer’s hand: strokes one can count, and bare paper between them. Night comes over the paper and goes from it in strokes, not in a gradient. Watch the evening after “Strictly in person”, and the gold on the highest snow above the questions.',
     'ridge-abstract': 'The page of “The same mountains”, its mountains told with as few brush strokes as will do. The mountain itself is never painted: it is the bare paper between the strokes. By night there are only three, where the moon falls on the peaks; by morning almost none; in the evening the sky is one wide pull of the brush that runs dry at the left. Watch the highest peak: the stroke that is silver under the moon is there again after the rebirth, in gold.',
+    'ridge-true': 'The page of “The same mountains”, its range in the shape of the real one: the long wall of snow, the broad mountain at its end, the brown one before it, and behind that the sharp white peak. Watch the moon come up over the gap between them, and at the end the first sun on the white peak.',
     ridge: 'One range of mountains at four hours: the moon comes up from behind it, by morning the three steps lie before it, in the evening night rises out of its valleys, and after the rebirth its highest snow has the first sun. Made of the parts you picked. Scroll slowly where day and night meet, and wait a moment for the moon. The colour photograph of Gurudev at the top is a small placeholder: the original will be sharper.',
     'ridge-linga': 'The page of “The same mountains”; only “The Sacred Initiation” is different. The pillar of light comes up there as before. Stay with it for some seconds and watch the light itself.',
     'ridge-crown': 'The page of “The same mountains”, and the moon goes on through all of it, as in the month before Mahashivratri. It is full at the beginning; look for it again over the three steps, and in the evening. After the rebirth, stay a moment while it is still night, and watch the highest mountain until the sun has come down it.',
