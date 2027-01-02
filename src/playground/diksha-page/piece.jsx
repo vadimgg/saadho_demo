@@ -23,7 +23,7 @@ export default {
     'ridge-remains': { part: 'what', says: 'It goes as you scroll; the ash stays', down: 0.62 },
     'ridge-ash': { part: 'what', says: 'A moon of ash on a stone wall', after: 5 },
     'ridge-own': { part: 'what', says: 'An oil painting, painted over by the night', after: 3 },
-    'ridge-own-plays': { part: 'what', from: 'ridge-own', says: 'Under the first screen; quicker, by itself', after: 2 },
+    'ridge-own-plays': { part: 'what', from: 'ridge-own', says: 'Under the first screen; quicker, by itself', after: 1 },
     'ridge-own-scroll': { part: 'what', from: 'ridge-own', says: 'Under the first screen; your scrolling paints it', down: 0.2 },
     'ridge-painted': { part: 'mountains', called: 'Painted', says: 'Thick strokes one can count' },
     'ridge-abstract': { part: 'mountains', called: 'A few strokes', says: 'A few strokes, the rest bare paper' },
