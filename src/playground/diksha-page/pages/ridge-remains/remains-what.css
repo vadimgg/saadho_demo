@@ -1,0 +1,96 @@
+/* "What is Diksha?" under the moon that goes (RemainsWhat.jsx) */
+.remains-what {
+  /* The painting reaches from edge to edge; the moon is 19.14% of it */
+  --sky-w: max(100vw, 1400px);
+  --moon-w: calc(var(--sky-w) * 0.1914);
+  --top: max(var(--seam-room), var(--tabbar-room-top, 0px));
+  /* The heading is as high as its two lines and its stroke, whatever its size */
+  --moon-at: calc(var(--top) + 7.6rem + var(--moon-w) / 2);
+  padding-block: 0;
+  isolation: isolate;
+  overflow: clip;
+  background: linear-gradient(var(--bark), var(--night-painted) 26%);
+  box-shadow: 0 -1px 0 var(--bark);
+}
+
+/* How long it stands still: the reader's way from the full moon to the ash */
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  .remains-what__room::after {
+    content: '';
+    display: block;
+    height: 90svh;
+  }
+
+  .remains-what__stage {
+    position: sticky;
+    top: 0;
+  }
+}
+
+.remains-what__stage {
+  padding-top: var(--top);
+  min-height: 100svh;
+}
+
+.remains-what__head {
+  height: 7.6rem;
+  margin: 0 auto;
+}
+
+.remains-what__asks {
+  font-family: var(--font-devanagari);
+  font-size: var(--type-highlight-size);
+  letter-spacing: 0;
+  font-weight: var(--type-hindi-weight);
+}
+
+/* ---------- The words, in the dark under the clouds' light ---------- */
+
+.remains-what__words {
+  display: grid;
+  gap: max(52px, var(--section-head-gap));
+  max-width: 46rem;
+  margin: calc(var(--moon-w) + var(--section-head-gap) * 1.2) auto 0;
+  padding-bottom: var(--section-y-half);
+  text-align: center;
+}
+
+.remains-what__tongue {
+  display: grid;
+  align-content: start;
+  gap: var(--section-text-gap);
+}
+
+.remains-what__words p {
+  margin: 0;
+  text-wrap: balance;
+}
+
+.remains-what__hindi {
+  font-family: var(--font-devanagari);
+  line-height: var(--type-hindi-line-lh);
+}
+
+.remains-what__hindi--said {
+  color: var(--section-accent);
+}
+
+.remains-what__lead {
+  color: var(--section-ink-2);
+}
+
+@media (min-width: 900px) {
+  /* Each sentence level with its own in the other tongue */
+  .remains-what__words {
+    grid-template: repeat(3, auto) / 24rem 28rem;
+    justify-content: center;
+    gap: var(--section-text-gap) clamp(48px, 7vw, 104px);
+    max-width: none;
+    text-align: start;
+  }
+
+  .remains-what__tongue {
+    grid-row: 1 / -1;
+    grid-template-rows: subgrid;
+  }
+}
