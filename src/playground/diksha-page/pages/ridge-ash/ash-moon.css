@@ -1,0 +1,50 @@
+/* The stone and the ash on it (AshMoon.jsx). The section gives --ash-moon-w, how wide the moon is; everything of the ash is counted in that */
+.ash-moon {
+  position: relative;
+  z-index: -1;
+  height: var(--ash-moon-w);
+}
+
+/* The place of the ash is as wide as the longest line, in the middle of the page: so the moon stands at the left of it, and the stone at its right is free */
+.ash-moon__place {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: calc(var(--ash-moon-w) * var(--ash-long));
+  height: 100%;
+  translate: -50% 0;
+}
+
+.ash-moon__moon {
+  position: absolute;
+  top: 0;
+  left: calc(var(--ash-moon-w) * -1 * var(--ash-from));
+  width: var(--ash-moon-w);
+  height: var(--ash-moon-w);
+}
+
+.ash-moon__ash {
+  position: absolute;
+  top: calc(var(--ash-moon-w) * var(--ash-top));
+  left: calc(var(--ash-moon-w) * (var(--ash-left) - var(--ash-from)));
+  width: calc(var(--ash-moon-w) * var(--ash-wide));
+  max-width: none;
+  height: calc(var(--ash-moon-w) * var(--ash-high));
+}
+
+/* Its two pictures are light and dark round a middle value, and its colour is the page's night. Both begin at the middle of its upper edge: useHand counts on that, for the ash to hold on this very grain */
+.ash-moon__stone {
+  --wall-w: max(1920px, 100vw);
+  position: absolute;
+  top: calc(50% - 420px);
+  left: 50%;
+  width: 100vw;
+  height: calc(var(--wall-w) * 1240 / 1920);
+  translate: -50% 0;
+  background:
+    var(--ash-grain) 50% 0 / 512px 512px,
+    var(--ash-wall) 50% 0 / var(--wall-w) auto no-repeat,
+    color-mix(in srgb, var(--bark), var(--bark-2) 34%);
+  background-blend-mode: overlay, overlay;
+  mask-image: linear-gradient(transparent, #000 300px, #000 62%, transparent);
+}

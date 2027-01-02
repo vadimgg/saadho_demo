@@ -15,6 +15,8 @@ const GOES = [0, 0.028, 0.092, 0.18, 0.278, 0.39, 0.52, 0.665, 0.81, 0.93, 1];
 /** Each finger is a little behind or before the others, s. */
 const LAGS = [0.1, 0, 0.17];
 const STEPS = 32;
+/** What falls has come to rest by here, in moons from the moon's top: the words begin below it. */
+const LEDGE = 1.2;
 
 const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
 
@@ -94,7 +96,7 @@ ${HAND}
 float picture(vec2 p, float which) {
   vec2 u = (p - box.xy) / (box.zw - box.xy);
   if (u.x < 0. || u.x > 1. || u.y < 0. || u.y > 1.) return 0.;
-  return texture(ash, vec2(u.x, (clamp(u.y, .002, .998) + which) * .5)).r;
+  return textureLod(ash, vec2(u.x, (clamp(u.y, .002, .998) + which) * .5), 0.).r;
 }
 
 // How much ash lies here now. px: css px, for what is as small as grains
@@ -105,29 +107,45 @@ float ashAt(vec2 p, vec2 px) {
   float amount = was;
   // Which finger comes nearest, and how far from its middle this is
   int k = 0;
-  float v = 99.;
+  float v = 99., all = 0., edge = 0., moment = 0.;
   for (int n = 0; n < 3; n++) {
     float w = (p.y - way(n, p.x)) / finger[n].w;
     if (abs(w) < abs(v)) { v = w; k = n; }
+    // Between two of them it goes over from the one's time to the other's
+    float its = exp(-7. * min(abs(w), 9.)) + 1e-9;
+    all += its;
+    edge += its * front[n];
+    moment += its * momentAt(n, p.x);
   }
   // A fingertip's front is round
-  float tip = front[k] - .055 * min(v * v, 1.6) + (lumps - .5) * .016;
+  float tip = edge / all - .055 * min(v * v, 1.6) + (lumps - .5) * .016;
   float ahead = p.x - tip;
   float under = smoothstep(1.16, .98, abs(v) + (lumps - .5) * .12);
-  float since = time - momentAt(k, p.x + .055 * min(v * v, 1.6));
+  float since = time - moment / all - .05;
   // Behind it lies what it leaves: at once, a little thicker until it has settled
   float passed = smoothstep(.004, -.022, ahead);
   float fresh = stays * (1. + .22 * exp(-max(since, 0.) * 2.2) * (lumps + .4));
   // Between the fingers the ash is only pushed aside. It holds for a moment, then it goes, here sooner, there later, and runs down
-  float late = .05 + .55 * soft(vec2(px.x / 9., px.y / 26.)) + .5 * soft(px / 38. + 7.);
-  float gone = smoothstep(0., .5, since - late);
-  float down = max(0., since - late * .7);
-  float fell = (.10 * down + .34 * down * down) ;
-  float thread = smoothstep(.35, .9, soft(vec2(px.x / 2.6, px.y / 34. - fell * 3.)));
-  float run = picture(p - vec2(-.01 * down, fell), 0.) * thread * exp(-down * 2.6) * step(.001, down);
-  float between = mix(was * (1. - .25 * smoothstep(0., .2, since)), max(stays, run * .8), gone);
-  between = max(between, run * .55);
-  float after = mix(between, max(fresh, run * .35 * (1. - under)), under);
+  float column = .6 * soft(vec2(px.x / 5.5 + .7 * soft(px / 11.), px.y / 60.)) + .4 * soft(vec2(px.x / 2.1 + soft(px / 7.), px.y / 30.));
+  float late = .04 + .34 * column + .5 * soft(px / 30. + 7.);
+  float gone = smoothstep(0., .42, since - late);
+  float down = max(0., since - .04 - .34 * column - .18);
+  float between = mix(was * (1. - .2 * smoothstep(0., .2, since)), stays, gone);
+  // In threads: what has let go higher up comes by here
+  float run = 0.;
+  if (down > 0. && down < 2.4 && p.x > -.05 && p.x < 1.05) {
+    float fell = .08 * down + .42 * down * down;
+    for (int n = 0; n < 6; n++) {
+      float from = p.y - fell * (float(n) + lot(floor(px * 1.5) + 31.)) / 6.;
+      float pushed = 9.;
+      for (int f = 0; f < 3; f++) pushed = min(pushed, abs(from - way(f, p.x)) / finger[f].w);
+      run += picture(vec2(p.x, from), 0.) * smoothstep(1., 1.15, pushed);
+    }
+    run *= smoothstep(${LEDGE.toFixed(2)}, ${(LEDGE - 0.14).toFixed(2)}, p.y);
+    run *= smoothstep(.30, .85, column) * (.25 + .9 * lumps) * smoothstep(0., .25, down) * exp(-down * 1.7) * .30;
+  }
+  between = max(between, run);
+  float after = mix(between, max(fresh, fresh * .7 + run * .5), under);
   amount = mix(was, after, passed);
   // What it pushes before it: a low bank round its tip, that rolls as it goes, and is let go little by little
   float across = smoothstep(1.28, .7, abs(v));
@@ -193,16 +211,17 @@ void main() {
   drop = min(drop, mix(.16 + .44 * a * a, .2, dust));
   float side = .035 * (1. - exp(-t * 7.)) + .012 * sin(drop * 40. + a * 40.) * (1. - dust) + dust * .03 * t;
   vec2 p = vec2(seed.x + side, seed.y + drop) * moon.z + moon.xy;
-  there = since > 0. && at < 1. ? smoothstep(0., .08, at) * (1. - smoothstep(.62, 1., at)) * mix(.85, .32, dust) * (.55 + .45 * b) : 0.;
+  there = since > 0. && at < 1. ? smoothstep(0., .08, at) * (1. - smoothstep(.62, 1., at)) * mix(.72, .30, dust) * (.45 + .55 * b) : 0.;
+  there *= smoothstep(${LEDGE.toFixed(2)}, ${(LEDGE - 0.12).toFixed(2)}, seed.y + drop);
   gl_Position = there > 0. ? vec4(p.x / size.x * 2. - 1., 1. - p.y / size.y * 2., 0., 1.) : vec4(2., 2., 0., 1.);
-  gl_PointSize = max(1., mix(.9 + 1.25 * b * b, 1.1, dust) * sharp);
+  gl_PointSize = max(1., mix(.65 + .85 * b * b * b, .8, dust) * sharp);
 }`;
 const GRAIN = `#version 300 es
 precision mediump float;
 in float there;
 out vec4 colour;
 void main() {
-  float round = smoothstep(.5, .32, length(gl_PointCoord - .5));
+  float round = smoothstep(.56, .30, length(gl_PointCoord - .5));
   float a = there * round;
   colour = vec4(vec3(.80, .775, .73) * a, a);
 }`;
@@ -210,7 +229,7 @@ void main() {
 /** As sharp as the screen, up to this. */
 const SHARPEST = 2;
 const MOST_POINTS = 5_000_000;
-const GRAINS_IN_ALL = 1500;
+const GRAINS_IN_ALL = 2600;
 
 function program(gl, vertex, fragment) {
   const made = gl.createProgram();
@@ -360,7 +379,7 @@ export async function ashPainter(canvas, { ash, grain, wall, hand }) {
     gl.uniform1f(powder.place('time'), time);
     gl.uniform1f(powder.place('light'), light);
     // Once it has lifted, its front is out of the picture
-    gl.uniform3fv(powder.place('front'), gone.map((m, k) => fingers[k][0] - 0.03 + (fingers[k][1] - fingers[k][0] + 0.03) * m + (m >= 1 ? 9 : 0)));
+    gl.uniform3fv(powder.place('front'), gone.map((m, k) => fingers[k][0] - 0.03 + (fingers[k][1] - fingers[k][0] + 0.03) * m + (m >= 1 ? 0.3 : 0)));
     gl.uniform3fv(powder.place('load'), gone.map((m, k) => loadAt(loads[k], m)));
     gl.uniform3fv(powder.place('press'), shares.map((m) => clamp(m * 14) * clamp((1 - m) * 6)));
     gl.bindVertexArray(sheet);
@@ -373,5 +392,5 @@ export async function ashPainter(canvas, { ash, grain, wall, hand }) {
     gl.drawArrays(gl.POINTS, 0, GRAINS_IN_ALL);
   }
 
-  return { fit, draw, lose: () => gl.getExtension('WEBGL_lose_context')?.loseContext() };
+  return { fit, draw };
 }

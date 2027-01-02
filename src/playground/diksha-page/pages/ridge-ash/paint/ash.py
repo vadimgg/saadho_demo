@@ -115,8 +115,8 @@ def wall(w=1920, h=1240):
 
 HANDS = {
     # box: what the picture shows, left, top, right, bottom. fingers: from, to, where its middle lies, half its breadth
-    'wide': {'box': [-.2, -.2, 2.95, 1.5], 'fingers': [[.07, 2.42, .165, .110], [-.05, 2.78, .500, .121], [.08, 2.24, .832, .106]], 'arch': .05, 'rise': -.030, 'runs': 2.1},
-    'narrow': {'box': [-.12, -.2, 1.95, 1.5], 'fingers': [[.07, 1.64, .165, .110], [-.05, 1.82, .500, .121], [.08, 1.55, .832, .106]], 'arch': .035, 'rise': -.022, 'runs': 1.35},
+    'wide': {'box': [-.2, -.2, 2.65, 1.26], 'fingers': [[.07, 2.19, .165, .112], [-.03, 2.46, .500, .122], [.08, 2.04, .832, .108]], 'arch': .05, 'rise': -.030, 'runs': 1.9},
+    'narrow': {'box': [-.12, -.2, 1.95, 1.26], 'fingers': [[.07, 1.64, .165, .110], [-.03, 1.82, .500, .121], [.08, 1.55, .832, .106]], 'arch': .035, 'rise': -.022, 'runs': 1.0},
 }
 PX = 440
 
@@ -187,7 +187,9 @@ def drawn(name, hand):
             m = (at - a) / (b - a)
             # Gently on, pressed, and light at the end
             press = smooth(m, 0, .05)
-            keeps = .46 * lies
+            # Where it is laid on it presses most, and most stays
+            laid = (1 - smooth(m, .05, .34)) * smooth(at - a - .10 * v ** 2, -.01, .05)
+            keeps = (.10 + .3 * laid) * lies
             load += (lies - keeps) * full
             grip = np.clip(1 + .22 * skin + .42 * along[:, i], .12, 2.3)
             dry = smooth(m, .42, 1)
@@ -198,7 +200,7 @@ def drawn(name, hand):
             load = gaussian_filter1d(load, .55)
             bank[i] = (load * full).sum() * step
             # What it gives lies thicker than it was: pressed on
-            left[:, i] = (keeps + gives / step * 1.05) * full
+            left[:, i] = (keeps + gives + .22 * laid * np.clip(grip, .5, 1.4)) * full
         loads.append((xs, bank))
         # Onto the stone
         vv = (y - path(hand, k, x)) / half
@@ -209,7 +211,7 @@ def drawn(name, hand):
         rest = np.maximum(rest, here)
         touched = np.maximum(touched, smooth(1.12 - np.abs(vv), 0, .1) * (x > a - .02) * (x < b))
     most = np.percentile(rest[rest > .02], 96)
-    rest = np.clip(rest / most, 0, None) ** .62 * .84
+    rest = np.clip(rest / most, 0, None) ** .62 * .88
     rest = np.where(rest > .7, .7 + .25 * (1 - np.exp(-(rest - .7) / .25)), rest)
     # Their edges are powder's, and under each lies what came down from it
     rest = np.clip(rest * (1 + .09 * noise(shape, 5) + .08 * noise(shape, 14)), 0, 1)
