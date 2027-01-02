@@ -32,7 +32,7 @@
   height: calc(var(--ash-moon-w) * var(--ash-high));
 }
 
-/* Its two pictures are light and dark round a middle value, and its colour is the page's night. Both begin at the middle of its upper edge: useHand counts on that, for the ash to hold on this very grain */
+/* The rock, and over it the grain of it, light and dark round a middle value. Both begin at the middle of its upper edge: useHand counts on that, for the ash to hold on this very grain */
 .ash-moon__stone {
   --wall-w: max(1920px, 100vw);
   --tile-w: 512px;
@@ -42,14 +42,17 @@
   width: 100vw;
   height: calc(var(--wall-w) * 1240 / 1920);
   translate: -50% 0;
-  background:
-    var(--ash-grain) 50% 0 / var(--tile-w) var(--tile-w),
-    var(--ash-wall) 50% 0 / var(--wall-w) auto no-repeat,
-    color-mix(in srgb, var(--bark), var(--bark-2) 34%);
-  background-blend-mode: overlay, overlay;
-  /* Overlaid, its blue grows stronger than the night's */
-  filter: saturate(0.72);
-  mask-image: linear-gradient(transparent, #000 300px, #000 62%, transparent);
+  background: var(--ash-wall) 50% 0 / var(--wall-w) auto no-repeat;
+  mask-image: linear-gradient(transparent, #000 280px, #000 62%, transparent);
+}
+
+.ash-moon__stone::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--ash-grain) 50% 0 / var(--tile-w) var(--tile-w);
+  mix-blend-mode: overlay;
+  opacity: 0.42;
 }
 
 /* A smaller moon, a finer stone */

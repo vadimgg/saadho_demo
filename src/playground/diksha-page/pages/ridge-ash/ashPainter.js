@@ -64,6 +64,11 @@ float way(int k, float x) {
   float m = (x - f.x) / (f.y - f.x), n = 2. * m - 1.;
   return f.z + bend.y * (x - .5) - bend.x * (1. + .35 * (float(k) - 1.)) * (1. - n * n) + .012 * sin(5.1 * m + 2.1 * float(k));
 }
+// Half its breadth there
+float broad(int k, float x) {
+  float m = clamp((x - finger[k].x) / (finger[k].y - finger[k].x), 0., 1.);
+  return finger[k].w * (.86 + .14 * smoothstep(0., .22, m)) * (1. - .34 * smoothstep(.42, 1., m));
+}
 // The moment at which a finger is at x
 float momentAt(int k, float x) {
   float s = clamp((x - finger[k].x) / (finger[k].y - finger[k].x), 0., 1.) * ${STEPS}.;
@@ -109,7 +114,7 @@ float ashAt(vec2 p, vec2 px) {
   int k = 0;
   float v = 99., all = 0., edge = 0., moment = 0.;
   for (int n = 0; n < 3; n++) {
-    float w = (p.y - way(n, p.x)) / finger[n].w;
+    float w = (p.y - way(n, p.x)) / broad(n, p.x);
     if (abs(w) < abs(v)) { v = w; k = n; }
     // Between two of them it goes over from the one's time to the other's
     float its = exp(-7. * min(abs(w), 9.)) + 1e-9;
@@ -138,7 +143,7 @@ float ashAt(vec2 p, vec2 px) {
     for (int n = 0; n < 6; n++) {
       float from = p.y - fell * (float(n) + lot(floor(px * 1.5) + 31.)) / 6.;
       float pushed = 9.;
-      for (int f = 0; f < 3; f++) pushed = min(pushed, abs(from - way(f, p.x)) / finger[f].w);
+      for (int f = 0; f < 3; f++) pushed = min(pushed, abs(from - way(f, p.x)) / broad(f, p.x));
       run += picture(vec2(p.x, from), 0.) * smoothstep(1., 1.15, pushed);
     }
     run *= smoothstep(${LEDGE.toFixed(2)}, ${(LEDGE - 0.14).toFixed(2)}, p.y);
@@ -166,24 +171,30 @@ void main() {
   if (amount < .004) { colour = vec4(0.); return; }
   vec2 on = stone.xy + px;
   float g = texture(grain, on / stone.z).r;
-  float w = texture(wall, vec2(on.x / stone.w + .5, on.y / stone.w * ${(1920 / 1240).toFixed(5)})).r;
-  // How high the stone is here: ash holds on its high grain and misses its hollows and its seams
-  float high = clamp(.5 + (g - .515) * 2.5, 0., 1.);
-  high += (w - .47) * .9 - smoothstep(.38, .26, w) * .36;
+  // The wall as it is painted: here, round here, and how much light falls on this whole part of it
+  vec2 at = vec2(on.x / stone.w + .5, on.y / stone.w * ${(1920 / 1240).toFixed(5)});
+  float w = texture(wall, at).r, round = textureLod(wall, at, 4.).r, lit = textureLod(wall, at, 6.5).r;
+  float form = clamp(w / (round + .02) - 1., -.5, .5);
+  // How high the stone is here: ash holds on its high grain and misses its hollows
+  float high = clamp(.5 + (g - .5) * 2.3 + form * .55, 0., 1.);
   float fine = lot(floor(px * sharp) + 3.);
   float dusty = soft(px / .9 + 11.);
-  float rough = high * .72 + fine * .12 + dusty * .16;
-  // It lies there as single grains where there is little, and closes over the stone where there is much
+  float rough = high * .70 + fine * .12 + dusty * .18;
+  // It lies there as single grains where there is little, and closes over the stone where there is much; a breath of it is everywhere between
   float need = 1. - rough;
-  float there = smoothstep(need - .30, need + .30, amount * 1.15 + .02) * smoothstep(0., .10, amount);
-  float film = amount * .42;
-  float solid = clamp(max(there * (.50 + .48 * amount), film), 0., .97);
-  // Powder has no shine: it is lighter where it lies thick and where it faces the light, and the stone shows through as a shade
-  float body = amount * .5 + there * .34 + (high - .5) * .46 + (dusty - .5) * .20 + (fine - .5) * .12;
+  float there = smoothstep(need - .34, need + .34, amount * 1.42 + .02) * smoothstep(0., .12, amount);
+  float solid = clamp(max(there * (.46 + .50 * amount), amount * .50), 0., .97);
+  // Powder has no shine: it is lighter where it lies thick and where it faces the light
+  float thick = amount < .6 ? amount : .6 + .24 * (1. - exp(-(amount - .6) / .24));
+  float body = thick * .62 + there * .24 + (high - .5) * .36 + (dusty - .5) * .16 + (fine - .5) * .10;
   vec2 lean = vec2(dFdx(body), dFdy(body)) * sharp;
-  float relief = clamp((lean.x * -1. + lean.y) * .36, -.16, .16);
-  float bright = clamp(.10 + .78 * body + relief, 0., 1.);
-  vec3 tone = mix(vec3(.365, .355, .345), vec3(.845, .822, .780), bright);
+  float relief = clamp((lean.y - lean.x) * .36, -.14, .14);
+  float bright = .07 + .98 * body + relief + form * .30;
+  // Never one flat white: the lightest still has its grain
+  bright = clamp(bright < .7 ? bright : .7 + .3 * (1. - exp(-(bright - .7) / .3)), 0., 1.);
+  vec3 tone = bright < .5 ? mix(vec3(.30, .305, .305), vec3(.60, .585, .55), bright * 2.) : mix(vec3(.60, .585, .55), vec3(.925, .885, .805), bright * 2. - 1.);
+  // The one light that falls on the wall falls on it too
+  tone *= .74 + .30 * smoothstep(.08, .24, lit);
   colour = vec4(tone * solid, solid) * light;
 }`;
 
@@ -275,11 +286,11 @@ function seeds({ fingers, loads }, wayOf) {
     const [from, to, , half] = fingers[k];
     if (lot() < 0.42) {
       const x = lot();
-      const y = wayOf(k, x) + half * (1.05 + 0.5 * lot()) * (k === 0 && lot() < 0.25 ? -1 : 1);
+      const y = wayOf(k, x) + half * 0.95 * (1.05 + 0.5 * lot()) * (k === 0 && lot() < 0.25 ? -1 : 1);
       if (Math.hypot(x - 0.5, y - 0.5) < 0.5) all.push(x, y, k, lot());
     } else {
       const m = lot();
-      if (lot() < loadAt(loads[k], m) * 0.9) all.push(from + (to - from) * m, wayOf(k, from + (to - from) * m) + half * (0.5 + 0.55 * lot()), k, lot());
+      if (lot() < loadAt(loads[k], m) * 0.9) all.push(from + (to - from) * m, wayOf(k, from + (to - from) * m) + half * 0.85 * (0.5 + 0.55 * lot()), k, lot());
     }
   }
   return new Float32Array(all);
