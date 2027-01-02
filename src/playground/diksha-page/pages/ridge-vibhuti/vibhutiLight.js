@@ -8,7 +8,7 @@
 
   turn   how far the moon has waned: 0 full, 0.5 half, 1 dark, the lit side at the left;   moon   1 it is there, 0 it is gone
   gold   how far its gold reaches over the clouds: 1 over all of them, 0 nowhere. It goes from outside inwards
-  sign   how far the lines have come, from their middle outwards, and the clouds' light with them: 0 to 1;   point   the same of the point between them
+  sign   how far the lines have come, from their middle outwards, and the clouds' light with them: 0 to 1;   point   the same of the point between them, which is there first
   even   1: nothing goes over the sky, all of a light comes and goes at once (reduced motion)
 */
 
@@ -58,7 +58,7 @@ void main() {
   vec2 at = vec2(gl_FragCoord.x, room.y - gl_FragCoord.y) / px;
   vec2 uv = (at - frame.xy) / frame.zw;
   // It goes out into the night of the page before the picture ends
-  float shown = smoothstep(0.0, 0.16, uv.y) * smoothstep(1.0, 0.60, uv.y) * smoothstep(0.0, 0.17, uv.x) * smoothstep(1.0, 0.83, uv.x);
+  float shown = smoothstep(0.0, 0.16, uv.y) * smoothstep(1.0, 0.60, uv.y) * smoothstep(0.0, 0.12, uv.x) * smoothstep(1.0, 0.88, uv.x);
   if (shown <= 0.0) { gl_FragColor = vec4(0.0); return; }
 
   vec2 spot = uv * SIZE;
@@ -88,7 +88,7 @@ void main() {
   // ---- What shines round the moon, in the clouds more than in the sky, and in the edges of those before it
   vec2 heart = side * 0.42 * (1.0 - full);
   float far = max(0.0, length(p - heart) - (1.0 - 0.42 * (1.0 - full)));
-  float halo = (0.50 * exp(-far * 4.2) + 0.42 * exp(-far * 1.35)) * (0.30 + 2.5 * L + 0.25 * uneven) * to * pow(full, 0.6) * moon;
+  float halo = (0.34 * exp(-far * 4.6) + 0.50 * exp(-far * 1.3)) * (0.30 + 2.5 * L + 0.25 * uneven) * to * pow(full, 0.6) * moon;
   halo *= mix(1.0, 0.62, before);
   c = over(c, mix(AMBER, SPARK, clamp(exp(-far * 3.0), 0.0, 1.0)) * halo);
 
@@ -105,8 +105,8 @@ void main() {
     light *= mix(0.80 + 0.20 * smoothstep(0.0, 0.9, high), 1.0, whole);
     vec3 day = mix(paint.rgb, vec3(1.0, 0.95, 0.79), 0.16 * whole) * vec3(1.05, 1.02, 0.97) * mix(UMBER, vec3(1.0), smoothstep(0.0, 0.62, light)) * light;
     // A little rounder to its limb, and the haze of the clouds comes up over its foot
-    day *= mix(1.0, 0.80 + 0.20 * z, 0.8);
-    day = mix(day, SPARK * 0.86 * light, 0.34 * smoothstep(0.30, 1.0, p.y));
+    day *= 0.90 + 0.14 * z;
+    day = mix(day, vec3(1.0, 0.80, 0.53) * 0.94 * light, 0.42 * smoothstep(0.30, 1.0, p.y));
     // What isn't lit is the night's own clouds, and a trace of its face while there is light enough
     vec3 earth = mix(unlit, behind, 0.25) * 0.66 + vec3(0.06, 0.072, 0.09) * paint.g * (0.5 + 0.5 * z) * smoothstep(0.0, 0.25, full);
     vec3 seen = day + earth * (1.0 - smoothstep(0.0, 0.7, light));
@@ -115,12 +115,14 @@ void main() {
 
   // ---- The three lines, and the point between them
   vec2 s = (spot - SIGN) / HALF;
-  if (sign_ > 0.0) {
+  if (sign_ + point > 0.0) {
     float grows = smoothstep(0.08, 0.95, sign_);
     float come = mix(smoothstep(0.0, 0.55, sign_ * 1.75 - abs(s.x) - 0.10 * abs(s.y) + uneven * 0.12) * smoothstep(0.0, 0.5, sign_), sign_, even);
     vec3 ash = texture2D(signs, s * 0.5 + 0.5).rgb * step(abs(s.x), 1.0) * step(abs(s.y), 1.0);
-    float isPoint = smoothstep(17.0, 11.0, length(spot - SIGN - vec2(1.0, 0.0)));
-    ash.r *= come * mix(1.0, point, isPoint);
+    // The point is there first, in a light of its own
+    float from = length(spot - SIGN - vec2(1.0, 0.0));
+    ash.r *= mix(come, point, smoothstep(17.0, 11.0, from));
+    c = over(c, SPARK * point * (1.0 - grows) * (0.34 * exp(-from / 9.0) + 0.16 * exp(-from / 34.0)));
     float wide = mix(0.45 + 0.55 * sign_, 1.0, even);
     float breath = exp(-pow(length(spot - MOON) / (128.0 * wide), 1.5)) * mix(grows, sign_, even);
     ash.gb *= mix(come, grows, 0.35);
