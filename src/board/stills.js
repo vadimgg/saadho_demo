@@ -117,7 +117,7 @@ const versionsAsked = async () => {
   const [{ PIECES }, { isWholePage }, { placesOf }] = await Promise.all(['pieces', 'look', 'ideas'].map((name) => import(`/src/playground/tools/${name}.js`)));
   return Object.values(PIECES).map((piece) => {
     const { name, versions, changes } = piece;
-    const pages = isWholePage(piece) && Object.fromEntries(versions.map((version) => [version, { places: placesOf(piece, version), after: changes?.[version]?.after }]));
+    const pages = isWholePage(piece) && Object.fromEntries(versions.map((version) => [version, { places: placesOf(piece, version), after: changes?.[version]?.after, down: changes?.[version]?.down }]));
     return { piece: name, versions: versions.length ? versions : ['own'], pages };
   });
 };
@@ -225,21 +225,22 @@ function sweep(stills) {
 
 // ---------- The photographs ----------
 
-/** A whole page at the part that is different in it: { places, after }, as `versionsAsked` tells. */
-async function photographPage(page, address, { piece, version, page: { places, after = places.length ? AFTER : 1 } }) {
+/** A whole page at the part that is different in it: { places, after, down }, as `versionsAsked` tells. */
+async function photographPage(page, address, { piece, version, page: { places, after = places.length ? AFTER : 1, down = 0 } }) {
   await page.goto(`${address}/playground/${encodeURIComponent(piece)}?${new URLSearchParams({ tools: 0, version })}`, { waitUntil: 'commit' });
   try {
     await page.waitForSelector('.stage__room > *, .alone__wrong', { timeout: COMES_UP });
   } catch {
     throw new Error(`it didn’t come up in ${COMES_UP / 1000} seconds`);
   }
-  await page.evaluate(async (at) => {
+  await page.evaluate(async ([at, further]) => {
     const [{ goTo, stands, topOf }, { settleAll }] = await Promise.all(['where', 'time'].map((name) => import(`/src/playground/tools/${name}.js`)));
     await document.fonts.ready;
     await settleAll();
     await stands(window);
     await goTo(window, topOf(window, at));
-  }, places);
+    window.scrollBy({ top: further * window.innerHeight, behavior: 'instant' });
+  }, [places, down]);
   await page.waitForTimeout(after * 1000);
   const wrong = await page.evaluate(wrongIn);
   if (wrong) throw new Error(`it can’t be shown: ${wrong}`);

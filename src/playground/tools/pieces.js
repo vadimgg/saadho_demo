@@ -25,6 +25,7 @@ import { PAGES } from './places.js';
                         its small picture is taken there; of one without a part, too
                   from: the version it was made from, if that isn't the picked one: what it is compared with
                   after: how many seconds after one has come there its small picture is taken, if not 6
+                  down:  how many screens further down it is taken, where what is different comes with the scrolling: 0.6
       parts,      the parts of the page that ideas are about, in the page's order: { path: 'The Path', hills: { name: 'The hills',
                   at: ['.evening', '#path'] } }. Without `at` it is the element with that id; several: the first is where one is led, and
                   from one idea to the next one stays at whichever one is at. { name } alone: all of the page, seen from its top

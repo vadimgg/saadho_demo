@@ -72,7 +72,7 @@ export function FullMenu({ id, piece, ideas, version, onShow, children }) {
         {passed.length > 0 && (
           <button type="button" className="tool__press t-meta" onClick={() => showPassed(!isPassed)}>
             {isPassed && <span className="tool__chevron tool__chevron--back" aria-hidden="true" />}
-            {isPassed ? 'Open ideas' : `Passed over: ${passed.length}`}
+            {isPassed ? 'Open ideas' : `Earlier designs: ${passed.length}`}
             {!isPassed && passedNew > 0 && <span className="full-menu__marked">{passedNew} new</span>}
             {!isPassed && <span className="tool__chevron" aria-hidden="true" />}
           </button>

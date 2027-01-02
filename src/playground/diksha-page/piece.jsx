@@ -19,7 +19,9 @@ export default {
     page: { name: 'Whole page' },
   },
   changes: {
-    'ridge-vibhuti': { part: 'what', says: 'Full moon in clouds; it goes, and three lines of ash shine', after: 3 },
+    'ridge-vibhuti': { part: 'what', says: 'Full moon in clouds; it goes, and three lines of ash shine', after: 12 },
+    'ridge-remains': { part: 'what', says: 'The moon goes as you scroll; three strokes of ash stay', down: 0.62 },
+    'ridge-ash': { part: 'what', says: 'A moon of ash on stone; three fingers draw through it', after: 5 },
     'ridge-painted': { part: 'mountains', says: 'Painted thickly, in strokes one can count' },
     'ridge-abstract': { part: 'mountains', says: 'A few brush strokes, the rest bare paper' },
     'ridge-true': { part: 'mountains', says: 'The shape of the real range' },
