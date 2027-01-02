@@ -7,7 +7,7 @@ The real range (pages/ridge-true: its drawing, and what of it is snow, rock and 
 They are the same mountains, and never the same picture: each hour stands somewhere else before them (VIEWS).
 morning  all of them, hardly there, under the three steps
 evening  near to the long wall of snow at the left: the last light is on it, and night comes up out of the valley
-dark     the gap between the two mountains, by night, in mist; light: the same with the light of the initiation in it. Both are one sheet, and lie on one another
+dark     before the near mountain's long shoulder, by night; light: the same with the light of the initiation behind it. Both are one sheet, and lie on one another
 dawn     near to the sharp peak at the right: the old moon, thin, an hour before the sun
 
     uv run src/playground/diksha-page/pages/ridge-own-page/paint/range.py <folder> [morning evening dark light dawn] [--rough]
@@ -41,12 +41,12 @@ def blur(a, s):
     return cv2.GaussianBlur(a.astype(np.float32), (0, 0), s)
 
 
-# left, right: how much of the drawing's width one sees (0 to 1); high: the picture's height, its width is 1440; top: how far down it the heads of the range are; from_left: where the light comes from
+# left, right: how much of the drawing's width one sees (0 to 1); high: the picture's height, its width is 1440, or `wide`; top: how far down it the heads of the range are; from_left: where the light comes from
 VIEWS = {
     "morning": dict(left=0, right=1, high=810, top=.446),
     "evening": dict(left=.0, right=.575, high=860, top=.43),
-    "dark": dict(left=.131, right=.931, high=900, top=.71),
-    "light": dict(left=.131, right=.931, high=900, top=.71),
+    "dark": dict(left=.053, right=1.113, wide=2400, high=1000, top=.63),
+    "light": dict(left=.053, right=1.113, wide=2400, high=1000, top=.63),
     "dawn": dict(left=.465, right=1, high=900, top=.52, from_left=True),
 }
 HEADS = 722  # how far down the drawing the highest of its heads is
@@ -67,14 +67,15 @@ def drawing(folder):
 class Land:
     """The range as one sees it from one place"""
 
-    def __init__(self, folder, left, right, high, top, from_left=False):
+    def __init__(self, folder, left, right, high, top, wide=1440, from_left=False):
         d = drawing(folder)
         light, edges = d["left" if from_left else "right"], {k[2:]: d[k] for k in d.files if k.startswith("e_")}
         H, W = light.shape
-        self.w, self.h = W, high * 2
-        self.near_by = z = 1 / (right - left)
+        self.w, self.h = wide * 2, high * 2
+        self.near_by = z = self.w / W / (right - left)
         self.y, self.x = np.mgrid[0:self.h, 0:self.w].astype(np.float32)
         X, Y = self.x / z + left * W, (self.y - top * self.h) / z + HEADS
+        X = W - 1 - np.abs(W - 1 - np.abs(X))  # past its ends the range goes on as it came
         self.light = cv2.remap(light, X, Y, cv2.INTER_CUBIC, borderMode=cv2.BORDER_REPLICATE)
         self.level = Y / H  # how far down the land is: the same mist lies at the same height of it
         self.edge = {k: (np.interp(X[0], np.arange(W), np.minimum(e, 8000)).astype(np.float32) - HEADS) * z + top * self.h for k, e in edges.items()}
@@ -230,66 +231,76 @@ class Dawn(Hour):
 
 
 class Dark(Hour):
-    """The gap between the two mountains, by night; no moon"""
+    """The near mountain's long shoulder and the saddle beside it, by night; no moon. They stand dark before the sky"""
 
     lit = 0
-    wide = 142  # how broad the light is: half of it, in points of the sheet
+    wide = 190  # how broad the light is where it comes over the mountain: half of it, in the sheet's own pixels
+    SADDLE = .76  # how far down the mountain before it is
+
+    def __init__(self, land, seed):
+        super().__init__(land, seed)
+        self.v, self.off = self.y / self.h, self.x - self.w / 2
+        self.up = np.clip((self.SADDLE - self.v) / self.SADDLE, -.1, 1)  # from the shoulder (0) to the sheet's upper end (1)
+        self.broad = self.wide * (1 + .55 * np.clip(self.up, 0, 1))  # the light grows wider upwards
 
     def picture(self):
-        x, v, l = self.x, self.y / self.h, self.level + .008 * self.n(700, 160, 33)
-        d = self.clouds(.05, [(560, 240, .55)], calm=.06)
-        d = d - .6 * np.exp(-((x - self.w / 2) / 420) ** 2)  # no cloud where the light will be
-        t = ramp(v, [(0, NIGHT), (.12, NIGHT), (.5, lch(.25, .026, 246)), (.75, lch(.275, .028, 250))])
-        t = mix(t, lch(.325, .032, 255), soft(-.05, .5, d) * soft(.05, .3, v) * .9)
-        lit = ramp(l, [(.44, lch(.43, .026, 255)), (.52, lch(.36, .026, 252)), (.60, lch(.29, .024, 248)), (.68, NIGHT)])
-        shade = ramp(l, [(.44, lch(.295, .028, 250)), (.54, lch(.265, .025, 248)), (.66, NIGHT)])
-        g = mix(lit, shade, np.clip(self.dark * 1.05, 0, 1))
-        # Mist in the gap and before the mountains, higher here than at any other hour
+        v, l = self.v, self.level + .008 * self.n(700, 160, 33)
+        d = self.clouds(.05, [(760, 250, .55)], calm=.02) - .6 * np.exp(-(self.off / 560) ** 2)  # no cloud where the light will be
+        t = ramp(v, [(0, NIGHT), (.12, NIGHT), (.5, lch(.25, .026, 246)), (.8, lch(.285, .029, 250))])
+        t = mix(t, lch(.325, .032, 255), soft(-.05, .5, d) * soft(.08, .34, v) * .9)
         m = np.clip(.5 + .5 * self.n(620, 90, 41) + .25 * self.n(260, 50, 42), 0, 1.2)
-        mist = np.exp(-((v - .80) / .085) ** 2) * (.30 + .6 * m)
-        t, g = (mix(a, lch(.315, .03, 255), np.clip(mist, 0, .92)) for a in (t, g))
+        t = mix(t, lch(.325, .031, 255), np.exp(-((v - .74) / .075) ** 2) * (.25 + .5 * m))  # mist, behind them
+        lit = ramp(l, [(.44, lch(.40, .026, 255)), (.52, lch(.335, .026, 252)), (.60, lch(.265, .024, 248)), (.68, NIGHT)])
+        shade = ramp(l, [(.44, lch(.28, .028, 250)), (.54, lch(.25, .025, 248)), (.66, NIGHT)])
+        g = mix(lit, shade, np.clip(self.dark * 1.05, 0, 1))
+        g = mix(g, lch(.205, .02, 245), np.exp(-(self.off / 640) ** 2) * .62)
         if self.lit:
-            t, g = self.lighted(t, g, m)
-        g = mix(g, NIGHT, soft(.86, .985, v + .012 * self.n(500, 120, 31)))
-        t = mix(t, NIGHT, soft(.17, .015, v + .012 * self.n(40, 900, 72)))  # its upper end is the page's night, also where the light goes up into it
+            t, g = self.lighted(t, g, d, m)
+        g = mix(g, NIGHT, soft(.84, .97, v + .012 * self.n(500, 120, 31)))
+        t = mix(t, NIGHT, soft(.10, .0, v))
         return t, self.stands(d), g, .9 * soft(.0, .1, v) * soft(.97, .84, v)
 
     def stands(self, d):
-        """Where the light is, the strokes stand; further away they lie as the night's do"""
-        lie, near = self.sky_way(d, -3), np.exp(-((self.x - self.w / 2) / (self.wide * 2)) ** 2) * soft(.84, .70, self.y / self.h)
+        """Where the light is, the strokes stand; beside it they lie as the night's do"""
+        lie, near = self.sky_way(d, -3), np.exp(-(self.off / (self.broad * 1.25)) ** 4) * soft(1.0, .8, self.up)
         c, s = np.cos(2 * lie) * (1 - near) - near, np.sin(2 * lie) * (1 - near)
         return (np.arctan2(s, c) / 2).astype(np.float32)
 
 
 class Light(Dark):
-    """Shiva as light without beginning and without end: still, warm, as broad as a door, painted upright. It is fullest in its middle; towards its ends it grows wider and dimmer at once, and every way of the brush leaves off
-    at a height of its own: above in the night, below in the mist"""
+    """Shiva as light without beginning and without end: still and warm. It comes up from behind the mountains, so that nobody sees where it begins; upwards it grows wider and paler, until it is only a warmth in the strokes of the
+    night, so that nobody sees where it ends"""
 
     lit = 1
 
-    def lighted(self, t, g, m):
-        v, a = self.y / self.h, np.abs(self.x - self.w / 2 + 14 * self.n(6000, 500, 61))
-        way, fine = self.n(54, 6000, 62), self.n(22, 1100, 63)
-        # How full it is at this height: nowhere does it begin or end. Its sides stay upright, so that it isn't a flame
-        long = np.exp(-(np.abs(v - .42) / .27) ** 1.75)
-        q = a / (self.wide * (1 + .45 * (1 - long)))
-        much = .90 * np.exp(-q ** 3.2) * long * (1 + .13 * fine + .04 * way)
-        high = np.exp(-(np.abs(v - .47) / .30) ** 2.2)
-        halo, air = np.exp(-(a / (self.wide * 2.7)) ** 1.4), np.exp(-(a / 820) ** 1.5)
-        gold = ramp(much, [(0, lch(.36, .046, 50)), (.2, lch(.43, .062, 54)), (.4, lch(.53, .082, 60)), (.65, lch(.66, .10, 68)), (.9, lch(.775, .10, 76)), (1.25, lch(.865, .085, 83))])
-        out = []
-        for c, here in ((t, 1), (g, .25)):
-            c = mix(c, lch(.335, .036, 50), air * high * .60)
-            c = mix(c, lch(.405, .058, 53), halo * high * .70)
-            out.append(mix(c, gold, np.clip(much / .5, 0, 1) * here))
-        t, g = out
-        # The mountains hardly have it: a little on the snow nearest to it
-        close = np.exp(-a / 340) * (1 - self.dark) * soft(.60, .45, self.level)
-        g = mix(g, lch(.54, .066, 62), np.clip(close * .5, 0, 1))
-        # …and the mist at its foot
-        foot = np.exp(-(a / 620) ** 1.6) * np.exp(-((v - .775) / .07) ** 2) * np.clip(.4 + .7 * m, 0, 1)
-        t, g = (mix(c, lch(.47, .06, 58), foot * .66) for c in (t, g))
+    def lighted(self, t, g, d, m):
+        v, a = self.v, np.abs(self.off + 12 * self.n(6000, 700, 61))
+        way, fine = self.n(80, 6000, 62), self.n(24, 1500, 63)
+        k = np.clip(self.up, 0, 1)
+        full = np.clip((1 - k) / .68, 0, 1) ** 1.25 * (.62 + .38 * soft(-.02, .32, k))  # fullest well over the mountains, never in the saddle; then it goes for as long as there is sky
+        # The night round it has it too: gold, rose, violet, and then the night's own blue. Low down it lies along behind the whole range
+        far = np.exp(-(a / (self.broad * 2.5)) ** 1.1) * full * .62
+        low = np.exp(-(a / 1350) ** 1.4) * np.exp(-(np.clip(.775 - v, 0, 1) / .16) ** 1.3) * (.78 + .22 * m)
+        glow = np.clip(1 - (1 - far) * (1 - .66 * low), 0, 1)
+        air = ramp(glow, [(0, lch(.25, .026, 250)), (.14, lch(.28, .028, 285)), (.3, lch(.335, .034, 350)), (.5, lch(.425, .054, 38)), (.72, lch(.53, .074, 54)), (1, lch(.62, .09, 64))])
+        t = mix(t, air, soft(.02, .24, glow))
+        # Its clouds have the light on the side that looks to it
+        cloud, rim = soft(-.02, .34, d), self.under(d, .2)
+        t = mix(t, ramp(glow, [(0, lch(.30, .03, 262)), (.2, lch(.36, .04, 310)), (.5, lch(.43, .055, 10))]), cloud * .7)
+        t = mix(t, ramp(glow, [(0, lch(.34, .034, 275)), (.12, lch(.46, .055, 340)), (.4, lch(.64, .085, 48))]), np.clip(rim * soft(.02, .3, glow), 0, 1) * .75)
+        much = 1.06 * np.exp(-(a / self.broad) ** 2.2) * full * (1 + (.075 * fine + .06 * way) * soft(.2, .7, full))
+        gold = ramp(much, [(0, lch(.48, .074, 46)), (.25, lch(.55, .088, 57)), (.5, lch(.655, .10, 67)), (.78, lch(.785, .10, 76)), (1.1, lch(.895, .078, 85))])
+        t = mix(t, gold, 1 - np.exp(-2.6 * much))
+        # A thin warm edge on the mountains before it, and the snow beside it has hardly any
+        g = mix(g, lch(.42, .046, 50), np.exp(-(a / 620) ** 1.5) * (1 - self.dark) * self.snow * np.exp(-np.clip(self.top, 0, None) / 130) * .6)
+        g = mix(g, lch(.72, .10, 66), np.exp(-(a / 560) ** 1.8) * np.exp(-(np.clip(self.top, 0, None) / 8) ** 1.4) * .75)
         return t, g
+
+
+def glaze(s, hour, sky):
+    """Over the light's strokes, once they are dry, its own colour goes again, thin and even: the strokes stay, and none of them ends like a tooth"""
+    over = np.exp(-(hour.off / (hour.broad * 1.7)) ** 4) * soft(4, -4, hour.top) * (.34 + .30 * soft(.2, .5, hour.up))
+    s.look[:] = mix(s.look, blur3(sky, 9), over)
 
 
 def crescent(s, hour):
@@ -320,6 +331,8 @@ if __name__ == "__main__":
             sheet = hour.paint(sky, sky_way, ground)
             if name == "dawn":
                 crescent(sheet, hour)
+            if name == "light":
+                glaze(sheet, hour, sky)
             out = sheet.lit(where=quiet.astype(np.float32))
         cv2.imwrite(f"{sys.argv[1]}/{name}.png", sides(out)[..., ::-1].round().astype(np.uint8))
         print(name, round(time.time() - start, 1), "s")
