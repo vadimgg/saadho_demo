@@ -1,0 +1,4 @@
+/* "What is Diksha?" where the moon goes (RidgeVibhuti.jsx): the room between the title, the sky and the words */
+.ridge-vibhuti .dk-moon__words {
+  margin-top: calc(var(--section-head-gap) * 1.1);
+}
