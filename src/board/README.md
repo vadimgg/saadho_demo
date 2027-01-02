@@ -57,13 +57,14 @@ step, so that Back leaves the card at once. Coming back needs the page itself to
 `<Still piece="play-button" version="strings" />` shows `tasks/stills/<piece>/<version>.jpg` of the main copy, or, until there is one, the component
 itself. `node src/board/stills.js` takes those that are missing or older than their component; how is told at its top. Where the first look doesn’t
 tell the alternatives apart, the piece says what does: `tile` (`AGENTS.md`, 9). A whole page is taken at the part that is
-different in that version (`changes`).
+different in that version (`changes`); and the design its variants were made from once more at each of those parts, `ridge@what.jpg`.
 
 ## The files
 
 `src/tasks/server` reads and writes `tasks/` of the main copy, from every worktree. What it can be asked is at the top of `change` in
 `files.js`, what a file may hold in `form.js`. A change is seen in the page at once (`changes.js`), before the file says so; the server puts it into the
-file as it is at that moment, so that two can write to one task.
+file as it is at that moment, so that two can write to one task. What the owner thinks of a page's designs, good, not or archive, is in `tasks/ratings.json`
+(`ratings.js`; pressed in the playground, and seen on a card beside that version).
 
 - **To try anything that writes, work on a copy:** `cp -R <main copy>/tasks <somewhere>`, then `TASKS_DIR=<somewhere> npx astro dev`.
 - **After a change in `src/tasks/server` or `places.js` start the dev server anew:** it has read them once.

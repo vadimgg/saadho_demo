@@ -9,7 +9,7 @@ The five: `line`, `moon`, `vow`, `home`, `hand`; each one's idea is its `notes` 
 1. `pages/<name>/<Name>.jsx`, its component as the default export (`pages/line/Line.jsx`), and beside it its CSS, which it
    imports. The folder makes it a version; other files in it are its own parts. Class names begin with the design's name.
 2. In `piece.jsx` its name under `names` and a sentence or two under `notes`, in plain words, for the owner (written out there, because the playground reads them before it loads anything). One that
-   changes a part of the picked page also has a line in `changes`: which part, and in a few words what is different (`tools/pieces.js`).
+   changes a part of the picked page also has a line in `changes`: which part, and in five to eight words what is different (`tools/pieces.js`). One without a `part` there is a design of its own.
 3. A page that wants a colour or marks of its own says so beside its component:
 
        export const theme = 'dusk';       // unless the address asks for another (?theme=)

@@ -163,19 +163,19 @@ export function tasksIn(folder, { isKnown = isPart } = {}) {
     return name;
   }
 
-  /** The task a component is talked about in: the first of those that aren't put away, as the board has them (board/cards.js, inTurn). */
-  function openAbout(part) {
+  /** The task a component is talked about in: the first of those that aren't put away, as the board has them (board/cards.js, inTurn). called: only one with this title */
+  function openAbout(part, called) {
     return places().filter(({ isArchived }) => !isArchived)
       .map((place) => ({ ...place, ...readLoosely(readFileSync(place.path, 'utf8'), isKnown), name: place.name }))
-      .filter((one) => one.part === part)
+      .filter((one) => one.part === part && (!called || one.title === called))
       .sort((a, b) => STATES.indexOf(a.state) - STATES.indexOf(b.state) || b.changed.localeCompare(a.changed))[0];
   }
 
   /** The task that is meant: the one named; or that of a part, which is made where there is none. */
-  function meant({ task, part, title }) {
+  function meant({ task, part, title, isCalled }) {
     if (part === undefined) return placeOf(task);
     if (typeof part !== 'string' || !isKnown(part)) throw new Refused('The site has no such part.');
-    const there = openAbout(part);
+    const there = openAbout(part, isCalled && titleOf(title));
     if (there) return there;
     const called = titleOf(title);
     return placeOf(make(called, newFile(called, { part })));
@@ -188,11 +188,12 @@ export function tasksIn(folder, { isKnown = isPart } = {}) {
    *   { task, to, unsays }  those taken back, and where it was; `changed`, when that was
    *   { title, says }       a new task
    *   { part, title, to, says }  your words on a component; its task is made with them where it has none
+   *   { part, title, isCalled, to, says }  the same, in the task of that title only: what is said of a page's designs isn't put to another matter
    *   { task, forgets }     a picture of an idea taken off it; the file stays
    * on: the version your words are about
    * Returns the name of the task.
    */
-  function change({ task, part, to, says, unsays, on, title, changed, forgets }) {
+  function change({ task, part, to, says, unsays, on, title, isCalled, changed, forgets }) {
     const words = wordsOf(says ?? unsays, MOST_WORDS);
     const about = versionOf(on);
     const isAbout = part !== undefined;
@@ -201,7 +202,7 @@ export function tasksIn(folder, { isKnown = isPart } = {}) {
       if (forgets !== undefined) return forget(placeOf(task), forgets);
       if (!words && (isAbout || says !== undefined)) throw new Refused('There are no words in it.');
       if (![...STATES, ARCHIVE].includes(to)) throw new Refused('A task can’t be moved there.');
-      const place = meant({ task, part, title });
+      const place = meant({ task, part, title, isCalled });
       if (says !== undefined) say(place, words, about);
       if (unsays !== undefined) unsay(place, words);
       return put(place, to, changed);

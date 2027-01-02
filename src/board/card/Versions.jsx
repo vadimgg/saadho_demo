@@ -2,6 +2,7 @@ import { useEffect, useEffectEvent, useMemo, useRef } from 'react';
 import { go } from '../../playground/tools/address.js';
 import { NOT_PICKED } from '../../playground/tools/piece.js';
 import { usePieces } from '../../playground/tools/pieces.js';
+import { RATINGS, useAllRatings } from '../../playground/tools/ratings.js';
 import { chooses } from '../address.js';
 import { Still } from '../Still.jsx';
 import { isTold, Standing } from './Standing.jsx';
@@ -68,12 +69,14 @@ export function Versions({ card, open, hrefOf, again }) {
 
 function Version({ version: { id, piece, version, name, note, standing }, isOpen, href, again }) {
   const to = chooses(href);
+  const rating = useAllRatings().ratings[id];
   const own = isOpen ? { href, onClick: (e) => (e.preventDefault(), again()) } : to;
   return (
     <a className="versions__to" data-id={id} {...own} aria-current={isOpen || undefined} data-aside={standing.status === NOT_PICKED || undefined}>
       <Still piece={piece} version={version} />
       <span className="versions__name t-body-s">{name}</span>
       {isTold(standing) && <Standing standing={standing} />}
+      {rating && <span className="versions__rating t-meta">{RATINGS[rating]}</span>}
       {note && <span className="versions__note t-meta">{note}</span>}
     </a>
   );

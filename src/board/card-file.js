@@ -9,8 +9,10 @@ import { ARCHIVE, tasksIn } from '../tasks/server/files.js';
 import { tasksFolder } from '../tasks/server/folder.js';
 import { inYaml, isName, newFile, now, STATES, withEntry, withLine, withListed, withState, withWords } from '../tasks/server/form.js';
 import { partsKnown } from '../tasks/server/parts.js';
+import { ratingsIn } from '../tasks/server/ratings.js';
 import { waitingIn } from '../tasks/server/waiting.js';
 import { Refused } from '../tasks/server/writing.js';
+import { written } from '../playground/tools/written.js';
 
 /*
   The command with which agents write the board's cards, tasks/<card>.md in the main copy, from any of its worktrees. It changes the
@@ -19,7 +21,8 @@ import { Refused } from '../tasks/server/writing.js';
 
 const HELP = `node src/board/card-file.js …
 
-  (nothing)                                         what the owner said that has no answer yet
+  (nothing)                                         what the owner said that has no answer yet, and which designs they called good, not good, or put into the archive
+  heard                                             those ratings are taken up: they are not printed again
   new "Title" [--part talk/share [--on piece/version]] [--area Talks] [--state progress] [--words "…"]
   say <card> "What was done" [--as Codex] [--on piece/version] [--state review]
   state <card> progress | review | done | archive   done only once the owner has said so
@@ -39,6 +42,7 @@ const ROOT = join(dirname(fileURLToPath(import.meta.url)), '../..');
 const isKnown = partsKnown(ROOT);
 const folder = tasksFolder(ROOT);
 const tasks = tasksIn(folder, { isKnown });
+const ratings = ratingsIn(folder);
 
 const OPTIONS = Object.fromEntries(['part', 'area', 'state', 'words', 'as', 'on', 'instead-of'].map((name) => [name, { type: 'string' }]));
 /** Which of them each takes; one that would do nothing is said. */
@@ -156,10 +160,34 @@ const DOES = {
   },
 };
 
+const RATED = { good: 'Good', not: 'Not good', archive: 'Into the archive', '': 'Taken back' };
+
+/** The ratings no agent has taken up, in lines to be printed: “Good: The same mountains, What is left of the moon”; nothing where there are none. */
+function ratingsSaid() {
+  const news = ratings.news();
+  const nameOf = (id) => {
+    const [name, version] = id.split('/');
+    const path = join(ROOT, 'src/playground', name, 'piece.jsx');
+    const text = existsSync(path) ? readFileSync(path, 'utf8') : '';
+    return `${(text && written(text, 'names')?.[version]) ?? version} (${id})`;
+  };
+  const all = Object.groupBy(news, ({ is }) => is);
+  return Object.entries(RATED).filter(([is]) => all[is]).map(([is, head]) => `  ${head}: ${all[is].map(({ id }) => nameOf(id)).join('; ')}`);
+}
+
+function saidAndRated() {
+  const rated = ratingsSaid();
+  return [waitingIn(folder, isKnown), ...(rated.length ? [`\nWhat the owner thinks of the designs\n\n${rated.join('\n')}\n\n  Once you have read it: node src/board/card-file.js heard`] : [])].join('\n');
+}
+
 async function run() {
   const { values: { help, ...asked }, positionals: [what, ...given] } = parseArgs({ allowPositionals: true, options: { ...OPTIONS, idea: { type: 'boolean' }, help: { type: 'boolean', short: 'h' } } });
   if (help || what === 'help') return HELP;
-  if (!what) return waitingIn(folder, isKnown);
+  if (!what) return saidAndRated();
+  if (what === 'heard') {
+    ratings.hear();
+    return 'The ratings are taken up.';
+  }
   if (!Object.hasOwn(DOES, what)) throw new Refused(`There is no “${what}”.\n\n${HELP}`);
   const odd = Object.keys(asked).find((name) => !TAKES[what].includes(name));
   if (odd) throw new Refused(`“${what}” takes no --${odd}.`);

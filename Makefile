@@ -81,7 +81,7 @@ study: server
 	@$(OPEN) $(SITE)/study/$(P)
 
 tasks:
-	@node src/tasks/server/unanswered.js
+	@node src/board/card-file.js
 
 # ---------- The finished pages ----------
 

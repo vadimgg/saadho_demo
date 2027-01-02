@@ -1,9 +1,10 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { link, withChanges, write } from './address.js';
 import { FullBar } from './FullBar.jsx';
-import { ideasOf, madeFrom, partOf, placesAsked, placesOf, versionsIn } from './ideas.js';
+import { besides, designOf, madeFrom, mainOf, partOf, placesAsked, placesOf, treeOf, versionsOf } from './ideas.js';
 import { ALL, frameOf, lookOf } from './look.js';
 import { nameOfVersion } from './pieces.js';
+import { rate, useRatings } from './ratings.js';
 import { markSeen } from './seen.js';
 import { frames } from './time.js';
 import { FIRST } from './turns.js';
@@ -18,20 +19,24 @@ const TYPES = 'input, textarea, select, [contenteditable=""], [contenteditable="
 
 /**
  * A piece that is a whole page, over the whole window, as it is read (?room=full, look.js). Low in the corner is the list of its versions
- * (FullBar.jsx). One goes to a version at the part that is different in it (ideas.js), and what moves there begins as one comes; from one
- * idea for a part to the next one stays at that part. To compare, one goes to what it was made from and back, at the same place, and both
+ * (FullBar.jsx), and what one thinks of the one on show. One goes to a version at the part that is different in it (ideas.js), and what moves there begins as one comes; from one
+ * variant of a part to the next one stays at that part. To compare, one goes to what it was made from and back, at the same place, and both
  * stay as they are. Each is a frame of its own, laid over the one before once it stands. With no version in the address the list is open from the start.
  */
 export function FullPage({ piece, address }) {
   const params = useMemo(() => new URLSearchParams(address.split('?')[1]), [address]);
   const look = useMemo(() => lookOf(params, piece), [params, piece]);
   const { states = [] } = piece;
-  const ideas = useMemo(() => ideasOf(piece), [piece]);
+  const { ratings, wrong, isKnown } = useRatings(piece);
+  const tree = useMemo(() => treeOf(piece, ratings), [piece, ratings]);
   const isNamed = params.has('version');
-  const version = isNamed ? look.version : versionsIn(ideas.open)[0];
+  const version = isNamed ? look.version : (versionsOf(tree.open[0] ?? { parts: [] })[0] ?? piece.versions[0]);
   const part = params.get('part');
-  // One goes through what is open, or through what is passed over
-  const versions = [ideas.open, ideas.aside].map(versionsIn).find((all) => all.includes(version)) ?? [version];
+  // One goes through the variants of one part (ideas.js, besides), or through the designs. What is rated while one looks at it stays in its place until one goes on
+  const [came, setCame] = useState(null);
+  if (isKnown && came?.version !== version) setCame({ version, is: ratings[version] });
+  const was = came?.version === version ? came.is : ratings[version];
+  const versions = useMemo(() => besides(piece, treeOf(piece, { ...ratings, [version]: was }), version, part), [piece, ratings, version, was, part]);
   const all = states.filter((one) => one !== ALL);
   // Its states are known once the first frame has told them: until then none is its first
   const first = all[0];
@@ -41,7 +46,12 @@ export function FullPage({ piece, address }) {
   const [sheets, setSheets] = useState([]);
   const [shown, setShown] = useState({});
   const [leads, setLeads] = useState(null);
-  const [isOpen, open] = useState(!isNamed);
+  const [isOpen, setOpen] = useState(!isNamed);
+  const [isWriting, setWriting] = useState(false);
+  const open = (is) => {
+    setOpen(is);
+    if (is) setWriting(false);
+  };
   // How one goes to the version asked for; each press is one. isSame: to compare;  isStill: nothing was pressed
   const [going, setGoing] = useState({ isStill: true });
   const gone = useRef(null);
@@ -93,17 +103,28 @@ export function FullPage({ piece, address }) {
   }, [shown.now]);
 
   // To a version, at the part that is different in it
-  const show = (one) => {
+  const show = (one, at) => {
     setBack(null);
     setGoing({});
     // What moves at that part is seen from its beginning: a new frame, if it was there before
-    if (placesOf(piece, one).length) setSheets((were) => were.map((sheet) => (sheet.version === one && wins.current.has(sheet.id) ? { ...sheet, isOver: true } : sheet)));
+    if (at || placesOf(piece, one).length) setSheets((were) => were.map((sheet) => (sheet.version === one && wins.current.has(sheet.id) ? { ...sheet, isOver: true } : sheet)));
     // Chosen in the list: one goes on with the page
     if (isOpen) wins.current.get(shown.now)?.focus();
     open(false);
-    write({ version: one, part: placesOf(piece, one).length ? 'own' : null });
+    write({ version: one, part: at ?? (placesOf(piece, one).length ? 'own' : null) });
   };
-  const step = (by) => show(versions[(versions.indexOf(version) + by + versions.length) % versions.length]);
+  const step = (by) => {
+    const next = versions[(versions.indexOf(version) + by + versions.length) % versions.length];
+    // The design itself, among the variants of a part: at that part
+    show(next, next === designOf(piece, version) && versions.some((one) => partOf(piece, one)) ? (partOf(piece, version) ?? part ?? undefined) : undefined);
+  };
+  const writeOf = (is) => {
+    setWriting(is);
+    if (is) setOpen(false);
+    else wins.current.get(shown.now)?.focus();
+  };
+  const onRate = (one, is) => rate(`${piece.name}/${one}`, is);
+  const press = (is) => onRate(version, ratings[version] === is ? null : is);
 
   // What it is compared with: where one came from to compare; what it was made from; or the last one seen
   const [last, setLast] = useState(null);
@@ -121,12 +142,14 @@ export function FullPage({ piece, address }) {
   };
   const close = withChanges(address, { room: null, part: null });
   const latest = useRef();
+  latest.isOpen = isOpen;
   latest.current = (e) => {
     if (e.defaultPrevented || e.metaKey || e.ctrlKey || e.altKey || e.shiftKey) return;
     if (e.key === 'Escape' && isOpen) return void open(false);
+    if (e.key === 'Escape' && isWriting) return void setWriting(false);
     if (e.key === 'Escape') return void link(close).onClick(e);
-    if (versions.length < 2 || e.target.closest?.(TYPES)) return;
-    const does = { ArrowLeft: () => step(-1), ArrowRight: () => step(1), c: compare, d: () => open(!isOpen) }[e.key];
+    if (piece.versions.length < 2 || e.target.closest?.(TYPES)) return;
+    const does = { ArrowLeft: () => step(-1), ArrowRight: () => step(1), c: compare, d: () => open(!isOpen), w: () => writeOf(!isWriting), g: () => press('good'), n: () => press('not'), a: () => version !== mainOf(piece) && press('archive') }[e.key];
     if (!does) return;
     e.preventDefault();
     does();
@@ -142,8 +165,9 @@ export function FullPage({ piece, address }) {
     win.addEventListener('keydown', (e) => latest.current(e));
     // One goes on with the page: the list is out of its way
     const goOn = () => {
+      if (!latest.isOpen) return;
       if (bar.current.contains(document.activeElement)) win.focus();
-      open(false);
+      setOpen(false);
     };
     for (const does of ['wheel', 'touchmove', 'pointerdown']) win.addEventListener(does, goOn, { passive: true });
     setStanding((were) => [...were, id]);
@@ -180,13 +204,15 @@ export function FullPage({ piece, address }) {
       ))}
       <FullBar
         ref={bar}
-        {...{ piece, ideas, version, state, close, isAside, leads, isOpen, other }}
+        {...{ piece, tree, ratings, wrong, version, versions, part, state, close, isAside, leads, isOpen, isWriting, other }}
         states={all}
         isComing={shown.now !== wanted?.id}
         isBack={back !== null}
         onOpen={open}
         onShow={show}
         onStep={step}
+        onRate={onRate}
+        onWrite={writeOf}
         onCompare={compare}
         // Between its top and the part that is different
         isAtTop={isAtTop}
