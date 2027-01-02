@@ -1,0 +1,377 @@
+/*
+  Ash on stone, drawn: a full moon rubbed on, three fingers that go through it once, and what they leave. One sum says at every moment how much ash lies at every place
+  (`ashAt`), and one way of looking turns that into powder on this stone (`powder`): so the moon, what is pushed along and the lines are one matter.
+
+  What is known beforehand comes from paint/ash.py: how much ash lies where before and after (one picture, the moon over the lines), and hand.json: each finger's way and how much it
+  has before it at every place. Lengths are in widths of the moon; the moon stands in 0..1, 0..1.
+*/
+
+/** How many seconds the hand takes, from the moment it is laid on until the last finger has lifted; what falls needs a little longer. */
+export const HAND_TAKES = 6.2;
+export const ALL_OVER = HAND_TAKES + 2.6;
+
+/** How far the hand has come at each tenth of its time: gently on, slow and heavy through the moon, then freer, and out. */
+const GOES = [0, 0.028, 0.092, 0.18, 0.278, 0.39, 0.52, 0.665, 0.81, 0.93, 1];
+/** Each finger is a little behind or before the others, s. */
+const LAGS = [0.1, 0, 0.17];
+const STEPS = 32;
+
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+
+/** A smooth line through GOES (Catmull-Rom). */
+function goneAt(share) {
+  const x = clamp(share) * (GOES.length - 1);
+  const i = Math.min(GOES.length - 2, Math.floor(x));
+  const f = x - i;
+  const [a, b, c, d] = [GOES[i - 1] ?? -GOES[1], GOES[i], GOES[i + 1], GOES[i + 2] ?? 1];
+  return b + 0.5 * f * (c - a + f * (2 * a - 5 * b + 4 * c - d + f * (3 * (b - c) + d - a)));
+}
+/** …and when it was at a share of its way, in shares of its time. */
+const WHEN = Array.from({ length: STEPS + 1 }, (_, i) => {
+  let [lo, hi] = [0, 1];
+  for (let n = 0; n < 20; n++) {
+    const mid = (lo + hi) / 2;
+    if (goneAt(mid) < i / STEPS) lo = mid;
+    else hi = mid;
+  }
+  return (lo + hi) / 2;
+});
+
+const NOISE = `
+float lot(vec2 p) {
+  vec3 q = fract(vec3(p.xyx) * .1031);
+  q += dot(q, q.yzx + 33.33);
+  return fract((q.x + q.y) * q.z);
+}
+float soft(vec2 p) {
+  vec2 i = floor(p), f = fract(p);
+  f = f * f * (3. - 2. * f);
+  return mix(mix(lot(i), lot(i + vec2(1., 0.)), f.x), mix(lot(i + vec2(0., 1.)), lot(i + 1.), f.x), f.y);
+}`;
+
+const HAND = `
+uniform vec4 finger[3];   // from, to, the height of its way, half its breadth
+uniform vec2 bend;        // the arch of its way, and how it rises
+uniform float when[${STEPS + 1}];
+uniform float takes;
+uniform vec3 lag;
+
+// The middle of a finger's way (paint/ash.py has the same line)
+float way(int k, float x) {
+  vec4 f = finger[k];
+  float m = (x - f.x) / (f.y - f.x), n = 2. * m - 1.;
+  return f.z + bend.y * (x - .5) - bend.x * (1. + .35 * (float(k) - 1.)) * (1. - n * n) + .012 * sin(5.1 * m + 2.1 * float(k));
+}
+// The moment at which a finger is at x
+float momentAt(int k, float x) {
+  float s = clamp((x - finger[k].x) / (finger[k].y - finger[k].x), 0., 1.) * ${STEPS}.;
+  int i = int(min(floor(s), ${STEPS - 1}.));
+  return mix(when[i], when[i + 1], s - float(i)) * takes + lag[k];
+}`;
+
+const SHEET = `#version 300 es
+in vec2 corner;
+void main() { gl_Position = vec4(corner, 0., 1.); }`;
+
+const POWDER = `#version 300 es
+precision highp float;
+precision highp int;
+out vec4 colour;
+uniform sampler2D ash, grain, wall;
+uniform vec2 size;       // the canvas, css px
+uniform float sharp;     // its points to a css px
+uniform vec3 moon;       // where the moon's box begins on it, and how wide the moon is, css px
+uniform vec4 box;        // what the picture of the ash shows, in moons
+uniform vec4 stone;      // where the canvas begins on the stone (from its middle, from its top), the grain's tile, the wall's width, css px
+uniform float time;      // s since the hand was laid on; below 0, before
+uniform vec3 front;      // where each finger is
+uniform vec3 load;       // how much it has before it
+uniform vec3 press;      // and how hard it presses
+uniform float light;
+${NOISE}
+${HAND}
+
+float picture(vec2 p, float which) {
+  vec2 u = (p - box.xy) / (box.zw - box.xy);
+  if (u.x < 0. || u.x > 1. || u.y < 0. || u.y > 1.) return 0.;
+  return texture(ash, vec2(u.x, (clamp(u.y, .002, .998) + which) * .5)).r;
+}
+
+// How much ash lies here now. px: css px, for what is as small as grains
+float ashAt(vec2 p, vec2 px) {
+  if (time < 0.) return picture(p, 0.);
+  float was = picture(p, 0.), stays = picture(p, 1.);
+  float lumps = soft(px / 5.) * .6 + soft(px / 2.2) * .4;
+  float amount = was;
+  // Which finger comes nearest, and how far from its middle this is
+  int k = 0;
+  float v = 99.;
+  for (int n = 0; n < 3; n++) {
+    float w = (p.y - way(n, p.x)) / finger[n].w;
+    if (abs(w) < abs(v)) { v = w; k = n; }
+  }
+  // A fingertip's front is round
+  float tip = front[k] - .055 * min(v * v, 1.6) + (lumps - .5) * .016;
+  float ahead = p.x - tip;
+  float under = smoothstep(1.16, .98, abs(v) + (lumps - .5) * .12);
+  float since = time - momentAt(k, p.x + .055 * min(v * v, 1.6));
+  // Behind it lies what it leaves: at once, a little thicker until it has settled
+  float passed = smoothstep(.004, -.022, ahead);
+  float fresh = stays * (1. + .22 * exp(-max(since, 0.) * 2.2) * (lumps + .4));
+  // Between the fingers the ash is only pushed aside. It holds for a moment, then it goes, here sooner, there later, and runs down
+  float late = .05 + .55 * soft(vec2(px.x / 9., px.y / 26.)) + .5 * soft(px / 38. + 7.);
+  float gone = smoothstep(0., .5, since - late);
+  float down = max(0., since - late * .7);
+  float fell = (.10 * down + .34 * down * down) ;
+  float thread = smoothstep(.35, .9, soft(vec2(px.x / 2.6, px.y / 34. - fell * 3.)));
+  float run = picture(p - vec2(-.01 * down, fell), 0.) * thread * exp(-down * 2.6) * step(.001, down);
+  float between = mix(was * (1. - .25 * smoothstep(0., .2, since)), max(stays, run * .8), gone);
+  between = max(between, run * .55);
+  float after = mix(between, max(fresh, run * .35 * (1. - under)), under);
+  amount = mix(was, after, passed);
+  // What it pushes before it: a low bank round its tip, that rolls as it goes, and is let go little by little
+  float across = smoothstep(1.28, .7, abs(v));
+  float deep = .018 + .034 * load[k];
+  float rolls = soft(vec2((p.x - front[k] * .45) * moon.z / 4.6, px.y / 4.2)) * .55 + soft(vec2((p.x - front[k] * .2) * moon.z / 2., px.y / 1.9)) * .45;
+  float bank = across * press[k] * smoothstep(0., .18, load[k]);
+  float heap = smoothstep(-.035, 0., ahead) * exp(-pow(max(ahead, 0.) / deep, 1.5));
+  amount = max(amount, amount * (1. - bank * heap * .3) + bank * heap * (.34 + .9 * load[k]) * (.45 + .8 * rolls));
+  // Loose crumbs just before that
+  amount += bank * step(.80 + .12 * (1. - load[k]), rolls) * exp(-max(ahead, 0.) / (deep * 2.2)) * smoothstep(0., .01, ahead) * .5;
+  return amount;
+}
+
+void main() {
+  vec2 px = vec2(gl_FragCoord.x, size.y * sharp - gl_FragCoord.y) / sharp;
+  vec2 p = (px - moon.xy) / moon.z;
+  float amount = ashAt(p, px);
+  if (amount < .004) { colour = vec4(0.); return; }
+  vec2 on = stone.xy + px;
+  float g = texture(grain, on / stone.z).r;
+  float w = texture(wall, vec2(on.x / stone.w + .5, on.y / stone.w * ${(1920 / 1240).toFixed(5)})).r;
+  // How high the stone is here: ash holds on its high grain and misses its hollows and its seams
+  float high = clamp(.5 + (g - .515) * 2.5, 0., 1.);
+  high += (w - .47) * .9 - smoothstep(.36, .24, w) * .7;
+  float fine = lot(floor(px * sharp) + 3.);
+  float dusty = soft(px / .9 + 11.);
+  float rough = high * .72 + fine * .12 + dusty * .16;
+  // It lies there as single grains where there is little, and closes over the stone where there is much
+  float need = 1. - rough;
+  float there = smoothstep(need - .30, need + .30, amount * 1.15 + .02) * smoothstep(0., .10, amount);
+  float film = amount * .42;
+  float solid = clamp(max(there * (.50 + .48 * amount), film), 0., .97);
+  // Powder has no shine: it is lighter where it lies thick and where it faces the light, and the stone shows through as a shade
+  float body = amount * .5 + there * .34 + (high - .5) * .46 + (dusty - .5) * .20 + (fine - .5) * .12;
+  vec2 lean = vec2(dFdx(body), dFdy(body)) * sharp;
+  float relief = clamp((lean.x * -1. + lean.y) * .36, -.16, .16);
+  float bright = clamp(.10 + .78 * body + relief, 0., 1.);
+  vec3 tone = mix(vec3(.365, .355, .345), vec3(.845, .822, .780), bright);
+  colour = vec4(tone * solid, solid) * light;
+}`;
+
+const GRAINS = `#version 300 es
+precision highp float;
+precision highp int;
+in vec4 seed;            // where it lay, x and y, in moons; whose way it was on; a lot of its own
+uniform vec2 size;
+uniform float sharp, time;
+uniform vec3 moon;
+out float there;
+${NOISE}
+${HAND}
+void main() {
+  int k = int(seed.z);
+  float a = seed.w, b = fract(seed.w * 7.31), c = fract(seed.w * 31.7);
+  float since = time - momentAt(k, seed.x) - b * b * .9;
+  // Most of it is heavy and soon down; some is only dust, and sinks
+  float dust = step(.78, c);
+  float lasts = mix(.45 + .75 * a, 1.1 + 1. * a, dust);
+  float at = since / lasts;
+  // Down over rough stone: it catches, and goes on
+  float t = max(since, 0.);
+  float drop = mix(1.35 * t * t + .05 * t, .10 * t, dust);
+  drop = min(drop, mix(.16 + .44 * a * a, .2, dust));
+  float side = .035 * (1. - exp(-t * 7.)) + .012 * sin(drop * 40. + a * 40.) * (1. - dust) + dust * .03 * t;
+  vec2 p = vec2(seed.x + side, seed.y + drop) * moon.z + moon.xy;
+  there = since > 0. && at < 1. ? smoothstep(0., .08, at) * (1. - smoothstep(.62, 1., at)) * mix(.85, .32, dust) * (.55 + .45 * b) : 0.;
+  gl_Position = there > 0. ? vec4(p.x / size.x * 2. - 1., 1. - p.y / size.y * 2., 0., 1.) : vec4(2., 2., 0., 1.);
+  gl_PointSize = max(1., mix(.9 + 1.25 * b * b, 1.1, dust) * sharp);
+}`;
+const GRAIN = `#version 300 es
+precision mediump float;
+in float there;
+out vec4 colour;
+void main() {
+  float round = smoothstep(.5, .32, length(gl_PointCoord - .5));
+  float a = there * round;
+  colour = vec4(vec3(.80, .775, .73) * a, a);
+}`;
+
+/** As sharp as the screen, up to this. */
+const SHARPEST = 2;
+const MOST_POINTS = 5_000_000;
+const GRAINS_IN_ALL = 1500;
+
+function program(gl, vertex, fragment) {
+  const made = gl.createProgram();
+  for (const [type, source] of [[gl.VERTEX_SHADER, vertex], [gl.FRAGMENT_SHADER, fragment]]) {
+    const shader = gl.createShader(type);
+    gl.shaderSource(shader, source);
+    gl.compileShader(shader);
+    if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(shader));
+    gl.attachShader(made, shader);
+  }
+  gl.linkProgram(made);
+  if (!gl.getProgramParameter(made, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(made));
+  const at = new Map();
+  const place = (name) => {
+    if (!at.has(name)) at.set(name, gl.getUniformLocation(made, name));
+    return at.get(name);
+  };
+  return { made, place };
+}
+
+async function pictureOf(url) {
+  const picture = new Image();
+  picture.src = url;
+  await picture.decode();
+  return picture;
+}
+
+/** The same lots each time. */
+function lots(start) {
+  let s = start;
+  return () => {
+    s = (s * 1664525 + 1013904223) >>> 0;
+    return s / 4294967296;
+  };
+}
+
+/** Where the grains lie that will fall: between the fingers inside the moon, and under each finger for as long as it has something to lose. */
+function seeds({ fingers, loads }, wayOf) {
+  const lot = lots(5);
+  const all = [];
+  while (all.length < GRAINS_IN_ALL * 4) {
+    const k = Math.floor(lot() * 3);
+    const [from, to, , half] = fingers[k];
+    if (lot() < 0.42) {
+      const x = lot();
+      const y = wayOf(k, x) + half * (1.05 + 0.5 * lot()) * (k === 0 && lot() < 0.25 ? -1 : 1);
+      if (Math.hypot(x - 0.5, y - 0.5) < 0.5) all.push(x, y, k, lot());
+    } else {
+      const m = lot();
+      if (lot() < loadAt(loads[k], m) * 0.9) all.push(from + (to - from) * m, wayOf(k, from + (to - from) * m) + half * (0.5 + 0.55 * lot()), k, lot());
+    }
+  }
+  return new Float32Array(all);
+}
+
+const loadAt = (row, m) => {
+  const x = clamp(m) * (row.length - 1);
+  const i = Math.min(row.length - 2, Math.floor(x));
+  return row[i] + (row[i + 1] - row[i]) * (x - i);
+};
+
+/**
+ * Makes ready to draw on a canvas.
+ *
+ *   const painter = await ashPainter(canvas, { ash, grain, wall, hand });   // null where the browser can't: the still picture stays
+ *   painter.fit({ moon: { x, y, width }, stone: { x, y, tile, width } });   // css px; the canvas has another size, or the moon another place: draw again after it
+ *   painter.draw(time);                                                      // s since the hand was laid on: below 0 the moon is whole, from ALL_OVER on nothing moves
+ *
+ * hand: one of hand.json;  ash: its picture;  grain, wall: the stone's, as the page lays them
+ */
+export async function ashPainter(canvas, { ash, grain, wall, hand }) {
+  const gl = canvas.getContext('webgl2', { premultipliedAlpha: true, antialias: false, preserveDrawingBuffer: false });
+  if (!gl) return null;
+  const pictures = await Promise.all([ash, grain, wall].map(pictureOf));
+  if (gl.isContextLost()) return null;
+  const powder = program(gl, SHEET, POWDER);
+  const grains = program(gl, GRAINS, GRAIN);
+
+  pictures.forEach((picture, i) => {
+    gl.activeTexture(gl.TEXTURE0 + i);
+    gl.bindTexture(gl.TEXTURE_2D, gl.createTexture());
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.R8, gl.RED, gl.UNSIGNED_BYTE, picture);
+    gl.generateMipmap(gl.TEXTURE_2D);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+    const wrap = i === 1 ? gl.REPEAT : gl.CLAMP_TO_EDGE;
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, wrap);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, wrap);
+  });
+
+  const { fingers, loads, box, arch, rise } = hand;
+  const wayOf = (k, x) => {
+    const [from, to, y] = fingers[k];
+    const m = (x - from) / (to - from);
+    return y + rise * (x - 0.5) - arch * (1 + 0.35 * (k - 1)) * (1 - (2 * m - 1) ** 2) + 0.012 * Math.sin(5.1 * m + 2.1 * k);
+  };
+  const filled = (data, name, { made }, n) => {
+    const array = gl.createVertexArray();
+    gl.bindVertexArray(array);
+    gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+    gl.bufferData(gl.ARRAY_BUFFER, data, gl.STATIC_DRAW);
+    const at = gl.getAttribLocation(made, name);
+    gl.enableVertexAttribArray(at);
+    gl.vertexAttribPointer(at, n, gl.FLOAT, false, 0, 0);
+    return array;
+  };
+  const sheet = filled(new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), 'corner', powder, 2);
+  const falling = filled(seeds(hand, wayOf), 'seed', grains, 4);
+
+  for (const { made, place } of [powder, grains]) {
+    gl.useProgram(made);
+    gl.uniform4fv(place('finger'), fingers.flat());
+    gl.uniform2f(place('bend'), arch, rise);
+    gl.uniform1fv(place('when'), WHEN);
+    gl.uniform1f(place('takes'), HAND_TAKES - Math.max(...LAGS));
+    gl.uniform3fv(place('lag'), LAGS);
+  }
+  gl.useProgram(powder.made);
+  ['ash', 'grain', 'wall'].forEach((name, i) => gl.uniform1i(powder.place(name), i));
+  gl.uniform4fv(powder.place('box'), box);
+  gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
+
+  function fit({ moon, stone }) {
+    const { clientWidth: w, clientHeight: h } = canvas;
+    const sharp = Math.min(SHARPEST, window.devicePixelRatio || 1, Math.sqrt(MOST_POINTS / (w * h)));
+    canvas.width = Math.round(w * sharp);
+    canvas.height = Math.round(h * sharp);
+    gl.viewport(0, 0, canvas.width, canvas.height);
+    for (const { made, place } of [powder, grains]) {
+      gl.useProgram(made);
+      gl.uniform2f(place('size'), w, h);
+      gl.uniform1f(place('sharp'), sharp);
+      gl.uniform3f(place('moon'), moon.x, moon.y, moon.width);
+    }
+    gl.useProgram(powder.made);
+    gl.uniform4f(powder.place('stone'), stone.x, stone.y, stone.tile, stone.width);
+  }
+
+  function draw(time, light = 1) {
+    const went = HAND_TAKES - Math.max(...LAGS);
+    const shares = LAGS.map((lag) => clamp((time - lag) / went));
+    const gone = shares.map(goneAt);
+    gl.clearColor(0, 0, 0, 0);
+    gl.clear(gl.COLOR_BUFFER_BIT);
+    gl.disable(gl.BLEND);
+    gl.useProgram(powder.made);
+    gl.uniform1f(powder.place('time'), time);
+    gl.uniform1f(powder.place('light'), light);
+    // Once it has lifted, its front is out of the picture
+    gl.uniform3fv(powder.place('front'), gone.map((m, k) => fingers[k][0] - 0.03 + (fingers[k][1] - fingers[k][0] + 0.03) * m + (m >= 1 ? 9 : 0)));
+    gl.uniform3fv(powder.place('load'), gone.map((m, k) => loadAt(loads[k], m)));
+    gl.uniform3fv(powder.place('press'), shares.map((m) => clamp(m * 14) * clamp((1 - m) * 6)));
+    gl.bindVertexArray(sheet);
+    gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+    if (time <= 0 || time >= ALL_OVER) return;
+    gl.enable(gl.BLEND);
+    gl.useProgram(grains.made);
+    gl.uniform1f(grains.place('time'), time);
+    gl.bindVertexArray(falling);
+    gl.drawArrays(gl.POINTS, 0, GRAINS_IN_ALL);
+  }
+
+  return { fit, draw, lose: () => gl.getExtension('WEBGL_lose_context')?.loseContext() };
+}
