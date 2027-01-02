@@ -32,6 +32,8 @@ and where each finger goes; `ashPainter.js` (WebGL 2) draws every moment of it f
 `pages/ridge-own/` is `ridge` with another "What is Diksha?" (`OwnWhat`): one sheet painted three times over by its own brush, `paint/oil.py` (hairs, wet paint, light on its thickness) and `paint/night.py`, and a map that
 says when each stroke comes, so that the page can lay them again (`paintedOver.js`).
 
+`pages/ridge-own-plays/` and `pages/ridge-own-scroll/` are that page, its painting lying still under the first screen, which goes up from it (`pages/ridge-own/flow/`). They differ in one file each, the pace: `byItself.js` goes by the clock, `byScroll.js` by the scrolling.
+
 Taking one out: delete the folder and its two entries. (The loader is `tools/shared/pageVersions.jsx`, as for the Seva and Donate pages.)
 
     export default function Line({ words }) { … }

@@ -15,17 +15,18 @@ import { RidgeHero } from '../ridge/RidgeHero.jsx';
 import { RidgeHour } from '../ridge/RidgeHour.jsx';
 import { RidgeMist } from '../ridge/RidgeMist.jsx';
 import '../ridge/ridge.css';
+import { cx } from '#lib/cx.js';
 import { OwnWhat } from './OwnWhat.jsx';
 
 export const theme = 'dusk';
 
-/** The page of `ridge`; only "What is Diksha?" is another: a painting, and it is painted over before one's eyes, until the three lines of ash are there (OwnWhat). */
-export default function RidgeOwn({ words: given }) {
+/** The page of `ridge`; only "What is Diksha?" is another: a painting, and it is painted over before one's eyes, until the three lines of ash are there (OwnWhat). flow: it is one scene with the first screen (OwnWhat's) */
+export default function RidgeOwn({ words: given, flow }) {
   const words = useMemo(() => laidOut(given), [given]);
   return (
     <main className="ridge">
-      <div className="page-part"><RidgeHero words={words.hero} know={words.know} photo={BLISS} /></div>
-      <div className="page-part ridge__before"><OwnWhat words={words.what} /></div>
+      <div className={cx('page-part', flow && 'own-what-over')}><RidgeHero words={words.hero} know={words.know} photo={BLISS} /></div>
+      <div className="page-part ridge__before"><OwnWhat words={words.what} flow={flow} /></div>
       <div className="page-part"><RidgeMist picture={MIST} /></div>
       <div className="page-part ridge__after"><DkWelcome words={words.welcome} form="sheet" photo={pictureOf('sangha-tilak')} /></div>
       <div className="page-part ridge__morning"><DkPath words={words.path} drawings="petals" backdrop={MORNING} /></div>
