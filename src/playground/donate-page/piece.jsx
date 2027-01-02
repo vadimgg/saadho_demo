@@ -11,6 +11,18 @@ export default {
     'Only a first screen': ['warm-food', 'warm-circle', 'warm-gift', 'warm-caps', 'warm-hands'],
     'Whole pages': [],
   },
+  changes: {
+    'ease-leaves': { from: 'ease-second' },
+    'ease-second': { from: 'ease-calm' },
+    'ease-calm': { from: 'ease' },
+    'ease-told': { from: 'ease' },
+    'ease-hands': { from: 'ease' },
+    'ease-first': { from: 'ease-calm' },
+    'ease-third': { from: 'ease-calm' },
+    'ease-fifth': { from: 'ease-calm' },
+    'ease-sixth': { from: 'ease-calm' },
+  },
+  aside: ['Other first screens, with the section after', 'Only a first screen', 'Whole pages'],
   names: {
     'ease-leaves': 'Four leaves of what you give to: scroll through all, press one, or skip',
     'ease-sixth': 'The first screen lies in shade, and the shade lifts',

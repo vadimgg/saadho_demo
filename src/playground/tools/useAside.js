@@ -4,10 +4,13 @@ import { useEffect, useState } from 'react';
 const DOWN = 24;
 const UP = 6;
 const RESTS = 900;
+/** Nearer to its top than this, a page is at it (px). */
+const TOP = 80;
 
-/** Whether what lies over a page is to step aside: while one scrolls down in `win`, until one scrolls up or stops. */
+/** isAside: what lies over a page is to step aside: while one scrolls down in `win`, until one scrolls up or stops.  isAtTop: one is at its top */
 export function useAside(win) {
   const [isAside, setAside] = useState(false);
+  const [isAtTop, setAtTop] = useState(true);
   useEffect(() => {
     setAside(false);
     if (!win) return undefined;
@@ -20,6 +23,7 @@ export function useAside(win) {
     };
     const look = () => {
       const now = win.scrollY;
+      setAtTop(now < TOP);
       // Turned round: counted from there
       if (now < last !== last < from) from = last;
       last = now;
@@ -28,11 +32,12 @@ export function useAside(win) {
       clearTimeout(timer);
       timer = setTimeout(back, RESTS);
     };
+    setAtTop(from < TOP);
     win.addEventListener('scroll', look, { passive: true });
     return () => {
       clearTimeout(timer);
       win.removeEventListener('scroll', look);
     };
   }, [win]);
-  return isAside;
+  return { isAside, isAtTop };
 }

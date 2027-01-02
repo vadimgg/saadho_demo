@@ -23,7 +23,7 @@ const isSame = (a, b, but = []) => {
  * A frame that shows a piece by itself (Alone.jsx): loaded in its turn once it comes near the window, and from then on
  * following the address it is given, so that the same piece goes from state to state.
  * box:     the place it has: seen where the frame, drawn at no size at first, is not
- * address: frameOf's (look.js);  rank: when it is loaded (turns.js);  onHear(what, detail): went, leads (Alone.jsx)
+ * address: frameOf's (look.js);  rank: when it is loaded (turns.js);  onHear(what, detail): rests, went, leads (Alone.jsx)
  * Returns { ref: for the iframe; src: once it is its turn; isReady; tell(what, detail): a word to the piece; anew(): as it was at first }
  */
 export function useFrame({ box, address, rank, onHear }) {
@@ -49,7 +49,7 @@ export function useFrame({ box, address, rank, onHear }) {
 
   useEffect(() => {
     const heard = new AbortController();
-    for (const what of ['told', 'ready', 'went', 'leads']) {
+    for (const what of ['told', 'ready', 'rests', 'went', 'leads']) {
       window.addEventListener(`playground:${what}`, ({ detail }) => {
         if (detail.from !== ref.current?.contentWindow) return;
         if (what === 'told') learn(detail);

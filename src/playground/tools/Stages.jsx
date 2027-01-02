@@ -13,8 +13,8 @@ const these = (name, all) => (name === ALL ? all.filter((n) => n !== ALL) : [nam
 /** Only as the frame opens: begun again, it is seen to come. */
 let hasCome = false;
 
-/** The piece as it is looked at (look.js): in one state on one ground, or in all of them side by side. go(state): a press on it */
-export function Stages({ piece, look, go }) {
+/** The piece as it is looked at (look.js): in one state on one ground, or in all of them side by side. go(state): a press on it;  onRest(): it has come */
+export function Stages({ piece, look, go, onRest }) {
   const { way, isOver, isStill, speed, at } = look;
   const isStopped = speed === '0';
   useLayoutEffect(() => showStill(isStill), [isStill]);
@@ -22,7 +22,7 @@ export function Stages({ piece, look, go }) {
   useLayoutEffect(() => setSpeed(Number(speed)), [speed]);
   // It is there at once, whatever way it has of coming
   useEffect(() => {
-    if (!hasCome && !way) settleAll();
+    (!hasCome && !way ? settleAll() : Promise.resolve()).then(onRest);
     hasCome = true;
   }, []); // eslint-disable-line react-hooks/exhaustive-deps
   const { state: onWay, again, isGoing } = useWay({ way, isOver, isStopped, of: look.shown.join() });

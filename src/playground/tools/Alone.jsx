@@ -13,10 +13,13 @@ let mistake = null;
 const MOMENT = 300;
 import.meta.hot?.on('vite:error', ({ err }) => (mistake = `${err.message}\n${err.loc ? `${err.loc.file.split('/src/').at(-1)}, line ${err.loc.line}` : ''}`));
 
-/** A word to the playground round this frame: told, ready, went, leads, wrong (useFrame.js). */
+/** A word to the playground round this frame: told, ready, rests, went, leads (useFrame.js). */
 const tellOut = (what, detail) => {
   if (window.parent !== window) window.parent.dispatchEvent(new CustomEvent(`playground:${what}`, { detail: { ...detail, from: window } }));
 };
+
+/** Whatever came as it opened is there: what begins from now on is seen to its end. */
+const tellRest = () => tellOut('rests');
 
 /** What comes into sight in a frame scrolls its own window, and would take the page round it along: that stays where it is. */
 if (window.parent !== window) {
@@ -51,7 +54,11 @@ export default function Alone({ name }) {
   useEffect(() => {
     if (!piece && !wrong) return undefined;
     let isLeft = false;
-    document.fonts.ready.then(() => frames(2)).then(() => isLeft || tellOut('ready'));
+    document.fonts.ready.then(() => frames(2)).then(() => {
+      if (isLeft) return;
+      tellOut('ready');
+      if (wrong) tellRest();
+    });
     return () => {
       isLeft = true;
     };
@@ -83,7 +90,7 @@ function Shown({ piece, address }) {
     write({ state, way: null, over: null });
     tellOut('went', { state });
   }, []);
-  return <main id="main"><Stages piece={piece} look={look} go={go} /></main>;
+  return <main id="main"><Stages piece={piece} look={look} go={go} onRest={tellRest} /></main>;
 }
 
 /** In a frame, a link to another page of the site doesn't put that page in the piece's place: the playground says where it leads. */
