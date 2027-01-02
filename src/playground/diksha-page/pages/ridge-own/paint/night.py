@@ -155,6 +155,7 @@ class Night:
         s = Sheet(self.large[1], self.large[0], NIGHT, k, 5)
         way, r = self.big_way(self.way), self.big(self.r)
         quiet = self.big(1 - np.maximum(soft(self.h - 60, self.h, self.y), soft(50, 0, self.y)))  # the thickness of the paint, too, goes out at the edges
+        both = lambda a, b, t: (np.arctan2((1 - t) * np.sin(2 * a) + t * np.sin(2 * b), (1 - t) * np.cos(2 * a) + t * np.cos(2 * b)) / 2).astype(np.float32)
         # 1. The moon in its clouds
         self.sky(s, self.moonlit(), way, (60, 34, 18, 9), (0, .008, .012, .018))
         face, inn = self.disc(), r < 1.01
@@ -163,7 +164,7 @@ class Night:
         turn = np.arctan2(by, bx) + np.pi / 2
         seas = np.radians(-24) + .7 * self.big(self.n(150, 110, 5, 0))
         w = soft(.72, .97, r)
-        mway = (np.arctan2((1 - w) * np.sin(2 * seas) + w * np.sin(2 * turn), (1 - w) * np.cos(2 * seas) + w * np.cos(2 * turn)) / 2).astype(np.float32)
+        mway = both(seas, turn, w)
         for w, l, e in ((26, 90, 0), (14, 50, .008), (7.5, 27, .014), (4.5, 16, .026)):
             f = R / 184
             s.lay(cv2.GaussianBlur(face, (0, 0), w * .13 * f * k), mway, w * f, l * f, where=inn, keep=keep, least=e, stray=.085, jitter=.008, body=1.3, wet=.3, dense=.5)
@@ -175,13 +176,13 @@ class Night:
         for w, l, e in ((20, 120, 0), (10, 60, .01)):
             s.lay(t, way, w * self.unit, l * self.unit, where=front, keep=np.clip(foot * 1.5, 0, 1).astype(np.float32), least=e, stray=.12, load=.8, cover=.7, wet=.9, jitter=.01)
         yield "moon", s.lit(where=quiet), None
-        # 2. The night comes over it. On the moon a stroke lies as its shadow does, from the right limb to the left; the gold on the clouds goes from outside inwards
+        # 2. The night comes over it. It goes over the moon as its shadow does, from the right limb to the left; the gold on the clouds goes from outside inwards
         s.when[:] = 0
         high = np.sqrt(R * R - np.minimum(by * by, R * R * .97))
         X = bx / high
-        shadow = np.arctan2(1.0, -np.clip(X, -1.1, 1.1) * by / high)
-        w = soft(1.25, .98, r) * (1 - .75 * soft(.45, .95, np.abs(by) / R)) * .9  # not where they would all run together
-        nway = (np.arctan2((1 - w) * np.sin(2 * way) + w * np.sin(2 * shadow), (1 - w) * np.cos(2 * way) + w * np.cos(2 * shadow)) / 2).astype(np.float32)
+        # A stroke goes round with the moon's edge, as an arm does; only in its middle, where such ways would curl up, it goes across it, a little askew
+        askew = np.radians(66) + .25 * self.big(self.n(160, 120, 93))
+        nway = both(way, both(turn, askew, soft(.68, .22, r)), soft(1.5, 1.05, r) * .95)
         on = .10 + .76 * np.arccos(np.clip(X, -1, 1)) / np.pi
         off = .80 * np.exp(-np.maximum(0, r - 1) / 1.5) * (.80 - .24 * bx / (R * np.maximum(r, 1)))
         inside = soft(1.1, .99, r)
@@ -193,10 +194,7 @@ class Night:
         self.sky(s, dark, nway, (34,), (0,), dense=.38, **how)
         self.sky(s, dark, nway, (34, 18), (0, .006), **how)
         self.sky(s, dark, nway, (18,), (.009,), **how)
-        # …and where its strokes ran together, once more along the sky
-        ends = (r > .62) & (r < 1.3) & (np.abs(by) > .45 * R)
-        self.sky(s, dark, way, (18,), (0,), where=ends, **how)
-        self.sky(s, dark, way, (9,), (.012,), **how)
+        self.sky(s, dark, nway, (9,), (.012,), **how)
         yield "dark", s.lit(where=quiet), self.timed(s.when, at)
         # 3. The ash
         s.when[:] = 0

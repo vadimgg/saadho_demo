@@ -71,6 +71,7 @@ def _stroke(look, thick, when, tooth, px, py, n, width, colour, seed, load, wet,
     has = np.empty(hairs)
     rise = np.empty(hairs)
     late = np.empty(hairs)
+    lag = np.empty(hairs)  # no two hairs come to a place at once, and the outer ones come last
     a1, a2 = np.random.uniform(0, 6.28), np.random.uniform(0, 6.28)
     tip = np.random.uniform(-.3, .3)
     for i in range(hairs):
@@ -84,6 +85,7 @@ def _stroke(look, thick, when, tooth, px, py, n, width, colour, seed, load, wet,
         has[i] = load * (1 - .35 * u * u) * np.random.uniform(.72, 1.25)
         rise[i] = body * (.5 + .5 * np.random.random() + .35 * streak + (.5 if abs(u) > .8 else 0))
         late[i] = max(0., (.1 * abs(u) ** 2 + np.random.uniform(0, .05) + tip * u * .06)) * taper
+        lag[i] = (t1 - t0) * (.5 * u * u + .25 * streak + .35 * np.random.random())
     for k in range(n):
         s = k / max(1, n - 1)
         k0, k1 = max(0, k - 2), min(n - 1, k + 2)
@@ -125,7 +127,7 @@ def _stroke(look, thick, when, tooth, px, py, n, width, colour, seed, load, wet,
                     for q in range(3):
                         look[yy, xx, q] += (c[i, q] - look[yy, xx, q]) * b
                     thick[yy, xx] += (rise[i] * (.6 + .4 * min(1., left * 2 + .2)) - thick[yy, xx]) * b
-                    when[yy, xx, 0] += (t0 + (t1 - t0) * s - when[yy, xx, 0]) * min(1., b * 1.5)
+                    when[yy, xx, 0] += (t0 + (t1 - t0) * s + lag[i] - when[yy, xx, 0]) * min(1., b * 1.5)
                     when[yy, xx, 1] = 1 - (1 - when[yy, xx, 1]) * (1 - b)
 
 

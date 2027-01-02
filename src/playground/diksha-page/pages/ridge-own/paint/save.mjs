@@ -1,6 +1,6 @@
 /*
-  The pictures of the page, out of the large ones that night.py lays in a folder: the moon, the dark and the ash, each 2880 and 1440 wide (`tall`, a phone's: 1920 and 1200), avif; and when each point
-  of the sheet is painted over, webp.
+  The pictures of the page, out of the large ones that night.py lays in a folder: the moon, the dark and the ash, each 2880 and 1440 wide (`tall`, a phone's: 1920 and 1200), and when each point
+  of the sheet is painted over, all avif.
 
     node src/playground/diksha-page/pages/ridge-own/paint/save.mjs <folder> [wide tall]
 */
@@ -21,6 +21,6 @@ for (const name of names.length ? names : Object.keys(WIDTHS)) {
       say(file, await sharp(`${folder}/${name}-${what}.png`).resize(width).avif({ quality, effort: 6, tune: 'iq' }).toFile(to(file)));
     }
   }
-  const file = `${name}-when.webp`;
-  say(file, await sharp(`${folder}/${name}-when.png`).resize(WIDTHS[name][1]).webp({ quality: 78, effort: 6 }).toFile(to(file)));
+  const file = `${name}-when.avif`;
+  say(file, await sharp(`${folder}/${name}-when.png`).resize(WIDTHS[name][1]).avif({ quality: 66, effort: 6 }).toFile(to(file)));
 }
