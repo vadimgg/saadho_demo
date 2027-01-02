@@ -2,7 +2,7 @@
 .full-menu {
   display: flex;
   flex-direction: column;
-  width: min(56rem, 100vw - 24px);
+  width: min(70rem, 100vw - 24px);
   max-height: calc(100dvh - var(--step) - 40px);
   border-radius: var(--r-md);
   overflow: hidden;
